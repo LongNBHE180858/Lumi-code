@@ -56,8 +56,14 @@ export const financeApi = {
   myRefunds: async () => (await axios.get<RefundView[]>(`${root}/refunds/my`)).data,
   requestRefund: async (body: { orderId: number; reason: string; bankCode: string; bankAccount: string; accountHolderName: string }) =>
     (await axios.post<RefundView>(`${root}/refunds`, body)).data,
-  payouts: async () => (await axios.get<PayoutView[]>(`${root}/admin/payouts`)).data,
-  refunds: async () => (await axios.get<RefundView[]>(`${root}/admin/refunds`)).data,
+  async payouts(page: number, size: number) {
+    const response = await axios.get<PayoutView[]>(`${root}/admin/payouts`, { params: { page, size } });
+    return { items: response.data, total: Number(response.headers['x-total-count'] ?? 0) };
+  },
+  async refunds(page: number, size: number) {
+    const response = await axios.get<RefundView[]>(`${root}/admin/refunds`, { params: { page, size } });
+    return { items: response.data, total: Number(response.headers['x-total-count'] ?? 0) };
+  },
   decidePayout: async (id: number, action: string, reason?: string) =>
     (await axios.post<PayoutView>(`${root}/admin/payouts/${id}/decision`, { action, reason })).data,
   completePayout: async (id: number, reference: string) =>

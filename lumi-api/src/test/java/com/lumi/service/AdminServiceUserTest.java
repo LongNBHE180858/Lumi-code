@@ -8,14 +8,19 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.lumi.config.Constants;
 import com.lumi.domain.Authority;
 import com.lumi.domain.User;
+import com.lumi.domain.enumeration.InstructorApplicationStatus;
 import com.lumi.domain.enumeration.Role;
 import com.lumi.repository.AuthorityRepository;
+import com.lumi.repository.UserProfileRepository;
 import com.lumi.repository.UserRepository;
 import com.lumi.security.AuthoritiesConstants;
+import com.lumi.service.dto.AdminInstructorProfileDTO;
 import com.lumi.service.dto.AdminUserDTO;
 import com.lumi.web.rest.errors.BadRequestAlertException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -34,6 +39,9 @@ class AdminServiceUserTest {
 
     @Mock
     private UserRepository users;
+
+    @Mock
+    private UserProfileRepository profiles;
 
     @Mock
     private AuthorityRepository authorities;
@@ -67,6 +75,55 @@ class AdminServiceUserTest {
             .containsExactlyInAnyOrder(AuthoritiesConstants.USER, AuthoritiesConstants.STUDENT);
         assertThat(created.isActivated()).isTrue();
         assertThat(created.getPassword()).isEqualTo("encoded-password");
+        verify(passwordEncoder).encode(Constants.ADMIN_CREATED_USER_PASSWORD);
+        assertThat(created.getResetKey()).isNull();
+    }
+
+    @Test
+    void createsActiveInstructorWithProfile() {
+        AdminUserDTO request = new AdminUserDTO();
+        request.setLogin("instructor");
+        request.setEmail("instructor@example.com");
+        request.setFirstName("Instructor");
+        request.setLastName("Demo");
+        request.setAuthorities(Set.of(AuthoritiesConstants.USER, AuthoritiesConstants.INSTRUCTOR));
+        request.setInstructorProfile(
+            new AdminInstructorProfileDTO("0901234567", LocalDate.of(1990, 1, 1), "School", 6, List.of("Toán học"), 5, "Bio")
+        );
+        when(passwordEncoder.encode(Constants.ADMIN_CREATED_USER_PASSWORD)).thenReturn("encoded-password");
+        when(authorities.findById(AuthoritiesConstants.USER)).thenReturn(Optional.of(new Authority().name(AuthoritiesConstants.USER)));
+        when(authorities.findById(AuthoritiesConstants.INSTRUCTOR)).thenReturn(
+            Optional.of(new Authority().name(AuthoritiesConstants.INSTRUCTOR))
+        );
+        when(users.save(any(User.class))).thenAnswer(call -> call.getArgument(0));
+
+        User created = service.createUser(request);
+
+        assertThat(created.isActivated()).isTrue();
+        verify(profiles).save(
+            org.mockito.ArgumentMatchers.argThat(
+                profile ->
+                    profile.getUser() == created &&
+                    profile.getInstructorStatus() == InstructorApplicationStatus.ACTIVE &&
+                    "0901234567".equals(profile.getPhoneNumber()) &&
+                    profile.getGradeLevel() == 6 &&
+                    profile.getInstructorReviewedAt() != null
+            )
+        );
+    }
+
+    @Test
+    void rejectsInstructorWithoutProfile() {
+        AdminUserDTO request = new AdminUserDTO();
+        request.setLogin("instructor");
+        request.setAuthorities(Set.of(AuthoritiesConstants.USER, AuthoritiesConstants.INSTRUCTOR));
+        when(authorities.findById(AuthoritiesConstants.USER)).thenReturn(Optional.of(new Authority().name(AuthoritiesConstants.USER)));
+        when(authorities.findById(AuthoritiesConstants.INSTRUCTOR)).thenReturn(
+            Optional.of(new Authority().name(AuthoritiesConstants.INSTRUCTOR))
+        );
+
+        assertThatThrownBy(() -> service.createUser(request)).isInstanceOf(BadRequestAlertException.class);
+        verify(users, never()).save(any(User.class));
     }
 
     @Test

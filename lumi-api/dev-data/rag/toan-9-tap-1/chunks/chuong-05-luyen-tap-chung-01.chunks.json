@@ -1,0 +1,330 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Luyện tập chung — Bài 13 đến Bài 15",
+  "lessonNumber": null,
+  "lessonTitle": "Luyện tập chung — Bài 13 đến Bài 15",
+  "chapterNumber": 5,
+  "chunks": [
+    {
+      "chunkIndex": 319,
+      "lessonChunkIndex": 0,
+      "pageNumber": 98,
+      "pageEndNumber": 98,
+      "printedPageNumbers": [
+        96
+      ],
+      "title": "Ví dụ 1",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15"
+      ],
+      "chunkText": "# LUYỆN TẬP CHUNG\n\n## Ví dụ 1\n\nCho tam giác nhọn  $ABC$  cân tại  $A$ . Từ  $B$  và  $C$  kể lần lượt hai đường cao  $BH$  và  $CK$  của tam giác  $ABC$ .\n\n1. Chứng minh rằng đường tròn tâm  $O$  đường kính  $BC$  đi qua  $K$  và  $H$ .\n2. Chứng minh rằng hai cung nhỏ  $BH$  và  $CK$  bằng nhau.\n3. Tính số đo của cung nhỏ  $KH$  nếu  $\\widehat{BAC} = 40^\\circ$ .\n\n**Giải** (H.5.20; học sinh tự ghi giả thiết, kết luận)\n\na) Đặt  $R = \\frac{BC}{2} = OB = OC$ . Khi đó  $(O; R)$  là đường tròn đường kính  $BC$ . Dễ thấy  $HO$  là đường trung tuyến ứng với cạnh huyền của tam giác vuông  $HBC$  nên  $OH = \\frac{BC}{2} = R$ . Do đó  $H \\in (O; R)$ . Tương tự, ta cũng có  $K \\in (O; R)$ .\n\nVậy đường tròn  $(O; R)$  đi qua các điểm  $K$  và  $H$ .\n\nb) Hai tam giác vuông  $HBC$  và  $KCB$  có chung cạnh huyền  $BC$  và  $\\widehat{ABC} = \\widehat{ACB}$  (do tam giác  $ABC$  cân tại  $A$ ) nên  $\\Delta HBC = \\Delta KCB$ , suy ra  $BH = CK$ . Do đó  $\\Delta BOH = \\Delta COK$  (vì  $BO = CO$ ,  $OH = OK$ ,  $BH = CK$ ). Từ đó ta có  $\\widehat{BOH} = \\widehat{COK}$ .\n\nMặt khác, sđ  $\\widehat{BH} = \\widehat{BOH}$ , sđ  $\\widehat{CK} = \\widehat{COK}$ , do đó  $\\widehat{BH} = \\widehat{CK}$ .\n\nc) Ba tam giác cân  $ABC$ ,  $OCH$  và  $OBK$  có các góc ở đáy bằng nhau nên ba góc ở đỉnh cũng bằng nhau. Bởi vậy ta có\n\n$$\\widehat{BOK} = \\widehat{HOC} = \\widehat{BAC} = 40^\\circ.$$\n\nMặt khác,  $\\widehat{BOK} + \\widehat{KOH} + \\widehat{HOC} = \\widehat{BOC} = 180^\\circ$ . Do đó\n\n$$\\widehat{KOH} = 180^\\circ - \\widehat{BOK} - \\widehat{HOC} = 100^\\circ.$$\n\nDo  $\\widehat{KOH}$  là góc ở tâm khác góc bẹt nên  $\\widehat{KH}$  là cung nhỏ. Do đó sđ  $\\widehat{KH} = \\widehat{KOH} = 100^\\circ$ .\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_97_Picture_14.jpeg)\n\nHình 5.20",
+      "sourceRanges": [
+        {
+          "ocrPageId": 97,
+          "pageNumber": 98,
+          "printedPageNumber": 96,
+          "startLine": 4610,
+          "endLine": 4642
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_97_Picture_14.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 320,
+      "lessonChunkIndex": 1,
+      "pageNumber": 98,
+      "pageEndNumber": 99,
+      "printedPageNumbers": [
+        96,
+        97
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15"
+      ],
+      "chunkText": "## Ví dụ 2\n\nTa gọi hình giới hạn bởi một cung nhỏ của một đường tròn và dây căng cung đó là *hình viên phân*. Lập công thức tính diện tích hình viên phân ứng với cung  $90^\\circ$ , biết bán kính của đường tròn là  $R$ .\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_97_Picture_18.jpeg)\n\nHình 5.21\n\n\n\n## Giải\n\nGiả sử  $AB$  là cung có số đo  $90^\\circ$ ;  $S$  là diện tích hình viên phân (phần tô màu trên Hình 5.21) và  $S_q$  là diện tích của hình quát ứng với cung đó;  $S_t$  là diện tích hình tam giác  $OAB$ .\n\nTa có  $S_q = \\frac{90}{360}\\pi R^2 = \\frac{1}{4}\\pi R^2$ ,  $S_t = \\frac{1}{2}OA \\cdot OB = \\frac{1}{2}R^2$ . Do đó\n\n$$S = S_q - S_t = \\frac{1}{4}\\pi R^2 - \\frac{1}{2}R^2 = R^2\\left(\\frac{\\pi}{4} - \\frac{1}{2}\\right).$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 97,
+          "pageNumber": 98,
+          "printedPageNumber": 96,
+          "startLine": 4644,
+          "endLine": 4651
+        },
+        {
+          "ocrPageId": 97,
+          "pageNumber": 98,
+          "printedPageNumber": 96,
+          "startLine": 4653,
+          "endLine": 4653
+        },
+        {
+          "ocrPageId": 98,
+          "pageNumber": 99,
+          "printedPageNumber": 97,
+          "startLine": 4655,
+          "endLine": 4662
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_97_Picture_18.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 321,
+      "lessonChunkIndex": 2,
+      "pageNumber": 99,
+      "pageEndNumber": 99,
+      "printedPageNumbers": [
+        97
+      ],
+      "title": "Bài tập 5.14",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n**5.14.** Cho dây  $AB$  không qua tâm của đường tròn ( $O$ ). Gọi  $A'$  và  $B'$  là hai điểm lần lượt đối xứng với  $A$  và  $B$  qua  $O$ . Hỏi đường trung trực của  $A'B'$  có phải là trục đối xứng của ( $O$ ) hay không? Tại sao?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 98,
+          "pageNumber": 99,
+          "printedPageNumber": 97,
+          "startLine": 4664,
+          "endLine": 4666
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 322,
+      "lessonChunkIndex": 3,
+      "pageNumber": 99,
+      "pageEndNumber": 99,
+      "printedPageNumbers": [
+        97
+      ],
+      "title": "Bài tập 5.15",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15",
+        "Bài tập"
+      ],
+      "chunkText": "**5.15.** Cho tam giác  $ABC$  không là tam giác vuông. Gọi  $H$  và  $K$  là chân các đường vuông góc lần lượt hạ từ  $B$  và  $C$  xuống  $AC$  và  $AB$ . Chứng minh rằng:\n\n1. Đường tròn đường kính  $BC$  đi qua các điểm  $H$  và  $K$ ;\n2. $KH < BC$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 98,
+          "pageNumber": 99,
+          "printedPageNumber": 97,
+          "startLine": 4668,
+          "endLine": 4671
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 323,
+      "lessonChunkIndex": 4,
+      "pageNumber": 99,
+      "pageEndNumber": 99,
+      "printedPageNumbers": [
+        97
+      ],
+      "title": "Bài tập 5.16",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15",
+        "Bài tập"
+      ],
+      "chunkText": "**5.16.** Có thể xem *guồng nước* (còn gọi là *cọn nước*) là một công cụ hay cỗ máy có dạng hình tròn, quay được nhờ sức nước chảy (H.5.22a). Guồng nước thường thấy ở các vùng miền núi. Nhiều guồng nước được làm bằng tre, dùng để đưa nước lên ruộng cao, giã gạo hoặc làm một số việc khác.\n\nGiả sử ngần nước ngăn cách giữa phần trên và phần dưới nước của một guồng nước được biểu thị bởi cung ứng với một dây dài 4 m và điểm ngập sâu nhất là 0,5 m (trên Hình 5.22b, điểm ngập sâu nhất là điểm  $C$ , ta có  $AB = 4$  m và  $HC = 0,5$  m). Dựa vào đó, em hãy tính bán kính của guồng nước.\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_98_Picture_6.jpeg)\n\na)\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_98_Picture_8.jpeg)\n\nb)\n\nHình 5.22",
+      "sourceRanges": [
+        {
+          "ocrPageId": 98,
+          "pageNumber": 99,
+          "printedPageNumber": 97,
+          "startLine": 4673,
+          "endLine": 4685
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_98_Picture_6.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_98_Picture_8.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 324,
+      "lessonChunkIndex": 5,
+      "pageNumber": 100,
+      "pageEndNumber": 100,
+      "printedPageNumbers": [
+        98
+      ],
+      "title": "Bài tập 5.17",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15",
+        "Bài tập"
+      ],
+      "chunkText": "5.17. Cho đường tròn ( $O$ ; 5 cm).\n\n- a) Hãy nêu cách vẽ dây  $AB$  sao cho khoảng cách từ điểm  $O$  đến dây  $AB$  bằng 2,5 cm.\n- b) Tính độ dài của dây  $AB$  trong câu a (làm tròn đến hàng phân trăm).\n- c) Tính số đo và độ dài của cung nhỏ  $AB$ .\n- d) Tính diện tích hình quạt tròn ứng với cung nhỏ  $AB$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 99,
+          "pageNumber": 100,
+          "printedPageNumber": 98,
+          "startLine": 4691,
+          "endLine": 4696
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 325,
+      "lessonChunkIndex": 6,
+      "pageNumber": 100,
+      "pageEndNumber": 100,
+      "printedPageNumbers": [
+        98
+      ],
+      "title": "Bài tập 5.18",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15",
+        "Bài tập"
+      ],
+      "chunkText": "5.18. Ba bộ phận truyền chuyển động của một chiếc xe đạp gồm một giò đĩa (bánh răng gắn với bàn đạp), một chiếc líp (cũng có dạng bánh răng) gắn với bánh xe và bộ xích (H.5.23). Biết rằng giò đĩa có bán kính 15 cm, líp có bán kính 4 cm và bánh xe có đường kính 65 cm. Hỏi khi người đi xe đạp một vòng thì xe chạy được quãng đường dài bao nhiêu mét (làm tròn đến hàng phân chục)?\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_99_Picture_3.jpeg)\n\nHình 5.23",
+      "sourceRanges": [
+        {
+          "ocrPageId": 99,
+          "pageNumber": 100,
+          "printedPageNumber": 98,
+          "startLine": 4698,
+          "endLine": 4702
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_99_Picture_3.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 326,
+      "lessonChunkIndex": 7,
+      "pageNumber": 100,
+      "pageEndNumber": 100,
+      "printedPageNumbers": [
+        98
+      ],
+      "title": "Bài tập 5.19",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 13 đến Bài 15",
+        "Bài tập"
+      ],
+      "chunkText": "5.19. Cho tam giác đều  $ABC$  có  $AB = 2\\sqrt{3}$  cm. Nửa đường tròn đường kính  $BC$  cắt hai cạnh  $AB$  và  $AC$  lần lượt tại  $D$  và  $E$  (khác  $B$  và  $C$ ) (H.5.24).\n\n- a) Chứng tỏ rằng ba cung nhỏ  $BD$ ,  $DE$  và  $EC$  bằng nhau. Tính số đo mỗi cung ấy.\n- b) Tính diện tích của hình viên phân (xem Ví dụ 2) giới hạn bởi dây  $BD$  và cung nhỏ  $BD$ .\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_99_Picture_7.jpeg)\n\nHình 5.24",
+      "sourceRanges": [
+        {
+          "ocrPageId": 99,
+          "pageNumber": 100,
+          "printedPageNumber": 98,
+          "startLine": 4704,
+          "endLine": 4711
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_99_Picture_7.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-01",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

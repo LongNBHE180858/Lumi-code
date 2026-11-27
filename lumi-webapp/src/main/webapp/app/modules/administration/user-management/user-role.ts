@@ -17,7 +17,7 @@ export const getManagedRoleLabel = (role: Authority): string => {
     case Authority.ADMIN:
       return translate('userManagement.roles.admin');
     case Authority.REVIEWER:
-      return 'Kiểm duyệt viên (Reviewer)';
+      return 'Kiểm duyệt viên';
     case Authority.INSTRUCTOR:
       return translate('userManagement.roles.teacher');
     case Authority.PARENT:

@@ -14,6 +14,7 @@ export interface IBasicInfoPayload {
   title: string;
   subjectId?: number | null;
   gradeId?: number | null;
+  semester?: number | null;
   bookSeries?: string | null;
   shortDescription?: string | null;
   description?: string | null;
@@ -56,6 +57,7 @@ export interface ICourseData {
   authorDisplayName?: string;
   validDurationDays?: number;
   isSystemCourse?: boolean;
+  semester?: number | null;
   subject?: { id: number; name: string };
   grade?: { id: number; name: string };
 }
@@ -128,6 +130,7 @@ export interface IQuestionDetailDTO {
   score: number;
   orderIndex: number;
   options: IOptionDTO[];
+  similarQuestions?: IQuestionDetailDTO[];
 }
 
 export interface IExamSummaryDTO {
@@ -168,6 +171,7 @@ export interface ICreateQuestionInput {
   score?: number;
   orderIndex?: number;
   options: { content: string; isCorrect: boolean; orderIndex?: number }[];
+  similarQuestions?: ICreateQuestionInput[];
 }
 
 // 1. ĐỊNH NGHĨA STATE CỦA COURSE BUILDER TRONG REDUX
@@ -244,6 +248,32 @@ export const unpublishSystemCourse = createAsyncThunk(
   'courseBuilder/unpublish_system',
   async ({ courseId, version }: { courseId: number; version: number }) => {
     const response = await axios.post<IBuilderAggregate>(`${API_BASE}/${courseId}/unpublish-system`, { version });
+    return response.data;
+  },
+  writeOptions,
+);
+
+export const initFromCurriculum = createAsyncThunk(
+  'courseBuilder/init_from_curriculum',
+  async ({
+    courseId,
+    overwrite = false,
+    semester,
+    includeTags = true,
+  }: {
+    courseId: number;
+    overwrite?: boolean;
+    semester?: number | null;
+    includeTags?: boolean;
+  }) => {
+    const query = new URLSearchParams({ overwrite: String(overwrite) });
+    if (semester !== undefined && semester !== null) {
+      query.set('semester', String(semester));
+    }
+    if (includeTags !== undefined) {
+      query.set('includeTags', String(includeTags));
+    }
+    const response = await axios.post<IBuilderAggregate>(`${API_BASE}/${courseId}/init-from-curriculum?${query.toString()}`);
     return response.data;
   },
   writeOptions,
@@ -658,6 +688,12 @@ export const addExamQuestion = createAsyncThunk(
     (await axios.post<IExamDetailDTO>(`/api/instructor/courses/${courseId}/exams/${examId}/questions`, input)).data,
 );
 
+export const addExamQuestionsBatch = createAsyncThunk(
+  'courseBuilder/add_exam_questions_batch',
+  async ({ courseId, examId, inputs }: { courseId: number; examId: number; inputs: ICreateQuestionInput[] }) =>
+    (await axios.post<IExamDetailDTO>(`/api/instructor/courses/${courseId}/exams/${examId}/questions/batch`, inputs)).data,
+);
+
 export const updateExamQuestion = createAsyncThunk(
   'courseBuilder/update_exam_question',
   async ({ courseId, examId, questionId, input }: { courseId: number; examId: number; questionId: number; input: ICreateQuestionInput }) =>
@@ -707,6 +743,7 @@ export const CourseBuilderSlice = createSlice({
             withdrawCourseReview.fulfilled.type,
             publishSystemCourse.fulfilled.type,
             unpublishSystemCourse.fulfilled.type,
+            initFromCurriculum.fulfilled.type,
             requestCourseEdit.fulfilled.type,
             uploadThumbnail.fulfilled.type,
             deleteThumbnail.fulfilled.type,
@@ -748,6 +785,7 @@ export const CourseBuilderSlice = createSlice({
           withdrawCourseReview,
           publishSystemCourse,
           unpublishSystemCourse,
+          initFromCurriculum,
           requestCourseEdit,
           uploadThumbnail,
           deleteThumbnail,
@@ -783,6 +821,7 @@ export const CourseBuilderSlice = createSlice({
           withdrawCourseReview,
           publishSystemCourse,
           unpublishSystemCourse,
+          initFromCurriculum,
           requestCourseEdit,
           uploadThumbnail,
           deleteThumbnail,

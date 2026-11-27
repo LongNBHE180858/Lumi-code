@@ -1,0 +1,4687 @@
+{
+  "rawMarkdownSha256": "12e3786d30810b07fb24a14b4619f3f67a55ac44e6494a2fac37b1caa042bc39",
+  "correctedMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "changes": [
+    {
+      "line": 50,
+      "pageNumber": 3,
+      "printedPageNumber": 1,
+      "before": "VỔI CUỘC SỐNG",
+      "after": "VỚI CUỘC SỐNG",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 56,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "HƯỚNG DẦN",
+      "after": "HƯỚNG DẪN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 60,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 61,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 62,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 63,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 64,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 65,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 66,
+      "pageNumber": 4,
+      "printedPageNumber": 2,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 85,
+      "pageNumber": 5,
+      "printedPageNumber": 3,
+      "before": "LỜI NÓI BẢU",
+      "after": "LỜI NÓI ĐẦU",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 111,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "HAI ẤN",
+      "after": "HAI ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 113,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "hai ấn",
+      "after": "hai ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 113,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn | 5  |",
+      "after": "| Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn | 5 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 114,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|----------------------------------------------------------------------|----|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 115,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "hai ấn",
+      "after": "hai ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 115,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn                      | 11 |",
+      "after": "| Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn | 11 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 116,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Luyện tập chung                                                      | 19 |",
+      "after": "| Luyện tập chung | 19 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 117,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 3. Giải bài toán bằng cách lập hệ phương trình                   | 21 |",
+      "after": "| Bài 3. Giải bài toán bằng cách lập hệ phương trình | 21 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 118,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài tập cuối chương I                                                | 24 |",
+      "after": "| Bài tập cuối chương I | 24 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 120,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "MỘT ẤN",
+      "after": "MỘT ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 122,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "một ấn",
+      "after": "một ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 123,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|---------------------------------------------------------|----|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 124,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 5. Bất đẳng thức và tính chất                       | 31 |",
+      "after": "| Bài 5. Bất đẳng thức và tính chất | 31 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 125,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Luyện tập chung                                         | 36 |",
+      "after": "| Luyện tập chung | 36 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 126,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "một ấn",
+      "after": "một ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 126,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 6. Bất phương trình bậc nhất một ẩn                 | 38 |",
+      "after": "| Bài 6. Bất phương trình bậc nhất một ẩn | 38 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 127,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài tập cuối chương II                                  | 42 |",
+      "after": "| Bài tập cuối chương II | 42 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 131,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 7. Căn bậc hai và căn thức bậc hai                              | 44 |",
+      "after": "| Bài 7. Căn bậc hai và căn thức bậc hai | 44 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 132,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|---------------------------------------------------------------------|----|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 133,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 8. Khai căn bậc hai với phép nhân và phép chia                  | 49 |",
+      "after": "| Bài 8. Khai căn bậc hai với phép nhân và phép chia | 49 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 134,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Luyện tập chung                                                     | 52 |",
+      "after": "| Luyện tập chung | 52 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 136,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 10. Căn bậc ba và căn thức bậc ba                               | 60 |",
+      "after": "| Bài 10. Căn bậc ba và căn thức bậc ba | 60 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 137,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Luyện tập chung                                                     | 63 |",
+      "after": "| Luyện tập chung | 63 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 138,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài tập cuối chương III                                             | 65 |",
+      "after": "| Bài tập cuối chương III | 65 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 144,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 11. Tỉ số lượng giác của góc nhọn                                  | 66 |",
+      "after": "| Bài 11. Tỉ số lượng giác của góc nhọn | 66 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 145,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|------------------------------------------------------------------------|----|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 147,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Luyện tập chung                                                        | 79 |",
+      "after": "| Luyện tập chung | 79 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 148,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài tập cuối chương IV                                                 | 81 |",
+      "after": "| Bài tập cuối chương IV | 81 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 152,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 13. Mở đầu về đường tròn                                               | 83  |",
+      "after": "| Bài 13. Mở đầu về đường tròn | 83 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 153,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|----------------------------------------------------------------------------|-----|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 154,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 14. Cung và dây của một đường tròn                                     | 87  |",
+      "after": "| Bài 14. Cung và dây của một đường tròn | 87 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 155,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên | 91  |",
+      "after": "| Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên | 91 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 156,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Luyện tập chung                                                            | 96  |",
+      "after": "| Luyện tập chung | 96 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 157,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 16. Vị trí tương đối của đường thẳng và đường tròn                     | 99  |",
+      "after": "| Bài 16. Vị trí tương đối của đường thẳng và đường tròn | 99 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 158,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài 17. Vị trí tương đối của hai đường tròn                                | 104 |",
+      "after": "| Bài 17. Vị trí tương đối của hai đường tròn | 104 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 159,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Luyện tập chung                                                            | 108 |",
+      "after": "| Luyện tập chung | 108 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 160,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| Bài tập cuối chương V                                                      | 112 |",
+      "after": "| Bài tập cuối chương V | 112 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 165,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|----------------------------------------|-----|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 183,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "HAI ẤN",
+      "after": "HAI ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 189,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "một ấn",
+      "after": "một ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 193,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "HAI ẤN",
+      "after": "HAI ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 197,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "hai ấn",
+      "after": "hai ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 197,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 198,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "hai ấn",
+      "after": "hai ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 198,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 202,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "hai ấn",
+      "after": "hai ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 202,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 203,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "hai ấn",
+      "after": "hai ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 203,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 211,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "Chia ba mỗi quả quýt rổi",
+      "after": "Chia ba mỗi quả quýt rồi",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 219,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "hai ấn",
+      "after": "hai ẩn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 245,
+      "pageNumber": 8,
+      "printedPageNumber": 6,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 251,
+      "pageNumber": 8,
+      "printedPageNumber": 6,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 288,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "|-----|----|----|---|---|---|",
+      "after": "|---|---|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 289,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "| $y$ | ?  | ?  | ? | 1 | 2 |",
+      "after": "| $y$ | ? | ? | ? | 1 | 2 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 299,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "| $x$ | -2            | -1 | 0             | 3 | 1 |",
+      "after": "| $x$ | -2 | -1 | 0 | 3 | 1 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 300,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "|-----|---------------|----|---------------|---|---|",
+      "after": "|---|---|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 301,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "| $y$ | $\\frac{7}{2}$ | 3  | $\\frac{5}{2}$ | 1 | 2 |",
+      "after": "| $y$ | $\\frac{7}{2}$ | 3 | $\\frac{5}{2}$ | 1 | 2 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 351,
+      "pageNumber": 10,
+      "printedPageNumber": 8,
+      "before": "**Nhận xét.** Trong mặt phẳng toạ độ, tập hợp các điểm có toạ độ  $(x; y)$  thoả mãn phương trình bậc nhất hai ẩn  $ax + by = c$  là một đường thẳng. Đường thẳng đó gọi là **đường thẳng**  $ax + by = c$ .",
+      "after": "**Nhận xét.** Trong mặt phẳng toạ độ, tập hợp các điểm có toạ độ  $(x; y)$  thoả mãn phương trình bậc nhất hai ẩn  $ax + by = c$  là một đường thẳng. Đường thẳng đó gọi là ** đường thẳng**  $ax + by = c$ .",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 419,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 420,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 448,
+      "pageNumber": 12,
+      "printedPageNumber": 10,
+      "before": "thoát mãn",
+      "after": "thoả mãn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 458,
+      "pageNumber": 12,
+      "printedPageNumber": 10,
+      "before": "| $x$          | -1 | -0,5 | 0 | 0,5 | 1 | 2 |",
+      "after": "| $x$ | -1 | -0,5 | 0 | 0,5 | 1 | 2 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 459,
+      "pageNumber": 12,
+      "printedPageNumber": 10,
+      "before": "|--------------|----|------|---|-----|---|---|",
+      "after": "|---|---|---|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 460,
+      "pageNumber": 12,
+      "printedPageNumber": 10,
+      "before": "| $y = 2x - 1$ | ?  | ?    | ? | ?   | ? | ? |",
+      "after": "| $y = 2x - 1$ | ? | ? | ? | ? | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 484,
+      "pageNumber": 12,
+      "printedPageNumber": 10,
+      "before": "c) Về hai đường thẳng",
+      "after": "c) Vẽ hai đường thẳng",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 494,
+      "pageNumber": 13,
+      "printedPageNumber": 11,
+      "before": "| Khái niệm, thuật ngữ                                                 | Kiến thức, kĩ năng                                                                                                           |",
+      "after": "| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 495,
+      "pageNumber": 13,
+      "printedPageNumber": 11,
+      "before": "|----------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 500,
+      "pageNumber": 13,
+      "printedPageNumber": 11,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 501,
+      "pageNumber": 13,
+      "printedPageNumber": 11,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 663,
+      "pageNumber": 16,
+      "printedPageNumber": 14,
+      "before": "Cộng từng về",
+      "after": "Cộng từng vế",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 679,
+      "pageNumber": 16,
+      "printedPageNumber": 14,
+      "before": "Chia hai về",
+      "after": "Chia hai vế",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 681,
+      "pageNumber": 16,
+      "printedPageNumber": 14,
+      "before": "Cộng từng về",
+      "after": "Cộng từng vế",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 695,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "HAI ẤN",
+      "after": "HAI ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 695,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "CÂM TAY",
+      "after": "CẦM TAY",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 813,
+      "pageNumber": 19,
+      "printedPageNumber": 17,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 814,
+      "pageNumber": 19,
+      "printedPageNumber": 17,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 815,
+      "pageNumber": 19,
+      "printedPageNumber": 17,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 847,
+      "pageNumber": 20,
+      "printedPageNumber": 18,
+      "before": "- - ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 848,
+      "pageNumber": 20,
+      "printedPageNumber": 18,
+      "before": "- - ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 988,
+      "pageNumber": 23,
+      "printedPageNumber": 21,
+      "before": "BằNG CÁCH",
+      "after": "BẰNG CÁCH",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1010,
+      "pageNumber": 23,
+      "printedPageNumber": 21,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1011,
+      "pageNumber": 23,
+      "printedPageNumber": 21,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1012,
+      "pageNumber": 23,
+      "printedPageNumber": 21,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1024,
+      "pageNumber": 23,
+      "printedPageNumber": 21,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1036,
+      "pageNumber": 24,
+      "printedPageNumber": 22,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1042,
+      "pageNumber": 24,
+      "printedPageNumber": 22,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1058,
+      "pageNumber": 24,
+      "printedPageNumber": 22,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1072,
+      "pageNumber": 24,
+      "printedPageNumber": 22,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1086,
+      "pageNumber": 25,
+      "printedPageNumber": 23,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1100,
+      "pageNumber": 25,
+      "printedPageNumber": 23,
+      "before": "| Điểm số của mỗi lần bản | 10 | 9  | 8 | 7  | 6 |",
+      "after": "| Điểm số của mỗi lần bản | 10 | 9 | 8 | 7 | 6 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1101,
+      "pageNumber": 25,
+      "printedPageNumber": 23,
+      "before": "|-------------------------|----|----|---|----|---|",
+      "after": "|---|---|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1102,
+      "pageNumber": 25,
+      "printedPageNumber": 23,
+      "before": "| Số lần bản              | 25 | 42 | ? | 15 | ? |",
+      "after": "| Số lần bản | 25 | 42 | ? | 15 | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1170,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "MỘT ẤN",
+      "after": "MỘT ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1170,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "BẮT PHƯƠNG TRÌNH",
+      "after": "BẤT PHƯƠNG TRÌNH",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1180,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "MỘT ẤN",
+      "after": "MỘT ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1184,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1185,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1189,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1191,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1225,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1226,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1248,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1250,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1270,
+      "pageNumber": 30,
+      "printedPageNumber": 28,
+      "before": "CHỨA ẤN",
+      "after": "CHỨA ẨN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1318,
+      "pageNumber": 31,
+      "printedPageNumber": 29,
+      "before": "HD",
+      "after": "HĐ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Nhãn hoạt động HĐ của sách."
+    },
+    {
+      "line": 1323,
+      "pageNumber": 31,
+      "printedPageNumber": 29,
+      "before": "Quy động mẫu",
+      "after": "Quy đồng mẫu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1331,
+      "pageNumber": 31,
+      "printedPageNumber": 29,
+      "before": "Quy động mẫu",
+      "after": "Quy đồng mẫu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1341,
+      "pageNumber": 31,
+      "printedPageNumber": 29,
+      "before": "Quy động mẫu",
+      "after": "Quy đồng mẫu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1385,
+      "pageNumber": 32,
+      "printedPageNumber": 30,
+      "before": "bao nhiều",
+      "after": "bao nhiêu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1385,
+      "pageNumber": 32,
+      "printedPageNumber": 30,
+      "before": "Bác dụ định",
+      "after": "Bác dự định",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1385,
+      "pageNumber": 32,
+      "printedPageNumber": 30,
+      "before": "Hồi  $x$",
+      "after": "Hỏi  $x$",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1407,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "| Khái niệm, thuật ngữ                                                                                             |",
+      "after": "| Khái niệm, thuật ngữ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1408,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "|------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1409,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "bắc cẩu",
+      "after": "bắc cầu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1409,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "cùng chiếu",
+      "after": "cùng chiều",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1409,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "ngược chiếu",
+      "after": "ngược chiều",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1411,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "| Kiến thức, kĩ năng                                                                                                                                                                                                                                                                                                                                         |",
+      "after": "| Kiến thức, kĩ năng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1412,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1413,
+      "pageNumber": 33,
+      "printedPageNumber": 31,
+      "before": "bắc cẩu",
+      "after": "bắc cầu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1469,
+      "pageNumber": 34,
+      "printedPageNumber": 32,
+      "before": "bất đảng thức",
+      "after": "bất đẳng thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1471,
+      "pageNumber": 34,
+      "printedPageNumber": 32,
+      "before": "bất đảng thức",
+      "after": "bất đẳng thức",
+      "occurrences": 2,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1475,
+      "pageNumber": 34,
+      "printedPageNumber": 32,
+      "before": "bất đảng thức",
+      "after": "bất đẳng thức",
+      "occurrences": 4,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1479,
+      "pageNumber": 34,
+      "printedPageNumber": 32,
+      "before": "bất đảng thức",
+      "after": "bất đẳng thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1490,
+      "pageNumber": 34,
+      "printedPageNumber": 32,
+      "before": "bất đảng thức",
+      "after": "bất đẳng thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1492,
+      "pageNumber": 34,
+      "printedPageNumber": 32,
+      "before": "Tuân tới",
+      "after": "Tuần tới",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1516,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1524,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1638,
+      "pageNumber": 37,
+      "printedPageNumber": 35,
+      "before": "[?](#)",
+      "after": "?",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Dấu hỏi bài tập, không phải liên kết web."
+    },
+    {
+      "line": 1640,
+      "pageNumber": 37,
+      "printedPageNumber": 35,
+      "before": "[?](#)",
+      "after": "?",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Dấu hỏi bài tập, không phải liên kết web."
+    },
+    {
+      "line": 1642,
+      "pageNumber": 37,
+      "printedPageNumber": 35,
+      "before": "[?](#)",
+      "after": "?",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Dấu hỏi bài tập, không phải liên kết web."
+    },
+    {
+      "line": 1787,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "| Khái niệm, thuật ngữ                                                                      | Kiến thức, kĩ năng                                                                                                                                                              |",
+      "after": "| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1788,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1791,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "bao nhiều",
+      "after": "bao nhiêu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1847,
+      "pageNumber": 41,
+      "printedPageNumber": 39,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1857,
+      "pageNumber": 41,
+      "printedPageNumber": 39,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1858,
+      "pageNumber": 41,
+      "printedPageNumber": 39,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1890,
+      "pageNumber": 41,
+      "printedPageNumber": 39,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1892,
+      "pageNumber": 41,
+      "printedPageNumber": 39,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1968,
+      "pageNumber": 43,
+      "printedPageNumber": 41,
+      "before": "**Ví dụ 5**Một ngân hàng đang áp dụng lãi suất gửi tiết kiệm kì hạn 12 tháng là 7,4%/năm. Bà Mai dự kiến gửi một khoản tiền vào ngân hàng này và cần số tiền lãi hằng năm ít nhất là 60 triệu để chi tiêu. Hỏi số tiền bà Mai cần gửi tiết kiệm ít nhất là bao nhiêu (làm tròn đến triệu đồng)?",
+      "after": "**Ví dụ 5** Một ngân hàng đang áp dụng lãi suất gửi tiết kiệm kì hạn 12 tháng là 7,4%/năm. Bà Mai dự kiến gửi một khoản tiền vào ngân hàng này và cần số tiền lãi hằng năm ít nhất là 60 triệu để chi tiêu. Hỏi số tiền bà Mai cần gửi tiết kiệm ít nhất là bao nhiêu (làm tròn đến triệu đồng)?",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 1982,
+      "pageNumber": 43,
+      "printedPageNumber": 41,
+      "before": "**Luyện tập 4**Giải các bất phương trình sau:",
+      "after": "**Luyện tập 4** Giải các bất phương trình sau:",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 1988,
+      "pageNumber": 43,
+      "printedPageNumber": 41,
+      "before": "**Vận dụng**Trong một cuộc thi tuyển dụng việc làm, ban tổ chức quy định mỗi người ứng tuyển phải trả lời 25 câu hỏi ở vòng sơ tuyển. Mỗi câu hỏi này có sẵn bốn đáp án, trong đó chỉ có một đáp án đúng. Người ứng tuyển chọn đáp án đúng sẽ được cộng thêm 2 điểm, chọn đáp án sai bị trừ đi 1 điểm. Ở vòng sơ tuyển, ban tổ chức tặng cho mỗi người dự thi 5 điểm và theo quy định người ứng tuyển phải trả lời hết 25 câu hỏi; người nào có số điểm từ 25 trở lên mới được dự thi vòng tiếp theo. Hỏi người ứng tuyển phải trả lời chính xác ít nhất bao nhiêu câu hỏi ở vòng sơ tuyển thì mới được vào vòng tiếp theo?",
+      "after": "**Vận dụng** Trong một cuộc thi tuyển dụng việc làm, ban tổ chức quy định mỗi người ứng tuyển phải trả lời 25 câu hỏi ở vòng sơ tuyển. Mỗi câu hỏi này có sẵn bốn đáp án, trong đó chỉ có một đáp án đúng. Người ứng tuyển chọn đáp án đúng sẽ được cộng thêm 2 điểm, chọn đáp án sai bị trừ đi 1 điểm. Ở vòng sơ tuyển, ban tổ chức tặng cho mỗi người dự thi 5 điểm và theo quy định người ứng tuyển phải trả lời hết 25 câu hỏi; người nào có số điểm từ 25 trở lên mới được dự thi vòng tiếp theo. Hỏi người ứng tuyển phải trả lời chính xác ít nhất bao nhiêu câu hỏi ở vòng sơ tuyển thì mới được vào vòng tiếp theo?",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 1990,
+      "pageNumber": 43,
+      "printedPageNumber": 41,
+      "before": "**BÀI TẬP**2.16. Giải các bất phương trình sau:",
+      "after": "**BÀI TẬP** 2.16. Giải các bất phương trình sau:",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2016,
+      "pageNumber": 44,
+      "printedPageNumber": 42,
+      "before": "CUỔI CHƯƠNG",
+      "after": "CUỐI CHƯƠNG",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2060,
+      "pageNumber": 44,
+      "printedPageNumber": 42,
+      "before": "| Gói cước A                                                                       | Gói cước B                                                                    |",
+      "after": "| Gói cước A | Gói cước B |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2061,
+      "pageNumber": 44,
+      "printedPageNumber": 42,
+      "before": "|----------------------------------------------------------------------------------|-------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2074,
+      "pageNumber": 45,
+      "printedPageNumber": 43,
+      "before": "thấy thể dục",
+      "after": "thầy thể dục",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2080,
+      "pageNumber": 45,
+      "printedPageNumber": 43,
+      "before": "BẤT ĐẪNG THỨC",
+      "after": "BẤT ĐẲNG THỨC",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2118,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2119,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2120,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2124,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2125,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2126,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2148,
+      "pageNumber": 47,
+      "printedPageNumber": 45,
+      "before": "- - ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2149,
+      "pageNumber": 47,
+      "printedPageNumber": 45,
+      "before": "- - ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2150,
+      "pageNumber": 47,
+      "printedPageNumber": 45,
+      "before": "- - ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2246,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2248,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2249,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2253,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2254,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2256,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2258,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2260,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2261,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "căn thúc",
+      "after": "căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2265,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "đẳng thúc",
+      "after": "đẳng thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2267,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "biểu thúc",
+      "after": "biểu thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2269,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2270,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2272,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "biểu thúc",
+      "after": "biểu thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2281,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "đẳng thúc",
+      "after": "đẳng thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2283,
+      "pageNumber": 49,
+      "printedPageNumber": 47,
+      "before": "đẳng thúc",
+      "after": "đẳng thức",
+      "occurrences": 2,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2315,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "bao nhiều",
+      "after": "bao nhiêu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2315,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "trên via hè",
+      "after": "trên vỉa hè",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2345,
+      "pageNumber": 51,
+      "printedPageNumber": 49,
+      "before": "VỐI PHÉP NHÂN",
+      "after": "VỚI PHÉP NHÂN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2347,
+      "pageNumber": 51,
+      "printedPageNumber": 49,
+      "before": "| Khái niệm, thuật ngữ  | Kiến thức, kĩ năng                                                                                                                                                                                                                                             |",
+      "after": "| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2348,
+      "pageNumber": 51,
+      "printedPageNumber": 49,
+      "before": "|-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2474,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "hiệu điện thể",
+      "after": "hiệu điện thế",
+      "occurrences": 3,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2598,
+      "pageNumber": 56,
+      "printedPageNumber": 54,
+      "before": "BIỂN ĐỔI ĐƠN GIẢN",
+      "after": "BIẾN ĐỔI ĐƠN GIẢN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2682,
+      "pageNumber": 57,
+      "printedPageNumber": 55,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2683,
+      "pageNumber": 57,
+      "printedPageNumber": 55,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2717,
+      "pageNumber": 58,
+      "printedPageNumber": 56,
+      "before": "TRỤC CĂN THỨC Ở MẦU",
+      "after": "TRỤC CĂN THỨC Ở MẪU",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2737,
+      "pageNumber": 59,
+      "printedPageNumber": 57,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2739,
+      "pageNumber": 59,
+      "printedPageNumber": 57,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2743,
+      "pageNumber": 59,
+      "printedPageNumber": 57,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2793,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "Trực căn thức",
+      "after": "Trục căn thức",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2819,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "đúng yên",
+      "after": "đứng yên",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2867,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "| Khái niệm, thuật ngữ                                    | Kiến thức, kĩ năng                                                                                                                                                                                           |",
+      "after": "| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2868,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2882,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "|-----|-----------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2883,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "| 2   | 8         |",
+      "after": "| 2 | 8 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2884,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "| ?   | 27        |",
+      "after": "| ? | 27 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2885,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "| ?   | 64        |",
+      "after": "| ? | 64 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2897,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "Chúng tỏ",
+      "after": "Chứng tỏ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2909,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "**Luyện tập 1**Tính: a)  $\\sqrt[3]{125}$ ;b)  $\\sqrt[3]{0,008}$ ;c)  $\\sqrt[3]{\\frac{-8}{27}}$ .![](batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_4.jpeg)",
+      "after": "**Luyện tập 1** Tính: a)  $\\sqrt[3]{125}$ ;b)  $\\sqrt[3]{0,008}$ ;c)  $\\sqrt[3]{\\frac{-8}{27}}$ .![](batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_4.jpeg)",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2911,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "**Tính căn bậc ba của một số bằng máy tính cầm tay**Ta có thể sử dụng loại MTCT thích hợp để tính căn bậc ba của một số. Chẳng hạn, để tính  $\\sqrt[3]{12}$  và  $\\sqrt[3]{343}$  ta làm như sau:",
+      "after": "**Tính căn bậc ba của một số bằng máy tính cầm tay** Ta có thể sử dụng loại MTCT thích hợp để tính căn bậc ba của một số. Chẳng hạn, để tính  $\\sqrt[3]{12}$  và  $\\sqrt[3]{343}$  ta làm như sau:",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2913,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "| Phép tính       | Bấm các phím                                                     | Kết quả     |",
+      "after": "| Phép tính | Bấm các phím | Kết quả |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2914,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "|-----------------|------------------------------------------------------------------|-------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2915,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "| $\\sqrt[3]{343}$ | SHIFT $\\sqrt{3}$ $\\boxed{3}$ $\\boxed{4}$ $\\boxed{3}$ $\\boxed{3}$ | 7           |",
+      "after": "| $\\sqrt[3]{343}$ | SHIFT $\\sqrt{3}$ $\\boxed{3}$ $\\boxed{4}$ $\\boxed{3}$ $\\boxed{3}$ | 7 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2916,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "| $\\sqrt[3]{12}$  | SHIFT $\\sqrt{12}$ $\\boxed{1}$ $\\boxed{2}$ $\\boxed{3}$            | 2,289428485 |",
+      "after": "| $\\sqrt[3]{12}$ | SHIFT $\\sqrt{12}$ $\\boxed{1}$ $\\boxed{2}$ $\\boxed{3}$ | 2,289428485 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2920,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "**Ví dụ 2**Sử dụng MTCT, tính  $\\sqrt[3]{3,25}$  rồi làm tròn kết quả đến chữ số thập phân thứ hai.",
+      "after": "**Ví dụ 2** Sử dụng MTCT, tính  $\\sqrt[3]{3,25}$  rồi làm tròn kết quả đến chữ số thập phân thứ hai.",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2924,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "**Luyện tập 2**Sử dụng MTCT, tính  $\\sqrt[3]{45}$  và làm tròn kết quả với độ chính xác 0,005.",
+      "after": "**Luyện tập 2** Sử dụng MTCT, tính  $\\sqrt[3]{45}$  và làm tròn kết quả với độ chính xác 0,005.",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2928,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "**Thử thách nhỏ**![](batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_16.jpeg)",
+      "after": "**Thử thách nhỏ** ![](batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_16.jpeg)",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2932,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "**2 CĂN THỨC BẬC BA**![](batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_19.jpeg)",
+      "after": "**2 CĂN THỨC BẬC BA** ![](batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_19.jpeg)",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2934,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "**Nhận biết căn thức bậc ba**Tương tự như căn thức bậc hai, ta có định nghĩa sau:",
+      "after": "**Nhận biết căn thức bậc ba** Tương tự như căn thức bậc hai, ta có định nghĩa sau:",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 2944,
+      "pageNumber": 64,
+      "printedPageNumber": 62,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2945,
+      "pageNumber": 64,
+      "printedPageNumber": 62,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2981,
+      "pageNumber": 64,
+      "printedPageNumber": 62,
+      "before": "bao nhiều",
+      "after": "bao nhiêu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3019,
+      "pageNumber": 65,
+      "printedPageNumber": 63,
+      "before": "để đựng đổ",
+      "after": "để đựng đồ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3059,
+      "pageNumber": 66,
+      "printedPageNumber": 64,
+      "before": "cánh buôm",
+      "after": "cánh buồm",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3063,
+      "pageNumber": 66,
+      "printedPageNumber": 64,
+      "before": "cánh buôm",
+      "after": "cánh buồm",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3075,
+      "pageNumber": 67,
+      "printedPageNumber": 65,
+      "before": "CUỔI CHƯỜNG",
+      "after": "CUỐI CHƯƠNG",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3112,
+      "pageNumber": 67,
+      "printedPageNumber": 65,
+      "before": "Thay đấu “?”",
+      "after": "Thay dấu “?”",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3115,
+      "pageNumber": 67,
+      "printedPageNumber": 65,
+      "before": "|--------|---|-----|---|",
+      "after": "|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3116,
+      "pageNumber": 67,
+      "printedPageNumber": 65,
+      "before": "| $Q(J)$ | ? | ?   | ? |",
+      "after": "| $Q(J)$ | ? | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3201,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3202,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "cạnh kê",
+      "after": "cạnh kề",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3202,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3203,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "cạnh kê",
+      "after": "cạnh kề",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3203,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3204,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "cạnh kê",
+      "after": "cạnh kề",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3204,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3212,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "cạnh kê",
+      "after": "cạnh kề",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3214,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "cạnh kê",
+      "after": "cạnh kề",
+      "occurrences": 2,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3218,
+      "pageNumber": 70,
+      "printedPageNumber": 68,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3298,
+      "pageNumber": 71,
+      "printedPageNumber": 69,
+      "before": "| $\\alpha$      | $30^\\circ$           | $45^\\circ$           | $60^\\circ$           |",
+      "after": "| $\\alpha$ | $30^\\circ$ | $45^\\circ$ | $60^\\circ$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3299,
+      "pageNumber": 71,
+      "printedPageNumber": 69,
+      "before": "|---------------|----------------------|----------------------|----------------------|",
+      "after": "|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3300,
+      "pageNumber": 71,
+      "printedPageNumber": 69,
+      "before": "| $\\sin \\alpha$ | $\\frac{1}{2}$        | $\\frac{\\sqrt{2}}{2}$ | $\\frac{\\sqrt{3}}{2}$ |",
+      "after": "| $\\sin \\alpha$ | $\\frac{1}{2}$ | $\\frac{\\sqrt{2}}{2}$ | $\\frac{\\sqrt{3}}{2}$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3301,
+      "pageNumber": 71,
+      "printedPageNumber": 69,
+      "before": "| $\\cos \\alpha$ | $\\frac{\\sqrt{3}}{2}$ | $\\frac{\\sqrt{2}}{2}$ | $\\frac{1}{2}$        |",
+      "after": "| $\\cos \\alpha$ | $\\frac{\\sqrt{3}}{2}$ | $\\frac{\\sqrt{2}}{2}$ | $\\frac{1}{2}$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3302,
+      "pageNumber": 71,
+      "printedPageNumber": 69,
+      "before": "| $\\tan \\alpha$ | $\\frac{\\sqrt{3}}{3}$ | 1                    | $\\sqrt{3}$           |",
+      "after": "| $\\tan \\alpha$ | $\\frac{\\sqrt{3}}{3}$ | 1 | $\\sqrt{3}$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3303,
+      "pageNumber": 71,
+      "printedPageNumber": 69,
+      "before": "| $\\cot \\alpha$ | $\\sqrt{3}$           | 1                    | $\\frac{\\sqrt{3}}{3}$ |",
+      "after": "| $\\cot \\alpha$ | $\\sqrt{3}$ | 1 | $\\frac{\\sqrt{3}}{3}$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3335,
+      "pageNumber": 72,
+      "printedPageNumber": 70,
+      "before": "HD",
+      "after": "HĐ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Nhãn hoạt động HĐ của sách."
+    },
+    {
+      "line": 3386,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "CÂM TAY",
+      "after": "CẦM TAY",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3394,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "| Để tính             | Bấm phím                                             | Kết quả      |",
+      "after": "| Để tính | Bấm phím | Kết quả |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3395,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "|---------------------|------------------------------------------------------|--------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3396,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "| $\\sin 27^\\circ$     | $\\sin 2 7^\\circ 11' \\equiv$                          | 0,4539904997 |",
+      "after": "| $\\sin 27^\\circ$ | $\\sin 2 7^\\circ 11' \\equiv$ | 0,4539904997 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3397,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "| $\\cos 32^\\circ 15'$ | $\\cos 3 2^\\circ 11' 1 5^\\circ 11' \\equiv$            | 0,8457278217 |",
+      "after": "| $\\cos 32^\\circ 15'$ | $\\cos 3 2^\\circ 11' 1 5^\\circ 11' \\equiv$ | 0,8457278217 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3398,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "| $\\tan 52^\\circ 12'$ | $\\tan 5 2^\\circ 11' 1 2^\\circ 11' \\equiv$            | 1,289192232  |",
+      "after": "| $\\tan 52^\\circ 12'$ | $\\tan 5 2^\\circ 11' 1 2^\\circ 11' \\equiv$ | 1,289192232 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3399,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "| $\\cot 35^\\circ 23'$ | $\\tan 3 5^\\circ 11' 2 3^\\circ 11' \\equiv x^3 \\equiv$ | 1,408003909  |",
+      "after": "| $\\cot 35^\\circ 23'$ | $\\tan 3 5^\\circ 11' 2 3^\\circ 11' \\equiv x^3 \\equiv$ | 1,408003909 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3412,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "|--------------------------|--------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3427,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| Biết                     | Bấm phím                                             | Kết quả     | Bấm tiếp $\\cos$        |",
+      "after": "| Biết | Bấm phím | Kết quả | Bấm tiếp $\\cos$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3428,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "|--------------------------|------------------------------------------------------|-------------|------------------------|",
+      "after": "|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3429,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| $\\sin \\alpha_1 = 0,3214$ | $\\sin 0 \\cdot 3 \\cdot 2 \\cdot 1 \\cdot 4 = 3$         | 18,74761209 | $18^\\circ 44' 51,4''$  |",
+      "after": "| $\\sin \\alpha_1 = 0,3214$ | $\\sin 0 \\cdot 3 \\cdot 2 \\cdot 1 \\cdot 4 = 3$ | 18,74761209 | $18^\\circ 44' 51,4''$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3430,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| $\\cos \\alpha_2 = 0,4321$ | $\\cos 0 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 4$         | 64,39909458 | $64^\\circ 23' 56,74''$ |",
+      "after": "| $\\cos \\alpha_2 = 0,4321$ | $\\cos 0 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 4$ | 64,39909458 | $64^\\circ 23' 56,74''$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3431,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| $\\tan \\alpha_3 = 1,2742$ | $\\tan 1 \\cdot 2 \\cdot 7 \\cdot 4 \\cdot 2 = 7$         | 51,87495892 | $51^\\circ 52' 29,85''$ |",
+      "after": "| $\\tan \\alpha_3 = 1,2742$ | $\\tan 1 \\cdot 2 \\cdot 7 \\cdot 4 \\cdot 2 = 7$ | 51,87495892 | $51^\\circ 52' 29,85''$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3432,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| $\\cot \\alpha_4 = 1,5384$ | $\\cot 1 \\cdot 5 \\cdot 3 \\cdot 8 \\cdot 4 \\cdot 8 = 5$ | 33,02491482 | $33^\\circ 1' 29,69''$  |",
+      "after": "| $\\cot \\alpha_4 = 1,5384$ | $\\cot 1 \\cdot 5 \\cdot 3 \\cdot 8 \\cdot 4 \\cdot 8 = 5$ | 33,02491482 | $33^\\circ 1' 29,69''$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3444,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "toà chung cu",
+      "after": "toà chung cư",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3480,
+      "pageNumber": 75,
+      "printedPageNumber": 73,
+      "before": "cạnh kể với góc",
+      "after": "cạnh kề với góc",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3524,
+      "pageNumber": 76,
+      "printedPageNumber": 74,
+      "before": "MỘT SỔ HỆ THỨC",
+      "after": "MỘT SỐ HỆ THỨC",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3528,
+      "pageNumber": 76,
+      "printedPageNumber": 74,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3529,
+      "pageNumber": 76,
+      "printedPageNumber": 74,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3530,
+      "pageNumber": 76,
+      "printedPageNumber": 74,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3538,
+      "pageNumber": 76,
+      "printedPageNumber": 74,
+      "before": "CẠNH HUYÊN",
+      "after": "CẠNH HUYỀN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3757,
+      "pageNumber": 80,
+      "printedPageNumber": 78,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3857,
+      "pageNumber": 82,
+      "printedPageNumber": 80,
+      "before": "ở hai bên hổ nước",
+      "after": "ở hai bên hồ nước",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3871,
+      "pageNumber": 82,
+      "printedPageNumber": 80,
+      "before": "bao nhiều",
+      "after": "bao nhiêu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3882,
+      "pageNumber": 83,
+      "printedPageNumber": 81,
+      "before": "CUỐI CHƯỚNG",
+      "after": "CUỐI CHƯƠNG",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3986,
+      "pageNumber": 84,
+      "printedPageNumber": 82,
+      "before": "tượng trung",
+      "after": "tượng trưng",
+      "occurrences": 2,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4006,
+      "pageNumber": 85,
+      "printedPageNumber": 83,
+      "before": "MỞ ĐẢU VỀ",
+      "after": "MỞ ĐẦU VỀ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4024,
+      "pageNumber": 85,
+      "printedPageNumber": 83,
+      "before": "Dường tròn",
+      "after": "Đường tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4036,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4037,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4043,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4044,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4045,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4055,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4069,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4131,
+      "pageNumber": 87,
+      "printedPageNumber": 85,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4132,
+      "pageNumber": 87,
+      "printedPageNumber": 85,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4194,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4195,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4196,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4197,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4201,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4202,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4203,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4215,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4215,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn gọi là một **dây** (hay **dây cung**) của đường tròn.",
+      "after": "- Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn gọi là một **dây** (hay ** dây cung**) của đường tròn.",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 4216,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4248,
+      "pageNumber": 90,
+      "printedPageNumber": 88,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4248,
+      "pageNumber": 90,
+      "printedPageNumber": 88,
+      "before": "Tứ giác lỗi",
+      "after": "Tứ giác lồi",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4262,
+      "pageNumber": 90,
+      "printedPageNumber": 88,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4270,
+      "pageNumber": 90,
+      "printedPageNumber": 88,
+      "before": "Cho hai điểm  $A$  và  $B$  cùng thuộc một đường tròn. Hai điểm ấy chia đường tròn thành hai phần, mỗi phần gọi là một **cung tròn** (hay **cung**). Hai điểm  $A$  và  $B$  gọi là hai mút (hay đầu mút) của mỗi cung đó.",
+      "after": "Cho hai điểm  $A$  và  $B$  cùng thuộc một đường tròn. Hai điểm ấy chia đường tròn thành hai phần, mỗi phần gọi là một **cung tròn** (hay ** cung**). Hai điểm  $A$  và  $B$  gọi là hai mút (hay đầu mút) của mỗi cung đó.",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 4282,
+      "pageNumber": 90,
+      "printedPageNumber": 88,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4283,
+      "pageNumber": 90,
+      "printedPageNumber": 88,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4317,
+      "pageNumber": 91,
+      "printedPageNumber": 89,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4318,
+      "pageNumber": 91,
+      "printedPageNumber": 89,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4319,
+      "pageNumber": 91,
+      "printedPageNumber": 89,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4327,
+      "pageNumber": 91,
+      "printedPageNumber": 89,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4328,
+      "pageNumber": 91,
+      "printedPageNumber": 89,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4381,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "bao nhiều",
+      "after": "bao nhiêu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4382,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "bao nhiều",
+      "after": "bao nhiêu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4396,
+      "pageNumber": 93,
+      "printedPageNumber": 91,
+      "before": "| Khái niệm, thuật ngữ                                         | Kiến thức, kĩ năng                                                                                     |",
+      "after": "| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 4397,
+      "pageNumber": 93,
+      "printedPageNumber": 91,
+      "before": "|--------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 4442,
+      "pageNumber": 94,
+      "printedPageNumber": 92,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4450,
+      "pageNumber": 94,
+      "printedPageNumber": 92,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4478,
+      "pageNumber": 94,
+      "printedPageNumber": 92,
+      "before": "HìNH QUAT TRÒN",
+      "after": "HÌNH QUẠT TRÒN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4482,
+      "pageNumber": 94,
+      "printedPageNumber": 92,
+      "before": "hình quat tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4484,
+      "pageNumber": 94,
+      "printedPageNumber": 92,
+      "before": "Hình quat tròn",
+      "after": "Hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4502,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4506,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4508,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4512,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 3,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4514,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4515,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4521,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4521,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4525,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4533,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4551,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4555,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4561,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4561,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "huống dẫn",
+      "after": "hướng dẫn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4563,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4564,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "Hình quát tròn",
+      "after": "Hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4564,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4565,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4565,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4569,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4581,
+      "pageNumber": 96,
+      "printedPageNumber": 94,
+      "before": "cần tại đỉnh",
+      "after": "cân tại đỉnh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4696,
+      "pageNumber": 100,
+      "printedPageNumber": 98,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4723,
+      "pageNumber": 101,
+      "printedPageNumber": 99,
+      "before": "ĐƯỜNG THẮNG",
+      "after": "ĐƯỜNG THẲNG",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4745,
+      "pageNumber": 101,
+      "printedPageNumber": 99,
+      "before": "ĐƯỜNG THẮNG",
+      "after": "ĐƯỜNG THẲNG",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4774,
+      "pageNumber": 102,
+      "printedPageNumber": 100,
+      "before": "2. 2) Đường thẳng  $a$  và đường tròn ( $O$ ) gọi là *tiếp xúc với nhau* nếu chúng có duy nhất một điểm chung  $H$ . Điểm chung ấy gọi là **tiếp điểm**. Khi đó, đường thẳng  $a$  còn gọi là **tiếp tuyến** của đường tròn ( $O$ ) tại  $H$  (H.5.26b).",
+      "after": "2. 2) Đường thẳng  $a$  và đường tròn ( $O$ ) gọi là *tiếp xúc với nhau* nếu chúng có duy nhất một điểm chung  $H$ . Điểm chung ấy gọi là **tiếp điểm**. Khi đó, đường thẳng  $a$  còn gọi là ** tiếp tuyến** của đường tròn ( $O$ ) tại  $H$  (H.5.26b).",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 4816,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4836,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4858,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4859,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4876,
+      "pageNumber": 104,
+      "printedPageNumber": 102,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4877,
+      "pageNumber": 104,
+      "printedPageNumber": 102,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4878,
+      "pageNumber": 104,
+      "printedPageNumber": 102,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 4921,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4923,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4927,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4928,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4936,
+      "pageNumber": 106,
+      "printedPageNumber": 104,
+      "before": "TƯƠNG ĐỔI",
+      "after": "TƯƠNG ĐỐI",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 4938,
+      "pageNumber": 106,
+      "printedPageNumber": 104,
+      "before": "| Khái niệm, thuật ngữ                                                                                                                         | Kiến thức, kĩ năng                                 |",
+      "after": "| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 4939,
+      "pageNumber": 106,
+      "printedPageNumber": 104,
+      "before": "|----------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5027,
+      "pageNumber": 107,
+      "printedPageNumber": 105,
+      "before": "Nếu hai đường tròn có duy nhất một điểm chung thì ta nói đó là **hai đường tròn tiếp xúc nhau**. Điểm chung gọi là **tiếp điểm** của chúng.",
+      "after": "Nếu hai đường tròn có duy nhất một điểm chung thì ta nói đó là **hai đường tròn tiếp xúc nhau**. Điểm chung gọi là ** tiếp điểm** của chúng.",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Tách nhãn in đậm bị dính vào nội dung sau nhãn."
+    },
+    {
+      "line": 5101,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "tượng trung",
+      "after": "tượng trưng",
+      "occurrences": 2,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5115,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "| Vị trí tương đối của hai đường tròn ( $O; R$ ) và ( $O; R'$ ) ( $R \\geq R'$ )                    | Số điểm chung | Hệ thức giữa $OO'$ với $R$ và $R'$   |",
+      "after": "| Vị trí tương đối của hai đường tròn ( $O; R$ ) và ( $O; R'$ ) ( $R \\geq R'$ ) | Số điểm chung | Hệ thức giữa $OO'$ với $R$ và $R'$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5116,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "|--------------------------------------------------------------------------------------------------|---------------|--------------------------------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5117,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "| Hai đường tròn cắt nhau                                                                          | 2             | $R - R' < OO' < R + R'$              |",
+      "after": "| Hai đường tròn cắt nhau | 2 | $R - R' < OO' < R + R'$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5118,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "| Hai đường tròn tiếp xúc nhau:<br>– Tiếp xúc ngoài<br>– Tiếp xúc trong                            | 1             | $OO' = R + R'$<br>$OO' = R - R' > 0$ |",
+      "after": "| Hai đường tròn tiếp xúc nhau:<br>– Tiếp xúc ngoài<br>– Tiếp xúc trong | 1 | $OO' = R + R'$<br>$OO' = R - R' > 0$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5119,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "| Hai đường tròn không giao nhau:<br>– ( $O$ ) và ( $O'$ ) ở ngoài nhau<br>– ( $O$ ) đụng ( $O'$ ) | 0             | $OO' > R + R'$<br>$OO' < R - R'$     |",
+      "after": "| Hai đường tròn không giao nhau:<br>– ( $O$ ) và ( $O'$ ) ở ngoài nhau<br>– ( $O$ ) đụng ( $O'$ ) | 0 | $OO' > R + R'$<br>$OO' < R - R'$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5135,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "Chúng minh",
+      "after": "Chứng minh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5250,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "đường viên",
+      "after": "đường viền",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5254,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "đường viên",
+      "after": "đường viền",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5254,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5255,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "đường viên",
+      "after": "đường viền",
+      "occurrences": 2,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5255,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5271,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5272,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5273,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5274,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5374,
+      "pageNumber": 115,
+      "printedPageNumber": 113,
+      "before": "hình quát tròn",
+      "after": "hình quạt tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5412,
+      "pageNumber": 116,
+      "printedPageNumber": 114,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5413,
+      "pageNumber": 116,
+      "printedPageNumber": 114,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5414,
+      "pageNumber": 116,
+      "printedPageNumber": 114,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 5457,
+      "pageNumber": 117,
+      "printedPageNumber": 115,
+      "before": "|   | A                          | B                            | C                                   | D                     | E                         |",
+      "after": "| | A | B | C | D | E |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5458,
+      "pageNumber": 117,
+      "printedPageNumber": 115,
+      "before": "|---|----------------------------|------------------------------|-------------------------------------|-----------------------|---------------------------|",
+      "after": "|---|---|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5459,
+      "pageNumber": 117,
+      "printedPageNumber": 115,
+      "before": "|   | Nồng độ phần trăm<br>(a %) | Thể tích dung dịch<br>(n ml) | Khôi lượng riêng<br>chất tan (g/ml) | Lượng chất tan<br>(g) | Lượng nước cần<br>pha (g) |",
+      "after": "| | Nồng độ phần trăm<br>(a %) | Thể tích dung dịch<br>(n ml) | Khôi lượng riêng<br>chất tan (g/ml) | Lượng chất tan<br>(g) | Lượng nước cần<br>pha (g) |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5460,
+      "pageNumber": 117,
+      "printedPageNumber": 115,
+      "before": "| 1 |                            |                              |                                     |                       |                           |",
+      "after": "| 1 | | | | | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5461,
+      "pageNumber": 117,
+      "printedPageNumber": 115,
+      "before": "| 2 |                            |                              |                                     |                       |                           |",
+      "after": "| 2 | | | | | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5462,
+      "pageNumber": 117,
+      "printedPageNumber": 115,
+      "before": "| 3 |                            |                              |                                     |                       |                           |",
+      "after": "| 3 | | | | | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5478,
+      "pageNumber": 118,
+      "printedPageNumber": 116,
+      "before": "TÍNH CHIỄU CAO",
+      "after": "TÍNH CHIỀU CAO",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5534,
+      "pageNumber": 120,
+      "printedPageNumber": 118,
+      "before": "TRA CỨU TỬ NGỮ",
+      "after": "TRA CỨU TỪ NGỮ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5640,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| THUẬT NGỮ                                      | GIẢI THÍCH                                                                                                                                  |",
+      "after": "| THUẬT NGỮ | GIẢI THÍCH |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5641,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "|------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5642,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Bất đẳng thức                                  | Hệ thức có dạng $a > b$ (hay $a < b$ , $a \\geq b$ , $a \\leq b$ )                                                                            |",
+      "after": "| Bất đẳng thức | Hệ thức có dạng $a > b$ (hay $a < b$ , $a \\geq b$ , $a \\leq b$ ) |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5643,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Bất phương trình bậc nhất một ẩn               | Bất phương trình dạng $ax + b < 0$ (hoặc $ax + b > 0$ , $ax + b \\leq 0$ , $ax + b \\geq 0$ ) trong đó $a$ , $b$ là hai số đã cho, $a \\neq 0$ |",
+      "after": "| Bất phương trình bậc nhất một ẩn | Bất phương trình dạng $ax + b < 0$ (hoặc $ax + b > 0$ , $ax + b \\leq 0$ , $ax + b \\geq 0$ ) trong đó $a$ , $b$ là hai số đã cho, $a \\neq 0$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5644,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Căn bậc ba                                     | Căn bậc ba của số thực $a$ là số thực $x$ sao cho $x^3 = a$                                                                                 |",
+      "after": "| Căn bậc ba | Căn bậc ba của số thực $a$ là số thực $x$ sao cho $x^3 = a$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5645,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Căn bậc hai                                    | Căn bậc hai của số thực không âm $a$ là số thực $x$ sao cho $x^2 = a$                                                                       |",
+      "after": "| Căn bậc hai | Căn bậc hai của số thực không âm $a$ là số thực $x$ sao cho $x^2 = a$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5646,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Căn thức bậc hai                               | Biểu thức có dạng $\\sqrt{A}$ , trong đó $A$ là một biểu thức đại số                                                                         |",
+      "after": "| Căn thức bậc hai | Biểu thức có dạng $\\sqrt{A}$ , trong đó $A$ là một biểu thức đại số |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5647,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Cung tròn                                      | Phân đường tròn giới hạn bởi hai điểm nằm trên đường tròn                                                                                   |",
+      "after": "| Cung tròn | Phân đường tròn giới hạn bởi hai điểm nằm trên đường tròn |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5648,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Dây cung                                       | Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn                                                                                            |",
+      "after": "| Dây cung | Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5649,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Điều kiện xác định của phương trình            | Điều kiện của ẩn để các biểu thức trong phương trình có nghĩa                                                                               |",
+      "after": "| Điều kiện xác định của phương trình | Điều kiện của ẩn để các biểu thức trong phương trình có nghĩa |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5650,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Giải bất phương trình                          | Tìm nghiệm của bất phương trình đó                                                                                                          |",
+      "after": "| Giải bất phương trình | Tìm nghiệm của bất phương trình đó |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5651,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Giải tam giác vuông                            | Tìm tất cả các cạnh và các góc của một tam giác vuông, khi biết hai cạnh hoặc một cạnh và một góc nhọn của tam giác vuông đó                |",
+      "after": "| Giải tam giác vuông | Tìm tất cả các cạnh và các góc của một tam giác vuông, khi biết hai cạnh hoặc một cạnh và một góc nhọn của tam giác vuông đó |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5652,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Góc ở tâm                                      | Góc có đỉnh trùng với tâm đường tròn                                                                                                        |",
+      "after": "| Góc ở tâm | Góc có đỉnh trùng với tâm đường tròn |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5653,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Hai đường tròn cắt nhau                        | Hai đường tròn có hai điểm chung                                                                                                            |",
+      "after": "| Hai đường tròn cắt nhau | Hai đường tròn có hai điểm chung |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5654,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Hai đường tròn không giao nhau                 | Hai đường tròn không có điểm chung                                                                                                          |",
+      "after": "| Hai đường tròn không giao nhau | Hai đường tròn không có điểm chung |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5655,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Hai đường tròn tiếp xúc nhau                   | Hai đường tròn có đúng một điểm chung                                                                                                       |",
+      "after": "| Hai đường tròn tiếp xúc nhau | Hai đường tròn có đúng một điểm chung |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5656,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Hai góc phụ nhau                               | Hai góc nhọn có tổng bằng $90^\\circ$                                                                                                        |",
+      "after": "| Hai góc phụ nhau | Hai góc nhọn có tổng bằng $90^\\circ$ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5657,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Hệ hai phương trình bậc nhất hai ẩn            | Một cặp gồm hai phương trình bậc nhất hai ẩn                                                                                                |",
+      "after": "| Hệ hai phương trình bậc nhất hai ẩn | Một cặp gồm hai phương trình bậc nhất hai ẩn |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5658,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "Một phân hình tròn",
+      "after": "Một phần hình tròn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5658,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Hình quạt tròn                                 | Một phần hình tròn giới hạn bởi một cung tròn và hai bán kính đi qua hai mút của cung đó                                                    |",
+      "after": "| Hình quạt tròn | Một phần hình tròn giới hạn bởi một cung tròn và hai bán kính đi qua hai mút của cung đó |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5659,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Phân nằm giữa",
+      "after": "| Phần nằm giữa",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 5659,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Hình vành khuyên                               | Phần nằm giữa hai đường tròn đồng tâm                                                                                                       |",
+      "after": "| Hình vành khuyên | Phần nằm giữa hai đường tròn đồng tâm |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5660,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Nghiệm của bất phương trình                    | Số $x_0$ là một nghiệm của bất phương trình $A(x) < B(x)$ nếu $A(x_0) < B(x_0)$ là khẳng định đúng                                          |",
+      "after": "| Nghiệm của bất phương trình | Số $x_0$ là một nghiệm của bất phương trình $A(x) < B(x)$ nếu $A(x_0) < B(x_0)$ là khẳng định đúng |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5661,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Nghiệm của hệ hai phương trình bậc nhất hai ẩn | Cặp số $(x_0; y_0)$ đồng thời là nghiệm của cả hai phương trình của hệ                                                                      |",
+      "after": "| Nghiệm của hệ hai phương trình bậc nhất hai ẩn | Cặp số $(x_0; y_0)$ đồng thời là nghiệm của cả hai phương trình của hệ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5662,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Phép khai căn bậc hai                          | Phép toán tìm căn bậc hai số học của số không âm                                                                                            |",
+      "after": "| Phép khai căn bậc hai | Phép toán tìm căn bậc hai số học của số không âm |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5663,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Phương trình bậc nhất hai ẩn                   | Hệ thức có dạng $ax + by = c$ , trong đó $a$ , $b$ , $c$ là các số đã biết ( $a \\neq 0$ hoặc $b \\neq 0$ )                                   |",
+      "after": "| Phương trình bậc nhất hai ẩn | Hệ thức có dạng $ax + by = c$ , trong đó $a$ , $b$ , $c$ là các số đã biết ( $a \\neq 0$ hoặc $b \\neq 0$ ) |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5664,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Tỉ số lượng giác của góc nhọn                  | Bao gồm sin, côsin, tang và côtang của góc nhọn đó                                                                                          |",
+      "after": "| Tỉ số lượng giác của góc nhọn | Bao gồm sin, côsin, tang và côtang của góc nhọn đó |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5665,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Tiếp điểm                                      | Điểm tiếp xúc giữa đường thẳng và đường tròn hoặc giữa hai đường tròn                                                                       |",
+      "after": "| Tiếp điểm | Điểm tiếp xúc giữa đường thẳng và đường tròn hoặc giữa hai đường tròn |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5666,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Tiếp tuyến của đường tròn                      | Đường thẳng chỉ có một điểm chung với đường tròn                                                                                            |",
+      "after": "| Tiếp tuyến của đường tròn | Đường thẳng chỉ có một điểm chung với đường tròn |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5667,
+      "pageNumber": 121,
+      "printedPageNumber": 119,
+      "before": "| Trục căn thức ở mẫu                            | Phép biến đổi làm mất căn thức ở mẫu của một biểu thức                                                                                      |",
+      "after": "| Trục căn thức ở mẫu | Phép biến đổi làm mất căn thức ở mẫu của một biểu thức |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5745,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 1. Ngữ văn 9, tập một              | 9. Công nghệ 9                            |",
+      "after": "| 1. Ngữ văn 9, tập một | 9. Công nghệ 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5746,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "|------------------------------------|-------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5747,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 2. Ngữ văn 9, tập hai              | Trải nghiệm nghế nghiệp                   |",
+      "after": "| 2. Ngữ văn 9, tập hai | Trải nghiệm nghế nghiệp |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5748,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 3. Toán 9, tập một                 | Mô đun Chế biến thực phẩm                 |",
+      "after": "| 3. Toán 9, tập một | Mô đun Chế biến thực phẩm |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5749,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 4. Toán 9, tập hai                 | 10. Lịch sử và Địa lí 9                   |",
+      "after": "| 4. Toán 9, tập hai | 10. Lịch sử và Địa lí 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5750,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 5. Khoa học tự nhiên 9             | 11. Mĩ thuật 9                            |",
+      "after": "| 5. Khoa học tự nhiên 9 | 11. Mĩ thuật 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5751,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 6. Công nghệ 9                     | 12. Âm nhạc 9                             |",
+      "after": "| 6. Công nghệ 9 | 12. Âm nhạc 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5752,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| Định hướng nghế nghiệp             | 13. Giáo dục công dân 9                   |",
+      "after": "| Định hướng nghế nghiệp | 13. Giáo dục công dân 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5753,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 7. Công nghệ 9                     | 14. Tin học 9                             |",
+      "after": "| 7. Công nghệ 9 | 14. Tin học 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5754,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| Trải nghiệm nghế nghiệp            | 15. Hoạt động trải nghiệm, hướng nghiệp 9 |",
+      "after": "| Trải nghiệm nghế nghiệp | 15. Hoạt động trải nghiệm, hướng nghiệp 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5755,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| Mô đun Lắp đặt mạng điện trong nhà | 16. Giáo dục thể chất 9                   |",
+      "after": "| Mô đun Lắp đặt mạng điện trong nhà | 16. Giáo dục thể chất 9 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5756,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| 8. Công nghệ 9                     | 17. Tiếng Anh 9 – Global Success – SHS    |",
+      "after": "| 8. Công nghệ 9 | 17. Tiếng Anh 9 – Global Success – SHS |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5757,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| Trải nghiệm nghế nghiệp            |                                           |",
+      "after": "| Trải nghiệm nghế nghiệp | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 5758,
+      "pageNumber": 123,
+      "printedPageNumber": 121,
+      "before": "| Mô đun Trống cây ăn quả            |                                           |",
+      "after": "| Mô đun Trống cây ăn quả | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 711,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "[MODE 5](#) [1](#)",
+      "after": "[MODE] [5] [1]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 17, trang in 15."
+    },
+    {
+      "line": 713,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "[2](#) [3](#) [4](#) [5](#) [6](#) [7](#) [8](#)",
+      "after": "[2] [=] [3] [=] [4] [=] [5] [=] [6] [=] [7] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 17, trang in 15."
+    },
+    {
+      "line": 715,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "[8](#)",
+      "after": "[=]",
+      "occurrences": 2,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 17, trang in 15."
+    },
+    {
+      "line": 731,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "[AC](#)",
+      "after": "[AC]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 17, trang in 15."
+    },
+    {
+      "line": 732,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "[▲](#)",
+      "after": "[▲]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 17, trang in 15."
+    },
+    {
+      "line": 732,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "[▼](#)",
+      "after": "[▼]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 17, trang in 15."
+    },
+    {
+      "line": 2172,
+      "pageNumber": 47,
+      "printedPageNumber": 45,
+      "before": "Bấm các phím  $\\sqrt{a}$  1 1 • 1 =  $\\sqrt[3]{a}$",
+      "after": "Bấm các phím [√] [1] [1] [.] [1] [=] [S⇔D]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 47, trang in 45."
+    },
+    {
+      "line": 2327,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "$3\\sqrt{x^2 - x + 1}$",
+      "after": "$3\\sqrt{x^2} - x + 1$",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 50, trang in 48."
+    },
+    {
+      "line": 2361,
+      "pageNumber": 51,
+      "printedPageNumber": 49,
+      "before": "$\\sqrt{100} \\cdot 4$",
+      "after": "$\\sqrt{100 \\cdot 4}$",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 51, trang in 49."
+    },
+    {
+      "line": 2428,
+      "pageNumber": 52,
+      "printedPageNumber": 50,
+      "before": "$\\sqrt{100} : 4$",
+      "after": "$\\sqrt{100 : 4}$",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 52, trang in 50."
+    },
+    {
+      "line": 2430,
+      "pageNumber": 52,
+      "printedPageNumber": 50,
+      "before": "\\frac{\\sqrt{A}}{\\sqrt{B}} = \\frac{\\sqrt{A}}{\\sqrt{B}}",
+      "after": "\\frac{\\sqrt{A}}{\\sqrt{B}} = \\sqrt{\\frac{A}{B}}",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 52, trang in 50."
+    },
+    {
+      "line": 2440,
+      "pageNumber": 52,
+      "printedPageNumber": 50,
+      "before": "= \\sqrt{8} : 2 =",
+      "after": "= \\sqrt{8 : 2} =",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 52, trang in 50."
+    },
+    {
+      "line": 2442,
+      "pageNumber": 52,
+      "printedPageNumber": 50,
+      "before": "= \\sqrt{52a^3} : (13a) =",
+      "after": "= \\sqrt{52a^3 : (13a)} =",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 52, trang in 50."
+    },
+    {
+      "line": 2464,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "$a \\cdot \\frac{\\sqrt{2}}{a^2} =",
+      "after": "$a \\cdot \\sqrt{\\frac{2}{a^2}} =",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 53, trang in 51."
+    },
+    {
+      "line": 2470,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "$(a^2 - 1) \\cdot \\frac{5}{\\sqrt{(a-1)^2}}$",
+      "after": "$(a^2 - 1) \\cdot \\sqrt{\\frac{5}{(a-1)^2}}$",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 53, trang in 51."
+    },
+    {
+      "line": 2654,
+      "pageNumber": 57,
+      "printedPageNumber": 55,
+      "before": "\\sqrt{\\left(\\frac{2}{7}\\right)^2} \\cdot 7",
+      "after": "\\sqrt{\\left(\\frac{2}{7}\\right)^2 \\cdot 7}",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 57, trang in 55."
+    },
+    {
+      "line": 2741,
+      "pageNumber": 59,
+      "printedPageNumber": 57,
+      "before": "\\frac{C}{\\sqrt{A+B}}",
+      "after": "\\frac{C}{\\sqrt{A}+B}",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 59, trang in 57."
+    },
+    {
+      "line": 2785,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{75} = \\sqrt{3 \\cdot 5}",
+      "after": "\\sqrt{75} = \\sqrt{3 \\cdot 5^2}",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2793,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x-1}",
+      "after": "\\sqrt{x}-1",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2795,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x-1}",
+      "after": "\\sqrt{x}-1",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2801,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x-1}",
+      "after": "\\sqrt{x}-1",
+      "occurrences": 2,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2803,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x-1}",
+      "after": "\\sqrt{x}-1",
+      "occurrences": 4,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2793,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x+1}",
+      "after": "\\sqrt{x}+1",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2795,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x+1}",
+      "after": "\\sqrt{x}+1",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2801,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x+1}",
+      "after": "\\sqrt{x}+1",
+      "occurrences": 4,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2803,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "\\sqrt{x+1}",
+      "after": "\\sqrt{x}+1",
+      "occurrences": 2,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 60, trang in 58."
+    },
+    {
+      "line": 2915,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "SHIFT $\\sqrt{3}$ $\\boxed{3}$ $\\boxed{4}$ $\\boxed{3}$ $\\boxed{3}$",
+      "after": "SHIFT [√] [3] [4] [3] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 63, trang in 61."
+    },
+    {
+      "line": 2916,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "SHIFT $\\sqrt{12}$ $\\boxed{1}$ $\\boxed{2}$ $\\boxed{3}$",
+      "after": "SHIFT [√] [1] [2] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 63, trang in 61."
+    },
+    {
+      "line": 2922,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "SHIFT  $\\sqrt{3}$   $\\boxed{3}$   $\\boxed{4}$   $\\boxed{2}$   $\\boxed{5}$   $\\boxed{3}$",
+      "after": "SHIFT [√] [3] [.] [2] [5] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 63, trang in 61."
+    },
+    {
+      "line": 3001,
+      "pageNumber": 65,
+      "printedPageNumber": 63,
+      "before": "- \\sqrt{3(\\sqrt{3}+1)} + 2",
+      "after": "- \\sqrt{3}(\\sqrt{3}+1) + 2",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 65, trang in 63."
+    },
+    {
+      "line": 3396,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "$\\sin 2 7^\\circ 11' \\equiv$",
+      "after": "[sin] [2] [7] [°′″] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 73, trang in 71."
+    },
+    {
+      "line": 3397,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "$\\cos 3 2^\\circ 11' 1 5^\\circ 11' \\equiv$",
+      "after": "[cos] [3] [2] [°′″] [1] [5] [°′″] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 73, trang in 71."
+    },
+    {
+      "line": 3398,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "$\\tan 5 2^\\circ 11' 1 2^\\circ 11' \\equiv$",
+      "after": "[tan] [5] [2] [°′″] [1] [2] [°′″] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 73, trang in 71."
+    },
+    {
+      "line": 3399,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "$\\tan 3 5^\\circ 11' 2 3^\\circ 11' \\equiv x^3 \\equiv$",
+      "after": "[tan] [3] [5] [°′″] [2] [3] [°′″] [=] [x⁻¹] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 73, trang in 71."
+    },
+    {
+      "line": 3427,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "Bấm tiếp $\\cos$",
+      "after": "Bấm tiếp [°′″]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 74, trang in 72."
+    },
+    {
+      "line": 3429,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "$\\sin 0 \\cdot 3 \\cdot 2 \\cdot 1 \\cdot 4 = 3$",
+      "after": "[SHIFT] [sin] [0] [.] [3] [2] [1] [4] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 74, trang in 72."
+    },
+    {
+      "line": 3430,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "$\\cos 0 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 4$",
+      "after": "[SHIFT] [cos] [0] [.] [4] [3] [2] [1] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 74, trang in 72."
+    },
+    {
+      "line": 3431,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "$\\tan 1 \\cdot 2 \\cdot 7 \\cdot 4 \\cdot 2 = 7$",
+      "after": "[SHIFT] [tan] [1] [.] [2] [7] [4] [2] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 74, trang in 72."
+    },
+    {
+      "line": 3432,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "$\\cot 1 \\cdot 5 \\cdot 3 \\cdot 8 \\cdot 4 \\cdot 8 = 5$",
+      "after": "[SHIFT] [tan] [1] [.] [5] [3] [8] [4] [x⁻¹] [=]",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 74, trang in 72."
+    },
+    {
+      "line": 3453,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "khoảng cách  $AB$  chứa?",
+      "after": "khoảng cách  $AB$  chưa?",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 74, trang in 72."
+    },
+    {
+      "line": 5115,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "( $O; R$ ) và ( $O; R'$ )",
+      "after": "( $O; R$ ) và ( $O'; R'$ )",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 109, trang in 107."
+    },
+    {
+      "line": 5119,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "đụng",
+      "after": "đựng",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 109, trang in 107."
+    },
+    {
+      "line": 5189,
+      "pageNumber": 111,
+      "printedPageNumber": 109,
+      "before": "\\Delta POA \\approx \\Delta PO'B",
+      "after": "\\Delta POA \\sim \\Delta PO'B",
+      "occurrences": 1,
+      "kind": "pdf-confirmed",
+      "evidence": "Đối chiếu trực quan PDF trang 111, trang in 109."
+    },
+    {
+      "line": 2476,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "![]()",
+      "after": "**Tranh luận.** ",
+      "occurrences": 1,
+      "kind": "label-recovery",
+      "evidence": "Nhãn phục hồi theo trang PDF tương ứng; không sửa lời nhân vật."
+    },
+    {
+      "line": 4915,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "![]()",
+      "after": "**Thử thách nhỏ.** ",
+      "occurrences": 1,
+      "kind": "label-recovery",
+      "evidence": "Nhãn phục hồi theo trang PDF tương ứng; không sửa lời nhân vật."
+    },
+    {
+      "line": 5111,
+      "pageNumber": 109,
+      "printedPageNumber": 107,
+      "before": "![]()",
+      "after": "**Tranh luận.** ",
+      "occurrences": 1,
+      "kind": "label-recovery",
+      "evidence": "Nhãn phục hồi theo trang PDF tương ứng; không sửa lời nhân vật."
+    }
+  ],
+  "note": "pdf-confirmed: sửa theo ảnh PDF đã xem; spelling: chuẩn hoá cụm từ; label-recovery: phục hồi nhãn; format: chỉ cú pháp. Không phải chứng nhận toàn sách đã soát hết."
+}

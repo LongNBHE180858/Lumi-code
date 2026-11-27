@@ -1,0 +1,159 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Tính chiều cao và xác định khoảng cách",
+  "lessonNumber": null,
+  "lessonTitle": "Tính chiều cao và xác định khoảng cách",
+  "chapterNumber": null,
+  "chunks": [
+    {
+      "chunkIndex": 372,
+      "lessonChunkIndex": 0,
+      "pageNumber": 118,
+      "pageEndNumber": 118,
+      "printedPageNumbers": [
+        116
+      ],
+      "title": "Tính chiều cao và xác định khoảng cách",
+      "headingPath": [
+        "Tính chiều cao và xác định khoảng cách"
+      ],
+      "chunkText": "# TÍNH CHIỀU CAO VÀ XÁC ĐỊNH KHOẢNG CÁCH\n\n## Mục tiêu\n\nTính chiễu cao, đo khoảng cách giữa hai vị trí mà ở giữa chúng có vật cản hoặc chỉ đến được một trong hai vị trí.\n\nTrong thực tế, nhiều tình huống chúng ta cần đo chiều cao một toà nhà, một cái cây hay đo khoảng cách giữa hai vị trí mà ở giữa chúng có vật cản hoặc chỉ đến được một trong hai vị trí. Có nhiều biện pháp để thực hiện điều đó, từ những biện pháp hiện đại đến những biện pháp rất đơn giản. Chẳng hạn, sử dụng tỉ số lượng giác của góc nhọn. Chúng ta sẽ cùng tìm hiểu điều đó thông qua hoạt động trải nghiệm dưới đây.\n\n**Chuẩn bị:** Giác kế, thước cuộn, máy tính bỏ túi.\n\n**Thực hiện:** Chia lớp thành bốn nhóm, hai nhóm thực hiện Nhiệm vụ 1, hai nhóm thực hiện Nhiệm vụ 2. Các nhóm thực hiện các dự án theo hướng dẫn và trình bày kết quả trước lớp.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 117,
+          "pageNumber": 118,
+          "printedPageNumber": 116,
+          "startLine": 5478,
+          "endLine": 5488
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": null,
+      "lessonNumber": null,
+      "unitKey": "trai-nghiem-02",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 373,
+      "lessonChunkIndex": 1,
+      "pageNumber": 118,
+      "pageEndNumber": 119,
+      "printedPageNumbers": [
+        116,
+        117
+      ],
+      "title": "Nhiệm vụ 1. Xác định chiều cao",
+      "headingPath": [
+        "Tính chiều cao và xác định khoảng cách"
+      ],
+      "chunkText": "### Nhiệm vụ 1. Xác định chiều cao\n\n**Mục tiêu:** Xác định chiều cao của một toà nhà trong trường mà không thực hiện đo trực tiếp.\n\n**Chuẩn bị, xây dựng ý tưởng:** Nhóm thảo luận, xây dựng ý tưởng thực hiện nhiệm vụ và phân công nhiệm vụ.\n\n**Thực hiện nhiệm vụ:**\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_117_Picture_10.jpeg)\n\n\n\n**Bước 1.** Đặt giác kế thẳng đứng cách chân toà nhà một khoảng cách  $a$  mét, giả sử chiều cao của giác kế là  $b$  mét. Quay ống ngắm của giác kế sao cho ta nhìn thấy đỉnh  $B$  của toà nhà. Đọc trên giác kế số đo  $\\alpha$  của góc  $BCA$ .\n\n**Bước 2.** Sử dụng hệ thức giữa cạnh và góc trong  $\\triangle ABC$  vuông tại  $A$  và máy tính bỏ túi ta tính được  $c = AB = AC \\cdot \\tan \\alpha$ .\n\n**Bước 3.** Tính chiều cao của toà nhà là  $b + c$  (m).\n\n**Báo cáo kết quả:** Sau khi thực hiện đo đạc và tính toán, nhóm trình bày trước lớp và tổ chức đánh giá nhiệm vụ.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 117,
+          "pageNumber": 118,
+          "printedPageNumber": 116,
+          "startLine": 5490,
+          "endLine": 5499
+        },
+        {
+          "ocrPageId": 117,
+          "pageNumber": 118,
+          "printedPageNumber": 116,
+          "startLine": 5501,
+          "endLine": 5501
+        },
+        {
+          "ocrPageId": 118,
+          "pageNumber": 119,
+          "printedPageNumber": 117,
+          "startLine": 5503,
+          "endLine": 5510
+        }
+      ],
+      "imageRefs": [
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_117_Picture_10.jpeg"
+      ],
+      "chapterNumber": null,
+      "lessonNumber": null,
+      "unitKey": "trai-nghiem-02",
+      "contentType": "activity",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 374,
+      "lessonChunkIndex": 2,
+      "pageNumber": 119,
+      "pageEndNumber": 119,
+      "printedPageNumbers": [
+        117
+      ],
+      "title": "Nhiệm vụ 2. Xác định khoảng cách",
+      "headingPath": [
+        "Tính chiều cao và xác định khoảng cách"
+      ],
+      "chunkText": "## Nhiệm vụ 2. Xác định khoảng cách\n\n**Mục tiêu:** Xác định khoảng cách giữa hai vị trí giả định trên sân trường (như hai điểm bên hai bờ sông). Vị trí hai điểm giả định do giáo viên xác định.\n\n**Chuẩn bị, xây dựng ý tưởng:** Nhóm thảo luận, xây dựng ý tưởng thực hiện nhiệm vụ và phân công nhiệm vụ.\n\n### Thực hiện nhiệm vụ:\n\nĐể đo khoảng cách giữa hai điểm  $A$  và  $B$  (giữa hai điểm này có vật cản hoặc chỉ đến được một trong hai vị trí  $A, B$ ), ta thực hiện như sau:\n\n**Bước 1.** Từ điểm  $A$  ta kẻ tia  $Ax \\perp AB$ . Trên tia  $Ax$  lấy điểm  $C$  sao cho  $AC = a$  mét. Tại vị trí  $C$  sử dụng giác kế ngắm tới điểm  $B$ . Đọc trên giác kế số đo góc  $\\alpha$  của góc  $ACB$ .\n\n**Bước 2.** Sử dụng hệ thức giữa cạnh và góc trong  $\\triangle ABC$  vuông tại  $A$  và MTCT ta tính được  $AB = AC \\cdot \\tan \\alpha = a \\tan \\alpha$ .\n\n**Báo cáo kết quả:** Sau khi thực hiện đo đạc và tính toán, nhóm trình bày trước lớp và tổ chức đánh giá nhiệm vụ.\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_118_Picture_12.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 118,
+          "pageNumber": 119,
+          "printedPageNumber": 117,
+          "startLine": 5512,
+          "endLine": 5528
+        }
+      ],
+      "imageRefs": [
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_118_Picture_12.jpeg"
+      ],
+      "chapterNumber": null,
+      "lessonNumber": null,
+      "unitKey": "trai-nghiem-02",
+      "contentType": "activity",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

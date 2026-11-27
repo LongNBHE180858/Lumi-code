@@ -11,7 +11,9 @@ import java.math.RoundingMode;
 import java.time.*;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -221,8 +223,8 @@ public class FinanceService {
     }
 
     @Transactional(readOnly = true)
-    public List<PayoutView> allPayouts() {
-        return payouts.findAllByOrderByCreatedAtDesc().stream().map(this::view).toList();
+    public Page<PayoutView> allPayouts(int page, int size) {
+        return payouts.findAll(PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))).map(this::view);
     }
 
     @Transactional
@@ -375,8 +377,8 @@ public class FinanceService {
     }
 
     @Transactional(readOnly = true)
-    public List<RefundView> allRefunds() {
-        return refunds.findAllByOrderByCreatedAtDesc().stream().map(this::view).toList();
+    public Page<RefundView> allRefunds(int page, int size) {
+        return refunds.findAll(PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))).map(this::view);
     }
 
     @Transactional

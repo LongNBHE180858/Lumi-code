@@ -1,0 +1,350 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bài tập cuối chương V",
+  "lessonNumber": null,
+  "lessonTitle": "Bài tập cuối chương V",
+  "chapterNumber": 5,
+  "chunks": [
+    {
+      "chunkIndex": 361,
+      "lessonChunkIndex": 0,
+      "pageNumber": 114,
+      "pageEndNumber": 114,
+      "printedPageNumbers": [
+        112
+      ],
+      "title": "Bài tập 5.32",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "# BÀI TẬP CUỐI CHƯƠNG V\n\n## A. TRẮC NGHIỆM\n\n5.32. Cho đường tròn ( $O$ ; 4 cm) và hai điểm  $A, B$ . Biết rằng  $OA = \\sqrt{15}$  cm và  $OB = 4$  cm. Khi đó:\n\n- A. Điểm  $A$  nằm trong ( $O$ ), điểm  $B$  nằm ngoài ( $O$ ).\n- B. Điểm  $A$  nằm ngoài ( $O$ ), điểm  $B$  nằm trên ( $O$ ).\n- C. Điểm  $A$  nằm trên ( $O$ ), điểm  $B$  nằm trong ( $O$ ).\n- D. Điểm  $A$  nằm trong ( $O$ ), điểm  $B$  nằm trên ( $O$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 113,
+          "pageNumber": 114,
+          "printedPageNumber": 112,
+          "startLine": 5302,
+          "endLine": 5311
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 362,
+      "lessonChunkIndex": 1,
+      "pageNumber": 114,
+      "pageEndNumber": 114,
+      "printedPageNumbers": [
+        112
+      ],
+      "title": "Bài tập 5.33",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "5.33. Cho Hình 5.43, trong đó  $BD$  là đường kính,\n\n$$\\widehat{AOB} = 40^\\circ; \\widehat{BOC} = 100^\\circ. \\text{ Khi đó:}$$\n\n- A.  $\\text{sd } \\widehat{DC} = 80^\\circ$  và  $\\text{sd } \\widehat{AD} = 220^\\circ$ .\n- B.  $\\text{sd } \\widehat{DC} = 280^\\circ$  và  $\\text{sd } \\widehat{AD} = 220^\\circ$ .\n- C.  $\\text{sd } \\widehat{DC} = 280^\\circ$  và  $\\text{sd } \\widehat{AD} = 140^\\circ$ .\n- D.  $\\text{sd } \\widehat{DC} = 80^\\circ$  và  $\\text{sd } \\widehat{AD} = 140^\\circ$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 113,
+          "pageNumber": 114,
+          "printedPageNumber": 112,
+          "startLine": 5313,
+          "endLine": 5320
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 363,
+      "lessonChunkIndex": 2,
+      "pageNumber": 114,
+      "pageEndNumber": 114,
+      "printedPageNumbers": [
+        112
+      ],
+      "title": "Bài tập 5.34",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "5.34. Cho hai đường tròn ( $A; R_1$ ), ( $B; R_2$ ), trong đó  $R_2 < R_1$ .\n\nBiết rằng hai đường tròn ( $A$ ) và ( $B$ ) cắt nhau (H.5.44).\n\nKhi đó:\n\n- A.  $AB < R_1 - R_2$ .\n- B.  $R_1 - R_2 < AB < R_1 + R_2$ .\n- C.  $AB > R_1 + R_2$ .\n- D.  $AB = R_1 + R_2$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 113,
+          "pageNumber": 114,
+          "printedPageNumber": 112,
+          "startLine": 5322,
+          "endLine": 5331
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 364,
+      "lessonChunkIndex": 3,
+      "pageNumber": 114,
+      "pageEndNumber": 114,
+      "printedPageNumbers": [
+        112
+      ],
+      "title": "Bài tập 5.35",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "5.35. Cho đường tròn ( $O; R$ ) và hai đường thẳng  $a_1$  và  $a_2$ .\n\nGọi  $d_1, d_2$  lần lượt là khoảng cách từ điểm  $O$  đến  $a_1$  và  $a_2$ .\n\nBiết rằng ( $O$ ) cắt  $a_1$  và tiếp xúc với  $a_2$  (H.5.45). Khi đó:\n\n- A.  $d_1 < R$  và  $d_2 = R$ .\n- B.  $d_1 = R$  và  $d_2 < R$ .\n- C.  $d_1 > R$  và  $d_2 = R$ .\n- D.  $d_1 < R$  và  $d_2 < R$ .\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_113_Picture_15.jpeg)\n\nHình 5.43\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_113_Picture_17.jpeg)\n\nHình 5.44\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_113_Picture_19.jpeg)\n\nHình 5.45",
+      "sourceRanges": [
+        {
+          "ocrPageId": 113,
+          "pageNumber": 114,
+          "printedPageNumber": 112,
+          "startLine": 5333,
+          "endLine": 5354
+        }
+      ],
+      "imageRefs": [
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_113_Picture_15.jpeg",
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_113_Picture_17.jpeg",
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_113_Picture_19.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 365,
+      "lessonChunkIndex": 4,
+      "pageNumber": 114,
+      "pageEndNumber": 115,
+      "printedPageNumbers": [
+        112,
+        113
+      ],
+      "title": "Bài tập 5.36",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "## B. TỰ LUẬN\n\n5.36. Cho đường tròn ( $O$ ) đường kính  $BC$  và điểm  $A$  (khác  $B$  và  $C$ ).\n\n- a) Chứng minh rằng nếu  $A$  nằm trên ( $O$ ) thì  $ABC$  là một tam giác vuông; ngược lại, nếu  $ABC$  là tam giác vuông tại  $A$  thì  $A$  nằm trên ( $O$ ).\n\n\n\nb) Giả sử  $A$  là một trong hai giao điểm của đường tròn  $(B; BO)$  với đường tròn  $(O)$ . Tính các góc của tam giác  $ABC$ .\n\nc) Với cùng giả thiết câu  $b$ , tính độ dài cung  $AC$  và diện tích hình quát nằm trong  $(O)$  giới hạn bởi các bán kính  $OA$  và  $OC$ , biết rằng  $BC = 6$  cm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 113,
+          "pageNumber": 114,
+          "printedPageNumber": 112,
+          "startLine": 5356,
+          "endLine": 5361
+        },
+        {
+          "ocrPageId": 113,
+          "pageNumber": 114,
+          "printedPageNumber": 112,
+          "startLine": 5363,
+          "endLine": 5363
+        },
+        {
+          "ocrPageId": 114,
+          "pageNumber": 115,
+          "printedPageNumber": 113,
+          "startLine": 5365,
+          "endLine": 5368
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 366,
+      "lessonChunkIndex": 5,
+      "pageNumber": 115,
+      "pageEndNumber": 115,
+      "printedPageNumbers": [
+        113
+      ],
+      "title": "Bài tập 5.37",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "**5.37.** Cho  $AB$  là một dây bất kì (không phải là đường kính) của đường tròn  $(O; 4$  cm). Gọi  $C$  và  $D$  lần lượt là các điểm đối xứng với  $A$  và  $B$  qua tâm  $O$ .\n\na) Hai điểm  $C$  và  $D$  có nằm trên đường tròn  $(O)$  không? Vì sao?\n\nb) Biết rằng  $ABCD$  là một hình vuông. Tính độ dài cung lớn  $AB$  và diện tích hình quạt tròn tạo bởi hai bán kính  $OA$  và  $OB$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 114,
+          "pageNumber": 115,
+          "printedPageNumber": 113,
+          "startLine": 5370,
+          "endLine": 5374
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 367,
+      "lessonChunkIndex": 6,
+      "pageNumber": 115,
+      "pageEndNumber": 115,
+      "printedPageNumbers": [
+        113
+      ],
+      "title": "Bài tập 5.38",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "**5.38.** Cho điểm  $B$  nằm giữa hai điểm  $A$  và  $C$ , sao cho  $AB = 2$  cm và  $BC = 1$  cm. Vẽ các đường tròn  $(A; 1,5$  cm),  $(B; 3$  cm) và  $(C; 2$  cm). Hãy xác định các cặp đường tròn:\n\na) Cắt nhau;                      b) Không giao nhau;                      c) Tiếp xúc với nhau.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 114,
+          "pageNumber": 115,
+          "printedPageNumber": 113,
+          "startLine": 5376,
+          "endLine": 5378
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 368,
+      "lessonChunkIndex": 7,
+      "pageNumber": 115,
+      "pageEndNumber": 115,
+      "printedPageNumbers": [
+        113
+      ],
+      "title": "Bài tập 5.39",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "**5.39.** Cho tam giác vuông  $ABC$  ( $\\hat{A}$  vuông). Vẽ hai đường tròn  $(B; BA)$  và  $(C; CA)$  cắt nhau tại  $A$  và  $A'$ . Chứng minh rằng:\n\na)  $BA$  và  $BA'$  là hai tiếp tuyến cắt nhau của đường tròn  $(C; CA)$ ;\n\nb)  $CA$  và  $CA'$  là hai tiếp tuyến cắt nhau của đường tròn  $(B; BA)$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 114,
+          "pageNumber": 115,
+          "printedPageNumber": 113,
+          "startLine": 5380,
+          "endLine": 5384
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 369,
+      "lessonChunkIndex": 8,
+      "pageNumber": 115,
+      "pageEndNumber": 115,
+      "printedPageNumbers": [
+        113
+      ],
+      "title": "Bài tập 5.40",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài tập cuối chương V"
+      ],
+      "chunkText": "**5.40.** Cho hai đường tròn  $(O)$  và  $(O')$  cắt nhau tại  $A$  và  $B$ . Một đường thẳng  $d$  đi qua  $A$  cắt  $(O)$  tại  $E$  và cắt  $(O')$  tại  $F$  ( $E$  và  $F$  khác  $A$ ). Biết điểm  $A$  nằm trong đoạn  $EF$ . Gọi  $I$  và  $K$  lần lượt là trung điểm của  $AE$  và  $AF$  (H.5.46).\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_114_Picture_11.jpeg)\n\nHình 5.46\n\na) Chứng minh rằng tứ giác  $OO'KI$  là một hình thang vuông.\n\nb) Chứng minh rằng  $IK = \\frac{1}{2} EF$ .\n\nc) Khi  $d$  ở vị trí nào ( $d$  vẫn qua  $A$ ) thì  $OO'KI$  là một hình chữ nhật?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 114,
+          "pageNumber": 115,
+          "printedPageNumber": 113,
+          "startLine": 5386,
+          "endLine": 5396
+        }
+      ],
+      "imageRefs": [
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_114_Picture_11.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

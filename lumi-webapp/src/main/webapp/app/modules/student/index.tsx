@@ -3,6 +3,8 @@ import { Route } from 'react-router';
 import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
 
 import StudentClasses from './classes';
+import MyCourses from './courses/my-courses';
+import CourseLearning from './course-learning/course-learning';
 import StudentClassroom from './classes/student-classroom';
 import StudentExamHub from './classes/student-exam-hub';
 import StudentExamResult from './classes/student-exam-result';
@@ -13,6 +15,8 @@ const StudentRoutes = () => (
   <div>
     <ErrorBoundaryRoutes>
       <Route index element={<Navigate to="classes" replace />} />
+      <Route path="courses" element={<MyCourses />} />
+      <Route path="courses/:courseId/learning/:lessonId?" element={<CourseLearning />} />
       <Route path="classes" element={<StudentClasses />} />
       <Route path="classes/:id" element={<StudentClassroom />} />
       <Route path="classes/:id/exams" element={<StudentExamHub />} />

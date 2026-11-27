@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261125000000-1" author="lumi">
+        <sql>ALTER TABLE orders ADD CONSTRAINT chk_orders_non_premium_student CHECK (order_type = 'PREMIUM' OR student_id IS NOT NULL)</sql>
+        <rollback>
+            <sql>ALTER TABLE orders DROP CONSTRAINT chk_orders_non_premium_student</sql>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

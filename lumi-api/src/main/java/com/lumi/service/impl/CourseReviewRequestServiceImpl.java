@@ -2,12 +2,14 @@ package com.lumi.service.impl;
 
 import com.lumi.domain.Course;
 import com.lumi.domain.CourseReviewRequest;
+import com.lumi.domain.Lesson;
 import com.lumi.domain.User;
 import com.lumi.domain.enumeration.CourseReviewRequestStatus;
 import com.lumi.domain.enumeration.NotificationCategory;
 import com.lumi.domain.enumeration.RecordStatus;
 import com.lumi.repository.CourseRepository;
 import com.lumi.repository.CourseReviewRequestRepository;
+import com.lumi.repository.LessonRepository;
 import com.lumi.repository.UserRepository;
 import com.lumi.security.SecurityUtils;
 import com.lumi.service.CourseReviewRequestService;
@@ -15,6 +17,7 @@ import com.lumi.service.NotificationService;
 import com.lumi.service.dto.CourseReviewRequestDTO;
 import com.lumi.service.mapper.CourseReviewRequestMapper;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -38,6 +41,7 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
     private final CourseReviewRequestRepository courseReviewRequestRepository;
     private final CourseReviewRequestMapper courseReviewRequestMapper;
     private final CourseRepository courseRepository;
+    private final LessonRepository lessonRepository;
     private final UserRepository userRepository;
     private final NotificationService notificationService;
     private final NotificationWebSocketService notificationWebSocketService;
@@ -46,6 +50,7 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
         CourseReviewRequestRepository courseReviewRequestRepository,
         CourseReviewRequestMapper courseReviewRequestMapper,
         CourseRepository courseRepository,
+        LessonRepository lessonRepository,
         UserRepository userRepository,
         NotificationService notificationService,
         NotificationWebSocketService notificationWebSocketService
@@ -53,6 +58,7 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
         this.courseReviewRequestRepository = courseReviewRequestRepository;
         this.courseReviewRequestMapper = courseReviewRequestMapper;
         this.courseRepository = courseRepository;
+        this.lessonRepository = lessonRepository;
         this.userRepository = userRepository;
         this.notificationService = notificationService;
         this.notificationWebSocketService = notificationWebSocketService;
@@ -108,6 +114,20 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
             .map(courseReviewRequestMapper::toDto);
     }
 
+    private void activateCourseLessons(Long courseId, Instant now) {
+        if (courseId == null) {
+            return;
+        }
+        List<Lesson> lessonList = lessonRepository.findByChapterCourseIdOrderByOrderIndexAscIdAsc(courseId);
+        for (Lesson lesson : lessonList) {
+            if (lesson.getStatus() != RecordStatus.ACTIVE) {
+                lesson.setStatus(RecordStatus.ACTIVE);
+                lesson.setUpdatedAt(now);
+                lessonRepository.save(lesson);
+            }
+        }
+    }
+
     private void syncCourseStatus(CourseReviewRequest request) {
         if (request == null || request.getCourse() == null) {
             return;
@@ -121,6 +141,7 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
             course.setStatus(RecordStatus.ACTIVE);
             course.setUpdatedAt(now);
             courseRepository.save(course);
+            activateCourseLessons(course.getId(), now);
         } else if (
             request.getStatus() == CourseReviewRequestStatus.REJECTED || request.getStatus() == CourseReviewRequestStatus.WITHDRAWN
         ) {
@@ -157,9 +178,52 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
             course.setStatus(RecordStatus.ACTIVE);
             course.setUpdatedAt(now);
             courseRepository.save(course);
+            activateCourseLessons(course.getId(), now);
         }
 
         request = courseReviewRequestRepository.save(request);
+
+        // Real-time broadcast for approval
+        try {
+            if (course != null) {
+                notificationWebSocketService.broadcastToTopic(
+                    "/topic/course-review/course/" + course.getId(),
+                    Map.of(
+                        "courseId",
+                        course.getId(),
+                        "status",
+                        "ACTIVE",
+                        "action",
+                        "APPROVE",
+                        "requestId",
+                        request.getId(),
+                        "feedback",
+                        request.getReviewerFeedback() != null ? request.getReviewerFeedback() : ""
+                    )
+                );
+                notificationWebSocketService.broadcastToTopic(
+                    "/topic/course-reviews",
+                    Map.of("courseId", course.getId(), "status", "ACTIVE", "action", "APPROVE", "requestId", request.getId())
+                );
+            }
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-review/" + request.getId(),
+                Map.of(
+                    "id",
+                    request.getId(),
+                    "courseId",
+                    course != null ? course.getId() : 0L,
+                    "status",
+                    "APPROVED",
+                    "action",
+                    "APPROVE",
+                    "feedback",
+                    request.getReviewerFeedback() != null ? request.getReviewerFeedback() : ""
+                )
+            );
+        } catch (Exception e) {
+            LOG.warn("Failed to broadcast approval event: {}", e.getMessage());
+        }
 
         // Notify course author / submitter
         try {
@@ -217,6 +281,48 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
         }
 
         request = courseReviewRequestRepository.save(request);
+
+        // Real-time broadcast for rejection
+        try {
+            if (course != null) {
+                notificationWebSocketService.broadcastToTopic(
+                    "/topic/course-review/course/" + course.getId(),
+                    Map.of(
+                        "courseId",
+                        course.getId(),
+                        "status",
+                        "DRAFT",
+                        "action",
+                        "REJECT",
+                        "requestId",
+                        request.getId(),
+                        "feedback",
+                        reason.trim()
+                    )
+                );
+                notificationWebSocketService.broadcastToTopic(
+                    "/topic/course-reviews",
+                    Map.of("courseId", course.getId(), "status", "DRAFT", "action", "REJECT", "requestId", request.getId())
+                );
+            }
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-review/" + request.getId(),
+                Map.of(
+                    "id",
+                    request.getId(),
+                    "courseId",
+                    course != null ? course.getId() : 0L,
+                    "status",
+                    "REJECTED",
+                    "action",
+                    "REJECT",
+                    "feedback",
+                    reason.trim()
+                )
+            );
+        } catch (Exception e) {
+            LOG.warn("Failed to broadcast rejection event: {}", e.getMessage());
+        }
 
         // Notify course author / submitter
         try {
@@ -299,6 +405,10 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
                 "/topic/course-review/course/" + courseId,
                 Map.of("courseId", courseId, "status", "HIDDEN", "action", "HIDE", "reason", reason != null ? reason : "")
             );
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-reviews",
+                Map.of("courseId", courseId, "status", "HIDDEN", "action", "HIDE", "reason", reason != null ? reason : "")
+            );
         } catch (Exception e) {
             LOG.warn("Failed to broadcast hide course event: {}", e.getMessage());
         }
@@ -316,8 +426,11 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
         if (Boolean.TRUE.equals(course.getIsDeleted())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Khóa học không tồn tại");
         }
+        Instant now = Instant.now();
         course.setStatus(RecordStatus.ACTIVE);
+        course.setUpdatedAt(now);
         courseRepository.saveAndFlush(course);
+        activateCourseLessons(course.getId(), now);
 
         // Notify author
         User author = course.getAuthor();
@@ -342,6 +455,10 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
         try {
             notificationWebSocketService.broadcastToTopic(
                 "/topic/course-review/course/" + courseId,
+                Map.of("courseId", courseId, "status", "ACTIVE", "action", "UNHIDE")
+            );
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-reviews",
                 Map.of("courseId", courseId, "status", "ACTIVE", "action", "UNHIDE")
             );
         } catch (Exception e) {
@@ -398,6 +515,10 @@ public class CourseReviewRequestServiceImpl implements CourseReviewRequestServic
         try {
             notificationWebSocketService.broadcastToTopic(
                 "/topic/course-review/course/" + courseId,
+                Map.of("courseId", courseId, "status", "DRAFT", "action", "REQUEST_REVISION", "reason", reason != null ? reason : "")
+            );
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-reviews",
                 Map.of("courseId", courseId, "status", "DRAFT", "action", "REQUEST_REVISION", "reason", reason != null ? reason : "")
             );
         } catch (Exception e) {

@@ -12,6 +12,8 @@ import {
   faWandMagicSparkles,
   faList,
   faChevronUp,
+  faFileExcel,
+  faBuildingColumns,
 } from '@fortawesome/free-solid-svg-icons';
 import { toast } from 'react-toastify';
 import {
@@ -19,6 +21,7 @@ import {
   createLessonExam,
   updateExam,
   addExamQuestion,
+  addExamQuestionsBatch,
   updateExamQuestion,
   deleteExamQuestion,
   getExamDetail,
@@ -31,6 +34,7 @@ import LessonMedia from './lesson-media';
 import QuestionEditorModal from './question-editor-modal';
 import QuestionDetailModal from './question-detail-modal';
 import ExamQuestionWizardModal from './exam-question-wizard-modal';
+import ImportQuestionModal from './import-question-modal';
 
 export interface ILessonData {
   id: number;
@@ -136,6 +140,12 @@ export const LessonEditor = ({
   // Trạng thái mở rộng/thu gọn danh sách câu hỏi xem trước của từng đề thi
   const [expandedExamIds, setExpandedExamIds] = useState<Set<number>>(new Set());
 
+  // Modal Import câu hỏi từ file
+  const [showImportModal, setShowImportModal] = useState(false);
+
+  // Trạng thái hiển thị danh sách câu hỏi luyện tập
+  const [isPracticeExpanded, setIsPracticeExpanded] = useState<boolean>(true);
+
   const toggleExamQuestions = (examId: number) => {
     setExpandedExamIds(prev => {
       const next = new Set(prev);
@@ -177,9 +187,10 @@ export const LessonEditor = ({
     void loadLessonAssessments();
   }, [lesson.id, courseId]);
 
-  // Tạo đề luyện tập mặc định nếu chưa có
-  const handleCreatePracticeExam = async () => {
-    if (!courseId) return;
+  // Đảm bảo có practiceExam trước khi mở modal tạo câu hỏi
+  const ensurePracticeExam = async (): Promise<IExamDetailDTO | null> => {
+    if (practiceExam) return practiceExam;
+    if (!courseId) return null;
     try {
       const created = await dispatch(
         createLessonExam({
@@ -189,12 +200,59 @@ export const LessonEditor = ({
           isPractice: true,
         }),
       ).unwrap();
-      toast.success('Đã tạo bộ câu hỏi luyện tập.');
-      setPracticeExam(created);
+      const detail = await dispatch(getExamDetail({ courseId, examId: created.id })).unwrap();
+      setPracticeExam(detail);
+      return detail;
     } catch {
-      toast.error('Không thể tạo bộ câu hỏi luyện tập.');
+      toast.error('Không thể khởi tạo bộ câu hỏi luyện tập.');
+      return null;
     }
   };
+
+  // 1. Mở modal Tạo thủ công
+  const handleOpenManualCreate = async () => {
+    const exam = await ensurePracticeExam();
+    if (!exam) return;
+    setQuestionModalConfig({
+      show: true,
+      examId: exam.id,
+      question: null,
+      hideDifficulty: false,
+      hideScore: true,
+      title: 'Thêm câu hỏi luyện tập',
+    });
+  };
+
+  // 2. Mở modal Ngân hàng câu hỏi (Chưa làm -> Toast)
+  const handleQuestionBankNotice = () => {
+    toast.info('Tính năng tạo từ ngân hàng câu hỏi đang được xây dựng!');
+  };
+
+  // 3. Mở modal Import từ file
+  const handleOpenImportModal = async () => {
+    const exam = await ensurePracticeExam();
+    if (!exam) return;
+    setShowImportModal(true);
+  };
+
+  // 4. Nhờ AI tạo câu hỏi (Chưa làm -> Toast)
+  const handleAiNotice = () => {
+    toast.info('Tính năng tạo câu hỏi bằng AI đang được xây dựng!');
+  };
+
+  // Xử lý Import hàng loạt câu hỏi từ file
+  const handleImportQuestions = async (questions: ICreateQuestionInput[]) => {
+    if (!courseId) return;
+    const exam = await ensurePracticeExam();
+    if (!exam) return;
+    await dispatch(addExamQuestionsBatch({ courseId, examId: exam.id, inputs: questions })).unwrap();
+    void loadLessonAssessments();
+  };
+
+  // Tạo đề luyện tập mặc định nếu chưa có
+  // const handleCreatePracticeExam = async () => {
+  //   await ensurePracticeExam();
+  // };
 
   // Lưu câu hỏi (Thêm mới hoặc Cập nhật)
   const handleSaveQuestion = async (input: ICreateQuestionInput) => {
@@ -430,89 +488,181 @@ export const LessonEditor = ({
             </h5>
             <span className="text-muted small">Bắt buộc phải có câu hỏi để học viên ôn tập kiến thức sau bài học.</span>
           </div>
-          {!practiceExam ? (
-            <Button size="sm" variant="outline-warning" onClick={handleCreatePracticeExam} disabled={disabled}>
-              <FontAwesomeIcon icon={faPlus} className="me-1" /> Tạo bộ câu hỏi luyện tập
-            </Button>
-          ) : (
+        </div>
+
+        {/* DANH SÁCH CÂU HỎI LUYỆN TẬP */}
+        {practiceExam?.questions?.length ? (
+          <div className="p-3 border rounded-3 bg-light mt-3">
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <strong className="text-dark fs-6">{practiceExam.title || 'Bộ câu hỏi luyện tập'}</strong>
+                <span className="text-muted small ms-2">(Đạt: {practiceExam.passScore || 60}%)</span>
+              </div>
+              <div className="d-flex align-items-center gap-2">
+                <Badge bg="primary" className="px-2 py-1">
+                  {practiceExam.questions.length} câu hỏi
+                </Badge>
+                {practiceExam.questions.reduce((sum, q) => sum + (q.similarQuestions?.length || 0), 0) > 0 && (
+                  <Badge bg="warning" className="text-dark px-2 py-1">
+                    {practiceExam.questions.reduce((sum, q) => sum + (q.similarQuestions?.length || 0), 0)} câu tương tự
+                  </Badge>
+                )}
+                <Button
+                  size="sm"
+                  variant={isPracticeExpanded ? 'primary' : 'outline-primary'}
+                  className="py-1 px-2"
+                  disabled={disabled}
+                  title={isPracticeExpanded ? 'Ẩn danh sách câu hỏi' : 'Xem danh sách câu hỏi'}
+                  onClick={() => setIsPracticeExpanded(!isPracticeExpanded)}
+                >
+                  <FontAwesomeIcon icon={isPracticeExpanded ? faChevronUp : faList} className="me-1" />
+                  {isPracticeExpanded ? 'Ẩn câu hỏi' : 'Câu hỏi'}
+                </Button>
+              </div>
+            </div>
+
+            {/* Danh sách câu hỏi xem trước */}
+            {isPracticeExpanded && (
+              <div className="d-flex flex-column gap-2 mt-3 pt-2 border-top">
+                {practiceExam.questions.map((q, idx) => {
+                  const diffStr = String(q.difficulty ?? '').toUpperCase();
+                  const diffLabel =
+                    diffStr === '1' || diffStr === 'EASY' ? 'Dễ' : diffStr === '5' || diffStr === 'HARD' ? 'Khó' : 'Trung bình';
+                  const diffBg =
+                    diffStr === '1' || diffStr === 'EASY' ? 'success' : diffStr === '5' || diffStr === 'HARD' ? 'danger' : 'warning';
+                  const simCount = q.similarQuestions?.length || 0;
+
+                  return (
+                    <div key={q.id} className="p-2 px-3 border rounded-3 bg-white d-flex justify-content-between align-items-center">
+                      <span className="text-truncate me-2" style={{ maxWidth: '70%' }} title={q.content}>
+                        <strong>Câu {idx + 1}:</strong> {q.content}
+                      </span>
+                      <div className="d-flex align-items-center gap-2">
+                        <Badge bg={diffBg} className="px-2 py-1">
+                          {diffLabel}
+                        </Badge>
+                        {simCount > 0 && (
+                          <Badge bg="warning" className="text-dark px-2 py-1">
+                            {simCount} tương tự
+                          </Badge>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="link"
+                          className="text-info p-0"
+                          title="Xem chi tiết câu hỏi"
+                          onClick={() => setViewQuestion(q)}
+                        >
+                          <FontAwesomeIcon icon={faEye} />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="link"
+                          className="text-primary p-0"
+                          title="Chỉnh sửa câu hỏi"
+                          disabled={disabled}
+                          onClick={() =>
+                            setQuestionModalConfig({
+                              show: true,
+                              examId: practiceExam.id,
+                              question: q,
+                              hideDifficulty: false,
+                              hideScore: true,
+                              title: 'Chỉnh sửa câu hỏi luyện tập',
+                            })
+                          }
+                        >
+                          <FontAwesomeIcon icon={faPen} />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="link"
+                          className="text-danger p-0"
+                          title="Xóa câu hỏi"
+                          disabled={disabled}
+                          onClick={() => setDeleteQuestionTarget({ examId: practiceExam.id, questionId: q.id })}
+                        >
+                          <FontAwesomeIcon icon={faTrash} />
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="p-4 border rounded-3 bg-light text-muted small mt-3 text-center">
+            Chưa có câu hỏi luyện tập nào cho bài học này. Vui lòng chọn một trong các phương thức bên dưới để bắt đầu thêm câu hỏi.
+          </div>
+        )}
+        {/* 4 NÚT HÀNH ĐỘNG TẠO CÂU HỎI */}
+        <div className="mt-4 p-3 bg-light rounded-3 border border-dashed d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div className="d-flex align-items-center gap-2">
+            {/* <div
+              className="d-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning-emphasis"
+              style={{ width: 34, height: 34 }}
+            >
+              <FontAwesomeIcon icon={faPlus} />
+            </div> */}
+            <div>
+              <div className="fw-semibold small text-dark">Thêm câu hỏi luyện tập</div>
+              <div className="text-muted" style={{ fontSize: '0.78rem' }}>
+                Chọn một trong các phương thức để bổ sung câu hỏi vào bài học
+              </div>
+            </div>
+          </div>
+
+          <div className="d-flex flex-wrap gap-2 align-items-center">
+            {/* 1. Tạo thủ công */}
             <Button
               size="sm"
               variant="warning"
-              onClick={() =>
-                setQuestionModalConfig({
-                  show: true,
-                  examId: practiceExam.id,
-                  question: null,
-                  hideDifficulty: true,
-                  hideScore: true,
-                  title: 'Thêm câu hỏi luyện tập',
-                })
-              }
+              onClick={handleOpenManualCreate}
               disabled={disabled}
+              className="fw-semibold shadow-sm px-3 py-1.5 rounded-pill d-inline-flex align-items-center gap-1.5 text-dark"
             >
-              <FontAwesomeIcon icon={faPlus} className="me-1" /> Thêm câu hỏi
+              <FontAwesomeIcon icon={faPlus} />
+              <span>Tạo thủ công</span>
             </Button>
-          )}
-        </div>
 
-        {practiceExam?.questions?.length ? (
-          <div className="d-flex flex-column gap-2 mt-3">
-            {practiceExam.questions.map((q, idx) => (
-              <div key={q.id} className="p-2 px-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
-                <span className="text-truncate me-2" style={{ maxWidth: '75%' }}>
-                  <strong>Câu {idx + 1}:</strong> {q.content}
-                </span>
-                <div className="d-flex align-items-center gap-2">
-                  {/* Nút Xem chi tiết */}
-                  <Button
-                    size="sm"
-                    variant="link"
-                    className="text-info p-0"
-                    title="Xem chi tiết câu hỏi"
-                    onClick={() => setViewQuestion(q)}
-                  >
-                    <FontAwesomeIcon icon={faEye} />
-                  </Button>
-                  {/* Nút Chỉnh sửa */}
-                  <Button
-                    size="sm"
-                    variant="link"
-                    className="text-primary p-0"
-                    title="Chỉnh sửa câu hỏi"
-                    disabled={disabled}
-                    onClick={() =>
-                      setQuestionModalConfig({
-                        show: true,
-                        examId: practiceExam.id,
-                        question: q,
-                        hideDifficulty: true,
-                        hideScore: true,
-                        title: 'Chỉnh sửa câu hỏi luyện tập',
-                      })
-                    }
-                  >
-                    <FontAwesomeIcon icon={faPen} />
-                  </Button>
-                  {/* Nút Xóa */}
-                  <Button
-                    size="sm"
-                    variant="link"
-                    className="text-danger p-0"
-                    title="Xóa câu hỏi"
-                    disabled={disabled}
-                    onClick={() => setDeleteQuestionTarget({ examId: practiceExam.id, questionId: q.id })}
-                  >
-                    <FontAwesomeIcon icon={faTrash} />
-                  </Button>
-                </div>
-              </div>
-            ))}
+            {/* 2. Tạo từ ngân hàng câu hỏi */}
+            <Button
+              size="sm"
+              variant="outline-secondary"
+              onClick={handleQuestionBankNotice}
+              disabled={disabled}
+              className="bg-white px-3 py-1.5 rounded-pill d-inline-flex align-items-center gap-1.5 text-secondary shadow-sm"
+            >
+              <FontAwesomeIcon icon={faBuildingColumns} />
+              <span>Từ ngân hàng</span>
+            </Button>
+
+            {/* 3. Import từ file */}
+            <Button
+              size="sm"
+              variant="outline-success"
+              onClick={handleOpenImportModal}
+              disabled={disabled}
+              className="bg-white px-3 py-1.5 rounded-pill fw-semibold d-inline-flex align-items-center gap-1.5 text-success shadow-sm"
+            >
+              <FontAwesomeIcon icon={faFileExcel} />
+              <span>Import từ file</span>
+            </Button>
+
+            {/* 4. Nhờ AI tạo */}
+            <Button
+              size="sm"
+              variant="outline-primary"
+              onClick={handleAiNotice}
+              disabled={disabled}
+              className="bg-white px-3 py-1.5 rounded-pill fw-semibold d-inline-flex align-items-center gap-1.5 text-primary shadow-sm"
+            >
+              <FontAwesomeIcon icon={faWandMagicSparkles} />
+              <span>Nhờ AI tạo</span>
+            </Button>
           </div>
-        ) : (
-          <div className="p-3 border rounded-3 bg-light text-muted small mt-3">
-            Chưa có câu hỏi luyện tập nào cho bài học này. Bấm nút <strong>+ Thêm câu hỏi</strong> ở trên để bổ sung.
-          </div>
-        )}
+        </div>
       </Card>
 
       {/* 4. CARD: Bài kiểm tra bài học (Tùy chọn) */}
@@ -663,6 +813,9 @@ export const LessonEditor = ({
 
       {/* Modal xem chi tiết câu hỏi (View) */}
       <QuestionDetailModal show={Boolean(viewQuestion)} question={viewQuestion} onClose={() => setViewQuestion(null)} />
+
+      {/* Modal import câu hỏi từ file */}
+      <ImportQuestionModal show={showImportModal} onClose={() => setShowImportModal(false)} onImport={handleImportQuestions} />
 
       {/* Modal Wizard nhập câu hỏi tuần tự (Multi-step) */}
       {wizardConfig && (

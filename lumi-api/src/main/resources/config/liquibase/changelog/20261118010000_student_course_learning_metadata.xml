@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261118010000-1" author="lumi">
+        <addColumn tableName="course_materials">
+            <column name="material_purpose" type="varchar(20)" defaultValue="SUPPLEMENT"><constraints nullable="false"/></column>
+            <column name="page_count" type="integer"/>
+        </addColumn>
+        <addColumn tableName="course_enrollments">
+            <column name="access_source" type="varchar(10)" defaultValue="LEGACY"><constraints nullable="false"/></column>
+        </addColumn>
+        <addColumn tableName="lesson_progress">
+            <column name="last_content_type" type="varchar(10)"/>
+            <column name="last_pdf_material_id" type="bigint"/>
+            <column name="last_pdf_page_number" type="integer"/>
+            <column name="last_pdf_revision" type="varchar(64)"/>
+            <column name="last_video_revision" type="varchar(64)"/>
+        </addColumn>
+        <addForeignKeyConstraint baseTableName="lesson_progress" baseColumnNames="last_pdf_material_id"
+            referencedTableName="course_materials" referencedColumnNames="id" constraintName="fk_lesson_progress_last_pdf_material"/>
+        <sql>ALTER TABLE course_materials ADD CONSTRAINT ck_course_material_purpose CHECK (material_purpose IN ('THEORY','SUPPLEMENT'))</sql>
+        <sql>ALTER TABLE course_materials ADD CONSTRAINT ck_course_material_page_count CHECK (page_count IS NULL OR page_count &gt; 0)</sql>
+        <sql>ALTER TABLE course_enrollments ADD CONSTRAINT ck_enrollment_access_source CHECK (access_source IN ('LEGACY','FREE','PURCHASE'))</sql>
+        <sql>ALTER TABLE lesson_progress ADD CONSTRAINT ck_lesson_progress_pdf_position CHECK ((last_pdf_material_id IS NULL AND last_pdf_page_number IS NULL AND last_pdf_revision IS NULL) OR (last_pdf_material_id IS NOT NULL AND last_pdf_page_number IS NOT NULL AND last_pdf_page_number &gt;= 1 AND last_pdf_revision IS NOT NULL))</sql>
+        <sql>ALTER TABLE lesson_progress ADD CONSTRAINT ck_lesson_progress_content_type CHECK (last_content_type IS NULL OR last_content_type IN ('PDF','VIDEO'))</sql>
+        <rollback>
+            <sql>ALTER TABLE lesson_progress DROP CONSTRAINT ck_lesson_progress_content_type</sql>
+            <sql>ALTER TABLE lesson_progress DROP CONSTRAINT ck_lesson_progress_pdf_position</sql>
+            <sql>ALTER TABLE course_enrollments DROP CONSTRAINT ck_enrollment_access_source</sql>
+            <sql>ALTER TABLE course_materials DROP CONSTRAINT ck_course_material_page_count</sql>
+            <sql>ALTER TABLE course_materials DROP CONSTRAINT ck_course_material_purpose</sql>
+            <dropForeignKeyConstraint baseTableName="lesson_progress" constraintName="fk_lesson_progress_last_pdf_material"/>
+            <dropColumn tableName="lesson_progress" columnName="last_content_type"/>
+            <dropColumn tableName="lesson_progress" columnName="last_pdf_material_id"/>
+            <dropColumn tableName="lesson_progress" columnName="last_pdf_page_number"/>
+            <dropColumn tableName="lesson_progress" columnName="last_pdf_revision"/>
+            <dropColumn tableName="lesson_progress" columnName="last_video_revision"/>
+            <dropColumn tableName="course_enrollments" columnName="access_source"/>
+            <dropColumn tableName="course_materials" columnName="material_purpose"/>
+            <dropColumn tableName="course_materials" columnName="page_count"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

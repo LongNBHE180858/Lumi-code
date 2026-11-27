@@ -176,8 +176,18 @@ public class R2CourseObjectStorage implements CourseObjectStorage {
 
     @Override
     public Access access(String url, String fileName, boolean download) {
+        return access(url, fileName, download, null);
+    }
+
+    @Override
+    public Access access(String url, String fileName, boolean download, Instant accessExpiresAt) {
         ready();
         String key = key(url);
+        Instant now = Instant.now();
+        long seconds = properties.getSignedUrlSeconds();
+        if (accessExpiresAt != null) seconds = Math.min(seconds, Duration.between(now, accessExpiresAt).getSeconds());
+        if (seconds < 1) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Quyền truy cập đã hết hạn.");
+        Duration signatureDuration = Duration.ofSeconds(seconds);
         String disposition = (download ? ContentDisposition.attachment() : ContentDisposition.inline())
             .filename(fileName == null ? "media" : fileName, java.nio.charset.StandardCharsets.UTF_8)
             .build()
@@ -189,10 +199,7 @@ public class R2CourseObjectStorage implements CourseObjectStorage {
                 .responseContentDisposition(disposition)
                 .build();
             var signed = presigner.presignGetObject(
-                GetObjectPresignRequest.builder()
-                    .signatureDuration(Duration.ofSeconds(properties.getSignedUrlSeconds()))
-                    .getObjectRequest(request)
-                    .build()
+                GetObjectPresignRequest.builder().signatureDuration(signatureDuration).getObjectRequest(request).build()
             );
             return new Access(signed.url().toString(), signed.expiration());
         } catch (RuntimeException failure) {

@@ -28,6 +28,7 @@ public final class InstructorCourseDTOs {
         String title,
         SubjectDTO subject,
         GradeDTO grade,
+        Integer semester,
         String bookSeries,
         com.lumi.domain.enumeration.RecordStatus status,
         BigDecimal price,
@@ -59,6 +60,49 @@ public final class InstructorCourseDTOs {
             long lessonCount,
             long videoCount,
             long totalDurationSeconds,
+            double totalDurationHours,
+            Boolean isSystemCourse
+        ) {
+            this(
+                id,
+                version,
+                title,
+                subject,
+                grade,
+                null,
+                bookSeries,
+                status,
+                price,
+                accessDurationValue,
+                accessDurationUnit,
+                updatedAt,
+                thumbnailUrl,
+                chapterCount,
+                lessonCount,
+                videoCount,
+                totalDurationSeconds,
+                totalDurationHours,
+                isSystemCourse
+            );
+        }
+
+        public ManageCourse(
+            Long id,
+            Long version,
+            String title,
+            SubjectDTO subject,
+            GradeDTO grade,
+            String bookSeries,
+            com.lumi.domain.enumeration.RecordStatus status,
+            BigDecimal price,
+            Integer accessDurationValue,
+            String accessDurationUnit,
+            Instant updatedAt,
+            String thumbnailUrl,
+            long chapterCount,
+            long lessonCount,
+            long videoCount,
+            long totalDurationSeconds,
             double totalDurationHours
         ) {
             this(
@@ -67,6 +111,7 @@ public final class InstructorCourseDTOs {
                 title,
                 subject,
                 grade,
+                null,
                 bookSeries,
                 status,
                 price,
@@ -89,13 +134,41 @@ public final class InstructorCourseDTOs {
         @NotBlank @Size(max = 255) String title,
         Long subjectId,
         Long gradeId,
+        Integer semester,
         @Size(max = 100) String bookSeries,
         @Size(max = 1000) String shortDescription,
         @Size(max = 5000) String description,
         @Size(max = 1000) String targetAudience,
         @Size(max = 1000) String prerequisites,
         List<@NotBlank String> learningObjectives
-    ) {}
+    ) {
+        public BasicInfo(
+            Long version,
+            String title,
+            Long subjectId,
+            Long gradeId,
+            String bookSeries,
+            String shortDescription,
+            String description,
+            String targetAudience,
+            String prerequisites,
+            List<String> learningObjectives
+        ) {
+            this(
+                version,
+                title,
+                subjectId,
+                gradeId,
+                null,
+                bookSeries,
+                shortDescription,
+                description,
+                targetAudience,
+                prerequisites,
+                learningObjectives
+            );
+        }
+    }
 
     public record ChapterInput(@NotNull @Min(0) Long version, @NotBlank @Size(max = 255) String title) {}
 

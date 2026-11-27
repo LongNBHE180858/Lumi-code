@@ -1,0 +1,12 @@
+{
+  "pdf": "SGK Toán 9, tập một-mau (1).pdf",
+  "sha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "start_page": 1,
+  "end_page": 123,
+  "batch_size": 10,
+  "completed_batches": 13,
+  "total_batches": 13,
+  "failed_batches": [],
+  "complete": true,
+  "elapsed_seconds": 13650.25
+}

@@ -783,7 +783,8 @@ relationship ManyToOne {
   TeacherQuota{currentPlan} to SystemPlan
   Coupon{instructor(login)} to User with builtInEntity
   Coupon{course} to Course
-  CourseOrder{student(login) required} to User with builtInEntity
+  CourseOrder{student(login)} to User with builtInEntity
+  CourseOrder{buyer(login)} to User with builtInEntity
   CourseOrder{course} to Course
   CourseOrder{plan} to SystemPlan
   CourseOrder{coupon} to Coupon

@@ -22,6 +22,10 @@ public enum PremiumPackageType {
         return targetRole;
     }
 
+    public boolean isDiscontinued() {
+        return this == PARENT_PERSONAL || this == INSTRUCTOR_CLASS;
+    }
+
     public static PremiumPackageType from(String planType, String targetRole) {
         for (PremiumPackageType type : values()) {
             if (type.planType.equals(planType) && type.targetRole.equals(targetRole)) {

@@ -27,7 +27,10 @@ export const ClassFormModal: React.FC<ClassFormModalProps> = ({ classItem, savin
             name: classItem.name,
             description: classItem.description ?? '',
             joinMode: classItem.joinMode,
-            status: classItem.status,
+            status:
+              classItem.status === 'HIDDEN' || classItem.status === 'PENDING' || classItem.status === 'BLOCKED'
+                ? 'DRAFT'
+                : classItem.status,
             maxStudents: classItem.maxStudents,
           }
         : emptyForm,
@@ -55,6 +58,9 @@ export const ClassFormModal: React.FC<ClassFormModalProps> = ({ classItem, savin
           </button>
         </div>
         <p className="modal-subtitle-text">{classItem ? `Mã lớp: ${classItem.joinCode}` : 'Mã tham gia sẽ được tạo sau khi lưu lớp.'}</p>
+        {classItem?.status === 'HIDDEN' && (
+          <p className="modal-subtitle-text">Trạng thái cũ không còn hỗ trợ. Hãy chọn trạng thái mới trước khi lưu.</p>
+        )}
         {error && (
           <p className="toast-inline-error" role="alert">
             {error}
@@ -134,7 +140,6 @@ export const ClassFormModal: React.FC<ClassFormModalProps> = ({ classItem, savin
             >
               <option value="DRAFT">Bản nháp</option>
               <option value="ACTIVE">Đang hoạt động</option>
-              <option value="HIDDEN">Đang ẩn</option>
               <option value="ARCHIVED">Đã lưu trữ</option>
             </select>
           </div>

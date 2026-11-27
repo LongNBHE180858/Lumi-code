@@ -14,6 +14,19 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface ExamRepository extends JpaRepository<Exam, Long>, JpaSpecificationExecutor<Exam> {
+    @EntityGraph(attributePaths = { "chapter", "lesson", "lesson.chapter", "assignedStudent" })
+    @Query(
+        """
+        select e from Exam e
+        where e.course.id = :courseId and e.status = com.lumi.domain.enumeration.RecordStatus.ACTIVE
+          and (e.isDeleted = false or e.isDeleted is null)
+          and e.studyClass is null and e.classMaterial is null
+          and (e.assignedStudent is null or e.assignedStudent.id = :studentId)
+        order by e.createdAt asc, e.id asc
+        """
+    )
+    List<Exam> findPublishedCourseAssessments(@Param("courseId") Long courseId, @Param("studentId") Long studentId);
+
     List<Exam> findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(Long classId);
 
     @Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)

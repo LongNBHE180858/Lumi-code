@@ -1,0 +1,80 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bảng giải thích thuật ngữ",
+  "lessonNumber": null,
+  "lessonTitle": "Bảng giải thích thuật ngữ",
+  "chapterNumber": null,
+  "chunks": [
+    {
+      "chunkIndex": 375,
+      "lessonChunkIndex": 0,
+      "pageNumber": 121,
+      "pageEndNumber": 121,
+      "printedPageNumbers": [
+        119
+      ],
+      "title": "Bảng giải thích thuật ngữ",
+      "headingPath": [
+        "Bảng giải thích thuật ngữ"
+      ],
+      "chunkText": "# BẢNG GIẢI THÍCH THUẬT NGỮ\n\n| THUẬT NGỮ | GIẢI THÍCH |\n|---|---|\n| Bất đẳng thức | Hệ thức có dạng $a > b$ (hay $a < b$ , $a \\geq b$ , $a \\leq b$ ) |\n| Bất phương trình bậc nhất một ẩn | Bất phương trình dạng $ax + b < 0$ (hoặc $ax + b > 0$ , $ax + b \\leq 0$ , $ax + b \\geq 0$ ) trong đó $a$ , $b$ là hai số đã cho, $a \\neq 0$ |\n| Căn bậc ba | Căn bậc ba của số thực $a$ là số thực $x$ sao cho $x^3 = a$ |\n| Căn bậc hai | Căn bậc hai của số thực không âm $a$ là số thực $x$ sao cho $x^2 = a$ |\n| Căn thức bậc hai | Biểu thức có dạng $\\sqrt{A}$ , trong đó $A$ là một biểu thức đại số |\n| Cung tròn | Phân đường tròn giới hạn bởi hai điểm nằm trên đường tròn |\n| Dây cung | Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn |\n| Điều kiện xác định của phương trình | Điều kiện của ẩn để các biểu thức trong phương trình có nghĩa |\n| Giải bất phương trình | Tìm nghiệm của bất phương trình đó |\n| Giải tam giác vuông | Tìm tất cả các cạnh và các góc của một tam giác vuông, khi biết hai cạnh hoặc một cạnh và một góc nhọn của tam giác vuông đó |\n| Góc ở tâm | Góc có đỉnh trùng với tâm đường tròn |\n| Hai đường tròn cắt nhau | Hai đường tròn có hai điểm chung |\n| Hai đường tròn không giao nhau | Hai đường tròn không có điểm chung |\n| Hai đường tròn tiếp xúc nhau | Hai đường tròn có đúng một điểm chung |\n| Hai góc phụ nhau | Hai góc nhọn có tổng bằng $90^\\circ$ |\n| Hệ hai phương trình bậc nhất hai ẩn | Một cặp gồm hai phương trình bậc nhất hai ẩn |\n| Hình quạt tròn | Một phần hình tròn giới hạn bởi một cung tròn và hai bán kính đi qua hai mút của cung đó |\n| Hình vành khuyên | Phần nằm giữa hai đường tròn đồng tâm |\n| Nghiệm của bất phương trình | Số $x_0$ là một nghiệm của bất phương trình $A(x) < B(x)$ nếu $A(x_0) < B(x_0)$ là khẳng định đúng |\n| Nghiệm của hệ hai phương trình bậc nhất hai ẩn | Cặp số $(x_0; y_0)$ đồng thời là nghiệm của cả hai phương trình của hệ |\n| Phép khai căn bậc hai | Phép toán tìm căn bậc hai số học của số không âm |\n| Phương trình bậc nhất hai ẩn | Hệ thức có dạng $ax + by = c$ , trong đó $a$ , $b$ , $c$ là các số đã biết ( $a \\neq 0$ hoặc $b \\neq 0$ ) |\n| Tỉ số lượng giác của góc nhọn | Bao gồm sin, côsin, tang và côtang của góc nhọn đó |\n| Tiếp điểm | Điểm tiếp xúc giữa đường thẳng và đường tròn hoặc giữa hai đường tròn |\n| Tiếp tuyến của đường tròn | Đường thẳng chỉ có một điểm chung với đường tròn |\n| Trục căn thức ở mẫu | Phép biến đổi làm mất căn thức ở mẫu của một biểu thức |",
+      "sourceRanges": [
+        {
+          "ocrPageId": 120,
+          "pageNumber": 121,
+          "printedPageNumber": 119,
+          "startLine": 5638,
+          "endLine": 5667
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": null,
+      "lessonNumber": null,
+      "unitKey": "bang-giai-thich-thuat-ngu",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

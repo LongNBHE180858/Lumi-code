@@ -8,7 +8,13 @@ import { RoleSelector, UserRole } from './role-selector';
 import { AccountInfoSection, AccountInfoFields } from './account-info-section';
 import { RoleDetailsSection, RoleDetailFields } from './role-details-section';
 import { TermsAndActions } from './terms-and-actions';
-import { handleRegisterInstructor, handleRegisterParents, handleRegisterStudent, reset } from './register.reducer';
+import {
+  handleRegisterInstructor,
+  handleRegisterParents,
+  handleRegisterPrimaryStudent,
+  handleRegisterStudent,
+  reset,
+} from './register.reducer';
 
 import './register.scss';
 
@@ -21,6 +27,7 @@ export const RegisterPage = () => {
   const registrationFailure = useAppSelector(state => state.register.registrationFailure);
   const errorMessage = useAppSelector(state => state.register.errorMessage);
   const registeredEmail = useAppSelector(state => state.register.registeredEmail);
+  const primaryRegistration = useAppSelector(state => state.register.primaryRegistration);
   const currentLocale = useAppSelector(state => state.locale.currentLocale);
 
   // Form State - No mock data
@@ -47,6 +54,8 @@ export const RegisterPage = () => {
   const [commitAccuracy, setCommitAccuracy] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [parentCode, setParentCode] = useState('');
+  const isPrimaryStudent = selectedRole === 'ROLE_STUDENT' && Number(roleDetails.gradeLevel) >= 1 && Number(roleDetails.gradeLevel) <= 5;
 
   useEffect(() => {
     dispatch(reset());
@@ -54,11 +63,16 @@ export const RegisterPage = () => {
 
   useEffect(() => {
     if (registrationSuccess) {
+      if (primaryRegistration) {
+        toast.success('Tài khoản đã liên kết với phụ huynh. Bạn có thể đăng nhập ngay.');
+        navigate('/login');
+        return;
+      }
       const email = registeredEmail || accountInfo.email;
       toast.success('Đăng ký tài khoản thành công! Vui lòng xác thực email để hoàn tất.');
       navigate(`/account/verify-email?email=${encodeURIComponent(email)}`);
     }
-  }, [registrationSuccess, registeredEmail, accountInfo.email, navigate]);
+  }, [registrationSuccess, primaryRegistration, registeredEmail, accountInfo.email, navigate]);
 
   useEffect(() => {
     if (registrationFailure && errorMessage) {
@@ -93,7 +107,7 @@ export const RegisterPage = () => {
       setValidationError('Vui lòng nhập đầy đủ Họ và Tên.');
       return;
     }
-    if (!accountInfo.email.trim()) {
+    if (!isPrimaryStudent && !accountInfo.email.trim()) {
       setValidationError('Vui lòng nhập địa chỉ Email hợp lệ.');
       return;
     }
@@ -127,6 +141,10 @@ export const RegisterPage = () => {
       setValidationError(msg);
       return;
     }
+    if (isPrimaryStudent && !parentCode.trim()) {
+      setValidationError('Học sinh lớp 1–5 cần nhập mã liên kết do phụ huynh tạo.');
+      return;
+    }
     if (!commitAccuracy || !agreeTerms) {
       setValidationError('Vui lòng đồng ý với cam kết tính chính xác và điều khoản sử dụng của LUMI.');
       return;
@@ -146,13 +164,29 @@ export const RegisterPage = () => {
     };
     // 2. Gửi request tương ứng theo từng Role
     if (selectedRole === 'ROLE_STUDENT') {
-      dispatch(
-        handleRegisterStudent({
-          ...baseAccountData,
-          schoolName: roleDetails.schoolName.trim() || undefined,
-          gradeLevel: Number(roleDetails.gradeLevel),
-        }),
-      );
+      if (isPrimaryStudent) {
+        dispatch(
+          handleRegisterPrimaryStudent({
+            username: baseAccountData.username,
+            password: baseAccountData.password,
+            firstName: baseAccountData.firstName,
+            lastName: baseAccountData.lastName,
+            birthDate: baseAccountData.birthDate,
+            gradeLevel: Number(roleDetails.gradeLevel),
+            schoolName: roleDetails.schoolName.trim() || undefined,
+            parentCode: parentCode.trim(),
+            langKey: baseAccountData.langKey,
+          }),
+        );
+      } else {
+        dispatch(
+          handleRegisterStudent({
+            ...baseAccountData,
+            schoolName: roleDetails.schoolName.trim() || undefined,
+            gradeLevel: Number(roleDetails.gradeLevel),
+          }),
+        );
+      }
     } else if (selectedRole === 'ROLE_INSTRUCTOR') {
       dispatch(
         handleRegisterInstructor({
@@ -237,7 +271,7 @@ export const RegisterPage = () => {
 
           <div className="register-columns-grid">
             <div className="register-column">
-              <AccountInfoSection fields={accountInfo} onChange={handleAccountChange} />
+              <AccountInfoSection fields={accountInfo} onChange={handleAccountChange} hideContactFields={isPrimaryStudent} />
             </div>
 
             <div className="register-column">
@@ -247,6 +281,25 @@ export const RegisterPage = () => {
                 onChange={handleRoleDetailChange}
                 onToggleSubject={handleToggleSubject}
               />
+              {isPrimaryStudent && (
+                <div className="form-field-group" style={{ marginTop: 16 }}>
+                  <label className="form-label-title" htmlFor="parent-link-code">
+                    Mã liên kết của phụ huynh <span style={{ color: 'var(--color-primary, #24a8e8)' }}>*</span>
+                  </label>
+                  <div className="form-input-container">
+                    <input
+                      id="parent-link-code"
+                      className="form-input-element"
+                      value={parentCode}
+                      onChange={event => setParentCode(event.target.value)}
+                      placeholder="Nhập mã do phụ huynh tạo trong hồ sơ"
+                      autoComplete="off"
+                      required
+                    />
+                  </div>
+                  <span className="form-field-helper">Mã có hiệu lực 24 giờ và chỉ dùng được một lần.</span>
+                </div>
+              )}
             </div>
           </div>
 

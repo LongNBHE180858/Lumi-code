@@ -1,0 +1,1412 @@
+{
+  "table_of_contents": [
+    {
+      "title": "LUY\u1ec6N T\u1eacP CHUNG",
+      "heading_level": null,
+      "page_id": 80,
+      "polygon": [
+        [
+          113.776,
+          112.12799999999999
+        ],
+        [
+          361.02000000000004,
+          112.12799999999999
+        ],
+        [
+          361.02000000000004,
+          156.672
+        ],
+        [
+          113.776,
+          156.672
+        ]
+      ]
+    },
+    {
+      "title": "V\u00ed d\u1ee5 1",
+      "heading_level": null,
+      "page_id": 80,
+      "polygon": [
+        [
+          83.144,
+          208.89600000000002
+        ],
+        [
+          163.006,
+          208.89600000000002
+        ],
+        [
+          163.006,
+          236.54399999999998
+        ],
+        [
+          83.144,
+          236.54399999999998
+        ]
+      ]
+    },
+    {
+      "title": "Gi\u1ea3i (H.4.25)",
+      "heading_level": null,
+      "page_id": 80,
+      "polygon": [
+        [
+          94.08399999999999,
+          365.568
+        ],
+        [
+          239.586,
+          365.568
+        ],
+        [
+          239.586,
+          394.752
+        ],
+        [
+          94.08399999999999,
+          394.752
+        ]
+      ]
+    },
+    {
+      "title": "V\u00ed d\u1ee5 2",
+      "heading_level": null,
+      "page_id": 80,
+      "polygon": [
+        [
+          83.144,
+          708.096
+        ],
+        [
+          165.194,
+          708.096
+        ],
+        [
+          165.194,
+          735.7439999999999
+        ],
+        [
+          83.144,
+          735.7439999999999
+        ]
+      ]
+    },
+    {
+      "title": "Gi\u1ea3i",
+      "heading_level": null,
+      "page_id": 80,
+      "polygon": [
+        [
+          94.08399999999999,
+          935.424
+        ],
+        [
+          149.87800000000001,
+          935.424
+        ],
+        [
+          149.87800000000001,
+          964.608
+        ],
+        [
+          94.08399999999999,
+          964.608
+        ]
+      ]
+    },
+    {
+      "title": "B\u00c0I T\u1eacP",
+      "heading_level": null,
+      "page_id": 81,
+      "polygon": [
+        [
+          113.776,
+          107.52000000000001
+        ],
+        [
+          205.67199999999997,
+          107.52000000000001
+        ],
+        [
+          205.67199999999997,
+          138.24
+        ],
+        [
+          113.776,
+          138.24
+        ]
+      ]
+    },
+    {
+      "title": "B\u00c0I T\u1eacP CU\u1ed0I CH\u01af\u1edaNG IV",
+      "heading_level": null,
+      "page_id": 82,
+      "polygon": [
+        [
+          113.776,
+          109.05599999999998
+        ],
+        [
+          456.19800000000004,
+          109.05599999999998
+        ],
+        [
+          456.19800000000004,
+          156.672
+        ],
+        [
+          113.776,
+          156.672
+        ]
+      ]
+    },
+    {
+      "title": "A. TR\u1eaeC NGHI\u1ec6M",
+      "heading_level": null,
+      "page_id": 82,
+      "polygon": [
+        [
+          66.734,
+          213.50400000000002
+        ],
+        [
+          280.064,
+          213.50400000000002
+        ],
+        [
+          280.064,
+          245.76
+        ],
+        [
+          66.734,
+          245.76
+        ]
+      ]
+    },
+    {
+      "title": "B. T\u1ef0 LU\u1eacN",
+      "heading_level": null,
+      "page_id": 82,
+      "polygon": [
+        [
+          66.734,
+          1026.048
+        ],
+        [
+          212.236,
+          1026.048
+        ],
+        [
+          212.236,
+          1056.768
+        ],
+        [
+          66.734,
+          1056.768
+        ]
+      ]
+    },
+    {
+      "title": "4.30. \u0110\u1ed0 VUI. Chu vi Tr\u00e1i \u0110\u1ea5t b\u1eb1ng bao nhi\u00eau?",
+      "heading_level": null,
+      "page_id": 83,
+      "polygon": [
+        [
+          84.238,
+          804.864
+        ],
+        [
+          609.3580000000001,
+          804.864
+        ],
+        [
+          609.3580000000001,
+          838.6560000000001
+        ],
+        [
+          84.238,
+          838.6560000000001
+        ]
+      ]
+    },
+    {
+      "title": "B\u00e0i 13",
+      "heading_level": null,
+      "page_id": 84,
+      "polygon": [
+        [
+          90.802,
+          692.736
+        ],
+        [
+          241.774,
+          692.736
+        ],
+        [
+          241.774,
+          752.64
+        ],
+        [
+          90.802,
+          752.64
+        ]
+      ]
+    },
+    {
+      "title": "M\u1ede \u0110\u1ea2U V\u1ec0 \u0110\u01af\u1edcNG TR\u00d2N",
+      "heading_level": null,
+      "page_id": 84,
+      "polygon": [
+        [
+          276.782,
+          692.736
+        ],
+        [
+          612.6400000000001,
+          692.736
+        ],
+        [
+          612.6400000000001,
+          738.816
+        ],
+        [
+          276.782,
+          738.816
+        ]
+      ]
+    },
+    {
+      "title": "Kh\u00e1i ni\u1ec7m, thu\u1eadt ng\u1eef",
+      "heading_level": null,
+      "page_id": 84,
+      "polygon": [
+        [
+          268.03,
+          830.9760000000001
+        ],
+        [
+          486.83,
+          830.9760000000001
+        ],
+        [
+          486.83,
+          861.6960000000001
+        ],
+        [
+          268.03,
+          861.6960000000001
+        ]
+      ]
+    },
+    {
+      "title": "Ki\u1ebfn th\u1ee9c, k\u0129 n\u0103ng",
+      "heading_level": null,
+      "page_id": 84,
+      "polygon": [
+        [
+          519.65,
+          830.9760000000001
+        ],
+        [
+          705.63,
+          830.9760000000001
+        ],
+        [
+          705.63,
+          861.6960000000001
+        ],
+        [
+          519.65,
+          861.6960000000001
+        ]
+      ]
+    },
+    {
+      "title": "1 \u0110\u01af\u1edcNG TR\u00d2N",
+      "heading_level": null,
+      "page_id": 84,
+      "polygon": [
+        [
+          74.392,
+          1132.032
+        ],
+        [
+          284.44,
+          1132.032
+        ],
+        [
+          284.44,
+          1165.824
+        ],
+        [
+          74.392,
+          1165.824
+        ]
+      ]
+    },
+    {
+      "title": "D\u01b0\u1eddng tr\u00f2n, \u0111i\u1ec3m thu\u1ed9c \u0111\u01b0\u1eddng tr\u00f2n",
+      "heading_level": null,
+      "page_id": 84,
+      "polygon": [
+        [
+          74.392,
+          1181.184
+        ],
+        [
+          526.2139999999999,
+          1181.184
+        ],
+        [
+          526.2139999999999,
+          1224.192
+        ],
+        [
+          74.392,
+          1224.192
+        ]
+      ]
+    },
+    {
+      "title": "Nh\u1eadn x\u00e9t",
+      "heading_level": null,
+      "page_id": 85,
+      "polygon": [
+        [
+          112.68199999999999,
+          271.87199999999996
+        ],
+        [
+          222.08200000000002,
+          271.87199999999996
+        ],
+        [
+          222.08200000000002,
+          299.52
+        ],
+        [
+          112.68199999999999,
+          299.52
+        ]
+      ]
+    },
+    {
+      "title": "V\u00ed d\u1ee5 1",
+      "heading_level": null,
+      "page_id": 85,
+      "polygon": [
+        [
+          101.742,
+          638.976
+        ],
+        [
+          181.604,
+          638.976
+        ],
+        [
+          181.604,
+          668.16
+        ],
+        [
+          101.742,
+          668.16
+        ]
+      ]
+    },
+    {
+      "title": "Gi\u1ea3i (H.5.2)",
+      "heading_level": null,
+      "page_id": 85,
+      "polygon": [
+        [
+          112.68199999999999,
+          760.3199999999999
+        ],
+        [
+          248.338,
+          760.3199999999999
+        ],
+        [
+          248.338,
+          791.04
+        ],
+        [
+          112.68199999999999,
+          791.04
+        ]
+      ]
+    },
+    {
+      "title": "Luy\u1ec7n t\u1eadp 1",
+      "heading_level": null,
+      "page_id": 85,
+      "polygon": [
+        [
+          94.08399999999999,
+          1041.4080000000001
+        ],
+        [
+          223.17599999999996,
+          1041.4080000000001
+        ],
+        [
+          223.17599999999996,
+          1070.5919999999999
+        ],
+        [
+          94.08399999999999,
+          1070.5919999999999
+        ]
+      ]
+    },
+    {
+      "title": "V\u1eadn d\u1ee5ng 1",
+      "heading_level": null,
+      "page_id": 85,
+      "polygon": [
+        [
+          94.08399999999999,
+          1179.6480000000001
+        ],
+        [
+          222.08200000000002,
+          1179.6480000000001
+        ],
+        [
+          222.08200000000002,
+          1208.832
+        ],
+        [
+          94.08399999999999,
+          1208.832
+        ]
+      ]
+    },
+    {
+      "title": "2 T\u00cdNH \u0110\u1ed0I X\u1ee8NG C\u1ee6A \u0110\u01af\u1edcNG TR\u00d2N",
+      "heading_level": null,
+      "page_id": 86,
+      "polygon": [
+        [
+          73.298,
+          102.912
+        ],
+        [
+          539.342,
+          102.912
+        ],
+        [
+          539.342,
+          138.24
+        ],
+        [
+          73.298,
+          138.24
+        ]
+      ]
+    },
+    {
+      "title": "\u0110\u1ed1i x\u1ee9ng t\u00e2m v\u00e0 \u0111\u1ed1i x\u1ee9ng tr\u1ee5c",
+      "heading_level": null,
+      "page_id": 86,
+      "polygon": [
+        [
+          120.34,
+          170.496
+        ],
+        [
+          469.32599999999996,
+          170.496
+        ],
+        [
+          469.32599999999996,
+          202.752
+        ],
+        [
+          120.34,
+          202.752
+        ]
+      ]
+    },
+    {
+      "title": "1) \u0110\u1ed1i x\u1ee9ng t\u00e2m (H.5.3)",
+      "heading_level": null,
+      "page_id": 86,
+      "polygon": [
+        [
+          96.27199999999999,
+          213.50400000000002
+        ],
+        [
+          353.362,
+          213.50400000000002
+        ],
+        [
+          353.362,
+          242.688
+        ],
+        [
+          96.27199999999999,
+          242.688
+        ]
+      ]
+    },
+    {
+      "title": "2) \u0110\u1ed1i x\u1ee9ng tr\u1ee5c (H.5.4)",
+      "heading_level": null,
+      "page_id": 86,
+      "polygon": [
+        [
+          95.178,
+          559.104
+        ],
+        [
+          353.362,
+          559.104
+        ],
+        [
+          353.362,
+          591.36
+        ],
+        [
+          95.178,
+          591.36
+        ]
+      ]
+    },
+    {
+      "title": "T\u00e2m v\u00e0 tr\u1ee5c \u0111\u1ed1i x\u1ee9ng c\u1ee7a \u0111\u01b0\u1eddng tr\u00f2n",
+      "heading_level": null,
+      "page_id": 86,
+      "polygon": [
+        [
+          126.904,
+          1036.8000000000002
+        ],
+        [
+          551.376,
+          1036.8000000000002
+        ],
+        [
+          551.376,
+          1067.52
+        ],
+        [
+          126.904,
+          1067.52
+        ]
+      ]
+    },
+    {
+      "title": "V\u00ed d\u1ee5 2",
+      "heading_level": null,
+      "page_id": 87,
+      "polygon": [
+        [
+          100.64800000000001,
+          102.912
+        ],
+        [
+          181.604,
+          102.912
+        ],
+        [
+          181.604,
+          132.096
+        ],
+        [
+          100.64800000000001,
+          132.096
+        ]
+      ]
+    },
+    {
+      "title": "Gi\u1ea3i (H.5.5)",
+      "heading_level": null,
+      "page_id": 87,
+      "polygon": [
+        [
+          112.68199999999999,
+          278.01599999999996
+        ],
+        [
+          247.24400000000003,
+          278.01599999999996
+        ],
+        [
+          247.24400000000003,
+          307.20000000000005
+        ],
+        [
+          112.68199999999999,
+          307.20000000000005
+        ]
+      ]
+    },
+    {
+      "title": "Luy\u1ec7n t\u1eadp 2",
+      "heading_level": null,
+      "page_id": 87,
+      "polygon": [
+        [
+          94.08399999999999,
+          602.1120000000001
+        ],
+        [
+          226.45799999999997,
+          602.1120000000001
+        ],
+        [
+          226.45799999999997,
+          631.2959999999999
+        ],
+        [
+          94.08399999999999,
+          631.2959999999999
+        ]
+      ]
+    },
+    {
+      "title": "V\u1eadn d\u1ee5ng 2",
+      "heading_level": null,
+      "page_id": 87,
+      "polygon": [
+        [
+          94.08399999999999,
+          724.992
+        ],
+        [
+          226.45799999999997,
+          724.992
+        ],
+        [
+          226.45799999999997,
+          754.1759999999999
+        ],
+        [
+          94.08399999999999,
+          754.1759999999999
+        ]
+      ]
+    },
+    {
+      "title": "B\u00c0I T\u1eacP",
+      "heading_level": null,
+      "page_id": 87,
+      "polygon": [
+        [
+          112.68199999999999,
+          861.6960000000001
+        ],
+        [
+          205.67199999999997,
+          861.6960000000001
+        ],
+        [
+          205.67199999999997,
+          890.8799999999999
+        ],
+        [
+          112.68199999999999,
+          890.8799999999999
+        ]
+      ]
+    },
+    {
+      "title": "Kh\u00e1i ni\u1ec7m, thu\u1eadt ng\u1eef",
+      "heading_level": null,
+      "page_id": 88,
+      "polygon": [
+        [
+          250.52599999999998,
+          231.93599999999998
+        ],
+        [
+          468.23199999999997,
+          231.93599999999998
+        ],
+        [
+          468.23199999999997,
+          261.12
+        ],
+        [
+          250.52599999999998,
+          261.12
+        ]
+      ]
+    },
+    {
+      "title": "Ki\u1ebfn th\u1ee9c, k\u0129 n\u0103ng",
+      "heading_level": null,
+      "page_id": 88,
+      "polygon": [
+        [
+          533.872,
+          231.93599999999998
+        ],
+        [
+          722.0400000000001,
+          231.93599999999998
+        ],
+        [
+          722.0400000000001,
+          261.12
+        ],
+        [
+          533.872,
+          261.12
+        ]
+      ]
+    },
+    {
+      "title": "1 D\u00c2Y V\u00c0 \u0110\u01af\u1edcNG K\u00cdNH C\u1ee6A \u0110\u01af\u1edcNG TR\u00d2N",
+      "heading_level": null,
+      "page_id": 88,
+      "polygon": [
+        [
+          77.67399999999999,
+          769.5360000000001
+        ],
+        [
+          606.076,
+          769.5360000000001
+        ],
+        [
+          606.076,
+          801.792
+        ],
+        [
+          77.67399999999999,
+          801.792
+        ]
+      ]
+    },
+    {
+      "title": "Kh\u00e1i ni\u1ec7m d\u00e2y v\u00e0 \u0111\u01b0\u1eddng k\u00ednh c\u1ee7a \u0111\u01b0\u1eddng tr\u00f2n",
+      "heading_level": null,
+      "page_id": 88,
+      "polygon": [
+        [
+          122.528,
+          854.0160000000001
+        ],
+        [
+          637.802,
+          854.0160000000001
+        ],
+        [
+          637.802,
+          883.1999999999999
+        ],
+        [
+          122.528,
+          883.1999999999999
+        ]
+      ]
+    },
+    {
+      "title": "Quan h\u1ec7 gi\u1eefa d\u00e2y v\u00e0 \u0111\u01b0\u1eddng k\u00ednh",
+      "heading_level": null,
+      "page_id": 88,
+      "polygon": [
+        [
+          129.09199999999998,
+          1113.6
+        ],
+        [
+          499.958,
+          1113.6
+        ],
+        [
+          499.958,
+          1142.784
+        ],
+        [
+          129.09199999999998,
+          1142.784
+        ]
+      ]
+    },
+    {
+      "title": "\u0110\u1ecbnh l\u00ed",
+      "heading_level": null,
+      "page_id": 88,
+      "polygon": [
+        [
+          136.75,
+          1271.808
+        ],
+        [
+          216.612,
+          1271.808
+        ],
+        [
+          216.612,
+          1300.992
+        ],
+        [
+          136.75,
+          1300.992
+        ]
+      ]
+    },
+    {
+      "title": "V\u00ed d\u1ee5 1",
+      "heading_level": null,
+      "page_id": 89,
+      "polygon": [
+        [
+          103.92999999999999,
+          102.912
+        ],
+        [
+          182.698,
+          102.912
+        ],
+        [
+          182.698,
+          132.096
+        ],
+        [
+          103.92999999999999,
+          132.096
+        ]
+      ]
+    },
+    {
+      "title": "Gi\u1ea3i (H.5.8)",
+      "heading_level": null,
+      "page_id": 89,
+      "polygon": [
+        [
+          112.68199999999999,
+          236.54399999999998
+        ],
+        [
+          247.24400000000003,
+          236.54399999999998
+        ],
+        [
+          247.24400000000003,
+          267.264
+        ],
+        [
+          112.68199999999999,
+          267.264
+        ]
+      ]
+    },
+    {
+      "title": "Luy\u1ec7n t\u1eadp 1",
+      "heading_level": null,
+      "page_id": 89,
+      "polygon": [
+        [
+          92.99000000000001,
+          626.688
+        ],
+        [
+          223.17599999999996,
+          626.688
+        ],
+        [
+          223.17599999999996,
+          655.872
+        ],
+        [
+          92.99000000000001,
+          655.872
+        ]
+      ]
+    },
+    {
+      "title": "2 G\u00d3C \u1ede T\u00c2M, CUNG V\u00c0 S\u1ed0 \u0110O C\u1ee6A M\u1ed8T CUNG",
+      "heading_level": null,
+      "page_id": 89,
+      "polygon": [
+        [
+          90.802,
+          781.8240000000001
+        ],
+        [
+          672.81,
+          781.8240000000001
+        ],
+        [
+          672.81,
+          817.152
+        ],
+        [
+          90.802,
+          817.152
+        ]
+      ]
+    },
+    {
+      "title": "Kh\u00e1i ni\u1ec7m g\u00f3c \u1edf t\u00e2m v\u00e0 cung tr\u00f2n",
+      "heading_level": null,
+      "page_id": 89,
+      "polygon": [
+        [
+          138.93800000000002,
+          863.2320000000001
+        ],
+        [
+          527.308,
+          863.2320000000001
+        ],
+        [
+          527.308,
+          895.4879999999999
+        ],
+        [
+          138.93800000000002,
+          895.4879999999999
+        ]
+      ]
+    },
+    {
+      "title": "Ch\u00fa \u00fd",
+      "heading_level": null,
+      "page_id": 89,
+      "polygon": [
+        [
+          112.68199999999999,
+          1205.76
+        ],
+        [
+          184.88600000000002,
+          1205.76
+        ],
+        [
+          184.88600000000002,
+          1234.944
+        ],
+        [
+          112.68199999999999,
+          1234.944
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 80,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Equation",
+          8
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "ListGroup",
+          5
+        ],
+        [
+          "Diagram",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 81,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Picture",
+          8
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "Caption",
+          5
+        ],
+        [
+          "PictureGroup",
+          4
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 82,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Equation",
+          20
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "Diagram",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 83,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Text",
+          4
+        ],
+        [
+          "Picture",
+          3
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "PictureGroup",
+          3
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 84,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "SectionHeader",
+          6
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "PageHeader",
+          3
+        ],
+        [
+          "Picture",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 85,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Picture",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "PictureGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 86,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Text",
+          10
+        ],
+        [
+          "Picture",
+          7
+        ],
+        [
+          "Caption",
+          6
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "PictureGroup",
+          4
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 87,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "PictureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 88,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "SectionHeader",
+          6
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Picture",
+          5
+        ],
+        [
+          "ListGroup",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "PictureGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 89,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          6
+        ],
+        [
+          "Picture",
+          3
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "PictureGroup",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/SGK To\u00e1n 9, t\u1eadp m\u1ed9t-mau (1)"
+}

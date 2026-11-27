@@ -1,0 +1,273 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Luyện tập chung — Bài 9 và Bài 10",
+  "lessonNumber": null,
+  "lessonTitle": "Luyện tập chung — Bài 9 và Bài 10",
+  "chapterNumber": 3,
+  "chunks": [
+    {
+      "chunkIndex": 210,
+      "lessonChunkIndex": 0,
+      "pageNumber": 65,
+      "pageEndNumber": 65,
+      "printedPageNumbers": [
+        63
+      ],
+      "title": "Ví dụ 1",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Luyện tập chung — Bài 9 và Bài 10"
+      ],
+      "chunkText": "# LUYỆN TẬP CHUNG\n\n## Ví dụ 1\n\nRút gọn biểu thức  $A = \\sqrt{(\\sqrt{3}+1)^2} - \\sqrt{3(\\sqrt{3}+1)^2} + \\sqrt{4}$ .\n\n## Giải\n\nTa có  $A = \\sqrt{(\\sqrt{3}+1)^2} - \\sqrt{3} \\cdot \\sqrt{(\\sqrt{3}+1)^2} + \\sqrt{2^2} = (\\sqrt{3}+1) - \\sqrt{3}(\\sqrt{3}+1) + 2 = 0$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 64,
+          "pageNumber": 65,
+          "printedPageNumber": 63,
+          "startLine": 2993,
+          "endLine": 3001
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-luyen-tap-chung-02",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 211,
+      "lessonChunkIndex": 1,
+      "pageNumber": 65,
+      "pageEndNumber": 65,
+      "printedPageNumbers": [
+        63
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Luyện tập chung — Bài 9 và Bài 10"
+      ],
+      "chunkText": "## Ví dụ 2\n\nCho biểu thức  $P = \\frac{\\sqrt{x}}{\\sqrt{x}+1} + \\frac{\\sqrt{x}}{\\sqrt{x}-1}$  với  $x \\geq 0$  và  $x \\neq 1$ .\n\na) Rút gọn  $P$ .\n\nb) Sử dụng kết quả câu a, tính giá trị của  $P$  khi  $x = 101$ .\n\n## Giải\n\na)  $P = \\frac{\\sqrt{x}(\\sqrt{x}-1) + \\sqrt{x}(\\sqrt{x}+1)}{(\\sqrt{x}+1)(\\sqrt{x}-1)} = \\frac{x - \\sqrt{x} + x + \\sqrt{x}}{x-1} = \\frac{2x}{x-1}$ .\n\nb) Khi  $x = 101$  thì  $P = \\frac{2 \\cdot 101}{101-1} = \\frac{202}{100} = 2,02$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 64,
+          "pageNumber": 65,
+          "printedPageNumber": 63,
+          "startLine": 3003,
+          "endLine": 3015
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-luyen-tap-chung-02",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 212,
+      "lessonChunkIndex": 2,
+      "pageNumber": 65,
+      "pageEndNumber": 65,
+      "printedPageNumbers": [
+        63
+      ],
+      "title": "Ví dụ 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Luyện tập chung — Bài 9 và Bài 10"
+      ],
+      "chunkText": "## Ví dụ 3\n\nNgười ta cần làm một thùng hình lập phương bằng bìa cứng không có nắp trên và có thể tích 216 dm<sup>3</sup> để đựng đồ. Tính diện tích bìa cứng cần dùng để làm thùng đựng đó (coi diện tích các mép nối là không đáng kể).\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_64_Picture_14.jpeg)\n\n## Giải\n\nGọi  $x$  (dm,  $x > 0$ ) là độ dài cạnh của thùng hình lập phương cần làm.\n\nTa có:  $x^3 = 216$ , suy ra  $x = \\sqrt[3]{216} = 6$  (dm).\n\nVì thùng đựng không có nắp nên thùng gồm 4 mặt bên và 1 mặt đáy, mỗi mặt là một hình vuông cạnh 6 dm. Do đó diện tích bìa cứng cần dùng là\n\n$$S = 5 \\cdot 6^2 = 180 \\text{ (dm}^2\\text{)}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 64,
+          "pageNumber": 65,
+          "printedPageNumber": 63,
+          "startLine": 3017,
+          "endLine": 3031
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_64_Picture_14.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-luyen-tap-chung-02",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 213,
+      "lessonChunkIndex": 3,
+      "pageNumber": 66,
+      "pageEndNumber": 66,
+      "printedPageNumbers": [
+        64
+      ],
+      "title": "Bài tập 3.28",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Luyện tập chung — Bài 9 và Bài 10",
+        "Bài tập"
+      ],
+      "chunkText": "BÀI TẬP\n\n3.28. Rút gọn các biểu thức sau:\n\n$$a) \\frac{5 + 3\\sqrt{5}}{\\sqrt{5}} - \\frac{1}{\\sqrt{5} - 2};$$\n\n$$b) \\sqrt{(\\sqrt{7} - 2)^2} - \\sqrt{63} + \\frac{\\sqrt{56}}{\\sqrt{2}};$$\n\n$$c) \\frac{\\sqrt{(\\sqrt{3} + \\sqrt{2})^2} + \\sqrt{(\\sqrt{3} - \\sqrt{2})^2}}{2\\sqrt{12}};$$\n\n$$d) \\frac{\\sqrt[3]{(\\sqrt{2} + 1)^3} - 1}{\\sqrt{50}}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 65,
+          "pageNumber": 66,
+          "printedPageNumber": 64,
+          "startLine": 3037,
+          "endLine": 3047
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 214,
+      "lessonChunkIndex": 4,
+      "pageNumber": 66,
+      "pageEndNumber": 66,
+      "printedPageNumbers": [
+        64
+      ],
+      "title": "Bài tập 3.29",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Luyện tập chung — Bài 9 và Bài 10",
+        "Bài tập"
+      ],
+      "chunkText": "3.29. Tính giá trị của các biểu thức sau:\n\n$$a) 3\\sqrt{45} + \\frac{5\\sqrt{15}}{\\sqrt{3}} - 2\\sqrt{245};$$\n\n$$b) \\frac{\\sqrt{12} - \\sqrt{4}}{\\sqrt{3} - 1} - \\frac{\\sqrt{21} + \\sqrt{7}}{\\sqrt{3} + 1} + \\sqrt{7};$$\n\n$$c) \\frac{3 - \\sqrt{3}}{1 - \\sqrt{3}} + \\sqrt{3}(2\\sqrt{3} - 1) + \\sqrt{12};$$\n\n$$d) \\frac{\\sqrt{3} - 1}{\\sqrt{2}} + \\frac{\\sqrt{2}}{\\sqrt{3} - 1} - \\frac{6}{\\sqrt{6}}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 65,
+          "pageNumber": 66,
+          "printedPageNumber": 64,
+          "startLine": 3049,
+          "endLine": 3057
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 215,
+      "lessonChunkIndex": 5,
+      "pageNumber": 66,
+      "pageEndNumber": 66,
+      "printedPageNumbers": [
+        64
+      ],
+      "title": "Bài tập 3.30",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Luyện tập chung — Bài 9 và Bài 10",
+        "Bài tập"
+      ],
+      "chunkText": "3.30. Giả sử lực  $F$  của gió khi thổi theo phương vuông góc với bề mặt cánh buồm của một con thuyền tỉ lệ thuận với bình phương tốc độ của gió, hệ số tỉ lệ là 30. Trong đó, lực  $F$  được tính bằng N (Newton) và tốc độ được tính bằng m/s.\n\na) Khi tốc độ của gió là 10 m/s thì lực  $F$  là bao nhiêu Newton?\n\nb) Nếu cánh buồm chỉ có thể chịu được một áp lực tối đa là 12 000 N thì con thuyền đó có thể đi được trong gió với tốc độ gió tối đa là bao nhiêu?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 65,
+          "pageNumber": 66,
+          "printedPageNumber": 64,
+          "startLine": 3059,
+          "endLine": 3063
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 216,
+      "lessonChunkIndex": 6,
+      "pageNumber": 66,
+      "pageEndNumber": 66,
+      "printedPageNumbers": [
+        64
+      ],
+      "title": "Bài tập 3.31",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Luyện tập chung — Bài 9 và Bài 10",
+        "Bài tập"
+      ],
+      "chunkText": "3.31. Rút gọn các biểu thức sau:\n\n$$a) \\sqrt[3]{(-x - 1)^3};$$\n\n$$b) \\sqrt[3]{8x^3 - 12x^2 + 6x - 1}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 65,
+          "pageNumber": 66,
+          "printedPageNumber": 64,
+          "startLine": 3065,
+          "endLine": 3069
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

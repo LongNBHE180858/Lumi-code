@@ -21,9 +21,10 @@ interface CourseExamsTabProps {
   onBack: () => void;
   onNext: () => void;
   disabled?: boolean;
+  isSystemCourse?: boolean;
 }
 
-export const CourseExamsTab = ({ courseId, onBack, onNext, disabled }: CourseExamsTabProps) => {
+export const CourseExamsTab = ({ courseId, onBack, onNext, disabled, isSystemCourse }: CourseExamsTabProps) => {
   const dispatch = useAppDispatch();
   const [exams, setExams] = useState<IExamDetailDTO[]>([]);
   const [loading, setLoading] = useState(false);
@@ -354,7 +355,7 @@ export const CourseExamsTab = ({ courseId, onBack, onNext, disabled }: CourseExa
           ← Nội dung bài học
         </Button>
         <Button variant="primary" onClick={onNext}>
-          Tiếp: Học phí →
+          {isSystemCourse ? 'Tiếp: Xem trước →' : 'Tiếp: Học phí →'}
         </Button>
       </div>
 

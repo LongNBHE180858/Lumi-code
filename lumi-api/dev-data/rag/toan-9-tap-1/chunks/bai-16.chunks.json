@@ -1,0 +1,560 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Vị trí tương đối của đường thẳng và đường tròn",
+  "lessonNumber": 16,
+  "lessonTitle": "Vị trí tương đối của đường thẳng và đường tròn",
+  "chapterNumber": 5,
+  "chunks": [
+    {
+      "chunkIndex": 327,
+      "lessonChunkIndex": 0,
+      "pageNumber": 101,
+      "pageEndNumber": 101,
+      "printedPageNumbers": [
+        99
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn"
+      ],
+      "chunkText": "# Bài 16\n\n## VỊ TRÍ TƯƠNG ĐỐI CỦA ĐƯỜNG THẲNG VÀ ĐƯỜNG TRÒN\n\n### Khái niệm, thuật ngữ\n\n- Tiếp tuyến\n- Tiếp điểm\n- Hai tiếp tuyến cắt nhau\n\n### Kiến thức, kĩ năng\n\n- Mô tả và vẽ hình biểu thị ba vị trí tương đối của đường thẳng và đường tròn: cắt nhau, tiếp xúc nhau, không giao nhau.\n- Nhận biết tiếp tuyến của đường tròn dựa vào định nghĩa hoặc dấu hiệu nhận biết.\n- Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán.\n\nNgười ta gieo một đồng xu hình tròn bán kính 1 cm lên một tờ giấy trải phẳng. Trên tờ giấy đó có vẽ những *đường thẳng song song cách đều*, tức là những đường thẳng song song mà khoảng cách giữa hai đường thẳng bất kì nằm cạnh nhau luôn bằng nhau. Nếu khoảng cách ấy luôn bằng 2 cm thì có thể xảy ra những trường hợp nào sau đây? Vì sao?\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_7.jpeg)\n\n1. Đồng xu đè lên một đường thẳng (đồng xu che khuất một phần của đường thẳng);\n2. Đồng xu không đè lên đường thẳng nào;\n3. Đồng xu đè lên nhiều hơn một đường thẳng.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 100,
+          "pageNumber": 101,
+          "printedPageNumber": 99,
+          "startLine": 4721,
+          "endLine": 4743
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_7.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 328,
+      "lessonChunkIndex": 1,
+      "pageNumber": 101,
+      "pageEndNumber": 102,
+      "printedPageNumbers": [
+        99,
+        100
+      ],
+      "title": "1 VỊ TRÍ TƯƠNG ĐỐI CỦA ĐƯỜNG THẲNG VÀ ĐƯỜNG TRÒN",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "1 VỊ TRÍ TƯƠNG ĐỐI CỦA ĐƯỜNG THẲNG VÀ ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "### 1 VỊ TRÍ TƯƠNG ĐỐI CỦA ĐƯỜNG THẲNG VÀ ĐƯỜNG TRÒN\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_10.jpeg)\n\n#### Số điểm chung của đường thẳng và đường tròn\n\n**HĐ1**\n\nCho đường thẳng  $a$  và điểm  $O$ . Gọi  $H$  là chân đường vuông góc hạ từ  $O$  xuống  $a$ , và  $A$  là một điểm thuộc tia  $OH$ . Trong mỗi trường hợp sau đây, hãy vẽ đường tròn ( $O$ ;  $OA$ ) và cho biết đường thẳng  $a$  và đường tròn ( $O$ ;  $OA$ ) có bao nhiêu điểm chung.\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_14.jpeg)\n\na)  $OH < OA$ \n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_16.jpeg)\n\nb)  $OH = OA$ \n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_18.jpeg)\n\nc)  $OH > OA$ \n\nHình 5.25\n\n\n\n1. 1) Đường thẳng  $a$  và đường tròn ( $O$ ) gọi là *cắt nhau* nếu chúng có đúng hai điểm chung (H.5.26a).\n2. 2) Đường thẳng  $a$  và đường tròn ( $O$ ) gọi là *tiếp xúc với nhau* nếu chúng có duy nhất một điểm chung  $H$ . Điểm chung ấy gọi là **tiếp điểm**. Khi đó, đường thẳng  $a$  còn gọi là ** tiếp tuyến** của đường tròn ( $O$ ) tại  $H$  (H.5.26b).\n3. 3) Đường thẳng  $a$  và đường tròn ( $O$ ) gọi là *không giao nhau* nếu chúng không có điểm chung (H.5.26c).\n\n### Nhận xét\n\n1. 1) Cho đường thẳng  $a$  và đường tròn ( $O$ ;  $R$ ). Gọi  $d$  là khoảng cách từ  $O$  đến  $a$ . Từ HĐ1, ta nhận thấy: Đường thẳng  $a$  và đường tròn ( $O$ ;  $R$ ) cắt nhau khi  $d < R$  (H.5.26a), tiếp xúc với nhau khi  $d = R$  (H.5.26b) và không giao nhau khi  $d > R$  (H.5.26c).\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_101_Picture_3.jpeg)\n\nHình 5.26\n\n1. 2) Nếu đường thẳng  $a$  tiếp xúc với đường tròn ( $O$ ) tại  $H$  thì  $OH \\perp a$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 100,
+          "pageNumber": 101,
+          "printedPageNumber": 99,
+          "startLine": 4745,
+          "endLine": 4768
+        },
+        {
+          "ocrPageId": 100,
+          "pageNumber": 101,
+          "printedPageNumber": 99,
+          "startLine": 4770,
+          "endLine": 4770
+        },
+        {
+          "ocrPageId": 101,
+          "pageNumber": 102,
+          "printedPageNumber": 100,
+          "startLine": 4772,
+          "endLine": 4785
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_10.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_14.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_16.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_100_Picture_18.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_101_Picture_3.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 329,
+      "lessonChunkIndex": 2,
+      "pageNumber": 102,
+      "pageEndNumber": 102,
+      "printedPageNumbers": [
+        100
+      ],
+      "title": "Luyện tập 1",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "1 VỊ TRÍ TƯƠNG ĐỐI CỦA ĐƯỜNG THẲNG VÀ ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "### Luyện tập 1\n\nCho đường thẳng  $a$  và điểm  $O$  cách  $a$  một khoảng bằng 4 cm. Không vẽ hình, hãy dự đoán xem mỗi đường tròn sau cắt, tiếp xúc hay không cắt đường thẳng  $a$ . Tại sao?\n\na) ( $O$ ; 3 cm);                      b) ( $O$ ; 5 cm);                      c) ( $O$ ; 4 cm).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 101,
+          "pageNumber": 102,
+          "printedPageNumber": 100,
+          "startLine": 4787,
+          "endLine": 4791
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "practice",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 330,
+      "lessonChunkIndex": 3,
+      "pageNumber": 102,
+      "pageEndNumber": 102,
+      "printedPageNumbers": [
+        100
+      ],
+      "title": "2 DẤU HIỆU NHẬN BIẾT TIẾP TUYẾN CỦA ĐƯỜNG TRÒN",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "2 DẤU HIỆU NHẬN BIẾT TIẾP TUYẾN CỦA ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "## 2 DẤU HIỆU NHẬN BIẾT TIẾP TUYẾN CỦA ĐƯỜNG TRÒN\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_101_Picture_10.jpeg)\n\n**Đường thẳng và đường tròn tiếp xúc với nhau khi nào?**\n\n**HĐ2**\n\nCho đoạn thẳng  $OH$  và đường thẳng  $a$  vuông góc với  $OH$  tại  $H$ .\n\n1. Xác định khoảng cách từ  $O$  đến đường thẳng  $a$ .\n2. Nếu vẽ đường tròn ( $O$ ;  $OH$ ) thì đường tròn này và đường thẳng  $a$  có vị trí tương đối như thế nào?\n\n**Định lí 1** (Dấu hiệu nhận biết tiếp tuyến)\n\nNếu một đường thẳng đi qua một điểm nằm trên một đường tròn và vuông góc với bán kính đi qua điểm đó thì đường thẳng ấy là một tiếp tuyến của đường tròn.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 101,
+          "pageNumber": 102,
+          "printedPageNumber": 100,
+          "startLine": 4793,
+          "endLine": 4808
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_101_Picture_10.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 331,
+      "lessonChunkIndex": 4,
+      "pageNumber": 103,
+      "pageEndNumber": 103,
+      "printedPageNumbers": [
+        101
+      ],
+      "title": "Ví dụ 1 và Luyện tập 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "2 DẤU HIỆU NHẬN BIẾT TIẾP TUYẾN CỦA ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "## Ví dụ 1\n\nCho  $AB$  là một dây không đi qua tâm của đường tròn  $(O)$ . Đường thẳng qua  $O$  và vuông góc với  $AB$  cắt tiếp tuyến tại  $A$  của  $(O)$  ở điểm  $C$ . Chứng minh rằng  $CB$  là một tiếp tuyến của  $(O)$ .\n\n### Giải (H.5.27)\n\nGọi  $D$  là giao điểm của  $AB$  và  $OC$ .\n\nTrong tam giác cân  $AOB$  ( $OA = OB$ ), đường cao  $OD$  (do  $OC \\perp AB$ ) cũng là đường phân giác của góc  $O$ , suy ra  $\\widehat{O_1} = \\widehat{O_2}$ .\n\nTa có  $\\Delta AOC = \\Delta BOC$  (c.g.c), vì  $OC$  là cạnh chung,  $\\widehat{O_1} = \\widehat{O_2}$  và  $OA = OB$ .\n\nTừ đó  $\\widehat{OBC} = \\widehat{OAC} = 90^\\circ$  (do  $CA$  là tiếp tuyến), tức là  $CB$  vuông góc với bán kính  $OB$  tại  $B$ .\n\nDo đó theo Định lí 1,  $CB$  cũng là tiếp tuyến của  $(O)$ .\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_102_Picture_8.jpeg)\n\nHình 5.27\n\n## Luyện tập 2\n\nCho một hình vuông có độ dài mỗi cạnh bằng 6 cm và hai đường chéo cắt nhau tại  $I$ . Chứng minh rằng đường tròn ( $I$ ; 3 cm) tiếp xúc với cả bốn cạnh của hình vuông.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 102,
+          "pageNumber": 103,
+          "printedPageNumber": 101,
+          "startLine": 4814,
+          "endLine": 4836
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_102_Picture_8.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 332,
+      "lessonChunkIndex": 5,
+      "pageNumber": 103,
+      "pageEndNumber": 103,
+      "printedPageNumbers": [
+        101
+      ],
+      "title": "Thực hành",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "2 DẤU HIỆU NHẬN BIẾT TIẾP TUYẾN CỦA ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "## Thực hành\n\nCho đường thẳng  $a$  và điểm  $M$  không thuộc  $a$ . Hãy vẽ đường tròn tâm  $M$  tiếp xúc với  $a$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 102,
+          "pageNumber": 103,
+          "printedPageNumber": 101,
+          "startLine": 4838,
+          "endLine": 4840
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "activity",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 333,
+      "lessonChunkIndex": 6,
+      "pageNumber": 103,
+      "pageEndNumber": 103,
+      "printedPageNumbers": [
+        101
+      ],
+      "title": "Vận dụng",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "2 DẤU HIỆU NHẬN BIẾT TIẾP TUYẾN CỦA ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "## Vận dụng\n\nTrở lại *tình huống mở đầu*. Ở đây, ta hiểu đồng xu nằm đè lên một đường thẳng khi đường tròn (hình ảnh viên ngoài của đồng xu) và đường thẳng ấy cắt nhau.\n\nBằng cách xét vị trí của tâm đồng xu trong một dải nằm giữa hai đường thẳng song song cạnh nhau (cách đều hoặc không cách đều hai đường thẳng đó), hãy chúng minh rằng chỉ xảy ra các trường hợp  $a$  và  $b$ , không thể xảy ra trường hợp  $c$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 102,
+          "pageNumber": 103,
+          "printedPageNumber": 101,
+          "startLine": 4842,
+          "endLine": 4846
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        327
+      ]
+    },
+    {
+      "chunkIndex": 334,
+      "lessonChunkIndex": 7,
+      "pageNumber": 103,
+      "pageEndNumber": 104,
+      "printedPageNumbers": [
+        101,
+        102
+      ],
+      "title": "3 HAI TIẾP TUYẾN CẮT NHAU CỦA MỘT ĐƯỜNG TRÒN",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "3 HAI TIẾP TUYẾN CẮT NHAU CỦA MỘT ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "## 3 HAI TIẾP TUYẾN CẮT NHAU CỦA MỘT ĐƯỜNG TRÒN\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_102_Picture_18.jpeg)\n\n### Tính chất của hai tiếp tuyến cắt nhau\n\n#### HĐ3\n\nCho điểm  $M$  ở bên ngoài một đường tròn tâm  $O$ . Hãy dùng thuớc và compa thực hiện các bước vẽ hình như sau:\n\n- Vẽ đường tròn đường kính  $MO$  cắt đường tròn  $(O)$  tại  $A$  và  $B$ ;\n- Vẽ và chúng tỏ các đường thẳng  $MA$  và  $MB$  là hai tiếp tuyến của  $(O)$ .\n- $MA$  và  $MB$  gọi là *hai tiếp tuyến cắt nhau* của đường tròn  $(O)$ .\n\n\n\n**HĐ4** (Dựa vào hình vẽ có được sau HĐ3). Bằng cách xét hai tam giác  $OMA$  và  $OMB$ , chứng minh rằng:\n\n- a)  $MA = MB$ ;\n- b)  $MO$  là tia phân giác của góc  $AMB$ ;\n- c)  $OM$  là tia phân giác của góc  $AOB$ .\n\n### Định lí 2\n\nNếu hai tiếp tuyến của đường tròn ( $O$ ) cắt nhau tại điểm  $M$  thì:\n\n- Điểm  $M$  cách đều hai tiếp điểm;\n-  $MO$  là tia phân giác của góc tạo bởi hai tiếp tuyến;\n-  $OM$  là tia phân giác của góc tạo bởi hai bán kính qua hai tiếp điểm.\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_103_Picture_5.jpeg)\n\nHình 5.28",
+      "sourceRanges": [
+        {
+          "ocrPageId": 102,
+          "pageNumber": 103,
+          "printedPageNumber": 101,
+          "startLine": 4848,
+          "endLine": 4861
+        },
+        {
+          "ocrPageId": 102,
+          "pageNumber": 103,
+          "printedPageNumber": 101,
+          "startLine": 4863,
+          "endLine": 4863
+        },
+        {
+          "ocrPageId": 103,
+          "pageNumber": 104,
+          "printedPageNumber": 102,
+          "startLine": 4865,
+          "endLine": 4882
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_102_Picture_18.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_103_Picture_5.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 335,
+      "lessonChunkIndex": 8,
+      "pageNumber": 104,
+      "pageEndNumber": 104,
+      "printedPageNumbers": [
+        102
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "3 HAI TIẾP TUYẾN CẮT NHAU CỦA MỘT ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "### Ví dụ 2\n\nCho hai tiếp tuyến  $MA$  và  $MB$  của đường tròn ( $O$ ;  $R$ ) ( $A$  và  $B$  là hai tiếp điểm).\n\n- a) Chứng minh rằng  $OM \\perp AB$ .\n- b) Tính  $MA$  và  $MB$ , biết  $R = 2$  cm và  $MO = 4$  cm.\n\n### Giải (H.5.29)\n\na) Do  $MA$  và  $MB$  là hai tiếp tuyến cắt nhau của ( $O$ ) nên theo Định lí 2, ta có  $OM$  là tia phân giác của góc  $AOB$ . Trong tam giác cân  $AOB$  ( $OA = OB$ ), đường phân giác  $OM$  cũng là đường cao nên ta có  $OM \\perp AB$ .\n\nb) Tam giác  $OAM$  có  $\\widehat{OAM} = 90^\\circ$  (do  $MA$  tiếp xúc với đường tròn ( $O$ ) tại  $A$ ) và  $OA = R = 2$  cm,  $OM = 4$  cm (giả thiết).\n\nÁp dụng định lí Pythagore vào tam giác vuông  $OAM$  ta có  $AM^2 + OA^2 = OM^2$ .\n\nTừ đó suy ra:\n\n$$AM^2 = OM^2 - OA^2 = 4^2 - 2^2 = 12.$$\n\nVậy  $AM = \\sqrt{12} = 2\\sqrt{3}$  (cm).\n\nTheo tính chất của hai tiếp tuyến cắt nhau, ta cũng có  $BM = AM = 2\\sqrt{3}$  cm.\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_103_Picture_18.jpeg)\n\nHình 5.29",
+      "sourceRanges": [
+        {
+          "ocrPageId": 103,
+          "pageNumber": 104,
+          "printedPageNumber": 102,
+          "startLine": 4884,
+          "endLine": 4909
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_103_Picture_18.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 336,
+      "lessonChunkIndex": 9,
+      "pageNumber": 105,
+      "pageEndNumber": 105,
+      "printedPageNumbers": [
+        103
+      ],
+      "title": "Thử thách nhỏ",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "3 HAI TIẾP TUYẾN CẮT NHAU CỦA MỘT ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "**Thử thách nhỏ.** Cho góc  $xMy$  và điểm  $A$  thuộc tia  $Mx$ . Hãy vẽ đường tròn tâm  $O$  tiếp xúc với cả hai cạnh của góc  $xMy$  sao cho  $A$  là một trong hai tiếp điểm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 104,
+          "pageNumber": 105,
+          "printedPageNumber": 103,
+          "startLine": 4915,
+          "endLine": 4915
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "challenge",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 337,
+      "lessonChunkIndex": 10,
+      "pageNumber": 105,
+      "pageEndNumber": 105,
+      "printedPageNumbers": [
+        103
+      ],
+      "title": "Bài tập 5.20",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "### BÀI TẬP\n\n5.20. Bạn Thanh cắt 4 hình tròn bằng giấy có bán kính lần lượt là 4 cm, 6 cm, 7 cm và 8 cm để dán trang trí trên một mảnh giấy, trên đó có vẽ trước hai đường thẳng  $a$  và  $b$ . Biết rằng  $a$  và  $b$  là hai đường thẳng song song với nhau và cách nhau một khoảng 6 cm (nghĩa là mọi điểm trên đường thẳng  $b$  đều cách  $a$  một khoảng 6 cm). Hỏi nếu bạn Thanh dán sao cho tâm của cả 4 hình tròn đều nằm trên đường thẳng  $b$  thì hình tròn nào sẽ che khuất một phần của đường thẳng  $a$ , hình tròn nào sẽ không che khuất một phần của đường thẳng  $a$ ?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 104,
+          "pageNumber": 105,
+          "printedPageNumber": 103,
+          "startLine": 4917,
+          "endLine": 4919
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 338,
+      "lessonChunkIndex": 11,
+      "pageNumber": 105,
+      "pageEndNumber": 105,
+      "printedPageNumbers": [
+        103
+      ],
+      "title": "Bài tập 5.21",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "5.21. Cho đường tròn ( $O$ ) đi qua ba đỉnh  $A$ ,  $B$  và  $C$  của một tam giác cân tại  $A$ . Chứng minh rằng đường thẳng đi qua  $A$  và song song với  $BC$  là một tiếp tuyến của ( $O$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 104,
+          "pageNumber": 105,
+          "printedPageNumber": 103,
+          "startLine": 4921,
+          "endLine": 4921
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 339,
+      "lessonChunkIndex": 12,
+      "pageNumber": 105,
+      "pageEndNumber": 105,
+      "printedPageNumbers": [
+        103
+      ],
+      "title": "Bài tập 5.22",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "5.22. Cho góc  $xOy$  với tia phân giác  $Ot$  và điểm  $A$  trên cạnh  $Ox$ , điểm  $B$  trên cạnh  $Oy$  sao cho  $OA = OB$ . Đường thẳng qua  $A$  và vuông góc với  $Ox$  cắt  $Ot$  tại  $M$ . Chứng minh rằng  $OA$  và  $OB$  là hai tiếp tuyến cắt nhau của đường tròn ( $M$ ;  $MA$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 104,
+          "pageNumber": 105,
+          "printedPageNumber": 103,
+          "startLine": 4923,
+          "endLine": 4923
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 340,
+      "lessonChunkIndex": 13,
+      "pageNumber": 105,
+      "pageEndNumber": 105,
+      "printedPageNumbers": [
+        103
+      ],
+      "title": "Bài tập 5.23",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 16",
+        "Vị trí tương đối của đường thẳng và đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "5.23. Cho  $SA$  và  $SB$  là hai tiếp tuyến cắt nhau của đường tròn ( $O$ ) ( $A$  và  $B$  là hai tiếp điểm). Gọi  $M$  là một điểm tuỳ ý trên cung nhỏ  $AB$ . Tiếp tuyến của ( $O$ ) tại  $M$  cắt  $SA$  tại  $E$  và cắt  $SB$  tại  $F$ .\n\n1. Chứng minh rằng chu vi của tam giác  $SEF$  bằng  $SA + SB$ .\n2. Giả sử  $M$  là giao điểm của đoạn  $SO$  với đường tròn ( $O$ ). Chứng minh rằng  $SE = SF$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 104,
+          "pageNumber": 105,
+          "printedPageNumber": 103,
+          "startLine": 4925,
+          "endLine": 4928
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 16,
+      "unitKey": "bai-16",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

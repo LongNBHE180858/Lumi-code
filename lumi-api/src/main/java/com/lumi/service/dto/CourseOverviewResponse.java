@@ -1,7 +1,9 @@
 package com.lumi.service.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.lumi.domain.enumeration.AccessDurationUnit;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.*;
@@ -26,6 +28,22 @@ public class CourseOverviewResponse {
     private String gradeName;
     private BigDecimal price;
     private Integer validDurationDays;
+    private Integer accessDurationValue;
+    private AccessDurationUnit accessDurationUnit;
+    private StudentAccess studentAccess;
+
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    public static class StudentAccess {
+
+        private String accessStatus;
+        private String learningStatus;
+        private Instant expiresAt;
+    }
 
     /** Public author information only; populate according to profile visibility rules. */
     private InstructorPublicProfileDTO author;

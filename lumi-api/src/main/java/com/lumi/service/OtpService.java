@@ -60,6 +60,9 @@ public class OtpService {
     }
 
     public OtpResponseDTO sendOtp(SendOtpRequestDTO request, String ipAddress) {
+        if (request.getPurpose() == OtpPurpose.PARENT_LINK) {
+            throw new BadRequestAlertException("Mã liên kết chỉ được tạo từ tài khoản phụ huynh.", ENTITY_NAME, "parentLinkRestricted");
+        }
         String email = request.getEmail().trim().toLowerCase();
         OtpPurpose purpose = request.getPurpose();
 
@@ -106,6 +109,9 @@ public class OtpService {
 
     @Transactional(propagation = Propagation.REQUIRES_NEW, noRollbackFor = BadRequestAlertException.class)
     public OtpResponseDTO verifyOtp(VerifyOtpRequestDTO request) {
+        if (request.getPurpose() == OtpPurpose.PARENT_LINK) {
+            throw new BadRequestAlertException("Mã liên kết chỉ được dùng khi đăng ký học sinh.", ENTITY_NAME, "parentLinkRestricted");
+        }
         String email = request.getEmail().trim().toLowerCase();
         OtpPurpose purpose = request.getPurpose();
         String inputOtp = request.getOtpCode().trim();
@@ -311,6 +317,7 @@ public class OtpService {
             case FORGOT_PASSWORD -> "Bạn vừa yêu cầu đặt lại mật khẩu cho tài khoản Lumi. Vui lòng nhập mã OTP dưới đây:";
             case LOGIN -> "Bạn đang thực hiện đăng nhập vào tài khoản Lumi. Vui lòng nhập mã OTP để xác nhận danh tính:";
             case STATUS2FA -> "Bạn đang thực hiện chức năng bảo mật 2 lớp. Vui lòng nhập mã OTP:";
+            case PARENT_LINK -> "Mã liên kết phụ huynh chỉ được tạo trong hồ sơ phụ huynh.";
         };
     }
 }

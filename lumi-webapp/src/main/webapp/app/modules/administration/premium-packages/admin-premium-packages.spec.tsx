@@ -57,6 +57,8 @@ describe('AdminPremiumPackages', () => {
     render(<AdminPremiumPackages />);
     await screen.findByText('Gia đình Plus');
     fireEvent.click(screen.getByRole('button', { name: 'Thêm gói' }));
+    expect(screen.queryByRole('option', { name: 'Giảng viên và một lớp' })).toBeNull();
+    expect(screen.queryByRole('option', { name: 'Phụ huynh cá nhân' })).toBeNull();
     fireEvent.change(screen.getByLabelText('Tên gói'), { target: { value: 'Gia đình mới' } });
     fireEvent.change(screen.getByLabelText('Loại gói'), { target: { value: 'PARENT_FAMILY' } });
     expect(screen.getByText(/Tối đa 4 người/)).toBeTruthy();
@@ -83,22 +85,49 @@ describe('AdminPremiumPackages', () => {
   });
 
   it('edits an instructor package without changing its type', async () => {
-    const instructor: PremiumPackage = { ...family, id: 20, name: 'Lớp Premium', packageType: 'INSTRUCTOR_CLASS', maxClasses: 2 };
+    const instructor: PremiumPackage = { ...family, id: 20, name: 'Giảng viên Premium', packageType: 'INSTRUCTOR_PERSONAL', maxClasses: 2 };
     vi.mocked(premiumPackagesApi.list).mockResolvedValue(listResponse([instructor]));
     vi.mocked(premiumPackagesApi.update).mockResolvedValue({ data: { ...instructor, revision: 2 } } as never);
     render(<AdminPremiumPackages />);
-    await screen.findByText('Lớp Premium');
-    fireEvent.click(screen.getByRole('button', { name: 'Sửa Lớp Premium' }));
+    await screen.findByText('Giảng viên Premium');
+    fireEvent.click(screen.getByRole('button', { name: 'Sửa Giảng viên Premium' }));
     expect((screen.getByLabelText('Loại gói') as HTMLSelectElement).disabled).toBe(true);
-    expect(screen.getByText(/Học sinh vào lớp sau lúc mua/)).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Số lớp tối đa của giảng viên'), { target: { value: '3' } });
     fireEvent.click(screen.getByRole('button', { name: 'Lưu gói' }));
     await waitFor(() =>
       expect(premiumPackagesApi.update).toHaveBeenCalledWith(
         20,
-        expect.objectContaining({ packageType: 'INSTRUCTOR_CLASS', maxClasses: 3 }),
+        expect.objectContaining({ packageType: 'INSTRUCTOR_PERSONAL', maxClasses: 3 }),
       ),
     );
+  });
+
+  it('keeps historical class package visible without allowing it to be sold or edited', async () => {
+    const discontinued: PremiumPackage = { ...family, id: 21, name: 'Lớp cũ', packageType: 'INSTRUCTOR_CLASS', maxClasses: 2 };
+    vi.mocked(premiumPackagesApi.list).mockResolvedValue(listResponse([discontinued]));
+    render(<AdminPremiumPackages />);
+    await screen.findByText('Lớp cũ');
+    expect((screen.getByRole('button', { name: 'Sửa Lớp cũ' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: 'Bật bán' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('keeps historical parent personal package visible without allowing it to be sold or edited', async () => {
+    const discontinued: PremiumPackage = { ...family, id: 23, name: 'Cá nhân cũ', packageType: 'PARENT_PERSONAL', coveredPeople: null };
+    vi.mocked(premiumPackagesApi.list).mockResolvedValue(listResponse([discontinued]));
+    render(<AdminPremiumPackages />);
+    await screen.findByText('Cá nhân cũ');
+    expect(screen.getByText('Phụ huynh cá nhân')).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Sửa Cá nhân cũ' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: 'Bật bán' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('marks a previously published class package as discontinued and allows stopping it', async () => {
+    const discontinued: PremiumPackage = { ...family, id: 22, name: 'Lớp cũ', packageType: 'INSTRUCTOR_CLASS', available: true };
+    vi.mocked(premiumPackagesApi.list).mockResolvedValue(listResponse([discontinued]));
+    render(<AdminPremiumPackages />);
+    await screen.findByText('Lớp cũ');
+    expect(screen.getAllByText('Ngừng bán')).toHaveLength(2);
+    expect((screen.getByRole('button', { name: 'Ngừng bán' }) as HTMLButtonElement).disabled).toBe(false);
   });
 
   it('requires classification before an old package can be sold', async () => {
@@ -118,12 +147,20 @@ describe('AdminPremiumPackages', () => {
     await waitFor(() => expect(premiumPackagesApi.list).toHaveBeenCalledWith(1, 10));
   });
 
+  it('requests a numbered page from the server', async () => {
+    vi.mocked(premiumPackagesApi.list).mockResolvedValue(listResponse([family], 61));
+    render(<AdminPremiumPackages />);
+    await screen.findByText('Gia đình Plus');
+    fireEvent.click(screen.getByRole('button', { name: 'Trang 3' }));
+    await waitFor(() => expect(premiumPackagesApi.list).toHaveBeenCalledWith(2, 10));
+  });
+
   it('keeps the form open and rejects a fractional VND price', async () => {
     render(<AdminPremiumPackages />);
     await screen.findByText('Gia đình Plus');
     fireEvent.click(screen.getByRole('button', { name: 'Thêm gói' }));
     fireEvent.change(screen.getByLabelText('Tên gói'), { target: { value: 'Gói thử' } });
-    fireEvent.change(screen.getByLabelText('Loại gói'), { target: { value: 'PARENT_PERSONAL' } });
+    fireEvent.change(screen.getByLabelText('Loại gói'), { target: { value: 'PARENT_FAMILY' } });
     fireEvent.change(screen.getByLabelText('Giá (VNĐ)'), { target: { value: '1000.5' } });
     fireEvent.change(screen.getByLabelText('Thời hạn (ngày)'), { target: { value: '30' } });
     fireEvent.change(screen.getByLabelText('Dung lượng mỗi người (MB)'), { target: { value: '100' } });

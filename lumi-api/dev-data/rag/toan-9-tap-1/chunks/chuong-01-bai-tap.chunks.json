@@ -1,0 +1,360 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bài tập cuối chương I",
+  "lessonNumber": null,
+  "lessonTitle": "Bài tập cuối chương I",
+  "chapterNumber": 1,
+  "chunks": [
+    {
+      "chunkIndex": 53,
+      "lessonChunkIndex": 0,
+      "pageNumber": 26,
+      "pageEndNumber": 26,
+      "printedPageNumbers": [
+        24
+      ],
+      "title": "Bài tập 1.19",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "# BÀI TẬP CUỐI CHƯƠNG I\n\n## A. TRẮC NGHIỆM\n\n1.19. Cặp số nào sau đây là nghiệm của hệ phương trình  $\\begin{cases} 5x + 7y = -1 \\\\ 3x + 2y = -5 \\end{cases}$  ?\n\nA. (-1; 1).      B. (-3; 2).      C. (2; -3).      D. (5; 5).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 25,
+          "pageNumber": 26,
+          "printedPageNumber": 24,
+          "startLine": 1116,
+          "endLine": 1122
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 54,
+      "lessonChunkIndex": 1,
+      "pageNumber": 26,
+      "pageEndNumber": 26,
+      "printedPageNumbers": [
+        24
+      ],
+      "title": "Bài tập 1.20",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "1.20. Trên mặt phẳng toạ độ Oxy, cho các điểm  $A(1; 2)$ ,  $B(5; 6)$ ,  $C(2; 3)$ ,  $D(-1; -1)$ .\n\nĐường thẳng  $4x - 3y = -1$  đi qua hai điểm nào trong các điểm đã cho?\n\nA.  $A$  và  $B$ .      B.  $B$  và  $C$ .      C.  $C$  và  $D$ .      D.  $D$  và  $A$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 25,
+          "pageNumber": 26,
+          "printedPageNumber": 24,
+          "startLine": 1124,
+          "endLine": 1128
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 55,
+      "lessonChunkIndex": 2,
+      "pageNumber": 26,
+      "pageEndNumber": 26,
+      "printedPageNumbers": [
+        24
+      ],
+      "title": "Bài tập 1.21",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "1.21. Hệ phương trình  $\\begin{cases} 1,5x - 0,6y = 0,3 \\\\ -2x + y = -2 \\end{cases}$ \n\nA. có nghiệm là (0; -0,5).      B. có nghiệm là (1; 0).  \nC. có nghiệm là (-3; -8).      D. vô nghiệm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 25,
+          "pageNumber": 26,
+          "printedPageNumber": 24,
+          "startLine": 1130,
+          "endLine": 1133
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 56,
+      "lessonChunkIndex": 3,
+      "pageNumber": 26,
+      "pageEndNumber": 26,
+      "printedPageNumbers": [
+        24
+      ],
+      "title": "Bài tập 1.22",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "1.22. Hệ phương trình  $\\begin{cases} 0,6x + 0,3y = 1,8 \\\\ 2x + y = -6 \\end{cases}$ \n\nA. có một nghiệm.      B. vô nghiệm.  \nC. có vô số nghiệm.      D. có hai nghiệm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 25,
+          "pageNumber": 26,
+          "printedPageNumber": 24,
+          "startLine": 1135,
+          "endLine": 1138
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 57,
+      "lessonChunkIndex": 4,
+      "pageNumber": 26,
+      "pageEndNumber": 26,
+      "printedPageNumbers": [
+        24
+      ],
+      "title": "Bài tập 1.23",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "## B. TỰ LUẬN\n\n1.23. Giải các hệ phương trình:\n\na)  $\\begin{cases} 2x + 5y = 10 \\\\ \\frac{2}{5}x + y = 1; \\end{cases}$       b)  $\\begin{cases} 0,2x + 0,1y = 0,3 \\\\ 3x + y = 5; \\end{cases}$       c)  $\\begin{cases} \\frac{3}{2}x - y = \\frac{1}{2} \\\\ 6x - 4y = 2. \\end{cases}$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 25,
+          "pageNumber": 26,
+          "printedPageNumber": 24,
+          "startLine": 1140,
+          "endLine": 1144
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 58,
+      "lessonChunkIndex": 5,
+      "pageNumber": 26,
+      "pageEndNumber": 26,
+      "printedPageNumbers": [
+        24
+      ],
+      "title": "Bài tập 1.24",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "1.24. Giải các hệ phương trình:\n\na)  $\\begin{cases} 0,5x + 2y = -2,5 \\\\ 0,7x - 3y = 8,1; \\end{cases}$       b)  $\\begin{cases} 5x - 3y = -2 \\\\ 14x + 8y = 19; \\end{cases}$   \nc)  $\\begin{cases} 2(x - 2) + 3(1 + y) = -2 \\\\ 3(x - 2) - 2(1 + y) = -3. \\end{cases}$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 25,
+          "pageNumber": 26,
+          "printedPageNumber": 24,
+          "startLine": 1146,
+          "endLine": 1149
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 59,
+      "lessonChunkIndex": 6,
+      "pageNumber": 27,
+      "pageEndNumber": 27,
+      "printedPageNumbers": [
+        25
+      ],
+      "title": "Bài tập 1.25",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "**1.25.** Tìm số tự nhiên  $n$  có hai chữ số, biết rằng nếu viết thêm chữ số 3 vào giữa hai chữ số của số  $n$  thì được một số lớn hơn số  $2n$  là 585 đơn vị, và nếu viết hai chữ số của số  $n$  theo thứ tự ngược lại thì được một số nhỏ hơn số  $n$  là 18 đơn vị.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 26,
+          "pageNumber": 27,
+          "printedPageNumber": 25,
+          "startLine": 1155,
+          "endLine": 1155
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 60,
+      "lessonChunkIndex": 7,
+      "pageNumber": 27,
+      "pageEndNumber": 27,
+      "printedPageNumbers": [
+        25
+      ],
+      "title": "Bài tập 1.26",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "**1.26.** Trên cánh đồng có diện tích 160 ha của một đơn vị sản xuất, người ta dành 60 ha để cấy thí điểm giống lúa mới, còn lại vẫn cấy giống lúa cũ. Khi thu hoạch, đầu tiên người ta gặt 8 ha giống lúa cũ và 7 ha giống lúa mới để đối chúng. Kết quả là 7 ha giống lúa mới cho thu hoạch nhiều hơn 8 ha giống lúa cũ là 2 tấn thóc. Biết rằng tổng số thóc (cả hai giống) thu hoạch cả vụ trên 160 ha là 860 tấn. Hỏi năng suất của mỗi giống lúa trên 1 ha là bao nhiêu tấn thóc?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 26,
+          "pageNumber": 27,
+          "printedPageNumber": 25,
+          "startLine": 1157,
+          "endLine": 1157
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 61,
+      "lessonChunkIndex": 8,
+      "pageNumber": 27,
+      "pageEndNumber": 27,
+      "printedPageNumbers": [
+        25
+      ],
+      "title": "Bài tập 1.27",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "**1.27.** Hai vật chuyển động đều trên một đường tròn đường kính 20 cm, xuất phát cùng một lúc, từ cùng một điểm. Nếu chuyển động ngược chiều thì cứ sau 4 giây chúng lại gặp nhau. Nếu chuyển động cùng chiều thì cứ sau 20 giây chúng lại gặp nhau. Tính vận tốc (cm/s) của mỗi vật.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 26,
+          "pageNumber": 27,
+          "printedPageNumber": 25,
+          "startLine": 1159,
+          "endLine": 1159
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 62,
+      "lessonChunkIndex": 9,
+      "pageNumber": 27,
+      "pageEndNumber": 27,
+      "printedPageNumbers": [
+        25
+      ],
+      "title": "Bài tập 1.28",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài tập cuối chương I"
+      ],
+      "chunkText": "**1.28.** Một người mua hai loại hàng và phải trả tổng cộng là 21,7 triệu đồng, kể cả thuế giá trị gia tăng (VAT) với mức 10% đối với loại hàng thứ nhất và 8% đối với loại hàng thứ hai. Nếu thuế VAT là 9% đối với cả hai loại hàng thì người đó phải trả tổng cộng 21,8 triệu đồng. Hỏi nếu không kể thuế VAT thì người đó phải trả bao nhiêu tiền cho mỗi loại hàng?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 26,
+          "pageNumber": 27,
+          "printedPageNumber": 25,
+          "startLine": 1161,
+          "endLine": 1161
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

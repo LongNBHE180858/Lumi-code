@@ -64,6 +64,7 @@ public class InstructorCourseMediaService {
             material.setOrderIndex(next);
         }
         material.setFileUrl(upload.url());
+        material.setPageCount(null); // Page metadata belongs to the previous file.
         material.setFileName(upload.fileName());
         material.setMimeType(upload.mimeType());
         material.setFileSizeBytes(upload.size());

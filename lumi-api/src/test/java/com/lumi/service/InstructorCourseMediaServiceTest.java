@@ -164,6 +164,7 @@ class InstructorCourseMediaServiceTest {
         assertThat(saved.getFileUrl()).isEqualTo("https://r2/doc.docx");
         assertThat(saved.getFileType()).isEqualTo("DOCX");
         assertThat(saved.getOrderIndex()).isZero();
+        assertThat(saved.getMaterialPurpose()).isEqualTo("THEORY");
         verify(courses).changed(course);
     }
 
@@ -174,6 +175,7 @@ class InstructorCourseMediaServiceTest {
         CourseFileValidator.ValidatedFile validated = new CourseFileValidator.ValidatedFile(tempFile, "slide.pdf", "application/pdf");
 
         CourseMaterial existing = new CourseMaterial().id(500L).lesson(lesson).fileUrl("https://r2/old-slide.pdf");
+        existing.setPageCount(12);
 
         when(courses.editable(1L, 1L)).thenReturn(course);
         when(courses.lesson(1L, 101L)).thenReturn(lesson);
@@ -191,6 +193,7 @@ class InstructorCourseMediaServiceTest {
         service.uploadMaterial(1L, 101L, 500L, 1L, file);
 
         assertThat(existing.getFileUrl()).isEqualTo("https://r2/slide.pdf");
+        assertThat(existing.getPageCount()).isNull();
         assertThat(existing.getFileType()).isEqualTo("PDF");
         verify(cleanup).afterCommit("https://r2/old-slide.pdf");
         verify(query).executeUpdate(); // deleted old PdfChunks

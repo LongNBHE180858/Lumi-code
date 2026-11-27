@@ -74,6 +74,8 @@ public class CourseCriteria implements Serializable, Criteria {
 
     private BooleanFilter isSystemCourse;
 
+    private IntegerFilter semester;
+
     private InstantFilter createdAt;
 
     private InstantFilter updatedAt;
@@ -107,6 +109,7 @@ public class CourseCriteria implements Serializable, Criteria {
         this.status = other.optionalStatus().map(RecordStatusFilter::copy).orElse(null);
         this.isDeleted = other.optionalIsDeleted().map(BooleanFilter::copy).orElse(null);
         this.isSystemCourse = other.optionalIsSystemCourse().map(BooleanFilter::copy).orElse(null);
+        this.semester = other.optionalSemester().map(IntegerFilter::copy).orElse(null);
         this.createdAt = other.optionalCreatedAt().map(InstantFilter::copy).orElse(null);
         this.updatedAt = other.optionalUpdatedAt().map(InstantFilter::copy).orElse(null);
         this.storageLimitBytes = other.optionalStorageLimitBytes().map(LongFilter::copy).orElse(null);
@@ -425,6 +428,25 @@ public class CourseCriteria implements Serializable, Criteria {
         this.isSystemCourse = isSystemCourse;
     }
 
+    public IntegerFilter getSemester() {
+        return semester;
+    }
+
+    public Optional<IntegerFilter> optionalSemester() {
+        return Optional.ofNullable(semester);
+    }
+
+    public IntegerFilter semester() {
+        if (semester == null) {
+            setSemester(new IntegerFilter());
+        }
+        return semester;
+    }
+
+    public void setSemester(IntegerFilter semester) {
+        this.semester = semester;
+    }
+
     public InstantFilter getCreatedAt() {
         return createdAt;
     }
@@ -584,6 +606,7 @@ public class CourseCriteria implements Serializable, Criteria {
             Objects.equals(status, that.status) &&
             Objects.equals(isDeleted, that.isDeleted) &&
             Objects.equals(isSystemCourse, that.isSystemCourse) &&
+            Objects.equals(semester, that.semester) &&
             Objects.equals(createdAt, that.createdAt) &&
             Objects.equals(updatedAt, that.updatedAt) &&
             Objects.equals(storageLimitBytes, that.storageLimitBytes) &&
@@ -613,6 +636,7 @@ public class CourseCriteria implements Serializable, Criteria {
             status,
             isDeleted,
             isSystemCourse,
+            semester,
             createdAt,
             updatedAt,
             storageLimitBytes,
@@ -643,6 +667,7 @@ public class CourseCriteria implements Serializable, Criteria {
             optionalStatus().map(f -> "status=" + f + ", ").orElse("") +
             optionalIsDeleted().map(f -> "isDeleted=" + f + ", ").orElse("") +
             optionalIsSystemCourse().map(f -> "isSystemCourse=" + f + ", ").orElse("") +
+            optionalSemester().map(f -> "semester=" + f + ", ").orElse("") +
             optionalCreatedAt().map(f -> "createdAt=" + f + ", ").orElse("") +
             optionalUpdatedAt().map(f -> "updatedAt=" + f + ", ").orElse("") +
             optionalStorageLimitBytes().map(f -> "storageLimitBytes=" + f + ", ").orElse("") +

@@ -1,0 +1,652 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Căn bậc hai và căn thức bậc hai",
+  "lessonNumber": 7,
+  "lessonTitle": "Căn bậc hai và căn thức bậc hai",
+  "chapterNumber": 3,
+  "chunks": [
+    {
+      "chunkIndex": 135,
+      "lessonChunkIndex": 0,
+      "pageNumber": 46,
+      "pageEndNumber": 46,
+      "printedPageNumbers": [
+        44
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai"
+      ],
+      "chunkText": "**Bài 7**\n\n**CĂN BẬC HAI VÀ CĂN THỨC BẬC HAI**\n\n**Khái niệm, thuật ngữ**\n\n- Căn bậc hai\n- Căn thức bậc hai\n- Điều kiện xác định của căn thức bậc hai\n\n**Kiến thức, kĩ năng**\n\n- Nhận biết căn bậc hai của một số thực không âm. Tính được giá trị đúng (hoặc gần đúng) căn bậc hai của một số thực dương bằng máy tính cầm tay.\n- Nhận biết căn thức bậc hai của một biểu thức đại số, điều kiện xác định của căn thức bậc hai; tính được giá trị căn thức bậc hai tại những giá trị đã cho của biến.\n- Sử dụng hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.\n\nTrong Vật lí, quãng đường  $S$  (tính bằng mét) của một vật rơi tự do được cho bởi công thức  $S = 4,9t^2$ , trong đó  $t$  là thời gian rơi (tính bằng giây). Hỏi sau bao nhiêu giây thì vật sẽ chạm đất nếu được thả rơi tự do từ độ cao 122,5 mét?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 45,
+          "pageNumber": 46,
+          "printedPageNumber": 44,
+          "startLine": 2112,
+          "endLine": 2128
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 136,
+      "lessonChunkIndex": 1,
+      "pageNumber": 47,
+      "pageEndNumber": 47,
+      "printedPageNumbers": [
+        45
+      ],
+      "title": "1 CĂN BẬC HAI",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "1 CĂN BẬC HAI"
+      ],
+      "chunkText": "# 1 CĂN BẬC HAI\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_46_Picture_1.jpeg)\n\nTìm hiểu khái niệm căn bậc hai\n\nHĐ1\n\nTìm các số thực  $x$  sao cho  $x^2 = 49$ .\n\n**Căn bậc hai** của số thực không âm  $a$  là số thực  $x$  sao cho  $x^2 = a$ .\n\n## Nhận xét\n\n- Số âm không có căn bậc hai;\n- Số 0 có một căn bậc hai duy nhất là 0;\n- Số dương  $a$  có đúng hai căn bậc hai đối nhau là  $\\sqrt{a}$  (căn bậc hai số học của  $a$ ) và  $-\\sqrt{a}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 46,
+          "pageNumber": 47,
+          "printedPageNumber": 45,
+          "startLine": 2134,
+          "endLine": 2150
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_46_Picture_1.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 137,
+      "lessonChunkIndex": 2,
+      "pageNumber": 47,
+      "pageEndNumber": 47,
+      "printedPageNumbers": [
+        45
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "1 CĂN BẬC HAI"
+      ],
+      "chunkText": "**Ví dụ 1** Tìm căn bậc hai của 81.\n\n## Giải\n\nTa có  $\\sqrt{81} = 9$  nên 81 có hai căn bậc hai là 9 và  $-9$ .\n\n**Luyện tập 1** Tìm căn bậc hai của 121.\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_46_Picture_12.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 46,
+          "pageNumber": 47,
+          "printedPageNumber": 45,
+          "startLine": 2152,
+          "endLine": 2160
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_46_Picture_12.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 138,
+      "lessonChunkIndex": 3,
+      "pageNumber": 47,
+      "pageEndNumber": 47,
+      "printedPageNumbers": [
+        45
+      ],
+      "title": "Tính căn bậc hai của một số bằng máy tính cầm tay",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "1 CĂN BẬC HAI"
+      ],
+      "chunkText": "**Tính căn bậc hai của một số bằng máy tính cầm tay**\n\nĐể tính các căn bậc hai của một số  $a > 0$ , chỉ cần tính  $\\sqrt{a}$ . Có thể dễ dàng làm điều này bằng cách sử dụng MTCT.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 46,
+          "pageNumber": 47,
+          "printedPageNumber": 45,
+          "startLine": 2162,
+          "endLine": 2164
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 139,
+      "lessonChunkIndex": 4,
+      "pageNumber": 47,
+      "pageEndNumber": 47,
+      "printedPageNumbers": [
+        45
+      ],
+      "title": "Ví dụ 2 và Luyện tập 2",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "1 CĂN BẬC HAI"
+      ],
+      "chunkText": "## Ví dụ 2\n\nSử dụng MTCT, tính căn bậc hai của 11,1 (làm tròn đến chữ số thập phân thứ hai).\n\n## Giải\n\nBấm các phím [√] [1] [1] [.] [1] [=] [S⇔D]  màn hình hiện kết quả là 3,3316625. Làm tròn kết quả đến chữ số thập phân thứ hai ta được  $\\sqrt{11,1} \\approx 3,33$ .\n\nVậy căn bậc hai của 11,1 (làm tròn đến chữ số thập phân thứ hai) là 3,33 và  $-3,33$ .\n\n## Luyện tập 2\n\nSử dụng MTCT tìm căn bậc hai của  $\\frac{7}{11}$  (làm tròn đến chữ số thập phân thứ hai).\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_46_Picture_22.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 46,
+          "pageNumber": 47,
+          "printedPageNumber": 45,
+          "startLine": 2166,
+          "endLine": 2180
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_46_Picture_22.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 140,
+      "lessonChunkIndex": 5,
+      "pageNumber": 47,
+      "pageEndNumber": 48,
+      "printedPageNumbers": [
+        45,
+        46
+      ],
+      "title": "Tính chất của căn bậc hai",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "1 CĂN BẬC HAI"
+      ],
+      "chunkText": "**Tính chất của căn bậc hai**\n\nHĐ2\n\nTính và so sánh  $\\sqrt{a^2}$  và  $|a|$  trong mỗi trường hợp sau:\n\na)  $a = 3$ ;\n\nb)  $a = -3$ .\n\n\n\nTính chất:\n\n$$\\sqrt{a^2} = |a| \\text{ với mọi số thực } a.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 46,
+          "pageNumber": 47,
+          "printedPageNumber": 45,
+          "startLine": 2182,
+          "endLine": 2191
+        },
+        {
+          "ocrPageId": 46,
+          "pageNumber": 47,
+          "printedPageNumber": 45,
+          "startLine": 2193,
+          "endLine": 2193
+        },
+        {
+          "ocrPageId": 47,
+          "pageNumber": 48,
+          "printedPageNumber": 46,
+          "startLine": 2195,
+          "endLine": 2198
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 141,
+      "lessonChunkIndex": 6,
+      "pageNumber": 48,
+      "pageEndNumber": 48,
+      "printedPageNumbers": [
+        46
+      ],
+      "title": "Ví dụ 3 và Luyện tập 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "1 CĂN BẬC HAI"
+      ],
+      "chunkText": "**Ví dụ 3** Không sử dụng MTCT, tính:\n\na)  $1 - \\sqrt{2} + \\sqrt{(1 + \\sqrt{2})^2}$ ;                      b)  $\\sqrt{(-3)^2} + 3$ .\n\n**Giải**\n\na) Ta có  $\\sqrt{(1 + \\sqrt{2})^2} = |1 + \\sqrt{2}| = 1 + \\sqrt{2}$  nên  $1 - \\sqrt{2} + \\sqrt{(1 + \\sqrt{2})^2} = 1 - \\sqrt{2} + (1 + \\sqrt{2}) = 2$ .\n\nb) Ta có  $\\sqrt{(-3)^2} = |-3| = 3$  nên  $\\sqrt{(-3)^2} + 3 = 3 + 3 = 6$ .\n\n**Luyện tập 3**\n\na) Không sử dụng MTCT, tính:  $\\sqrt{6^2}$ ;  $\\sqrt{(-5)^2}$ ;  $\\sqrt{5} - \\sqrt{(\\sqrt{5} - 1)^2}$ .\n\nb) So sánh 3 với  $\\sqrt{10}$  bằng hai cách:\n\n– Sử dụng MTCT;\n\n– Sử dụng tính chất của căn bậc hai số học đã học ở lớp 7: Nếu  $0 \\leq a < b$  thì  $\\sqrt{a} < \\sqrt{b}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 47,
+          "pageNumber": 48,
+          "printedPageNumber": 46,
+          "startLine": 2200,
+          "endLine": 2218
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 142,
+      "lessonChunkIndex": 7,
+      "pageNumber": 48,
+      "pageEndNumber": 48,
+      "printedPageNumbers": [
+        46
+      ],
+      "title": "2 CĂN THỨC BẬC HAI",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "2 CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "## 2 CĂN THỨC BẬC HAI\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_47_Picture_13.jpeg)\n\n**Căn thức bậc hai**\n\n**HĐ3** Viết biểu thức tính độ dài cạnh huyền  $BC$  của tam giác vuông  $ABC$ , biết  $AB = 3$  cm và  $AC = x$  cm.\n\nBiểu thức nhận được trong HĐ3 có dạng  $\\sqrt{A}$ , trong đó  $A$  là một biểu thức đại số.\n\nTổng quát, ta có định nghĩa:\n\n**Căn thức bậc hai** là biểu thức có dạng  $\\sqrt{A}$ , trong đó  $A$  là một biểu thức đại số. A được gọi là biểu thức lấy căn hoặc biểu thức dưới dấu căn.\n\n**HĐ4** Cho biểu thức  $C = \\sqrt{2x - 1}$ .\n\na) Tính giá trị của biểu thức tại  $x = 5$ .\n\nb) Tại  $x = 0$  có tính được giá trị của biểu thức không? Vì sao?\n\n $\\sqrt{A}$  xác định khi  $A$  lấy giá trị không âm và ta thường viết là  $A \\geq 0$ . Ta nói  $A \\geq 0$  là **điều kiện xác định** (hay điều kiện có nghĩa) của  $\\sqrt{A}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 47,
+          "pageNumber": 48,
+          "printedPageNumber": 46,
+          "startLine": 2220,
+          "endLine": 2240
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_47_Picture_13.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 143,
+      "lessonChunkIndex": 8,
+      "pageNumber": 49,
+      "pageEndNumber": 49,
+      "printedPageNumbers": [
+        47
+      ],
+      "title": "Ví dụ 4 và Luyện tập 4",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "2 CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "#### Ví dụ 4 Xét căn thức $\\sqrt{2x+1}$ .\n\n- a) Tìm điều kiện xác định của căn thức.\n- b) Tính giá trị của căn thức đã cho tại  $x = 0$  và  $x = 4$ .\n\n#### Giải\n\n- a) Điều kiện xác định của căn thức là  $2x+1 \\geq 0$  hay  $x \\geq -\\frac{1}{2}$ .\n- b) Tại  $x = 0$  (thoả mãn điều kiện xác định) căn thức có giá trị là  $\\sqrt{2 \\cdot 0 + 1} = 1$ .\n\nTại  $x = 4$  (thoả mãn điều kiện xác định) căn thức có giá trị là  $\\sqrt{2 \\cdot 4 + 1} = 3$ .\n\n#### Luyện tập 4 Cho căn thức $\\sqrt{5-2x}$ .\n\n- a) Tìm điều kiện xác định của căn thức.\n- b) Tính giá trị của căn thức tại  $x = 2$ .\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_48_Picture_7.jpeg)\n\n**Hằng đẳng thức**  $\\sqrt{A^2} = |A|$ \n\nTương tự như căn bậc hai của một số thực không âm, với  $A$  là một biểu thức, ta cũng có:\n\n- Với  $A \\geq 0$  ta có  $\\sqrt{A} \\geq 0$ ;  $(\\sqrt{A})^2 = A$ ;\n-  $\\sqrt{A^2} = |A|$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 48,
+          "pageNumber": 49,
+          "printedPageNumber": 47,
+          "startLine": 2246,
+          "endLine": 2270
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_48_Picture_7.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 144,
+      "lessonChunkIndex": 9,
+      "pageNumber": 49,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        47,
+        48
+      ],
+      "title": "Ví dụ 5 và Luyện tập 5",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "2 CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "#### Ví dụ 5 Rút gọn các biểu thức sau:\n\n- a)  $(\\sqrt{1-x})^2$  với  $x < 0$ ;\n- b)  $\\sqrt{1-2x+x^2}$  với  $x > 2$ .\n\n#### Giải\n\n- a) Từ giả thiết  $x < 0$  suy ra  $1-x > 0$ . Do đó\n\n$$(\\sqrt{1-x})^2 = 1-x. \\quad \\leftarrow \\text{hằng đẳng thức } (\\sqrt{A})^2 = A \\text{ với mọi } A \\geq 0.$$\n\n- b) Áp dụng hằng đẳng thức bình phương của một hiệu và hằng đẳng thức  $\\sqrt{A^2} = |A|$ , ta có  $\\sqrt{1-2x+x^2} = \\sqrt{(1-x)^2} = |1-x|$ .\n\nDo giả thiết  $x > 2$  suy ra  $1-x < 0$  nên  $|1-x| = -(1-x) = x-1$ . Vì vậy\n\n$$\\sqrt{1-2x+x^2} = \\sqrt{(1-x)^2} = x-1 \\text{ với } x > 2.$$\n\n\n\n## Luyện tập 5\n\na) Rút gọn biểu thức  $x\\sqrt{x^6}$  ( $x < 0$ ).\n\nb) Rút gọn và tính giá trị của biểu thức  $x + \\sqrt{4x^2 - 4x + 1}$  tại  $x = -2,5$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 48,
+          "pageNumber": 49,
+          "printedPageNumber": 47,
+          "startLine": 2272,
+          "endLine": 2288
+        },
+        {
+          "ocrPageId": 48,
+          "pageNumber": 49,
+          "printedPageNumber": 47,
+          "startLine": 2290,
+          "endLine": 2290
+        },
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2292,
+          "endLine": 2297
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 145,
+      "lessonChunkIndex": 10,
+      "pageNumber": 50,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        48
+      ],
+      "title": "Vận dụng",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "2 CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "## Vận dụng\n\nTrở lại tình huống mở đầu.\n\na) Viết công thức tính thời gian  $t$  (giây) cần thiết để vật rơi được quãng đường  $S$  (mét).\n\nb) Sử dụng công thức tìm được trong câu a, hãy trả lời câu hỏi trong tình huống mở đầu.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2299,
+          "endLine": 2305
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        135
+      ]
+    },
+    {
+      "chunkIndex": 146,
+      "lessonChunkIndex": 11,
+      "pageNumber": 50,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        48
+      ],
+      "title": "Bài tập 3.1",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n3.1. Tìm căn bậc hai của mỗi số sau (làm tròn đến chữ số thập phân thứ hai):\n\na) 24,5;\n\nb)  $\\frac{9}{10}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2307,
+          "endLine": 2313
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 147,
+      "lessonChunkIndex": 12,
+      "pageNumber": 50,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        48
+      ],
+      "title": "Bài tập 3.2",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.2. Để chuẩn bị trồng cây trên vỉa hè, người ta để lại những ô đất hình tròn có diện tích khoảng  $2 \\text{ m}^2$ . Em hãy ước lượng (với độ chính xác 0,005) đường kính của các ô đất đó khoảng bao nhiêu mét?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2315,
+          "endLine": 2315
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 148,
+      "lessonChunkIndex": 13,
+      "pageNumber": 50,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        48
+      ],
+      "title": "Bài tập 3.3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.3. Tìm điều kiện xác định của  $\\sqrt{x + 10}$  và tính giá trị của căn thức tại  $x = -1$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2317,
+          "endLine": 2317
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 149,
+      "lessonChunkIndex": 14,
+      "pageNumber": 50,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        48
+      ],
+      "title": "Bài tập 3.4",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.4. Tính:\n\n$$\\sqrt{5,1^2}; \\quad \\sqrt{(-4,9)^2}; \\quad -\\sqrt{(-0,001)^2}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2319,
+          "endLine": 2321
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 150,
+      "lessonChunkIndex": 15,
+      "pageNumber": 50,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        48
+      ],
+      "title": "Bài tập 3.5",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.5. Rút gọn các biểu thức sau:\n\na)  $\\sqrt{(2 - \\sqrt{5})^2}$ ;\n\nb)  $3\\sqrt{x^2} - x + 1$  ( $x < 0$ );\n\nc)  $\\sqrt{x^2 - 4x + 4}$  ( $x < 2$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2323,
+          "endLine": 2329
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 151,
+      "lessonChunkIndex": 16,
+      "pageNumber": 50,
+      "pageEndNumber": 50,
+      "printedPageNumbers": [
+        48
+      ],
+      "title": "Bài tập 3.6",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 7",
+        "Căn bậc hai và căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.6. Không dùng MTCT, chứng tỏ biểu thức A có giá trị là số nguyên:\n\n$$A = \\sqrt{(1 + 2\\sqrt{2})^2} - \\sqrt{(1 - 2\\sqrt{2})^2}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 49,
+          "pageNumber": 50,
+          "printedPageNumber": 48,
+          "startLine": 2331,
+          "endLine": 2333
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 7,
+      "unitKey": "bai-07",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

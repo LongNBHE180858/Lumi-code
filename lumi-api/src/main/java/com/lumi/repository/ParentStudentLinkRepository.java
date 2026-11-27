@@ -15,6 +15,8 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface ParentStudentLinkRepository extends JpaRepository<ParentStudentLink, Long>, JpaSpecificationExecutor<ParentStudentLink> {
+    boolean existsByLinkCode(String linkCode);
+
     boolean existsByParentIdAndStudentIdAndStatusAndRevokedAtIsNull(Long parentId, Long studentId, String status);
 
     List<ParentStudentLink> findAllByParentIdAndStudentIdOrderByIdAsc(Long parentId, Long studentId);
@@ -76,6 +78,8 @@ public interface ParentStudentLinkRepository extends JpaRepository<ParentStudent
     // cung luc trong 1 cau query duy nhat
     // Neu chi dung 'join' thuong ma khong co 'fetch' thi se bi van nan N+1 query
     // (ban them select cho tung hoc sinh)
-    @Query("select distinct p from ParentStudentLink p join fetch p.student s left join fetch s.authorities where p.parent.id = :parentId order by p.id")
+    @Query(
+        "select distinct p from ParentStudentLink p join fetch p.student s left join fetch s.authorities where p.parent.id = :parentId order by p.id"
+    )
     List<ParentStudentLink> findByParentIdWithStudent(@Param("parentId") Long parentId);
 }

@@ -41,17 +41,19 @@ lumi-api/src/test/java/com/lumi/
 lumi-webapp/src/main/webapp/app/
 ├─ modules/
 │  ├─ support-tickets/
-│  │  ├─ ticket-list.tsx                         [CHÍNH] Danh sách, tạo ticket; admin lọc/tìm kiếm
+│  │  ├─ ticket-list.tsx                         [CHÍNH] Danh sách, tạo ticket; admin lọc trong bảng và phân trang
 │  │  ├─ ticket-detail.tsx                       [CHÍNH] Hội thoại, nhắn tin, mở lại, đổi trạng thái
 │  │  ├─ ticket-api.ts                           Gọi API ticket và khai báo kiểu dữ liệu FE
-│  │  ├─ ticket-image-picker.tsx                  Chọn, xem trước và giới hạn ảnh đính kèm
+│  │  ├─ ticket-image-picker.tsx                  Chọn hoặc kéo thả, xem trước và giới hạn ảnh đính kèm
 │  │  ├─ ticket-format.ts                        Nhãn trạng thái/loại, ngày giờ, thông báo lỗi
 │  │  ├─ tickets.scss                            Kiểu dáng các trang ticket
-│  │  ├─ ticket-list.spec.tsx                    Kiểm tra component danh sách
+│  │  ├─ ticket-list.spec.tsx                    Kiểm tra tạo ticket, bộ lọc và phân trang admin
+│  │  ├─ ticket-image-picker.spec.tsx            Kiểm tra kéo thả, chọn file và giới hạn ảnh
 │  │  └─ ticket-detail.spec.tsx                  Kiểm tra component chi tiết
 │  └─ administration/
 │     ├─ index.tsx                               Route /admin/support-tickets và trang chi tiết
 │     └─ layout/
+│        ├─ admin-layout.tsx                     Khung trang admin, ô tìm kiếm dùng chung
 │        └─ admin-sidebar.tsx                    Liên kết ticket trong menu admin
 ├─ shared/layout/menus/
 │  └─ account.tsx                                Liên kết ticket trong menu tài khoản
@@ -82,3 +84,7 @@ Luồng hiện dùng: `ticket-list.tsx` / `ticket-detail.tsx` → `ticket-api.ts
 `updated_at` bằng `created_at` khi tạo ticket; sau đó ghi nhận lần có tin nhắn mới hoặc lần trạng thái thực sự thay đổi gần nhất, kể cả tin nhắn mở lại ticket từ `RESOLVED`.
 
 Một tin nhắn có thể gồm chữ và tối đa 3 ảnh PNG/JPEG, 5 MB mỗi ảnh. Ảnh lưu trong R2; `ticket_messages.content` lưu JSON tham chiếu ảnh. Tin nhắn chữ cũ vẫn được đọc như văn bản thường. Không thêm bảng hoặc cột DB.
+
+Trang danh sách admin đặt bộ lọc loại và trạng thái trong tiêu đề cột, mở chi tiết qua tiêu đề ticket; phân trang kiểu quản lý người dùng hiển thị cả khi chỉ có một trang. Trang người dùng cho chọn hoặc kéo thả ảnh khi tạo ticket; cả hai luồng dùng chung `ticket-image-picker.tsx`.
+
+Hiện thao tác `RESOLVED` chỉ đổi trạng thái và `updated_at`; phần bắt admin nhập nội dung kết quả và gửi email cho người tạo chưa được triển khai.

@@ -75,7 +75,11 @@ public class AdminPremiumPackageService {
 
     public PremiumPackageDTO setAvailability(Long id, boolean available) {
         SystemPlan plan = currentForUpdate(id);
-        if (available && PremiumPackageType.from(plan.getPlanType(), plan.getTargetRole()) == null) {
+        PremiumPackageType type = PremiumPackageType.from(plan.getPlanType(), plan.getTargetRole());
+        if (available && type != null && type.isDiscontinued()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Package type is discontinued");
+        }
+        if (available && type == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Classify package before making it available");
         }
         plan.setStatus(available ? PremiumPackageStatus.AVAILABLE.name() : PremiumPackageStatus.UNAVAILABLE.name());
@@ -95,6 +99,9 @@ public class AdminPremiumPackageService {
         PremiumPackageType type = request.packageType();
         if (type == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Package type is required");
+        }
+        if (type.isDiscontinued()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Package type is discontinued");
         }
         boolean instructor = type == PremiumPackageType.INSTRUCTOR_PERSONAL || type == PremiumPackageType.INSTRUCTOR_CLASS;
         if (instructor && request.maxClasses() == null) {

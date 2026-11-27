@@ -180,7 +180,9 @@ public class UserService {
         var sessions = authSessionRepository.findAllByUserAndIsRevokedFalse(user);
         sessions.forEach(session -> session.setIsRevoked(true));
         authSessionRepository.saveAll(sessions);
-        emailOtpRepository.invalidateUnused(user.getEmail(), OtpPurpose.LOGIN);
+        if (user.getEmail() != null) {
+            emailOtpRepository.invalidateUnused(user.getEmail(), OtpPurpose.LOGIN);
+        }
     }
 
     @Transactional(readOnly = true)

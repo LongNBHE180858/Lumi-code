@@ -1,0 +1,777 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+  "lessonNumber": 9,
+  "lessonTitle": "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+  "chapterNumber": 3,
+  "chunks": [
+    {
+      "chunkIndex": 176,
+      "lessonChunkIndex": 0,
+      "pageNumber": 56,
+      "pageEndNumber": 56,
+      "printedPageNumbers": [
+        54
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+      ],
+      "chunkText": "Bài 9\n\n# BIẾN ĐỔI ĐƠN GIẢN VÀ RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI\n\n## Khái niệm, thuật ngữ\n\n- Phép đưa thừa số ra ngoài hoặc vào trong dấu căn\n- Trục căn thức ở mẫu\n\n## Kiến thức, kĩ năng\n\n- Thực hiện phép đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai.\n- Thực hiện phép trục căn thức ở mẫu.\n- Rút gọn biểu thức chứa căn bậc hai.\n\nKhông sử dụng MTCT, có thể so sánh được hai số  $a = 3\\sqrt{2}$  và  $b = 2\\sqrt{3}$  hay không?\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_55_Picture_7.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 55,
+          "pageNumber": 56,
+          "printedPageNumber": 54,
+          "startLine": 2596,
+          "endLine": 2613
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_55_Picture_7.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 177,
+      "lessonChunkIndex": 1,
+      "pageNumber": 56,
+      "pageEndNumber": 56,
+      "printedPageNumbers": [
+        54
+      ],
+      "title": "1 ĐƯA THỪA SỐ RA NGOÀI DẤU CĂN",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "1 ĐƯA THỪA SỐ RA NGOÀI DẤU CĂN"
+      ],
+      "chunkText": "## 1 ĐƯA THỪA SỐ RA NGOÀI DẤU CĂN\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_55_Picture_9.jpeg)\n\nCách đưa thừa số ra ngoài dấu căn\n\n**HĐ1** Tính và so sánh  $\\sqrt{(-3)^2 \\cdot 25}$  với  $|-3| \\cdot \\sqrt{25}$ .\n\nNếu  $a$  là một số và  $b$  là một số không âm thì  $\\sqrt{a^2 \\cdot b} = |a|\\sqrt{b}$ .\n\n**Chú ý.** Phép biến đổi trên gọi là phép đưa thừa số ra ngoài dấu căn.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 55,
+          "pageNumber": 56,
+          "printedPageNumber": 54,
+          "startLine": 2615,
+          "endLine": 2625
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_55_Picture_9.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 178,
+      "lessonChunkIndex": 2,
+      "pageNumber": 56,
+      "pageEndNumber": 57,
+      "printedPageNumbers": [
+        54,
+        55
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "1 ĐƯA THỪA SỐ RA NGOÀI DẤU CĂN"
+      ],
+      "chunkText": "### Ví dụ 1\n\nViết nhân tử số của biểu thức dưới dấu căn thành tích các luỹ thừa rồi đưa thừa số ra ngoài dấu căn:\n\na)  $\\sqrt{45}$ ;                      b)  $\\sqrt{243a}$  ( $a \\geq 0$ ).\n\n### Giải\n\na) Ta có  $45 = 3^2 \\cdot 5$  nên  $\\sqrt{45} = \\sqrt{3^2 \\cdot 5} = 3\\sqrt{5}$ ;  \n b) Ta có  $243 = 3 \\cdot 9^2$  nên  $\\sqrt{243a} = \\sqrt{9^2 \\cdot 3a} = 9\\sqrt{3a}$ .\n\n\n\n**Luyện tập 1** Đưa thừa số ra ngoài dấu căn:\n\na)  $\\sqrt{12}$  ;                      b)  $3\\sqrt{27}$  ;                      c)  $5\\sqrt{48}$ .\n\n**Chú ý.** Khi tính toán với những căn thức bậc hai mà biểu thức dưới dấu căn có mẫu, ta thường *khử mẫu của biểu thức lấy căn* (tức là biến đổi căn thức bậc hai đó thành một biểu thức mà trong căn thức không còn mẫu) như trong ví dụ sau:",
+      "sourceRanges": [
+        {
+          "ocrPageId": 55,
+          "pageNumber": 56,
+          "printedPageNumber": 54,
+          "startLine": 2627,
+          "endLine": 2637
+        },
+        {
+          "ocrPageId": 55,
+          "pageNumber": 56,
+          "printedPageNumber": 54,
+          "startLine": 2639,
+          "endLine": 2639
+        },
+        {
+          "ocrPageId": 56,
+          "pageNumber": 57,
+          "printedPageNumber": 55,
+          "startLine": 2641,
+          "endLine": 2646
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 179,
+      "lessonChunkIndex": 3,
+      "pageNumber": 57,
+      "pageEndNumber": 57,
+      "printedPageNumbers": [
+        55
+      ],
+      "title": "Ví dụ 2 và Luyện tập 2",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "1 ĐƯA THỪA SỐ RA NGOÀI DẤU CĂN"
+      ],
+      "chunkText": "**Ví dụ 2** Khử mẫu của biểu thức lấy căn  $\\sqrt{\\frac{4}{7}}$ .\n\n**Giải**\n\nNhân cả tử và mẫu của biểu thức lấy căn với 7 và đưa thừa số ra ngoài dấu căn, ta được\n\n$$\\sqrt{\\frac{4}{7}} = \\sqrt{\\frac{4 \\cdot 7}{7^2}} = \\sqrt{\\left(\\frac{2}{7}\\right)^2 \\cdot 7} = \\frac{2\\sqrt{7}}{7}.$$\n\n**Luyện tập 2**\n\nKhử mẫu của biểu thức lấy căn  $\\sqrt{\\frac{3}{5}}$ .\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_56_Picture_9.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 56,
+          "pageNumber": 57,
+          "printedPageNumber": 55,
+          "startLine": 2648,
+          "endLine": 2660
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_56_Picture_9.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 180,
+      "lessonChunkIndex": 4,
+      "pageNumber": 57,
+      "pageEndNumber": 57,
+      "printedPageNumbers": [
+        55
+      ],
+      "title": "Tranh luận",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "1 ĐƯA THỪA SỐ RA NGOÀI DẤU CĂN"
+      ],
+      "chunkText": "**Tranh luận**\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_56_Picture_11.jpeg)\n\n$$\\sqrt{(-2)^2 \\cdot 5} = -2\\sqrt{5}.$$\n\nEm có đồng ý với cách làm của Vuông không? Vì sao?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 56,
+          "pageNumber": 57,
+          "printedPageNumber": 55,
+          "startLine": 2662,
+          "endLine": 2668
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_56_Picture_11.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "discussion",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 181,
+      "lessonChunkIndex": 5,
+      "pageNumber": 57,
+      "pageEndNumber": 57,
+      "printedPageNumbers": [
+        55
+      ],
+      "title": "2 ĐƯA THỪA SỐ VÀO TRONG DẤU CĂN",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "2 ĐƯA THỪA SỐ VÀO TRONG DẤU CĂN"
+      ],
+      "chunkText": "## 2 ĐƯA THỪA SỐ VÀO TRONG DẤU CĂN\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_56_Picture_15.jpeg)\n\n**Cách đưa một thừa số vào trong dấu căn**\n\n**HĐ2** Tính và so sánh:\n\na)  $5 \\cdot \\sqrt{4}$  với  $\\sqrt{5^2 \\cdot 4}$  ;\n\nb)  $-5 \\cdot \\sqrt{4}$  với  $-\\sqrt{(-5)^2 \\cdot 4}$ .\n\n- Nếu  $a$  và  $b$  là hai số không âm thì  $a\\sqrt{b} = \\sqrt{a^2b}$ .\n- Nếu  $a$  là số âm và  $b$  là số không âm thì  $a\\sqrt{b} = -\\sqrt{a^2b}$ .\n\n**Chú ý.** Các phép biến đổi trên gọi là phép đưa thừa số vào trong dấu căn.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 56,
+          "pageNumber": 57,
+          "printedPageNumber": 55,
+          "startLine": 2670,
+          "endLine": 2685
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_56_Picture_15.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 182,
+      "lessonChunkIndex": 6,
+      "pageNumber": 58,
+      "pageEndNumber": 58,
+      "printedPageNumbers": [
+        56
+      ],
+      "title": "Ví dụ 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "2 ĐƯA THỪA SỐ VÀO TRONG DẤU CĂN"
+      ],
+      "chunkText": "**Ví dụ 3** Đưa thừa số vào trong dấu căn:\n\na)  $5\\sqrt{2}$ ;\n\nb)  $-2\\sqrt{a}$  ( $a \\geq 0$ ).\n\n**Giải**\n\na)  $5\\sqrt{2} = \\sqrt{5^2 \\cdot 2} = \\sqrt{50}$ ;\n\nb)  $-2\\sqrt{a} = -\\sqrt{2^2 \\cdot a} = -\\sqrt{4a}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 57,
+          "pageNumber": 58,
+          "printedPageNumber": 56,
+          "startLine": 2691,
+          "endLine": 2701
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 183,
+      "lessonChunkIndex": 7,
+      "pageNumber": 58,
+      "pageEndNumber": 58,
+      "printedPageNumbers": [
+        56
+      ],
+      "title": "Ví dụ 4 và Luyện tập 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "2 ĐƯA THỪA SỐ VÀO TRONG DẤU CĂN"
+      ],
+      "chunkText": "**Ví dụ 4** Trả lời câu hỏi trong *tình huống mở đầu*.\n\n**Giải**\n\nTa có  $3\\sqrt{2} = \\sqrt{3^2 \\cdot 2} = \\sqrt{18}$ ;  $2\\sqrt{3} = \\sqrt{2^2 \\cdot 3} = \\sqrt{12}$ .\n\nVì  $\\sqrt{12} < \\sqrt{18}$  nên  $2\\sqrt{3} < 3\\sqrt{2}$ .\n\n**Luyện tập 3** Đưa thừa số vào trong dấu căn:\n\na)  $3\\sqrt{5}$ ;\n\nb)  $-2\\sqrt{7}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 57,
+          "pageNumber": 58,
+          "printedPageNumber": 56,
+          "startLine": 2703,
+          "endLine": 2715
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        176
+      ]
+    },
+    {
+      "chunkIndex": 184,
+      "lessonChunkIndex": 8,
+      "pageNumber": 58,
+      "pageEndNumber": 59,
+      "printedPageNumbers": [
+        56,
+        57
+      ],
+      "title": "3 TRỤC CĂN THỨC Ở MẪU",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "3 TRỤC CĂN THỨC Ở MẪU"
+      ],
+      "chunkText": "### 3 TRỤC CĂN THỨC Ở MẪU\n\nTính toán với các biểu thức có chứa căn ở mẫu thường phức tạp và ta thường tìm cách *trục các căn thức ở mẫu* (tức là biến đổi biểu thức thành một biểu thức mới không chứa căn ở mẫu).\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_57_Picture_15.jpeg)\n\n**Cách trục căn thức ở mẫu**\n\n**HĐ3** Nhân cả tử và mẫu của biểu thức  $\\frac{3a}{2\\sqrt{2}}$  với  $\\sqrt{2}$  và viết biểu thức nhận được dưới dạng không có căn thức ở mẫu.\n\n**HĐ4** Cho hai biểu thức  $\\frac{-2}{\\sqrt{3}+1}$  và  $\\frac{1}{\\sqrt{3}-\\sqrt{2}}$ . Hãy thực hiện các yêu cầu sau để viết các biểu thức đó dưới dạng không có căn thức ở mẫu:\n\n- a) Xác định biểu thức liên hợp của mẫu.\n- b) Nhân cả tử và mẫu với biểu thức liên hợp của mẫu.\n- c) Sử dụng hằng đẳng thức hiệu hai bình phương để rút gọn mẫu của biểu thức nhận được.\n\n\n\n- Với các biểu thức  $A, B$  và  $B > 0$ , ta có  $\\frac{A}{\\sqrt{B}} = \\frac{A\\sqrt{B}}{B}$ .\n\n- Với các biểu thức  $A, B, C$  mà  $A \\geq 0, A \\neq B^2$ , ta có\n\n$$\\frac{C}{\\sqrt{A}+B} = \\frac{C(\\sqrt{A}-B)}{A-B^2}; \\quad \\frac{C}{\\sqrt{A}-B} = \\frac{C(\\sqrt{A}+B)}{A-B^2}.$$\n\n- Với các biểu thức  $A, B, C$  mà  $A \\geq 0, B \\geq 0, A \\neq B$ , ta có:\n\n$$\\frac{C}{\\sqrt{A}+\\sqrt{B}} = \\frac{C(\\sqrt{A}-\\sqrt{B})}{A-B}; \\quad \\frac{C}{\\sqrt{A}-\\sqrt{B}} = \\frac{C(\\sqrt{A}+\\sqrt{B})}{A-B}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 57,
+          "pageNumber": 58,
+          "printedPageNumber": 56,
+          "startLine": 2717,
+          "endLine": 2732
+        },
+        {
+          "ocrPageId": 57,
+          "pageNumber": 58,
+          "printedPageNumber": 56,
+          "startLine": 2734,
+          "endLine": 2734
+        },
+        {
+          "ocrPageId": 58,
+          "pageNumber": 59,
+          "printedPageNumber": 57,
+          "startLine": 2736,
+          "endLine": 2745
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_57_Picture_15.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 185,
+      "lessonChunkIndex": 9,
+      "pageNumber": 59,
+      "pageEndNumber": 59,
+      "printedPageNumbers": [
+        57
+      ],
+      "title": "Ví dụ 5 và Luyện tập 4",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "3 TRỤC CĂN THỨC Ở MẪU"
+      ],
+      "chunkText": "**Ví dụ 5** Trục căn thức ở mẫu của các biểu thức sau:\n\na)  $\\frac{2}{3\\sqrt{5}}$ ;\n\nb)  $\\frac{a}{3-2\\sqrt{2}}$ .\n\n**Giải**\n\na) Nhân cả tử và mẫu của biểu thức đã cho với  $\\sqrt{5}$ , ta được:\n\n$$\\frac{2}{3\\sqrt{5}} = \\frac{2\\sqrt{5}}{3(\\sqrt{5})^2} = \\frac{2\\sqrt{5}}{3 \\cdot 5} = \\frac{2\\sqrt{5}}{15}.$$\n\nb) Biểu thức liên hợp của mẫu là  $3 + 2\\sqrt{2}$ . Nhân cả tử và mẫu của biểu thức đã cho với  $3 + 2\\sqrt{2}$ , ta được:\n\n$$\\frac{a}{3-2\\sqrt{2}} = \\frac{a(3+2\\sqrt{2})}{(3-2\\sqrt{2})(3+2\\sqrt{2})} = \\frac{a(3+2\\sqrt{2})}{3^2 - (2\\sqrt{2})^2} = \\frac{a(3+2\\sqrt{2})}{9-8} = (3+2\\sqrt{2})a.$$\n\n**Luyện tập 4** Trục căn thức ở mẫu của các biểu thức sau:\n\na)  $\\frac{-5\\sqrt{x^2+1}}{2\\sqrt{3}}$ ;\n\nb)  $\\frac{a^2 - 2a}{\\sqrt{a} + \\sqrt{2}}$  ( $a \\geq 0, a \\neq 2$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 58,
+          "pageNumber": 59,
+          "printedPageNumber": 57,
+          "startLine": 2747,
+          "endLine": 2767
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 186,
+      "lessonChunkIndex": 10,
+      "pageNumber": 59,
+      "pageEndNumber": 59,
+      "printedPageNumbers": [
+        57
+      ],
+      "title": "4 RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "4 RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "**4 RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI**\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_58_Picture_17.jpeg)\n\nKhi rút gọn biểu thức có chứa căn thức bậc hai, ta cần phối hợp các phép tính (cộng, trừ, nhân, chia) và các phép biến đổi đã học (đưa thừa số ra ngoài hoặc vào trong dấu căn; khử mẫu của biểu thức lấy căn; trục căn thức ở mẫu).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 58,
+          "pageNumber": 59,
+          "printedPageNumber": 57,
+          "startLine": 2769,
+          "endLine": 2773
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_58_Picture_17.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 187,
+      "lessonChunkIndex": 11,
+      "pageNumber": 60,
+      "pageEndNumber": 60,
+      "printedPageNumbers": [
+        58
+      ],
+      "title": "Ví dụ 6",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "4 RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "## Ví dụ 6\n\nRút gọn biểu thức  $A = 2\\sqrt{3} - \\sqrt{75} + \\sqrt{(1-\\sqrt{3})^2}$ .\n\n### Giải\n\nĐưa thừa số ra ngoài dấu căn, ta có:  $\\sqrt{75} = \\sqrt{3 \\cdot 5^2} = 5\\sqrt{3}$ ;\n\n$$\\sqrt{(1-\\sqrt{3})^2} = |1-\\sqrt{3}| = \\sqrt{3} - 1.$$\n\nDo đó  $A = 2\\sqrt{3} - 5\\sqrt{3} + \\sqrt{3} - 1 = -1 - 2\\sqrt{3}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 59,
+          "pageNumber": 60,
+          "printedPageNumber": 58,
+          "startLine": 2779,
+          "endLine": 2789
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 188,
+      "lessonChunkIndex": 12,
+      "pageNumber": 60,
+      "pageEndNumber": 60,
+      "printedPageNumbers": [
+        58
+      ],
+      "title": "Ví dụ 7 và Luyện tập 5",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "4 RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "## Ví dụ 7\n\na) Trục căn thức ở mẫu của các biểu thức:  $\\frac{x^2-1}{\\sqrt{x}-1}$ ;  $\\frac{x^2-x}{\\sqrt{x}+1}$  với  $x \\geq 0$  và  $x \\neq 1$ .\n\nb) Sử dụng kết quả câu a, rút gọn biểu thức  $P = \\frac{x^2-1}{\\sqrt{x}-1} - \\frac{x^2-x}{\\sqrt{x}+1}$  với  $x \\geq 0$  và  $x \\neq 1$ .\n\n### Giải\n\na) Ta có\n\n$$\\frac{x^2-1}{\\sqrt{x}-1} = \\frac{(x^2-1)(\\sqrt{x}+1)}{(\\sqrt{x}-1)(\\sqrt{x}+1)} = \\frac{(x-1)(x+1)(\\sqrt{x}+1)}{x-1} = (x+1)(\\sqrt{x}+1) = x\\sqrt{x} + \\sqrt{x} + x + 1;$$\n\n$$\\frac{x^2-x}{\\sqrt{x}+1} = \\frac{(x^2-x)(\\sqrt{x}-1)}{(\\sqrt{x}+1)(\\sqrt{x}-1)} = \\frac{x(x-1)(\\sqrt{x}-1)}{x-1} = x(\\sqrt{x}-1) = x\\sqrt{x} - x.$$\n\nb) Sử dụng kết quả câu a ta có  $P = (x\\sqrt{x} + \\sqrt{x} + x + 1) - (x\\sqrt{x} - x) = 2x + \\sqrt{x} + 1$ .\n\n### Luyện tập 5\n\nRút gọn biểu thức sau:\n\n$$\\left( \\frac{\\sqrt{22} - \\sqrt{11}}{1 - \\sqrt{2}} + \\frac{\\sqrt{21} - \\sqrt{7}}{1 - \\sqrt{3}} \\right) (\\sqrt{7} - \\sqrt{11}).$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 59,
+          "pageNumber": 60,
+          "printedPageNumber": 58,
+          "startLine": 2791,
+          "endLine": 2811
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 189,
+      "lessonChunkIndex": 13,
+      "pageNumber": 60,
+      "pageEndNumber": 61,
+      "printedPageNumbers": [
+        58,
+        59
+      ],
+      "title": "Vận dụng",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "4 RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI"
+      ],
+      "chunkText": "### Vận dụng\n\nTrong thuyết tương đối, khối lượng  $m$  (kg) của một vật khi chuyển động với vận tốc  $v$  (m/s) được cho bởi công thức\n\n$$m = \\frac{m_0}{\\sqrt{1 - \\frac{v^2}{c^2}}},$$\n\ntrong đó  $m_0$  (kg) là khối lượng của vật khi đứng yên,  $c$  (m/s) là vận tốc của ánh sáng trong chân không (Theo Vật lí đại cương, NXB Giáo dục Việt Nam, 2016).\n\n\n\n\n\n\na) Viết lại công thức tính khối lượng  $m$  dưới dạng không có căn thức ở mẫu.  \n b) Tính khối lượng  $m$  theo  $m_0$  (làm tròn đến chữ số thập phân thứ ba) khi vật chuyển động với vận tốc  $v = \\frac{1}{10}c$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 59,
+          "pageNumber": 60,
+          "printedPageNumber": 58,
+          "startLine": 2813,
+          "endLine": 2820
+        },
+        {
+          "ocrPageId": 59,
+          "pageNumber": 60,
+          "printedPageNumber": 58,
+          "startLine": 2822,
+          "endLine": 2822
+        },
+        {
+          "ocrPageId": 59,
+          "pageNumber": 60,
+          "printedPageNumber": 58,
+          "startLine": 2824,
+          "endLine": 2826
+        },
+        {
+          "ocrPageId": 60,
+          "pageNumber": 61,
+          "printedPageNumber": 59,
+          "startLine": 2828,
+          "endLine": 2830
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 190,
+      "lessonChunkIndex": 14,
+      "pageNumber": 61,
+      "pageEndNumber": 61,
+      "printedPageNumbers": [
+        59
+      ],
+      "title": "Bài tập 3.17",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n3.17. Đưa thừa số ra ngoài dấu căn:\n\na)  $\\sqrt{52}$ ;                      b)  $\\sqrt{27a}$  ( $a \\geq 0$ );  \n c)  $\\sqrt{50\\sqrt{2} + 100}$ ;                      d)  $\\sqrt{9\\sqrt{5} - 18}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 60,
+          "pageNumber": 61,
+          "printedPageNumber": 59,
+          "startLine": 2832,
+          "endLine": 2837
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 191,
+      "lessonChunkIndex": 15,
+      "pageNumber": 61,
+      "pageEndNumber": 61,
+      "printedPageNumbers": [
+        59
+      ],
+      "title": "Bài tập 3.18",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.18. Đưa thừa số vào trong dấu căn:\n\na)  $4\\sqrt{3}$ ;                      b)  $-2\\sqrt{7}$ ;  \n c)  $4\\sqrt{\\frac{15}{2}}$ ;                      d)  $-5\\sqrt{\\frac{16}{5}}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 60,
+          "pageNumber": 61,
+          "printedPageNumber": 59,
+          "startLine": 2839,
+          "endLine": 2842
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 192,
+      "lessonChunkIndex": 16,
+      "pageNumber": 61,
+      "pageEndNumber": 61,
+      "printedPageNumbers": [
+        59
+      ],
+      "title": "Bài tập 3.19",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.19. Khử mẫu trong dấu căn:\n\na)  $2a \\cdot \\sqrt{\\frac{3}{5}}$ ;                      b)  $-3x \\cdot \\sqrt{\\frac{5}{x}}$  ( $x > 0$ );                      c)  $-\\sqrt{\\frac{3a}{b}}$  ( $a \\geq 0, b > 0$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 60,
+          "pageNumber": 61,
+          "printedPageNumber": 59,
+          "startLine": 2844,
+          "endLine": 2846
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 193,
+      "lessonChunkIndex": 17,
+      "pageNumber": 61,
+      "pageEndNumber": 61,
+      "printedPageNumbers": [
+        59
+      ],
+      "title": "Bài tập 3.20",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.20. Trục căn thức ở mẫu:\n\na)  $\\frac{4 + 3\\sqrt{5}}{\\sqrt{5}}$ ;                      b)  $\\frac{1}{\\sqrt{5} - 2}$ ;  \n c)  $\\frac{3 + \\sqrt{3}}{1 - \\sqrt{3}}$ ;                      d)  $\\frac{\\sqrt{2}}{\\sqrt{3} + \\sqrt{2}}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 60,
+          "pageNumber": 61,
+          "printedPageNumber": 59,
+          "startLine": 2848,
+          "endLine": 2851
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 194,
+      "lessonChunkIndex": 18,
+      "pageNumber": 61,
+      "pageEndNumber": 61,
+      "printedPageNumbers": [
+        59
+      ],
+      "title": "Bài tập 3.21",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.21. Rút gọn các biểu thức sau:\n\na)  $2\\sqrt{\\frac{2}{3}} - 4\\sqrt{\\frac{3}{2}}$ ;                      b)  $\\frac{5\\sqrt{48} - 3\\sqrt{27} + 2\\sqrt{12}}{\\sqrt{3}}$ ;                      c)  $\\frac{1}{3 + 2\\sqrt{2}} + \\frac{4\\sqrt{2} - 4}{2 - \\sqrt{2}}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 60,
+          "pageNumber": 61,
+          "printedPageNumber": 59,
+          "startLine": 2853,
+          "endLine": 2855
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 195,
+      "lessonChunkIndex": 19,
+      "pageNumber": 61,
+      "pageEndNumber": 61,
+      "printedPageNumbers": [
+        59
+      ],
+      "title": "Bài tập 3.22",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 9",
+        "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "Bài tập"
+      ],
+      "chunkText": "3.22. Rút gọn biểu thức  $A = \\sqrt{x} \\left( \\frac{1}{\\sqrt{x} + 3} - \\frac{1}{3 - \\sqrt{x}} \\right)$  ( $x \\geq 0, x \\neq 9$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 60,
+          "pageNumber": 61,
+          "printedPageNumber": 59,
+          "startLine": 2857,
+          "endLine": 2857
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 9,
+      "unitKey": "bai-09",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

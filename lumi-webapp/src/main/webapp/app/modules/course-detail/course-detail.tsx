@@ -14,7 +14,7 @@ import starIcon from '/content/images/course-detail/star.svg';
 import { useAppSelector } from 'app/config/store';
 import { Authority } from 'app/shared/jhipster/constants';
 import type { CourseChapter, CourseOverview, CourseRatingSummary, CourseReviewSort } from './course-detail.model';
-import { useCourseOverview, useCourseReviews } from './use-course-detail';
+import { useCourseOverview, useCourseReviews, useFreeCourseEnrollment } from './use-course-detail';
 
 import './course-detail.scss';
 
@@ -78,25 +78,98 @@ const CourseCover = ({ course }: { course: CourseOverview }) => {
   );
 };
 
-const EnrollAction = ({ course, isAuthenticated }: { course: CourseOverview; isAuthenticated: boolean }) => {
-  const isParent = useAppSelector(state => (state.authentication.account.authorities ?? []).includes(Authority.PARENT));
-  if (isAuthenticated && isParent && course.price != null && course.price > 0) {
+export const EnrollAction = ({
+  course,
+  isAuthenticated,
+  enrollment,
+}: {
+  course: CourseOverview;
+  isAuthenticated: boolean;
+  enrollment: ReturnType<typeof useFreeCourseEnrollment>;
+}) => {
+  const authorities = useAppSelector(state => state.authentication.account.authorities ?? []);
+  if (!isAuthenticated)
     return (
-      <Link to={`/courses/${course.id}/checkout`} className="course-detail-button">
-        Mua cho con
+      <Link to="/login" state={{ from: { pathname: `/courses/${course.id}` } }} className="course-detail-button">
+        Đăng nhập để tiếp tục
       </Link>
     );
+  if (authorities.includes(Authority.STUDENT)) {
+    const access = course.studentAccess;
+    if (access?.accessStatus === 'ACTIVE')
+      return (
+        <Link to={`/student/courses/${course.id}/learning`} className="course-detail-button">
+          {access.learningStatus === 'COMPLETED'
+            ? 'Ôn lại khóa học'
+            : access.learningStatus === 'IN_PROGRESS'
+              ? 'Tiếp tục học'
+              : 'Bắt đầu học'}
+        </Link>
+      );
+    if (access?.accessStatus !== 'NOT_ENROLLED')
+      return (
+        <p className="course-detail-access-note" role="status">
+          {access?.accessStatus === 'EXPIRED'
+            ? 'Quyền học đã hết hạn. Hiện chưa hỗ trợ đăng ký lại.'
+            : access?.accessStatus === 'REVOKED'
+              ? 'Quyền học đã bị thu hồi. Hiện chưa hỗ trợ đăng ký lại.'
+              : access?.accessStatus === 'UNAVAILABLE'
+                ? 'Quyền học hiện chưa khả dụng.'
+                : 'Chưa xác định được quyền học. Vui lòng tải lại trang.'}
+        </p>
+      );
+    if (course.price === 0)
+      return (
+        <div>
+          <button
+            className="course-detail-button"
+            type="button"
+            disabled={enrollment.busy}
+            onClick={() => {
+              void enrollment.enroll();
+            }}
+          >
+            {enrollment.busy ? 'Đang đăng ký…' : 'Đăng ký học miễn phí'}
+          </button>
+          {enrollment.error && (
+            <p className="course-detail-enrollment-error" role="alert">
+              {enrollment.error}
+            </p>
+          )}
+        </div>
+      );
+    return (
+      <p className="course-detail-access-note">
+        {course.price != null && course.price > 0 ? 'Nhờ phụ huynh mua khóa học này cho bạn.' : 'Khóa học chưa sẵn sàng đăng ký.'}
+      </p>
+    );
   }
-  const label = course.price === 0 ? 'Đăng ký học miễn phí' : 'Đăng ký học';
-  return isAuthenticated ? (
-    <button className="course-detail-button" type="button" disabled title="Tính năng đăng ký học sắp ra mắt">
-      {label}
-    </button>
-  ) : (
-    <Link to="/login" state={{ from: { pathname: `/courses/${course.id}` } }} className="course-detail-button">
-      {label}
-    </Link>
-  );
+  if (authorities.includes(Authority.PARENT)) {
+    if (course.price != null && course.price > 0)
+      return (
+        <div>
+          <Link to={`/courses/${course.id}/checkout`} className="course-detail-button">
+            Mua cho con
+          </Link>
+          <p className="course-detail-purchase-note">Chọn con tại bước xác nhận mua khóa học.</p>
+        </div>
+      );
+    return (
+      <p className="course-detail-access-note">
+        {course.price === 0 ? 'Con đăng nhập tài khoản học sinh để đăng ký miễn phí.' : 'Khóa học chưa sẵn sàng đăng ký.'}
+      </p>
+    );
+  }
+  return <p className="course-detail-access-note">Chức năng đăng ký dành cho học sinh hoặc phụ huynh.</p>;
+};
+
+export const courseDurationLabel = (course: CourseOverview): string | null => {
+  const value = course.accessDurationValue;
+  const unit = course.accessDurationUnit;
+  if (value == null && unit == null)
+    return course.validDurationDays != null && course.validDurationDays > 0 ? `Truy cập trong ${course.validDurationDays} ngày` : null;
+  if (value == null || value <= 0 || unit == null) return null;
+  return `Truy cập trong ${value} ${{ DAY: 'ngày', MONTH: 'tháng', YEAR: 'năm' }[unit]}`;
 };
 
 const Chapter = ({
@@ -188,7 +261,15 @@ const RatingSummary = ({ summary }: { summary: CourseRatingSummary }) => {
   );
 };
 
-const CourseReviews = ({ course, isAuthenticated }: { course: CourseOverview; isAuthenticated: boolean }) => {
+const CourseReviews = ({
+  course,
+  isAuthenticated,
+  enrollment,
+}: {
+  course: CourseOverview;
+  isAuthenticated: boolean;
+  enrollment: ReturnType<typeof useFreeCourseEnrollment>;
+}) => {
   const [query, setQuery] = useState<{ page: number; sort: CourseReviewSort }>({ page: 0, sort: 'createdAt,desc' });
   const request = useCourseReviews(course.id, query.page, query.sort);
   const data = request.data;
@@ -290,7 +371,7 @@ const CourseReviews = ({ course, isAuthenticated }: { course: CourseOverview; is
             {priceLabel(course.price)} · {course.lessonCount} bài học
           </p>
         </div>
-        <EnrollAction course={course} isAuthenticated={isAuthenticated} />
+        <EnrollAction course={course} isAuthenticated={isAuthenticated} enrollment={enrollment} />
       </div>
     </section>
   );
@@ -298,6 +379,8 @@ const CourseReviews = ({ course, isAuthenticated }: { course: CourseOverview; is
 
 const CourseContent = ({ course }: { course: CourseOverview }) => {
   const isAuthenticated = useAppSelector(state => state.authentication.isAuthenticated);
+  const enrollment = useFreeCourseEnrollment(course.id);
+  const duration = courseDurationLabel(course);
   const [activeSection, setActiveSection] = useState('course-introduction');
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set(course.chapters.slice(0, 1).map(chapter => chapter.id)));
   const [allChapters, setAllChapters] = useState(false);
@@ -393,10 +476,10 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
               <img src={fileIcon} alt="" width={18} height={18} />
               {materialsLabel}
             </li>
-            {course.validDurationDays != null && (
+            {duration && (
               <li>
                 <img src={calendarIcon} alt="" width={18} height={18} />
-                Truy cập trong {course.validDurationDays} ngày
+                {duration}
               </li>
             )}
             <li>
@@ -404,10 +487,7 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
               Học trực tuyến, chủ động theo tiến độ
             </li>
           </ul>
-          <EnrollAction course={course} isAuthenticated={isAuthenticated} />
-          <p className="course-detail-purchase-note">
-            {isAuthenticated ? 'Tính năng đăng ký học sắp ra mắt.' : 'Đăng nhập hoặc tạo tài khoản để tiếp tục đăng ký học.'}
-          </p>
+          <EnrollAction course={course} isAuthenticated={isAuthenticated} enrollment={enrollment} />
         </aside>
       </div>
 
@@ -537,7 +617,7 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
         </section>
       )}
 
-      <CourseReviews course={course} isAuthenticated={isAuthenticated} />
+      <CourseReviews course={course} isAuthenticated={isAuthenticated} enrollment={enrollment} />
     </>
   );
 };

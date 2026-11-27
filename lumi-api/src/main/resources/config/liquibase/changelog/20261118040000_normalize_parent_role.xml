@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261118040000-1" author="codex">
+        <sql>
+            INSERT INTO jhi_user_authority (user_id, authority_name)
+            SELECT legacy.user_id, 'ROLE_PARENT'
+            FROM jhi_user_authority legacy
+            WHERE legacy.authority_name = 'ROLE_PARENTS'
+              AND NOT EXISTS (
+                  SELECT 1 FROM jhi_user_authority canonical
+                  WHERE canonical.user_id = legacy.user_id AND canonical.authority_name = 'ROLE_PARENT'
+              );
+            DELETE FROM jhi_user_authority WHERE authority_name = 'ROLE_PARENTS';
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

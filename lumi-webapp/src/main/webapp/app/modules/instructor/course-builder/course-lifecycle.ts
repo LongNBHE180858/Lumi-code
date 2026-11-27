@@ -1,7 +1,12 @@
 import type { IBuilderAggregate } from './course-builder.reducer';
 
-export const isBuilderReadOnly = (data: IBuilderAggregate | null) =>
-  Boolean(data && (data.course.status !== 'DRAFT' || data.review?.request?.status === 'PENDING'));
+export const isBuilderReadOnly = (data: IBuilderAggregate | null, isSystemMode = false) => {
+  if (!data) return false;
+  if (isSystemMode || Boolean(data.course.isSystemCourse)) {
+    return data.course.status === 'BLOCKED' || data.course.status === 'ARCHIVED';
+  }
+  return Boolean(data.course.status !== 'DRAFT' || data.review?.request?.status === 'PENDING');
+};
 
 export const courseLifecycle = (data: IBuilderAggregate | null) => {
   const status = data?.course.status;

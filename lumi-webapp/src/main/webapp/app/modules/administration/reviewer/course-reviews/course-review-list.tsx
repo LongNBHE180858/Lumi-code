@@ -8,6 +8,7 @@ import { RefreshCw, Search, X, Eye, CheckCircle2, XCircle, Clock, Layers, AlertC
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBookOpen } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
+import { notificationWebSocketService } from 'app/shared/notification/notification-websocket.service';
 
 import AdminLayout from '../../layout/admin-layout';
 import {
@@ -25,6 +26,8 @@ import {
 
 const pageSize = 10;
 
+const COURSES_API = '/api/instructor/courses';
+
 const CourseThumbnail = ({
   courseId,
   thumbnailUrl,
@@ -39,19 +42,19 @@ const CourseThumbnail = ({
   const [url, setUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
+    setUrl(null);
     if (thumbnailUrl) {
-      if (thumbnailUrl.startsWith('http://') || thumbnailUrl.startsWith('https://')) {
-        setUrl(thumbnailUrl);
-      } else {
-        courseReviewApi.getThumbnailUrl(courseId).then(resolvedUrl => {
-          if (active && resolvedUrl) setUrl(resolvedUrl);
+      axios
+        .get<{ url: string }>(`${COURSES_API}/${courseId}/thumbnail/access`, { signal: controller.signal })
+        .then(response => {
+          if (!controller.signal.aborted) setUrl(response.data.url);
+        })
+        .catch(() => {
+          /* Keep the placeholder if the cover cannot be loaded. */
         });
-      }
     }
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
   }, [courseId, thumbnailUrl]);
 
   return url ? (
@@ -117,6 +120,19 @@ export const CourseReviewList = () => {
       active = false;
     };
   }, [refreshKey]);
+
+  // Real-time synchronization for course review queue
+  useEffect(() => {
+    const unsubscribe = notificationWebSocketService.subscribeTopic('/topic/course-reviews', (data: any) => {
+      if (data) {
+        refresh();
+      }
+    });
+
+    return () => {
+      unsubscribe();
+    };
+  }, [refresh]);
 
   // 2. Fetch list
   useEffect(() => {

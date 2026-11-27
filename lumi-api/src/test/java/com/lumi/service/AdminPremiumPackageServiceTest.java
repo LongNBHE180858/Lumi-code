@@ -45,7 +45,7 @@ class AdminPremiumPackageServiceTest {
 
     @Test
     void createsNewRevisionWithoutChangingPreviousBenefits() {
-        SystemPlan previous = plan(PremiumPackageType.INSTRUCTOR_CLASS);
+        SystemPlan previous = plan(PremiumPackageType.INSTRUCTOR_PERSONAL);
         previous.setId(7L);
         previous.setPackageKey("key");
         previous.setStatus(PremiumPackageStatus.AVAILABLE.name());
@@ -57,7 +57,7 @@ class AdminPremiumPackageServiceTest {
             7L,
             new PremiumPackageRequest(
                 "Revised",
-                PremiumPackageType.INSTRUCTOR_CLASS,
+                PremiumPackageType.INSTRUCTOR_PERSONAL,
                 new BigDecimal("200000"),
                 60,
                 2048L,
@@ -77,10 +77,30 @@ class AdminPremiumPackageServiceTest {
     @Test
     void rejectsInvalidClassLimits() {
         AdminPremiumPackageService service = new AdminPremiumPackageService(repository);
-        assertThatThrownBy(() -> service.create(request(PremiumPackageType.PARENT_PERSONAL, 2))).isInstanceOf(
+        assertThatThrownBy(() -> service.create(request(PremiumPackageType.PARENT_FAMILY, 2))).isInstanceOf(ResponseStatusException.class);
+        assertThatThrownBy(() -> service.create(request(PremiumPackageType.INSTRUCTOR_PERSONAL, null))).isInstanceOf(
             ResponseStatusException.class
         );
-        assertThatThrownBy(() -> service.create(request(PremiumPackageType.INSTRUCTOR_PERSONAL, null))).isInstanceOf(
+    }
+
+    @Test
+    void rejectsDiscontinuedClassPackage() {
+        AdminPremiumPackageService service = new AdminPremiumPackageService(repository);
+        assertThatThrownBy(() -> service.create(request(PremiumPackageType.INSTRUCTOR_CLASS, 2))).isInstanceOf(
+            ResponseStatusException.class
+        );
+    }
+
+    @Test
+    void rejectsDiscontinuedParentPersonalPackage() {
+        AdminPremiumPackageService service = new AdminPremiumPackageService(repository);
+        assertThatThrownBy(() -> service.create(request(PremiumPackageType.PARENT_PERSONAL, null))).isInstanceOf(
+            ResponseStatusException.class
+        );
+        SystemPlan historical = plan(PremiumPackageType.PARENT_PERSONAL);
+        when(repository.findByIdForUpdate(1L)).thenReturn(Optional.of(historical));
+        assertThatThrownBy(() -> service.setAvailability(1L, true)).isInstanceOf(ResponseStatusException.class);
+        assertThatThrownBy(() -> service.update(1L, request(PremiumPackageType.PARENT_PERSONAL, null))).isInstanceOf(
             ResponseStatusException.class
         );
     }

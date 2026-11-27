@@ -1,6 +1,7 @@
 package com.lumi.web.rest;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.lumi.IntegrationTest;
@@ -46,7 +47,13 @@ class FinanceResourceIT {
     @Test
     @WithMockUser(roles = "ADMIN")
     void adminCanReadFinancialQueues() throws Exception {
-        mvc.perform(get("/api/finance/admin/refunds")).andExpect(status().isOk());
-        mvc.perform(get("/api/finance/admin/payouts")).andExpect(status().isOk());
+        mvc.perform(get("/api/finance/admin/refunds").param("page", "0").param("size", "10"))
+            .andExpect(status().isOk())
+            .andExpect(header().exists("X-Total-Count"));
+        mvc.perform(get("/api/finance/admin/payouts").param("page", "0").param("size", "10"))
+            .andExpect(status().isOk())
+            .andExpect(header().exists("X-Total-Count"));
+        mvc.perform(get("/api/finance/admin/refunds").param("size", "0")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/finance/admin/payouts").param("page", "-1")).andExpect(status().isBadRequest());
     }
 }

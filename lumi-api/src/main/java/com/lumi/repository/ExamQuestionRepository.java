@@ -14,6 +14,14 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface ExamQuestionRepository extends JpaRepository<ExamQuestion, Long>, JpaSpecificationExecutor<ExamQuestion> {
+    interface AssessmentQuestionCount {
+        Long getExamId();
+        Long getQuestionCount();
+    }
+
+    @Query("select q.exam.id as examId, count(q.id) as questionCount from ExamQuestion q where q.exam.id in :ids group by q.exam.id")
+    List<AssessmentQuestionCount> countCourseAssessmentQuestions(@Param("ids") List<Long> ids);
+
     List<ExamQuestion> findByExamIdOrderByOrderIndexAsc(Long examId);
 
     void deleteByExamId(Long examId);

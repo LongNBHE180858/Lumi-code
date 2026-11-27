@@ -92,6 +92,9 @@ public class StudyClassServiceImpl implements StudyClassService {
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public PageResponseDTO<InstructorClassListItemDTO> listClass(int page, int size, String keyword, RecordStatus status) {
         Long currentUserId = requireInstructorId();
+        if (status == RecordStatus.HIDDEN) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Lớp học không hỗ trợ trạng thái đang ẩn");
+        }
 
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));
 
@@ -149,6 +152,7 @@ public class StudyClassServiceImpl implements StudyClassService {
 
     @Override
     public StudyClassDetailDTO createClass(CreateStudyClassRequestDTO request) {
+        requireSupportedClassStatus(request.getStatus());
         Long currentUserId = requireInstructorId();
         var instructor = userRepository
             .findById(currentUserId)
@@ -172,6 +176,7 @@ public class StudyClassServiceImpl implements StudyClassService {
 
     @Override
     public StudyClassDetailDTO updateClass(long id, UpdateStudyClassRequestDTO request) {
+        requireSupportedClassStatus(request.getStatus());
         Long currentUserId = requireInstructorId();
         StudyClass studyClass = studyClassRepository
             .findByIdForUpdate(id)
@@ -195,6 +200,12 @@ public class StudyClassServiceImpl implements StudyClassService {
 
         StudyClass savedClass = studyClassRepository.saveAndFlush(studyClass);
         return studyClassMapper.toStudyClassDetail(savedClass);
+    }
+
+    private static void requireSupportedClassStatus(RecordStatus status) {
+        if (status != RecordStatus.DRAFT && status != RecordStatus.ACTIVE && status != RecordStatus.ARCHIVED) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trạng thái lớp phải là Bản nháp, Đang hoạt động hoặc Đã lưu trữ");
+        }
     }
 
     private String generateUniqueCode() {

@@ -51,6 +51,9 @@ const mockApi = async (page: Page, initial: PremiumPackage[] = []) => {
       if (pathname === '/api/account') {
         return reply({ id: 1, login: 'admin', activated: true, authorities: ['ROLE_ADMIN'], langKey: 'vi' });
       }
+      if (pathname === '/api/admin/premium-orders' && method === 'GET') {
+        return reply({ content: [], totalElements: 0, totalPages: 0, number: 0 });
+      }
       if (pathname === '/api/admin/premium-packages' && method === 'GET') {
         const url = new URL(request.url());
         const pageNumber = Number(url.searchParams.get('page') ?? 0);
@@ -105,11 +108,65 @@ const mockApi = async (page: Page, initial: PremiumPackage[] = []) => {
   return received;
 };
 
+test('admin xem gói và đơn trên cùng một trang', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/admin/premium-packages');
+
+  await expect(page.getByRole('heading', { name: 'Gói Premium' })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole('heading', { name: 'Đơn mua Premium' })).toBeVisible();
+  await expect(page.getByText('Chưa có gói Premium nào.')).toBeVisible();
+  await expect(page.getByText('Chưa có đơn Premium.')).toBeVisible();
+  await expect(
+    page.getByRole('complementary', { name: 'Điều hướng quản trị' }).getByRole('link', { name: 'Premium', exact: true }),
+  ).toHaveCount(1);
+
+  await page.goto('/admin/premium-orders');
+  await expect(page).toHaveURL(/\/admin\/premium-packages#premium-orders$/);
+  await expect(page.getByRole('heading', { name: 'Đơn mua Premium' })).toBeVisible();
+});
+
+test('hai danh sách Premium phân trang độc lập, mỗi trang 10 bản ghi', async ({ page }) => {
+  const packages = Array.from({ length: 11 }, (_, index) => ({ ...initialPackage, id: index + 1, name: `Gói ${index + 1}` }));
+  await mockApi(page, packages);
+  await page.route('**/api/admin/premium-orders?**', route => {
+    const pageNumber = Number(new URL(route.request().url()).searchParams.get('page') ?? 0);
+    const orders = Array.from({ length: 11 }, (_, index) => ({
+      order: {
+        orderId: index + 1,
+        planName: 'Gói Premium',
+        amount: 100000,
+        status: 'PAID',
+        createdAt: '2026-11-24T08:00:00Z',
+        paidAt: '2026-11-24T08:01:00Z',
+        entitlementExpiresAt: '2026-12-24T08:01:00Z',
+      },
+      buyerLogin: `parent-${index + 1}`,
+      paymentReference: null,
+      reviewReason: null,
+    }));
+    return route.fulfill({
+      json: { content: orders.slice(pageNumber * 10, (pageNumber + 1) * 10), totalElements: 11, totalPages: 2, number: pageNumber },
+    });
+  });
+
+  await page.goto('/admin/premium-packages');
+  const packagePages = page.getByRole('navigation', { name: 'Phân trang gói Premium' });
+  const orderPages = page.getByRole('navigation', { name: 'Phân trang đơn Premium' });
+  await expect(page.getByText('Hiển thị 1–10 trong tổng số 11 gói.')).toBeVisible();
+  await expect(page.getByText('Hiển thị 1–10 trong tổng số 11 đơn.')).toBeVisible();
+  await packagePages.getByRole('button', { name: 'Trang 2' }).click();
+  await expect(page.getByText('Hiển thị 11–11 trong tổng số 11 gói.')).toBeVisible();
+  await expect(page.getByText('Hiển thị 1–10 trong tổng số 11 đơn.')).toBeVisible();
+  await orderPages.getByRole('button', { name: 'Trang 2' }).click();
+  await expect(page.getByText('Hiển thị 11–11 trong tổng số 11 đơn.')).toBeVisible();
+});
+
 test('admin thêm gói gia đình, bật bán rồi tạo phiên bản giá mới', async ({ page }) => {
   const received = await mockApi(page);
   await page.goto('/admin/premium-packages');
   await expect(page.getByRole('heading', { name: 'Gói Premium' })).toBeVisible({ timeout: 30000 });
   await page.getByRole('button', { name: 'Thêm gói' }).click();
+  await expect(page.getByRole('option', { name: 'Phụ huynh cá nhân' })).toHaveCount(0);
   await page.getByLabel('Tên gói').fill('Gia đình Plus');
   await page.getByLabel('Loại gói').selectOption('PARENT_FAMILY');
   await expect(page.getByText(/Tối đa 4 người/)).toBeVisible();
@@ -145,10 +202,10 @@ test('admin phải phân loại gói cũ trước khi bật bán', async ({ page
   await expect(page.getByText('Chưa phân loại')).toBeVisible({ timeout: 30000 });
   await expect(page.getByRole('button', { name: 'Bật bán' })).toBeDisabled();
   await page.getByRole('button', { name: 'Sửa Gói cũ' }).click();
-  await page.getByLabel('Loại gói').selectOption('INSTRUCTOR_CLASS');
-  await expect(page.getByText(/Học sinh vào lớp sau lúc mua/)).toBeVisible();
+  await expect(page.getByRole('option', { name: 'Giảng viên và một lớp' })).toHaveCount(0);
+  await page.getByLabel('Loại gói').selectOption('INSTRUCTOR_PERSONAL');
   await page.getByLabel('Số lớp tối đa của giảng viên').fill('2');
   await page.getByRole('button', { name: 'Lưu gói' }).click();
-  await expect(page.getByText('Giảng viên và một lớp')).toBeVisible();
+  await expect(page.getByText('Giảng viên cá nhân')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Bật bán' })).toBeEnabled();
 });

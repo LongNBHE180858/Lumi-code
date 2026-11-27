@@ -103,4 +103,17 @@ describe('Student Registration UI Unit Tests (Phase 3.1 Scope)', () => {
     fireEvent.click(screen.getByText('Tạo tài khoản LUMI'));
     expect(screen.getByText('Vui lòng chọn ngày sinh.')).toBeDefined();
   });
+
+  it('requires a parent code instead of email for primary school students', () => {
+    const { container } = renderRegisterPage();
+    const gradeSelect = container.querySelector('select.form-input-element')!;
+    fireEvent.change(gradeSelect, { target: { value: '1' } });
+
+    expect(container.querySelector('#parent-link-code')).not.toBeNull();
+    expect(container.querySelector('input[type="email"]')).toBeNull();
+
+    fireEvent.change(gradeSelect, { target: { value: '6' } });
+    expect(container.querySelector('#parent-link-code')).toBeNull();
+    expect(container.querySelector('input[type="email"]')).not.toBeNull();
+  });
 });

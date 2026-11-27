@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261118020000-1" author="lumi">
+        <preConditions onFail="HALT" onError="HALT">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM (SELECT enrollment_id, lesson_id FROM lesson_progress GROUP BY enrollment_id, lesson_id HAVING COUNT(*) &gt; 1) duplicates</sqlCheck>
+        </preConditions>
+        <addUniqueConstraint tableName="lesson_progress" columnNames="enrollment_id,lesson_id" constraintName="ux_lesson_progress_enrollment_lesson"/>
+        <rollback><dropUniqueConstraint tableName="lesson_progress" constraintName="ux_lesson_progress_enrollment_lesson"/></rollback>
+    </changeSet>
+    <changeSet id="20261118020000-2" author="lumi">
+        <!-- Keep completion and video progress when a bookmarked material is removed. -->
+        <dropForeignKeyConstraint baseTableName="lesson_progress" constraintName="fk_lesson_progress_last_pdf_material"/>
+        <addForeignKeyConstraint baseTableName="lesson_progress" baseColumnNames="last_pdf_material_id"
+            referencedTableName="course_materials" referencedColumnNames="id" constraintName="fk_lesson_progress_last_pdf_material" onDelete="SET NULL"/>
+        <sql>ALTER TABLE lesson_progress DROP CONSTRAINT ck_lesson_progress_pdf_position</sql>
+        <sql>ALTER TABLE lesson_progress ADD CONSTRAINT ck_lesson_progress_pdf_position CHECK (last_pdf_material_id IS NULL OR (last_pdf_page_number IS NOT NULL AND last_pdf_page_number &gt;= 1 AND last_pdf_revision IS NOT NULL))</sql>
+        <rollback>
+            <sql>UPDATE lesson_progress SET last_pdf_page_number = NULL, last_pdf_revision = NULL WHERE last_pdf_material_id IS NULL</sql>
+            <sql>ALTER TABLE lesson_progress DROP CONSTRAINT ck_lesson_progress_pdf_position</sql>
+            <sql>ALTER TABLE lesson_progress ADD CONSTRAINT ck_lesson_progress_pdf_position CHECK ((last_pdf_material_id IS NULL AND last_pdf_page_number IS NULL AND last_pdf_revision IS NULL) OR (last_pdf_material_id IS NOT NULL AND last_pdf_page_number IS NOT NULL AND last_pdf_page_number &gt;= 1 AND last_pdf_revision IS NOT NULL))</sql>
+            <dropForeignKeyConstraint baseTableName="lesson_progress" constraintName="fk_lesson_progress_last_pdf_material"/>
+            <addForeignKeyConstraint baseTableName="lesson_progress" baseColumnNames="last_pdf_material_id"
+                referencedTableName="course_materials" referencedColumnNames="id" constraintName="fk_lesson_progress_last_pdf_material"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

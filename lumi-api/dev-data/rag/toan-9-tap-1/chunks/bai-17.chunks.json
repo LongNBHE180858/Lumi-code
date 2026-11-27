@@ -1,0 +1,526 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Vị trí tương đối của hai đường tròn",
+  "lessonNumber": 17,
+  "lessonTitle": "Vị trí tương đối của hai đường tròn",
+  "chapterNumber": 5,
+  "chunks": [
+    {
+      "chunkIndex": 341,
+      "lessonChunkIndex": 0,
+      "pageNumber": 106,
+      "pageEndNumber": 106,
+      "printedPageNumbers": [
+        104
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn"
+      ],
+      "chunkText": "Bài 17\n\n# VỊ TRÍ TƯƠNG ĐỐI CỦA HAI ĐƯỜNG TRÒN\n\n| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |\n|---|---|\n| <ul> <li>Hai đường tròn cắt nhau</li> <li>Hai đường tròn tiếp xúc nhau</li> <li>Hai đường tròn không giao nhau</li> <li>Tiếp điểm</li> </ul> | Nhận biết các vị trí tương đối của hai đường tròn. |\n\n- Nguyệt thực là hiện tượng Mặt Trăng bị bóng của Trái Đất che khuất toàn bộ (nguyệt thực toàn phân) hay một phân (H.5.30). Do Mặt Trăng và bóng Trái Đất được xem là có dạng hình tròn nên nguyệt thực cho ta một hình ảnh thực tế về vị trí tương đối của hai đường tròn. Em có thể cắt ra hai hình tròn bằng giấy để mô phỏng hiện tượng nguyệt thực. Nhưng trước hết hãy tìm hiểu về vị trí tương đối của hai đường tròn.\n- Sau đây, khi nói hai đường tròn mà không có giải thích gì thêm, ta hiểu đó là *hai đường tròn phân biệt*.\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_4.jpeg)\n\nHình 5.30",
+      "sourceRanges": [
+        {
+          "ocrPageId": 105,
+          "pageNumber": 106,
+          "printedPageNumber": 104,
+          "startLine": 4934,
+          "endLine": 4947
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_4.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 342,
+      "lessonChunkIndex": 1,
+      "pageNumber": 106,
+      "pageEndNumber": 106,
+      "printedPageNumbers": [
+        104
+      ],
+      "title": "1 HAI ĐƯỜNG TRÒN CẮT NHAU",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "1 HAI ĐƯỜNG TRÒN CẮT NHAU"
+      ],
+      "chunkText": "## 1 HAI ĐƯỜNG TRÒN CẮT NHAU\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_7.jpeg)\n\n### Tìm hiểu hai đường tròn cắt nhau\n\nHĐ1\n\nCho hình 5.31, trong đó giả sử  $O'A < OA$ . Ta có\n\n$$OA - O'A < OO' < OA + O'A.$$\n\nHãy vẽ hai đường tròn ( $O; OA$ ), ( $O'; O'A$ ) và cho biết hai đường tròn đó có mấy điểm chung.\n\nNếu hai đường tròn có đúng hai điểm chung thì ta nói đó là **hai đường tròn cắt nhau**. Hai điểm chung gọi là hai *giao điểm* của chúng.\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_14.jpeg)\n\nHình 5.31\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_16.jpeg)\n\nHình 5.32\n\n### Nhận xét\n\nTừ HĐ1 ta thấy hai đường tròn ( $O; R$ ) và ( $O'; R'$ ) cắt nhau khi\n\n$$R - R' < OO' < R + R' \\text{ (với } R > R'\\text{)}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 105,
+          "pageNumber": 106,
+          "printedPageNumber": 104,
+          "startLine": 4949,
+          "endLine": 4977
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_7.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_14.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_105_Picture_16.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 343,
+      "lessonChunkIndex": 2,
+      "pageNumber": 106,
+      "pageEndNumber": 107,
+      "printedPageNumbers": [
+        104,
+        105
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "1 HAI ĐƯỜNG TRÒN CẮT NHAU"
+      ],
+      "chunkText": "### Ví dụ 1\n\nCho hai điểm  $O$  và  $O'$  sao cho  $OO' = 5$  cm. Hãy giải thích tại sao hai đường tròn ( $O; 4$  cm) và ( $O'; 3$  cm) cắt nhau.\n\n### Giải\n\nĐặt  $R = 4$  cm;  $R' = 3$  cm, ta thấy  $1 \\text{ cm} < 5 \\text{ cm} < 7 \\text{ cm}$ , nên  $R - R' < OO' < R + R'$ . Do đó, hai đường tròn đã cho cắt nhau.\n\n\n\n## Luyện tập 1\n\nCho đường tròn ( $O$ ; 5 cm) và điểm  $l$  cách  $O$  một khoảng 2 cm. Xác định vị trí tương đối của đường tròn đã cho và đường tròn ( $l$ ;  $r$ ) trong mỗi trường hợp sau:\n\na)  $r = 4$  cm;\n\nb)  $r = 6$  cm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 105,
+          "pageNumber": 106,
+          "printedPageNumber": 104,
+          "startLine": 4979,
+          "endLine": 4986
+        },
+        {
+          "ocrPageId": 105,
+          "pageNumber": 106,
+          "printedPageNumber": 104,
+          "startLine": 4988,
+          "endLine": 4988
+        },
+        {
+          "ocrPageId": 106,
+          "pageNumber": 107,
+          "printedPageNumber": 105,
+          "startLine": 4990,
+          "endLine": 4997
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 344,
+      "lessonChunkIndex": 3,
+      "pageNumber": 107,
+      "pageEndNumber": 107,
+      "printedPageNumbers": [
+        105
+      ],
+      "title": "2 HAI ĐƯỜNG TRÒN TIẾP XÚC NHAU",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "2 HAI ĐƯỜNG TRÒN TIẾP XÚC NHAU"
+      ],
+      "chunkText": "## 2 HAI ĐƯỜNG TRÒN TIẾP XÚC NHAU\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_5.jpeg)\n\n### Tìm hiểu hai đường tròn tiếp xúc nhau\n\n**HĐ2** Trên Hình 5.33a, ta có  $OO' = OA + O'A$ ; trên Hình 5.33b, ta có  $OO' = OA - O'A$ . Trong mỗi trường hợp, hãy vẽ hai đường tròn ( $O$ ;  $OA$ ) và ( $O'$ ;  $O'A$ ) và cho biết hai đường tròn đó có mấy điểm chung?\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_8.jpeg)\n\na)\n\nHình 5.33\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_11.jpeg)\n\nb)\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_13.jpeg)\n\nTiếp xúc ngoài\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_15.jpeg)\n\nb)\n\nTiếp xúc trong\n\nNếu hai đường tròn có duy nhất một điểm chung thì ta nói đó là **hai đường tròn tiếp xúc nhau**. Điểm chung gọi là ** tiếp điểm** của chúng.\n\nHình 5.34\n\n### Chú ý\n\nNgười ta còn phân biệt hai trường hợp: hai đường tròn *tiếp xúc ngoài* (H.5.34a) và hai đường tròn *tiếp xúc trong* (H.5.34b).\n\n### Nhận xét\n\n1. Từ HĐ2, ta nhận thấy: Hai đường tròn ( $O$ ;  $R$ ) và ( $O'$ ;  $R'$ ) tiếp xúc ngoài khi  $OO' = R + R'$ , và tiếp xúc trong khi  $OO' = R - R'$  ( $R > R'$ ).\n2. Nếu hai đường tròn tiếp xúc với nhau thì tiếp điểm thẳng hàng với hai tâm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 106,
+          "pageNumber": 107,
+          "printedPageNumber": 105,
+          "startLine": 4999,
+          "endLine": 5038
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_5.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_8.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_11.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_13.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_106_Picture_15.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 345,
+      "lessonChunkIndex": 4,
+      "pageNumber": 107,
+      "pageEndNumber": 107,
+      "printedPageNumbers": [
+        105
+      ],
+      "title": "Ví dụ 2 và Luyện tập 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "2 HAI ĐƯỜNG TRÒN TIẾP XÚC NHAU"
+      ],
+      "chunkText": "## Ví dụ 2\n\nCho hai điểm  $O$  và  $O'$  sao cho  $OO' = 5$  cm. Giải thích tại sao hai đường tròn ( $O$ ; 3 cm) và ( $O'$ ; 2 cm) tiếp xúc với nhau. Chúng tiếp xúc trong hay tiếp xúc ngoài?\n\n### Giải\n\nĐặt  $R = 3$  cm và  $R' = 2$  cm, ta thấy  $5$  cm =  $3$  cm +  $2$  cm, nghĩa là  $OO' = R + R'$ . Vậy hai đường tròn đã cho tiếp xúc ngoài với nhau.\n\n## Luyện tập 2\n\nCho hai điểm  $O$  và  $O'$  sao cho  $OO' = 3$  cm. Giải thích tại sao hai đường tròn ( $O$ ; 8 cm) và ( $O'$ ; 5 cm) tiếp xúc với nhau. Chúng tiếp xúc trong hay tiếp xúc ngoài?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 106,
+          "pageNumber": 107,
+          "printedPageNumber": 105,
+          "startLine": 5040,
+          "endLine": 5050
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 346,
+      "lessonChunkIndex": 5,
+      "pageNumber": 108,
+      "pageEndNumber": 108,
+      "printedPageNumbers": [
+        106
+      ],
+      "title": "3 HAI ĐƯỜNG TRÒN KHÔNG GIAO NHAU",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "3 HAI ĐƯỜNG TRÒN KHÔNG GIAO NHAU"
+      ],
+      "chunkText": "### 3 HAI ĐƯỜNG TRÒN KHÔNG GIAO NHAU\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_107_Picture_1.jpeg)\n\nTìm hiểu hai đường tròn không giao nhau\n\n**HĐ3**\n\nTrên Hình 5.35a, ta có  $OO' > OA + O'B$ ; trên Hình 5.35b, ta có  $OO' < OA - O'B$ . Trong mỗi trường hợp, hãy vẽ hai đường tròn ( $O$ ;  $OA$ ) và ( $O'$ ;  $OB$ ) và cho biết hai đường tròn đó có điểm chung nào không.\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_107_Diagram_5.jpeg)\n\nHình 5.35\n\nNếu hai đường tròn không có điểm chung nào thì ta nói đó là **hai đường tròn không giao nhau**.\n\n#### Chú ý\n\nNgười ta còn phân biệt hai trường hợp: hai đường tròn *ngoài nhau* (H.5.36a) và đường tròn này *đựng* đường tròn kia (H.5.36b).\n\n#### Nhận xét\n\nTừ HĐ3 ta nhận thấy:\n\n- Hai đường tròn ( $O$ ;  $R$ ) và ( $O'$ ;  $R'$ ) *ngoài nhau* khi  $OO' > R + R'$ .\n- Đường tròn ( $O$ ;  $R$ ) *đựng* đường tròn ( $O'$ ;  $R'$ ) khi  $R > R'$  và  $OO' < R - R'$ . Đặc biệt, khi  $O$  trùng với  $O'$  và  $R \\neq R'$  thì ta có hai đường tròn *đồng tâm*.\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_107_Picture_13.jpeg)\n\nHình 5.36",
+      "sourceRanges": [
+        {
+          "ocrPageId": 107,
+          "pageNumber": 108,
+          "printedPageNumber": 106,
+          "startLine": 5056,
+          "endLine": 5085
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_107_Picture_1.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_107_Diagram_5.jpeg",
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_107_Picture_13.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 347,
+      "lessonChunkIndex": 6,
+      "pageNumber": 108,
+      "pageEndNumber": 108,
+      "printedPageNumbers": [
+        106
+      ],
+      "title": "Ví dụ 3 và Luyện tập 3",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "3 HAI ĐƯỜNG TRÒN KHÔNG GIAO NHAU"
+      ],
+      "chunkText": "**Ví dụ 3** Xác định vị trí tương đối của hai đường tròn ( $O$ ; 3 cm) và ( $O'$ ; 5 cm), biết rằng  $OO' > 8$  cm.\n\n#### Giải\n\nĐặt  $R = 3$  cm và  $R' = 5$  cm, ta có  $OO' > 8$  cm =  $R + R'$ .\n\nVậy ( $O$ ; 3 cm) và ( $O'$ ; 5 cm) là hai đường tròn ngoài nhau.\n\n#### Luyện tập 3\n\nCho hai điểm  $O$  và  $O'$  sao cho  $OO' = 2$  cm. Xác định vị trí tương đối của hai đường tròn ( $O$ ; 5 cm) và ( $O'$ ;  $r$ ), biết rằng  $r < 3$  cm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 107,
+          "pageNumber": 108,
+          "printedPageNumber": 106,
+          "startLine": 5087,
+          "endLine": 5097
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 348,
+      "lessonChunkIndex": 7,
+      "pageNumber": 108,
+      "pageEndNumber": 109,
+      "printedPageNumbers": [
+        106,
+        107
+      ],
+      "title": "Thực hành",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "3 HAI ĐƯỜNG TRÒN KHÔNG GIAO NHAU"
+      ],
+      "chunkText": "#### Thực hành\n\nĐể mô phỏng nguyệt thực, em hãy cắt hai hình tròn từ giấy: hình tròn thứ nhất màu sáng tượng trưng cho Mặt Trăng, hình tròn thứ hai màu tối (to hơn và bằng giấy mờ càng tốt) tượng trưng cho bóng Trái Đất. Sắp xếp hai hình tròn đó để:\n\na) Mô phỏng nguyệt thực một phần. Khi đó, hình ảnh của hai đường tròn có vị trí tương đối như thế nào?\n\n\n\nb) Mô phỏng nguyệt thực toàn phân. Khi đó, hình ảnh của hai đường tròn có vị trí tương đối như thế nào?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 107,
+          "pageNumber": 108,
+          "printedPageNumber": 106,
+          "startLine": 5099,
+          "endLine": 5104
+        },
+        {
+          "ocrPageId": 107,
+          "pageNumber": 108,
+          "printedPageNumber": 106,
+          "startLine": 5106,
+          "endLine": 5106
+        },
+        {
+          "ocrPageId": 108,
+          "pageNumber": 109,
+          "printedPageNumber": 107,
+          "startLine": 5108,
+          "endLine": 5109
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "activity",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 349,
+      "lessonChunkIndex": 8,
+      "pageNumber": 109,
+      "pageEndNumber": 109,
+      "printedPageNumbers": [
+        107
+      ],
+      "title": "Tranh luận",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "3 HAI ĐƯỜNG TRÒN KHÔNG GIAO NHAU"
+      ],
+      "chunkText": "**Tranh luận.** Tròn cho rằng: Nói “hai đường tròn không cắt nhau” cũng có nghĩa là “hai đường tròn không giao nhau”. Theo em, Tròn đúng hay sai?\n\nTa có bảng tổng kết sau:\n\n| Vị trí tương đối của hai đường tròn ( $O; R$ ) và ( $O'; R'$ ) ( $R \\geq R'$ ) | Số điểm chung | Hệ thức giữa $OO'$ với $R$ và $R'$ |\n|---|---|---|\n| Hai đường tròn cắt nhau | 2 | $R - R' < OO' < R + R'$ |\n| Hai đường tròn tiếp xúc nhau:<br>– Tiếp xúc ngoài<br>– Tiếp xúc trong | 1 | $OO' = R + R'$<br>$OO' = R - R' > 0$ |\n| Hai đường tròn không giao nhau:<br>– ( $O$ ) và ( $O'$ ) ở ngoài nhau<br>– ( $O$ ) đựng ( $O'$ ) | 0 | $OO' > R + R'$<br>$OO' < R - R'$ |",
+      "sourceRanges": [
+        {
+          "ocrPageId": 108,
+          "pageNumber": 109,
+          "printedPageNumber": 107,
+          "startLine": 5111,
+          "endLine": 5119
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "discussion",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 350,
+      "lessonChunkIndex": 9,
+      "pageNumber": 109,
+      "pageEndNumber": 109,
+      "printedPageNumbers": [
+        107
+      ],
+      "title": "Bài tập 5.24",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n**5.24.** Hình 5.37 cho thấy hình ảnh của những đường tròn (là viên ngoài của các sản phẩm) qua cách trình bày một số sản phẩm mây tre đan. Bằng cách đánh số các đường tròn, em hãy chỉ ra một vài cặp đường tròn cắt nhau và vài cặp đường tròn không giao nhau.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 108,
+          "pageNumber": 109,
+          "printedPageNumber": 107,
+          "startLine": 5121,
+          "endLine": 5123
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 351,
+      "lessonChunkIndex": 10,
+      "pageNumber": 109,
+      "pageEndNumber": 109,
+      "printedPageNumbers": [
+        107
+      ],
+      "title": "Bài tập 5.25",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "**5.25.** Cho hai điểm  $O$  và  $O'$  cách nhau một khoảng 5 cm. Mỗi đường tròn sau đây có vị trí tương đối như thế nào đối với đường tròn ( $O; 3$  cm).\n\na) Đường tròn ( $O'; 3$  cm);      b) Đường tròn ( $O'; 1$  cm);      c) Đường tròn ( $O'; 8$  cm).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 108,
+          "pageNumber": 109,
+          "printedPageNumber": 107,
+          "startLine": 5125,
+          "endLine": 5127
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 352,
+      "lessonChunkIndex": 11,
+      "pageNumber": 109,
+      "pageEndNumber": 109,
+      "printedPageNumbers": [
+        107
+      ],
+      "title": "Bài tập 5.26",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "**5.26.** Cho ba điểm thẳng hàng  $O, A$  và  $O'$ . Với mỗi trường hợp sau, hãy viết hệ thức giữa các độ dài  $OO'$ ,  $OA$  và  $O'A$  rồi xét xem hai đường tròn ( $O; OA$ ) và ( $O'; O'A$ ) tiếp xúc trong hay tiếp xúc ngoài với nhau; vẽ hình để khẳng định dự đoán của mình.\n\na) Điểm  $A$  nằm giữa hai điểm  $O$  và  $O'$ ;  \n b) Điểm  $O$  nằm giữa hai điểm  $A$  và  $O'$ ;  \n c) Điểm  $O'$  nằm giữa hai điểm  $A$  và  $O$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 108,
+          "pageNumber": 109,
+          "printedPageNumber": 107,
+          "startLine": 5129,
+          "endLine": 5133
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 353,
+      "lessonChunkIndex": 12,
+      "pageNumber": 109,
+      "pageEndNumber": 109,
+      "printedPageNumbers": [
+        107
+      ],
+      "title": "Bài tập 5.27",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 17",
+        "Vị trí tương đối của hai đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "**5.27.** Cho hai đường tròn ( $O$ ) và ( $O'$ ) tiếp xúc ngoài với nhau tại  $A$ . Một đường thẳng qua  $A$  cắt ( $O$ ) tại  $B$  và cắt ( $O'$ ) tại  $C$ . Chứng minh rằng  $OB \\parallel O'C$ .\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_108_Picture_12.jpeg)\n\nHình 5.37",
+      "sourceRanges": [
+        {
+          "ocrPageId": 108,
+          "pageNumber": 109,
+          "printedPageNumber": 107,
+          "startLine": 5135,
+          "endLine": 5139
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_108_Picture_12.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 17,
+      "unitKey": "bai-17",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

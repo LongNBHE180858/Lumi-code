@@ -138,7 +138,6 @@
       "relationshipName": "student",
       "relationshipSide": "left",
       "relationshipType": "many-to-one",
-      "relationshipValidateRules": "required",
       "relationshipWithBuiltInEntity": true
     },
     {

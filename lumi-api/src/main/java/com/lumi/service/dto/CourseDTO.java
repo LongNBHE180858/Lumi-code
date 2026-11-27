@@ -65,6 +65,8 @@ public class CourseDTO implements Serializable {
 
     private Boolean isSystemCourse;
 
+    private Integer semester;
+
     private Instant createdAt;
 
     private Instant updatedAt;
@@ -223,6 +225,14 @@ public class CourseDTO implements Serializable {
 
     public void setIsSystemCourse(Boolean isSystemCourse) {
         this.isSystemCourse = isSystemCourse;
+    }
+
+    public Integer getSemester() {
+        return semester;
+    }
+
+    public void setSemester(Integer semester) {
+        this.semester = semester;
     }
 
     public Instant getCreatedAt() {

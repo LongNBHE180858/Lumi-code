@@ -25,13 +25,10 @@ export const getRoleLabel = (authorities: string[] = []): string => {
   if (authorities.includes('ROLE_INSTRUCTOR')) {
     return 'Giảng viên';
   }
-  if (authorities.includes('ROLE_PARENT')) {
+  if (authorities.includes('ROLE_PARENT') || authorities.includes('ROLE_PARENTS')) {
     return 'Phụ huynh';
   }
   if (authorities.includes('ROLE_STUDENT')) {
-    return 'Học sinh';
-  }
-  if (authorities.includes('ROLE_USER')) {
     return 'Học sinh';
   }
   return 'Thành viên';
@@ -73,7 +70,7 @@ const accountMenuItemsAuthenticated = (account: any = {}, instructorApproved = f
   const isAdmin = authorities.includes('ROLE_ADMIN');
   const isReviewer = authorities.includes('ROLE_REVIEWER') && !isAdmin;
   const isInstructor = authorities.includes('ROLE_INSTRUCTOR') || (!isAdmin && authorities.length === 0);
-  const isParent = authorities.includes('ROLE_PARENT');
+  const isParent = authorities.includes('ROLE_PARENT') || authorities.includes('ROLE_PARENTS');
 
   return (
     <>
@@ -91,6 +88,11 @@ const accountMenuItemsAuthenticated = (account: any = {}, instructorApproved = f
       <MenuItem icon="comment-dots" to="/support-tickets" data-cy="supportTicketsMenuItem">
         Yêu cầu hỗ trợ
       </MenuItem>
+      {(isParent || isInstructor) && (
+        <MenuItem icon="star" to="/premium/my">
+          Gói Premium của tôi
+        </MenuItem>
+      )}
       {isParent && (
         <MenuItem icon="wallet" to="/refund-requests">
           Yêu cầu hoàn tiền
@@ -110,6 +112,11 @@ const accountMenuItemsAuthenticated = (account: any = {}, instructorApproved = f
       )}
 
       {/* Menu dành cho Giảng viên */}
+      {authorities.includes('ROLE_STUDENT') && (
+        <MenuItem icon="book" to="/student/courses" data-cy="studentCourses">
+          Khóa học của tôi
+        </MenuItem>
+      )}
       {(isAdmin || (isInstructor && instructorApproved)) && (
         <>
           <MenuItem icon="book" to="/instructor/courses" data-cy="instructorCourses" end>

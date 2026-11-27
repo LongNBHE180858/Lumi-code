@@ -1,8 +1,10 @@
 package com.lumi.service.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.lumi.config.Constants;
 import com.lumi.domain.Authority;
 import com.lumi.domain.User;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.io.Serial;
 import java.io.Serializable;
@@ -52,6 +54,10 @@ public class AdminUserDTO implements Serializable {
     private Instant lastModifiedDate;
 
     private Set<String> authorities;
+
+    @Valid
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private AdminInstructorProfileDTO instructorProfile;
 
     public AdminUserDTO() {
         // Empty constructor needed for Jackson.
@@ -175,6 +181,14 @@ public class AdminUserDTO implements Serializable {
 
     public void setAuthorities(Set<String> authorities) {
         this.authorities = authorities;
+    }
+
+    public AdminInstructorProfileDTO getInstructorProfile() {
+        return instructorProfile;
+    }
+
+    public void setInstructorProfile(AdminInstructorProfileDTO instructorProfile) {
+        this.instructorProfile = instructorProfile;
     }
 
     // prettier-ignore

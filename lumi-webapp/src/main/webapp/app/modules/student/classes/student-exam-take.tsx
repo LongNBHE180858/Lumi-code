@@ -26,13 +26,14 @@ export const StudentExamTake: React.FC = () => {
   const navigate = useNavigate();
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
   const [title, setTitle] = useState('Bài kiểm tra');
-  const [assessmentType, setAssessmentType] = useState<'EXAM' | 'PRACTICE'>('EXAM');
+  const [assessmentType, setAssessmentType] = useState<'EXAM' | 'PRACTICE' | null>(null);
   const [selected, setSelected] = useState<Record<number, number>>({});
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [remainingSeconds, setRemainingSeconds] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [antiCheatNotice, setAntiCheatNotice] = useState<string | null>(null);
   const submittingRef = useRef(false);
 
   useEffect(() => {
@@ -80,6 +81,37 @@ export const StudentExamTake: React.FC = () => {
     const interval = window.setInterval(update, 1000);
     return () => window.clearInterval(interval);
   }, [attempt]);
+
+  useEffect(() => {
+    if (!attempt || assessmentType !== 'EXAM') return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const key = event.key.toUpperCase();
+      const isDevToolsShortcut =
+        event.key === 'F12' ||
+        ((event.ctrlKey || event.metaKey) && event.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+        (event.metaKey && event.altKey && (key === 'I' || key === 'J' || key === 'C'));
+      if (isDevToolsShortcut) {
+        event.preventDefault();
+        setAntiCheatNotice('Không được phép mở F12 / công cụ nhà phát triển hoặc gian lận trong lúc làm bài kiểm tra!');
+      }
+    };
+    const handleContextMenu = (event: MouseEvent) => {
+      event.preventDefault();
+      setAntiCheatNotice('Không được phép sử dụng chuột phải trong lúc làm bài kiểm tra!');
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('contextmenu', handleContextMenu);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('contextmenu', handleContextMenu);
+    };
+  }, [attempt, assessmentType]);
+
+  useEffect(() => {
+    if (!antiCheatNotice) return;
+    const timer = window.setTimeout(() => setAntiCheatNotice(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [antiCheatNotice]);
 
   const submit = async (automatic: boolean) => {
     if (!attempt || submittingRef.current) return;
@@ -149,6 +181,28 @@ export const StudentExamTake: React.FC = () => {
         </div>
       )}
       {loading && <p className="exam-space-loading">Đang mở bài kiểm tra...</p>}
+      {antiCheatNotice && (
+        <div className="classroom-error" role="alert" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+          <span>{antiCheatNotice}</span>
+          <button
+            type="button"
+            style={{
+              border: 'none',
+              background: 'transparent',
+              color: 'inherit',
+              padding: '0 4px',
+              fontSize: '14px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              lineHeight: 1,
+            }}
+            aria-label="Đóng cảnh báo"
+            onClick={() => setAntiCheatNotice(null)}
+          >
+            ✕
+          </button>
+        </div>
+      )}
       {error && (
         <p className="classroom-error" role="alert">
           {error}

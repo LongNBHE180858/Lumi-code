@@ -47,6 +47,9 @@ const Header = (props: IHeaderProps) => {
             <Nav className="lumi-nav-links mx-auto">
               <Home />
               <LumiNavItem to="/courses" label="Khóa học" />
+              {props.isAuthenticated && account?.authorities?.includes('ROLE_STUDENT') && (
+                <LumiNavItem to="/student/courses" label="Khóa học của tôi" />
+              )}
               {props.isAuthenticated && account?.authorities?.includes('ROLE_STUDENT') && <LumiNavItem to="/ai-chat" label="Trợ lý AI" />}
               <LumiNavItem
                 to={account?.authorities?.includes('ROLE_STUDENT') ? '/student/classes' : '/instructor/classes'}

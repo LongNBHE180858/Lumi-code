@@ -1,0 +1,600 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Khai căn bậc hai với phép nhân và phép chia",
+  "lessonNumber": 8,
+  "lessonTitle": "Khai căn bậc hai với phép nhân và phép chia",
+  "chapterNumber": 3,
+  "chunks": [
+    {
+      "chunkIndex": 152,
+      "lessonChunkIndex": 0,
+      "pageNumber": 51,
+      "pageEndNumber": 51,
+      "printedPageNumbers": [
+        49
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia"
+      ],
+      "chunkText": "# Bài 8\n\n## KHAI CĂN BẬC HAI VỚI PHÉP NHÂN VÀ PHÉP CHIA\n\n| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |\n|---|---|\n| Phép khai căn bậc hai | <ul> <li>Nhận biết cách khai căn bậc hai của một tích, một thương.</li> <li>Nhận biết cách nhân và chia các căn bậc hai.</li> <li>Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).</li> </ul> |\n\nPhép tìm căn bậc hai số học của một số hay biểu thức cũng được gọi là phép khai căn bậc hai. Phép khai căn bậc hai và phép nhân, phép chia có một mối liên hệ đặc biệt mà chúng ta sẽ tìm hiểu trong bài học này.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 50,
+          "pageNumber": 51,
+          "printedPageNumber": 49,
+          "startLine": 2343,
+          "endLine": 2351
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 153,
+      "lessonChunkIndex": 1,
+      "pageNumber": 51,
+      "pageEndNumber": 51,
+      "printedPageNumbers": [
+        49
+      ],
+      "title": "1 KHAI CĂN BẬC HAI VÀ PHÉP NHÂN",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "1 KHAI CĂN BẬC HAI VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "### 1 KHAI CĂN BẬC HAI VÀ PHÉP NHÂN\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_50_Picture_5.jpeg)\n\nLiên hệ giữa phép khai căn bậc hai và phép nhân\n\n**HĐ1**\n\nTính và so sánh:  $\\sqrt{100} \\cdot \\sqrt{4}$  và  $\\sqrt{100 \\cdot 4}$ .\n\nVới  $A, B$  là các biểu thức không âm, ta có  $\\sqrt{A} \\cdot \\sqrt{B} = \\sqrt{AB}$ .\n\n**Chú ý.** Kết quả trên có thể mở rộng cho nhiều biểu thức không âm, chẳng hạn:\n\n$$\\sqrt{A} \\cdot \\sqrt{B} \\cdot \\sqrt{C} = \\sqrt{A \\cdot B \\cdot C} \\quad (\\text{với } A \\geq 0, B \\geq 0, C \\geq 0).$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 50,
+          "pageNumber": 51,
+          "printedPageNumber": 49,
+          "startLine": 2353,
+          "endLine": 2367
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_50_Picture_5.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 154,
+      "lessonChunkIndex": 2,
+      "pageNumber": 51,
+      "pageEndNumber": 51,
+      "printedPageNumbers": [
+        49
+      ],
+      "title": "Ví dụ 1",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "1 KHAI CĂN BẬC HAI VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "**Ví dụ 1** Tính:\n\na)  $\\sqrt{27} \\cdot \\sqrt{3}$ ;\n\nb)  $\\sqrt{5}(\\sqrt{125} + \\sqrt{5})$ .\n\n**Giải**\n\na) Ta có:  $\\sqrt{27} \\cdot \\sqrt{3} = \\sqrt{27 \\cdot 3} = \\sqrt{81} = 9$ .\n\nb) Ta có:  $\\sqrt{5}(\\sqrt{125} + \\sqrt{5}) = \\sqrt{5} \\cdot \\sqrt{125} + \\sqrt{5} \\cdot \\sqrt{5} = \\sqrt{5 \\cdot 125} + \\sqrt{25} = 25 + 5 = 30$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 50,
+          "pageNumber": 51,
+          "printedPageNumber": 49,
+          "startLine": 2369,
+          "endLine": 2379
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 155,
+      "lessonChunkIndex": 3,
+      "pageNumber": 51,
+      "pageEndNumber": 51,
+      "printedPageNumbers": [
+        49
+      ],
+      "title": "Ví dụ 2 và Luyện tập 1",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "1 KHAI CĂN BẬC HAI VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "**Ví dụ 2** Rút gọn  $\\sqrt{5x} \\cdot \\sqrt{20x}$  với  $x \\geq 0$ .\n\n**Giải**\n\nTa có  $\\sqrt{5x} \\cdot \\sqrt{20x} = \\sqrt{5x \\cdot 20x} = \\sqrt{100x^2} = \\sqrt{(10x)^2} = |10x| = 10x$  với  $x \\geq 0$ .\n\n### Luyện tập 1\n\na) Tính  $\\sqrt{3} \\cdot \\sqrt{75}$ .\n\nb) Rút gọn  $\\sqrt{5ab^3} \\cdot \\sqrt{5ab}$  (với  $a < 0, b < 0$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 50,
+          "pageNumber": 51,
+          "printedPageNumber": 49,
+          "startLine": 2381,
+          "endLine": 2391
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 156,
+      "lessonChunkIndex": 4,
+      "pageNumber": 52,
+      "pageEndNumber": 52,
+      "printedPageNumbers": [
+        50
+      ],
+      "title": "Ví dụ 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "1 KHAI CĂN BẬC HAI VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "**Ví dụ 3** Tính  $\\sqrt{2^2 \\cdot 3^2 \\cdot 5^2}$ .\n\nNếu  $A \\geq 0, B \\geq 0, C \\geq 0$   \nthì  $\\sqrt{A^2 B^2 C^2} = ABC$ .\n\n**Giải**\n\n$$\\sqrt{2^2 \\cdot 3^2 \\cdot 5^2} = \\sqrt{2^2} \\cdot \\sqrt{3^2} \\cdot \\sqrt{5^2} = 2 \\cdot 3 \\cdot 5 = 30.$$\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_51_Picture_4.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 51,
+          "pageNumber": 52,
+          "printedPageNumber": 50,
+          "startLine": 2397,
+          "endLine": 2406
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_51_Picture_4.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 157,
+      "lessonChunkIndex": 5,
+      "pageNumber": 52,
+      "pageEndNumber": 52,
+      "printedPageNumbers": [
+        50
+      ],
+      "title": "Ví dụ 4 và Luyện tập 2",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "1 KHAI CĂN BẬC HAI VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "**Ví dụ 4** Rút gọn biểu thức  $\\sqrt{25a^2b^2}$  (với  $a \\geq 0, b < 0$ ).\n\n**Giải**\n\nTheo giả thiết  $a \\geq 0, b < 0$ , do đó\n\n$$\\sqrt{25a^2b^2} = \\sqrt{25} \\cdot \\sqrt{a^2} \\cdot \\sqrt{b^2} = 5|a| \\cdot |b| = -5ab.$$\n\n### Luyện tập 2\n\na) Tính nhanh  $\\sqrt{25 \\cdot 49}$ .\n\nb) Phân tích thành nhân tử:  $\\sqrt{ab} - 4\\sqrt{a}$  (với  $a \\geq 0, b \\geq 0$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 51,
+          "pageNumber": 52,
+          "printedPageNumber": 50,
+          "startLine": 2408,
+          "endLine": 2420
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 158,
+      "lessonChunkIndex": 6,
+      "pageNumber": 52,
+      "pageEndNumber": 52,
+      "printedPageNumbers": [
+        50
+      ],
+      "title": "2 KHAI CĂN BẬC HAI VÀ PHÉP CHIA",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "2 KHAI CĂN BẬC HAI VÀ PHÉP CHIA"
+      ],
+      "chunkText": "## 2 KHAI CĂN BẬC HAI VÀ PHÉP CHIA\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_51_Picture_13.jpeg)\n\nLiên hệ giữa phép khai căn bậc hai và phép chia\n\n**HĐ2** Tính và so sánh:  $\\sqrt{100} : \\sqrt{4}$  và  $\\sqrt{100 : 4}$ .\n\nNếu  $A, B$  là các biểu thức với  $A \\geq 0, B > 0$  thì  $\\frac{\\sqrt{A}}{\\sqrt{B}} = \\sqrt{\\frac{A}{B}}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 51,
+          "pageNumber": 52,
+          "printedPageNumber": 50,
+          "startLine": 2422,
+          "endLine": 2430
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_51_Picture_13.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 159,
+      "lessonChunkIndex": 7,
+      "pageNumber": 52,
+      "pageEndNumber": 52,
+      "printedPageNumbers": [
+        50
+      ],
+      "title": "Ví dụ 5 và Luyện tập 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "2 KHAI CĂN BẬC HAI VÀ PHÉP CHIA"
+      ],
+      "chunkText": "### Ví dụ 5\n\na) Tính  $\\sqrt{8} : \\sqrt{2}$ .\n\nb) Rút gọn  $\\sqrt{52a^3} : \\sqrt{13a}$  ( $a > 0$ ).\n\n**Giải**\n\na)  $\\sqrt{8} : \\sqrt{2} = \\sqrt{8 : 2} = \\sqrt{4} = 2$ .\n\nb)  $\\sqrt{52a^3} : \\sqrt{13a} = \\sqrt{52a^3 : (13a)} = \\sqrt{4a^2} = \\sqrt{(2a)^2} = |2a| = 2a$  (do  $a > 0$ ).\n\n### Luyện tập 3\n\na) Tính  $\\sqrt{18} : \\sqrt{50}$ .\n\nb) Rút gọn  $\\sqrt{16ab^2} : \\sqrt{4a}$  (với  $a > 0, b < 0$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 51,
+          "pageNumber": 52,
+          "printedPageNumber": 50,
+          "startLine": 2432,
+          "endLine": 2448
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 160,
+      "lessonChunkIndex": 8,
+      "pageNumber": 52,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        50,
+        51
+      ],
+      "title": "Ví dụ 6 và Luyện tập 4",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "2 KHAI CĂN BẬC HAI VÀ PHÉP CHIA"
+      ],
+      "chunkText": "### Ví dụ 6\n\na) Viết số dưới dấu căn thành một phân số thập phân rồi tính  $\\sqrt{1,69}$ .\n\nb) Rút gọn  $a \\cdot \\sqrt{\\frac{2}{a^2}}$  ( $a > 0$ ).\n\n\n\n**Giải**\n\na) Ta có  $1,69 = \\frac{169}{100} = \\frac{13^2}{10^2}$  nên  $\\sqrt{1,69} = \\sqrt{\\frac{13^2}{10^2}} = \\frac{\\sqrt{13^2}}{\\sqrt{10^2}} = \\frac{13}{10} = 1,3$ .\n\nb) Do  $a > 0$  nên  $a \\cdot \\sqrt{\\frac{2}{a^2}} = a \\cdot \\frac{\\sqrt{2}}{\\sqrt{a^2}} = a \\cdot \\frac{\\sqrt{2}}{a} = \\sqrt{2}$ .\n\n**Luyện tập 4**\n\na) Tính  $\\sqrt{6,25}$ .\n\nb) Rút gọn  $(a^2 - 1) \\cdot \\sqrt{\\frac{5}{(a-1)^2}}$  ( $a > 1$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 51,
+          "pageNumber": 52,
+          "printedPageNumber": 50,
+          "startLine": 2450,
+          "endLine": 2455
+        },
+        {
+          "ocrPageId": 51,
+          "pageNumber": 52,
+          "printedPageNumber": 50,
+          "startLine": 2457,
+          "endLine": 2457
+        },
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2459,
+          "endLine": 2470
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 161,
+      "lessonChunkIndex": 9,
+      "pageNumber": 53,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        51
+      ],
+      "title": "Vận dụng",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "2 KHAI CĂN BẬC HAI VÀ PHÉP CHIA"
+      ],
+      "chunkText": "**Vận dụng**\n\nCông suất  $P(W)$ , hiệu điện thế  $U(V)$ , điện trở  $R(\\Omega)$  trong đoạn mạch một chiều liên hệ với nhau theo công thức  $U = \\sqrt{PR}$ . Nếu công suất tăng gấp 8 lần, điện trở giảm 2 lần thì tỉ số giữa hiệu điện thế lúc đó và hiệu điện thế ban đầu bằng bao nhiêu?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2472,
+          "endLine": 2474
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 162,
+      "lessonChunkIndex": 10,
+      "pageNumber": 53,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        51
+      ],
+      "title": "Tranh luận",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "2 KHAI CĂN BẬC HAI VÀ PHÉP CHIA"
+      ],
+      "chunkText": "**Tranh luận.** Vì  $\\sqrt{(-3)^2} = -3$  và  $\\sqrt{(-12)^2} = -12$  nên  $\\sqrt{(-3)^2 \\cdot (-12)^2} = (-3) \\cdot (-12) = 36$ .\n\n![](../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_52_Picture_10.jpeg)\n\nTheo em, cách làm của Vuông có đúng không? Vì sao?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2476,
+          "endLine": 2480
+        }
+      ],
+      "imageRefs": [
+        "../batch_051_060/SGK Toán 9, tập một-mau (1)/_page_52_Picture_10.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "discussion",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 163,
+      "lessonChunkIndex": 11,
+      "pageNumber": 53,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        51
+      ],
+      "title": "Bài tập 3.7",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "Bài tập"
+      ],
+      "chunkText": "**BÀI TẬP**\n\n**3.7. Tính:**\n\na)  $\\sqrt{12} \\cdot (\\sqrt{12} + \\sqrt{3})$ ;\n\nb)  $\\sqrt{8} \\cdot (\\sqrt{50} - \\sqrt{2})$ ;\n\nc)  $(\\sqrt{3} + \\sqrt{2})^2 - 2\\sqrt{6}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2482,
+          "endLine": 2490
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 164,
+      "lessonChunkIndex": 12,
+      "pageNumber": 53,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        51
+      ],
+      "title": "Bài tập 3.8",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "Bài tập"
+      ],
+      "chunkText": "**3.8.** Rút gọn biểu thức  $\\sqrt{2(a^2 - b^2)} \\cdot \\sqrt{\\frac{3}{a+b}}$  (với  $a \\geq b > 0$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2492,
+          "endLine": 2492
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 165,
+      "lessonChunkIndex": 13,
+      "pageNumber": 53,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        51
+      ],
+      "title": "Bài tập 3.9",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "Bài tập"
+      ],
+      "chunkText": "**3.9.** Tính: a)  $\\sqrt{99} : \\sqrt{11}$ ;\n\nb)  $\\sqrt{7,84}$ ;\n\nc)  $\\sqrt{1815} : \\sqrt{15}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2494,
+          "endLine": 2498
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 166,
+      "lessonChunkIndex": 14,
+      "pageNumber": 53,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        51
+      ],
+      "title": "Bài tập 3.10",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "Bài tập"
+      ],
+      "chunkText": "**3.10.** Rút gọn  $\\frac{-3\\sqrt{16a} + 5a\\sqrt{16ab^2}}{2\\sqrt{a}}$  (với  $a > 0, b > 0$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2500,
+          "endLine": 2500
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 167,
+      "lessonChunkIndex": 15,
+      "pageNumber": 53,
+      "pageEndNumber": 53,
+      "printedPageNumbers": [
+        51
+      ],
+      "title": "Bài tập 3.11",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 8",
+        "Khai căn bậc hai với phép nhân và phép chia",
+        "Bài tập"
+      ],
+      "chunkText": "**3.11.** Kích thước màn hình ti vi hình chữ nhật được xác định bởi độ dài đường chéo. Một loại ti vi có tỉ lệ hai cạnh màn hình là 4 : 3.\n\na) Gọi  $x$  (inch) là chiều rộng của màn hình ti vi. Viết công thức tính độ dài đường chéo  $d$  (inch) của màn hình ti vi theo  $x$ .\n\nb) Tính chiều rộng và chiều dài (theo centimét) của màn hình ti vi loại 40 inch.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 52,
+          "pageNumber": 53,
+          "printedPageNumber": 51,
+          "startLine": 2502,
+          "endLine": 2506
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 8,
+      "unitKey": "bai-08",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

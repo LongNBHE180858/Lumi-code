@@ -7,6 +7,7 @@ import { useAppSelector } from 'app/config/store';
 import { Authority } from 'app/shared/jhipster/constants';
 import SettingsLayout from 'app/modules/account/settings-layout/settings-layout';
 import { useLinkedStudents, useProfile, useProfileStatistics } from './use-profile';
+import { ParentLinkCodeCard } from './parent-link-code-card';
 
 import './profile.scss';
 
@@ -54,7 +55,7 @@ const Profile = () => {
     role = 'student';
   } else if (authorities.includes(Authority.INSTRUCTOR) || authorities.includes('ROLE_TEACHER')) {
     role = 'instructor';
-  } else if (authorities.includes(Authority.PARENT)) {
+  } else if (authorities.includes(Authority.PARENT) || authorities.includes('ROLE_PARENTS')) {
     role = 'parent';
   } else {
     role = 'student';
@@ -225,16 +226,35 @@ const Profile = () => {
         {/* Linked Students for Parent */}
         {role === 'parent' && (
           <section className="profile-panel profile-linked" aria-labelledby="profile-linked-title">
-            <h3 id="profile-linked-title" className="profile-panel-title">
-              Học sinh đã liên kết
-            </h3>
+            <div className="profile-linked-heading">
+              <div>
+                <p className="profile-linked-eyebrow">GIA ĐÌNH & HỌC TẬP</p>
+                <h3 id="profile-linked-title" className="profile-panel-title">
+                  Học sinh đã liên kết
+                  {linksRequest.data && <span className="profile-linked-count">{linksRequest.data.length}</span>}
+                </h3>
+                <p className="profile-linked-description">Quản lý tài khoản của con và theo dõi hành trình học tập cùng nhau.</p>
+              </div>
+              <button type="button" className="profile-linked-refresh" onClick={linksRequest.reload} disabled={linksRequest.loading}>
+                <span aria-hidden="true">↻</span> Cập nhật danh sách
+              </button>
+            </div>
+            <ParentLinkCodeCard />
 
             <RequestFeedback loading={linksRequest.loading} error={linksRequest.error} retry={linksRequest.reload} />
-            {linksRequest.data && linksRequest.data.length === 0 && <p className="profile-empty">Chưa có học sinh đã liên kết.</p>}
+            {linksRequest.data && linksRequest.data.length === 0 && (
+              <div className="profile-linked-empty">
+                <strong>Chưa có học sinh nào được liên kết</strong>
+                <p>Tạo mã phía trên và gửi cho con nhập khi đăng ký. Tài khoản của con sẽ xuất hiện tại đây.</p>
+              </div>
+            )}
             {linksRequest.data && linksRequest.data.length > 0 && (
               <ul className="profile-student-list">
                 {linksRequest.data.map(student => (
                   <li key={student.linkId} className="profile-student-item">
+                    <span className="student-avatar" aria-hidden="true">
+                      {(student.fullName?.trim() || 'H').charAt(0).toUpperCase()}
+                    </span>
                     <span className="student-name">{student.fullName?.trim() || 'Chưa cập nhật họ tên'}</span>
                     <span className="profile-link-status">Đã liên kết</span>
                   </li>

@@ -1,0 +1,318 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Luyện tập chung — Chương I",
+  "lessonNumber": null,
+  "lessonTitle": "Luyện tập chung — Chương I",
+  "chapterNumber": 1,
+  "chunks": [
+    {
+      "chunkIndex": 38,
+      "lessonChunkIndex": 0,
+      "pageNumber": 21,
+      "pageEndNumber": 21,
+      "printedPageNumbers": [
+        19
+      ],
+      "title": "Ví dụ 1",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I"
+      ],
+      "chunkText": "# LUYỆN TẬP CHUNG\n\n## Ví dụ 1\n\nGiải hệ phương trình  $\\begin{cases} 0,5x + 0,6y = 0,4 \\\\ 0,4x - 0,9y = 1,7. \\end{cases}$ \n\n### Giải\n\nNhân hai vế của mỗi phương trình với 10, ta được:\n\n$$\\begin{cases} 5x + 6y = 4 \\\\ 4x - 9y = 17. \\end{cases} \\quad (1)$$\n\nTa giải hệ (1). Nhân hai vế của phương trình thứ nhất với 3 và nhân hai vế của phương\n\ntrình thứ hai với 2, ta được hệ:  $\\begin{cases} 15x + 18y = 12 \\\\ 8x - 18y = 34. \\end{cases} \\quad (2)$ \n\nCộng từng vế hai phương trình của hệ (2) ta được  $23x = 46$ , suy ra  $x = 2$ .\n\nThế  $x = 2$  vào phương trình thứ nhất của hệ (1), ta được  $5 \\cdot 2 + 6y = 4$  hay  $6y = -6$ , suy ra  $y = -1$ .\n\nVậy hệ phương trình đã cho có nghiệm là (2; -1).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 20,
+          "pageNumber": 21,
+          "printedPageNumber": 19,
+          "startLine": 884,
+          "endLine": 904
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 39,
+      "lessonChunkIndex": 1,
+      "pageNumber": 21,
+      "pageEndNumber": 21,
+      "printedPageNumbers": [
+        19
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I"
+      ],
+      "chunkText": "## Ví dụ 2\n\nTìm các hệ số  $x, y$  trong phản ứng hoá học đã được cân bằng sau:\n\n$$3\\text{Fe} + x\\text{O}_2 \\rightarrow y\\text{Fe}_3\\text{O}_4.$$\n\n### Giải\n\nVì số nguyên tử của Fe và O ở cả hai vế của phương trình phản ứng phải bằng nhau\n\nnên ta có hệ phương trình  $\\begin{cases} 3 = 3y \\\\ 2x = 4y \\end{cases}$  hay  $\\begin{cases} y = 1 \\\\ x = 2y. \\end{cases}$ \n\nGiải hệ này ta được  $x = 2, y = 1$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 20,
+          "pageNumber": 21,
+          "printedPageNumber": 19,
+          "startLine": 906,
+          "endLine": 918
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 40,
+      "lessonChunkIndex": 2,
+      "pageNumber": 21,
+      "pageEndNumber": 22,
+      "printedPageNumbers": [
+        19,
+        20
+      ],
+      "title": "Ví dụ 3",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I"
+      ],
+      "chunkText": "## Ví dụ 3\n\nTìm hai số  $a$  và  $b$  để đường thẳng  $y = ax + b$  đi qua hai điểm  $A(-2; -1)$  và  $B(2; 3)$ .\n\n### Giải\n\nĐường thẳng  $y = ax + b$  đi qua điểm  $A(-2; -1)$  nên  $a(-2) + b = -1$  hay  $-2a + b = -1$ .\n\nTương tự, đường thẳng  $y = ax + b$  đi qua điểm  $B(2; 3)$  nên  $a \\cdot 2 + b = 3$  hay  $2a + b = 3$ .\n\n\n\nTừ đó, ta có hệ phương trình với hai ẩn là  $a$  và  $b$ :\n\n$$\\begin{cases} -2a + b = -1 \\\\ 2a + b = 3. \\end{cases}$$\n\nCộng từng vế hai phương trình của hệ, ta được  $2b = 2$ , suy ra  $b = 1$ .\n\nThay  $b = 1$  vào phương trình thứ nhất, ta có  $-2a + 1 = -1$ , suy ra  $a = 1$ .\n\nVậy với  $a = 1$ ,  $b = 1$  thì đường thẳng  $y = ax + b$  đi qua hai điểm A, B đã cho.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 20,
+          "pageNumber": 21,
+          "printedPageNumber": 19,
+          "startLine": 920,
+          "endLine": 929
+        },
+        {
+          "ocrPageId": 20,
+          "pageNumber": 21,
+          "printedPageNumber": 19,
+          "startLine": 931,
+          "endLine": 931
+        },
+        {
+          "ocrPageId": 21,
+          "pageNumber": 22,
+          "printedPageNumber": 20,
+          "startLine": 933,
+          "endLine": 942
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 41,
+      "lessonChunkIndex": 3,
+      "pageNumber": 22,
+      "pageEndNumber": 22,
+      "printedPageNumbers": [
+        20
+      ],
+      "title": "Bài tập 1.10",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n**1.10.** Cho hai phương trình:\n\n$$-2x + 5y = 7; \\quad (1)$$\n\n$$4x - 3y = 7. \\quad (2)$$\n\nTrong các cặp số (2; 0), (1; -1), (-1; 1), (-1; 6), (4; 3) và (-2; -5), cặp số nào là:\n\na) Nghiệm của phương trình (1)?\n\nb) Nghiệm của phương trình (2)?\n\nc) Nghiệm của hệ gồm phương trình (1) và phương trình (2)?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 21,
+          "pageNumber": 22,
+          "printedPageNumber": 20,
+          "startLine": 944,
+          "endLine": 958
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 42,
+      "lessonChunkIndex": 4,
+      "pageNumber": 22,
+      "pageEndNumber": 22,
+      "printedPageNumbers": [
+        20
+      ],
+      "title": "Bài tập 1.11",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I",
+        "Bài tập"
+      ],
+      "chunkText": "**1.11.** Giải các hệ phương trình sau bằng phương pháp thế:\n\na)  $\\begin{cases} 2x - y = 1 \\\\ x - 2y = -1; \\end{cases}$ \n\nb)  $\\begin{cases} 0,5x - 0,5y = 0,5 \\\\ 1,2x - 1,2y = 1,2; \\end{cases}$ \n\nc)  $\\begin{cases} x + 3y = -2 \\\\ 5x - 4y = 28. \\end{cases}$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 21,
+          "pageNumber": 22,
+          "printedPageNumber": 20,
+          "startLine": 960,
+          "endLine": 966
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 43,
+      "lessonChunkIndex": 5,
+      "pageNumber": 22,
+      "pageEndNumber": 22,
+      "printedPageNumbers": [
+        20
+      ],
+      "title": "Bài tập 1.12",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I",
+        "Bài tập"
+      ],
+      "chunkText": "**1.12.** Giải các hệ phương trình sau bằng phương pháp cộng đại số:\n\na)  $\\begin{cases} 5x + 7y = -1 \\\\ 3x + 2y = -5; \\end{cases}$ \n\nb)  $\\begin{cases} 2x - 3y = 11 \\\\ -0,8x + 1,2y = 1; \\end{cases}$ \n\nc)  $\\begin{cases} 4x - 3y = 6 \\\\ 0,4x + 0,2y = 0,8. \\end{cases}$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 21,
+          "pageNumber": 22,
+          "printedPageNumber": 20,
+          "startLine": 968,
+          "endLine": 974
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 44,
+      "lessonChunkIndex": 6,
+      "pageNumber": 22,
+      "pageEndNumber": 22,
+      "printedPageNumbers": [
+        20
+      ],
+      "title": "Bài tập 1.13",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I",
+        "Bài tập"
+      ],
+      "chunkText": "**1.13.** Tìm các hệ số  $x$ ,  $y$  trong phản ứng hoá học đã được cân bằng sau:\n\n$$4\\text{Al} + x\\text{O}_2 \\rightarrow y\\text{Al}_2\\text{O}_3.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 21,
+          "pageNumber": 22,
+          "printedPageNumber": 20,
+          "startLine": 976,
+          "endLine": 978
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 45,
+      "lessonChunkIndex": 7,
+      "pageNumber": 22,
+      "pageEndNumber": 22,
+      "printedPageNumbers": [
+        20
+      ],
+      "title": "Bài tập 1.14",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Luyện tập chung — Chương I",
+        "Bài tập"
+      ],
+      "chunkText": "**1.14.** Tìm  $a$  và  $b$  sao cho hệ phương trình  $\\begin{cases} ax + by = 1 \\\\ ax + (2 - b)y = 3 \\end{cases}$  có nghiệm là (1; -2).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 21,
+          "pageNumber": 22,
+          "printedPageNumber": 20,
+          "startLine": 980,
+          "endLine": 980
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-luyen-tap-chung",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

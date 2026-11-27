@@ -31,6 +31,7 @@ import tech.jhipster.web.util.ResponseUtil;
  */
 @RestController
 @RequestMapping("/api/lesson-progresses")
+@org.springframework.security.access.prepost.PreAuthorize("hasAuthority('ROLE_ADMIN')")
 public class LessonProgressResource {
 
     private static final Logger LOG = LoggerFactory.getLogger(LessonProgressResource.class);

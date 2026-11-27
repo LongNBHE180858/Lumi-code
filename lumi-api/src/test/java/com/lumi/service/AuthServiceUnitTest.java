@@ -1,6 +1,7 @@
 package com.lumi.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -12,14 +13,13 @@ import com.lumi.repository.*;
 import com.lumi.security.AuthoritiesConstants;
 import com.lumi.security.TokenProvider;
 import com.lumi.service.dto.auth.AuthResponseDTO;
+import com.lumi.service.dto.auth.ParentRegisterRequestDTO;
 import com.lumi.service.dto.auth.RegisterRequestDTO;
-import com.lumi.service.dto.auth.otp.OtpResponseDTO;
-import com.lumi.service.dto.auth.otp.SendOtpRequestDTO;
+import com.lumi.web.rest.errors.BadRequestAlertException;
 import com.lumi.web.rest.vm.Login2faVM;
 import com.lumi.web.rest.vm.LoginVM;
+import java.time.LocalDate;
 import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -102,105 +102,68 @@ class AuthServiceUnitTest {
     }
 
     @Test
-    @DisplayName("TC-REG-STU-UT-026: Verify resolveTargetRole defaults to ROLE_STUDENT when role is null")
+    @DisplayName("Generic registration cannot create a student without a grade")
     @Tag("UT-026")
     void UT026_nullRole_shouldDefaultToRoleStudent() {
-        // Arrange
         RegisterRequestDTO vm = new RegisterRequestDTO();
-        vm.setUsername("student_hanoi");
-        vm.setEmail("student.hanoi@lumi.edu.vn");
-        vm.setPassword("Lumi@2026Platform");
-        vm.setFirstName("Hanoi");
-        vm.setLastName("Student");
-        vm.setRole(null); // Explicitly null role
-
-        when(userRepository.findOneByLogin("student_hanoi")).thenReturn(Optional.empty());
-        when(userRepository.findOneByEmailIgnoreCase("student.hanoi@lumi.edu.vn")).thenReturn(Optional.empty());
-        when(passwordEncoder.encode(anyString())).thenReturn("hashed_password");
-
-        Authority userAuth = new Authority();
-        userAuth.setName(AuthoritiesConstants.USER);
-        when(authorityRepository.findById(AuthoritiesConstants.USER)).thenReturn(Optional.of(userAuth));
-
-        Authority studentAuth = new Authority();
-        studentAuth.setName(AuthoritiesConstants.STUDENT);
-        when(authorityRepository.findById(AuthoritiesConstants.STUDENT)).thenReturn(Optional.of(studentAuth));
-
-        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(invocation -> {
-            User u = invocation.getArgument(0);
-            u.setId(101L);
-            return u;
-        });
-
-        when(userProfileRepository.saveAndFlush(any(UserProfile.class))).thenAnswer(invocation -> invocation.getArgument(0));
-        when(otpService.sendOtp(any(SendOtpRequestDTO.class), any())).thenReturn(OtpResponseDTO.sent("OTP sent", 60L, 300L));
-
-        ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
-
-        // Act
-        AuthResponseDTO response = authService.register(vm, "test-client-device");
-
-        // Assert
-        assertThat(response).isNotNull();
-        verify(userRepository, times(1)).saveAndFlush(userCaptor.capture());
-
-        User savedUser = userCaptor.getValue();
-        Set<String> authorityNames = savedUser.getAuthorities().stream().map(Authority::getName).collect(Collectors.toSet());
-
-        assertThat(authorityNames)
-            .as("When role is null, resolveTargetRole must default to ROLE_STUDENT")
-            .contains(AuthoritiesConstants.STUDENT, AuthoritiesConstants.USER);
+        assertThatThrownBy(() -> authService.register(vm, "test-client-device")).isInstanceOf(BadRequestAlertException.class);
+        verify(userRepository, never()).saveAndFlush(any(User.class));
     }
 
     @Test
-    @DisplayName("TC-REG-STU-UT-026: Verify resolveTargetRole defaults to ROLE_STUDENT when role is empty or blank")
+    @DisplayName("Blank student role cannot bypass the parent-code requirement")
     @Tag("UT-026")
     void UT026_emptyOrBlankRole_shouldDefaultToRoleStudent() {
-        // Arrange
         RegisterRequestDTO vm = new RegisterRequestDTO();
-        vm.setUsername("student_danang");
-        vm.setEmail("student.danang@lumi.edu.vn");
-        vm.setPassword("Lumi@2026Platform");
-        vm.setFirstName("Danang");
-        vm.setLastName("Student");
-        vm.setRole("   "); // Blank role
+        vm.setRole("   ");
+        assertThatThrownBy(() -> authService.register(vm, "test-client-device")).isInstanceOf(BadRequestAlertException.class);
+        verify(userRepository, never()).saveAndFlush(any(User.class));
+    }
 
-        when(userRepository.findOneByLogin("student_danang")).thenReturn(Optional.empty());
-        when(userRepository.findOneByEmailIgnoreCase("student.danang@lumi.edu.vn")).thenReturn(Optional.empty());
-        when(passwordEncoder.encode(anyString())).thenReturn("hashed_password");
+    @Test
+    void parentRegistrationUsesCanonicalParentRole() {
+        ParentRegisterRequestDTO request = new ParentRegisterRequestDTO();
+        request.setUsername("new_parent");
+        request.setEmail("new.parent@example.test");
+        request.setPassword("password123");
+        request.setFirstName("Parent");
+        request.setLastName("Demo");
+        request.setBirthDate(LocalDate.of(1985, 1, 1));
+        request.setRole(AuthoritiesConstants.PARENT);
 
-        Authority userAuth = new Authority();
-        userAuth.setName(AuthoritiesConstants.USER);
-        when(authorityRepository.findById(AuthoritiesConstants.USER)).thenReturn(Optional.of(userAuth));
-
-        Authority studentAuth = new Authority();
-        studentAuth.setName(AuthoritiesConstants.STUDENT);
-        when(authorityRepository.findById(AuthoritiesConstants.STUDENT)).thenReturn(Optional.of(studentAuth));
-
+        when(passwordEncoder.encode("password123")).thenReturn("encoded");
+        Authority base = new Authority();
+        base.setName(AuthoritiesConstants.USER);
+        Authority parent = new Authority();
+        parent.setName(AuthoritiesConstants.PARENT);
+        when(authorityRepository.findById(AuthoritiesConstants.USER)).thenReturn(Optional.of(base));
+        when(authorityRepository.findById(AuthoritiesConstants.PARENT)).thenReturn(Optional.of(parent));
         when(userRepository.saveAndFlush(any(User.class))).thenAnswer(invocation -> {
-            User u = invocation.getArgument(0);
-            u.setId(102L);
-            return u;
+            User user = invocation.getArgument(0);
+            user.setId(103L);
+            return user;
         });
-
         when(userProfileRepository.saveAndFlush(any(UserProfile.class))).thenAnswer(invocation -> invocation.getArgument(0));
-        when(otpService.sendOtp(any(SendOtpRequestDTO.class), any())).thenReturn(OtpResponseDTO.sent("OTP sent", 60L, 300L));
 
-        ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
+        authService.registerParents(request, "browser");
 
-        // Act
-        AuthResponseDTO response = authService.register(vm, "test-client-device");
+        ArgumentCaptor<User> saved = ArgumentCaptor.forClass(User.class);
+        verify(userRepository).saveAndFlush(saved.capture());
+        assertThat(saved.getValue().getAuthorities().stream().map(Authority::getName)).containsExactlyInAnyOrder(
+            AuthoritiesConstants.USER,
+            AuthoritiesConstants.PARENT
+        );
+        verify(authorityRepository, never()).findById(AuthoritiesConstants.PARENTS);
+    }
 
-        // Assert
-        assertThat(response).isNotNull();
-        verify(userRepository, times(1)).saveAndFlush(userCaptor.capture());
+    @Test
+    void parentRegistrationRejectsStudentRole() {
+        ParentRegisterRequestDTO request = new ParentRegisterRequestDTO();
+        request.setUsername("new_parent");
+        request.setRole(AuthoritiesConstants.STUDENT);
 
-        User savedUser = userCaptor.getValue();
-        Set<String> authorityNames = savedUser.getAuthorities().stream().map(Authority::getName).collect(Collectors.toSet());
-
-        assertThat(authorityNames)
-            .as("When role is blank, resolveTargetRole must default to ROLE_STUDENT")
-            .contains(AuthoritiesConstants.STUDENT, AuthoritiesConstants.USER);
+        assertThatThrownBy(() -> authService.registerParents(request, "browser")).isInstanceOf(BadRequestAlertException.class);
+        verify(userRepository, never()).saveAndFlush(any(User.class));
     }
 
     @Test

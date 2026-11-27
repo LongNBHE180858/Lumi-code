@@ -58,6 +58,17 @@ public class CourseEnrollment implements Serializable {
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
+    @Column(name = "access_source", length = 10, nullable = false)
+    private String accessSource = "LEGACY";
+
+    public String getAccessSource() {
+        return accessSource;
+    }
+
+    public void setAccessSource(String accessSource) {
+        this.accessSource = accessSource;
+    }
+
     public Long getId() {
         return this.id;
     }

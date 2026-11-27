@@ -24,7 +24,7 @@ export interface ClassFormValues {
   name: string;
   description: string;
   joinMode: ClassJoinMode;
-  status: ClassStatus;
+  status: 'DRAFT' | 'ACTIVE' | 'ARCHIVED';
   maxStudents: number | null;
 }
 

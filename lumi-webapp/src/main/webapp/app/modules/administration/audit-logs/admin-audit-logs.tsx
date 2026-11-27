@@ -3,6 +3,7 @@ import './admin-audit-logs.scss';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Download, Search, X } from 'lucide-react';
+import { useBodyScrollLock } from 'app/shared/util/use-body-scroll-lock';
 import AdminLayout from '../layout/admin-layout';
 import { auditLogPageSize, auditLogsApi, type AuditLogFilters, type AuditLogPage } from './audit-logs-api';
 
@@ -66,6 +67,7 @@ const AdminAuditLogs = () => {
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  useBodyScrollLock(exportOpen);
   const [exportMode, setExportMode] = useState<'count' | 'range'>('count');
   const [exportCount, setExportCount] = useState('100');
   const [exportFrom, setExportFrom] = useState('');

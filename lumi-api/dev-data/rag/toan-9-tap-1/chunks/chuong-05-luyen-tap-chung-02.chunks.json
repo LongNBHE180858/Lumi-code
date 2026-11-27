@@ -1,0 +1,321 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Luyện tập chung — Bài 16 và Bài 17",
+  "lessonNumber": null,
+  "lessonTitle": "Luyện tập chung — Bài 16 và Bài 17",
+  "chapterNumber": 5,
+  "chunks": [
+    {
+      "chunkIndex": 354,
+      "lessonChunkIndex": 0,
+      "pageNumber": 110,
+      "pageEndNumber": 110,
+      "printedPageNumbers": [
+        108
+      ],
+      "title": "Ví dụ 1",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 16 và Bài 17"
+      ],
+      "chunkText": "# LUYỆN TẬP CHUNG\n\n## Ví dụ 1\n\nCho hai đường tròn  $(O; R)$  và  $(O'; R')$  cắt nhau tại  $A$  và  $B$ . Gọi  $M$  là điểm đối xứng với  $A$  qua  $O$ ,  $N$  là điểm đối xứng với  $A$  qua  $O'$  như Hình 5.38. Chứng minh rằng:\n\n- a)  $M \\in (O)$ ,  $N \\in (O')$  và ba điểm  $M, B, N$  thẳng hàng;\n- b) Đường thẳng  $MN$  tiếp xúc với đường tròn đường kính  $AB$ .\n\n**Giải** (Học sinh tự ghi giả thiết, kết luận)\n\n- a) Do tính đối xứng của  $(O)$  nên từ  $A \\in (O)$  suy ra  $M \\in (O)$  (vì  $M$  đối xứng với  $A$  qua  $O$ ).\n\nTam giác  $ABM$  có  $BO$  là đường trung tuyến và  $BO = \\frac{1}{2}AM$  (bán kính bằng nửa đường kính) nên là tam giác vuông tại  $B$ . Vậy  $\\widehat{ABM} = 90^\\circ$ .\n\nTương tự, ta cũng có  $N \\in (O')$  và  $\\widehat{ABN} = 90^\\circ$ . Từ hai kết quả trên suy ra\n\n$$\\widehat{MBN} = \\widehat{ABM} + \\widehat{ABN} = 90^\\circ + 90^\\circ = 180^\\circ.$$\n\nĐiều đó chứng tỏ ba điểm  $M, B, N$  thẳng hàng.\n\n- b) Kết quả câu a còn cho thấy  $MN \\perp AB$ , tức là  $MN$  vuông góc với bán kính của đường tròn đường kính  $AB$  tại  $B$ . Do đó,  $MN$  là tiếp tuyến của đường tròn đường kính  $AB$ .\n\n![](../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_109_Picture_11.jpeg)\n\nHình 5.38",
+      "sourceRanges": [
+        {
+          "ocrPageId": 109,
+          "pageNumber": 110,
+          "printedPageNumber": 108,
+          "startLine": 5145,
+          "endLine": 5170
+        }
+      ],
+      "imageRefs": [
+        "../batch_101_110/SGK Toán 9, tập một-mau (1)/_page_109_Picture_11.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-02",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 355,
+      "lessonChunkIndex": 1,
+      "pageNumber": 110,
+      "pageEndNumber": 111,
+      "printedPageNumbers": [
+        108,
+        109
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 16 và Bài 17"
+      ],
+      "chunkText": "## Ví dụ 2\n\nCho hai đường tròn ngoài nhau  $(O; R)$  và  $(O'; R')$  với giả thiết  $R > R'$ . Một đường thẳng  $d$  tiếp xúc với  $(O; R)$  tại  $A$  và tiếp xúc với  $(O'; R')$  tại  $B$  sao cho  $O$  và  $O'$  nằm cùng phía đối với  $d$ . Giả sử  $d$  cắt đường thẳng  $OO'$  tại điểm  $P$  (Hình 5.39).\n\n- a) Chứng minh rằng  $\\frac{PO}{PO'} = \\frac{R}{R'}$ .\n- b) Gọi  $A'$  là điểm đối xứng với  $A$  qua  $OO'$ . Chứng minh rằng đường thẳng  $PA'$  tiếp xúc với  $(O)$  và với  $(O')$ .\n\n\n\n\n\n\n**Giải** (H.5.39, học sinh tự ghi giả thiết, kết luận)\n\na) Do  $d$  tiếp xúc với  $(O)$  tại  $A$ , tiếp xúc với  $(O')$  tại  $B$  nên  $OA \\perp d$  và  $O'B \\perp d$ . Do đó, trong tam giác  $POA$  ta có  $O'B \\parallel OA$ , suy ra  $\\Delta POA \\sim \\Delta PO'B$ . Từ đó, ta có  $\\frac{PO}{PO'} = \\frac{OA}{O'B} = \\frac{R}{R'}$ .\n\nb) Do  $A'$  đối xứng với  $A$  qua  $OO'$  và  $A \\in (O)$  nên  $A' \\in (O)$  và  $OO' \\perp AA'$ , tức là  $OP \\perp AA'$ .\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_110_Picture_3.jpeg)\n\nHình 5.39\n\nTam giác  $OAA'$  là tam giác cân (do  $OA = OA'$ ) có  $OP \\perp AA'$  nên  $OP$  là tia phân giác của góc  $AOA'$ , suy ra  $\\widehat{AOP} = \\widehat{A'OP}$ .\n\nHai tam giác  $AOP$  và  $A'OP$  có:  $OA = OA'$  (bán kính đường tròn  $(O)$ );  $OP$  chung và  $\\widehat{AOP} = \\widehat{A'OP}$ . Vậy  $\\Delta AOP = \\Delta A'OP$  (c.g.c), suy ra  $\\widehat{PA'O} = \\widehat{PAO}$  mà  $\\widehat{PAO} = 90^\\circ$  (do  $PA$  tiếp xúc với  $(O)$ ) nên  $\\widehat{PA'O} = 90^\\circ$ .\n\nVậy  $PA'$  vuông góc với bán kính  $OA'$  của  $(O)$  tại  $A'$ . Điều đó chứng tỏ  $PA'$  tiếp xúc với  $(O)$  tại  $A'$ .\n\nĐối với đường tròn  $(O')$ , gọi  $B'$  là chân đường vuông góc hạ từ  $O'$  xuống  $PA'$ . Để khẳng định rằng  $PA'$  cũng tiếp xúc với  $(O')$  tại  $B'$ , ta chỉ cần chứng minh  $B' \\in (O')$ .\n\nThật vậy,  $O'B'$  và  $OA'$  cùng vuông góc với  $PA'$  nên  $O'B' \\parallel OA'$ , suy ra  $\\Delta POA' \\approx \\Delta PO'B'$ . Do đó\n\n$$\\frac{OA'}{O'B'} = \\frac{PO}{PO'}.$$\n\nMà theo câu a ta có  $\\frac{PO}{PO'} = \\frac{R}{R'}$  nên  $\\frac{OA'}{O'B'} = \\frac{R}{R'}$ , hay  $\\frac{R}{O'B'} = \\frac{R}{R'}$ .\n\nĐiều này chứng tỏ  $O'B' = R'$ , nghĩa là  $B' \\in (O')$ .\n\nVậy  $PA'$  tiếp xúc với  $(O)$  tại  $A'$  và tiếp xúc với  $(O')$  tại  $B'$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 109,
+          "pageNumber": 110,
+          "printedPageNumber": 108,
+          "startLine": 5172,
+          "endLine": 5178
+        },
+        {
+          "ocrPageId": 109,
+          "pageNumber": 110,
+          "printedPageNumber": 108,
+          "startLine": 5180,
+          "endLine": 5180
+        },
+        {
+          "ocrPageId": 109,
+          "pageNumber": 110,
+          "printedPageNumber": 108,
+          "startLine": 5182,
+          "endLine": 5184
+        },
+        {
+          "ocrPageId": 110,
+          "pageNumber": 111,
+          "printedPageNumber": 109,
+          "startLine": 5186,
+          "endLine": 5213
+        }
+      ],
+      "imageRefs": [
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_110_Picture_3.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-02",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 356,
+      "lessonChunkIndex": 2,
+      "pageNumber": 111,
+      "pageEndNumber": 111,
+      "printedPageNumbers": [
+        109
+      ],
+      "title": "Bài tập 5.28",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 16 và Bài 17",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n**5.28.** Cho hai đường thẳng  $a$  và  $b$  song song với nhau, điểm  $O$  nằm trong phần mặt phẳng ở giữa hai đường thẳng đó. Biết rằng khoảng cách từ  $O$  đến  $a$  và  $b$  lần lượt bằng 2 cm và 3 cm.\n\n- a) Hỏi bán kính  $R$  của đường tròn  $(O; R)$  phải thoả mãn điều kiện gì để  $(O; R)$  cắt cả hai đường thẳng  $a$  và  $b$ ?\n- b) Biết rằng đường tròn  $(O; R)$  tiếp xúc với đường thẳng  $a$ . Hãy xác định vị trí tương đối của đường tròn  $(O; R)$  và đường thẳng  $b$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 110,
+          "pageNumber": 111,
+          "printedPageNumber": 109,
+          "startLine": 5215,
+          "endLine": 5220
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 357,
+      "lessonChunkIndex": 3,
+      "pageNumber": 112,
+      "pageEndNumber": 112,
+      "printedPageNumbers": [
+        110
+      ],
+      "title": "Bài tập 5.29",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 16 và Bài 17",
+        "Bài tập"
+      ],
+      "chunkText": "**5.29.** Khi chuyển động, giả sử đầu mũi kim dài của một chiếc đồng hồ vạch nên một đường tròn, kí hiệu là (T1), trong khi đầu mũi kim ngắn vạch nên một đường tròn khác, kí hiệu là (T2).\n\n- a) Hai đường tròn (T1) và (T2) có vị trí tương đối như thế nào?\n- b) Giả sử bán kính của (T1) và (T2) lần lượt là  $R_1$  và  $R_2$ . Người ta vẽ trên mặt đồng hồ một hoạ tiết hình tròn có tâm nằm cách điểm trục kim đồng hồ một khoảng bằng  $\\frac{1}{2}R_1$  và có bán kính bằng  $\\frac{1}{2}R_2$ .\n\nHãy cho biết vị trí tương đối của đường tròn (T3) đối với mỗi đường tròn (T1) và (T2). Vẽ ba đường tròn đó nếu  $R_1 = 3$  cm và  $R_2 = 2$  cm.\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_111_Picture_3.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 111,
+          "pageNumber": 112,
+          "printedPageNumber": 110,
+          "startLine": 5226,
+          "endLine": 5233
+        }
+      ],
+      "imageRefs": [
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_111_Picture_3.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 358,
+      "lessonChunkIndex": 4,
+      "pageNumber": 112,
+      "pageEndNumber": 112,
+      "printedPageNumbers": [
+        110
+      ],
+      "title": "Bài tập 5.30",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 16 và Bài 17",
+        "Bài tập"
+      ],
+      "chunkText": "**5.30.** Cho đường tròn (O) đường kính AB, tiếp tuyến xx' tại A và tiếp tuyến yy' tại B của (O). Một tiếp tuyến thứ ba của (O) tại điểm P (P khác A và B) cắt xx' tại M và cắt yy' tại N.\n\n- a) Chứng minh rằng  $MN = MA + NB$ .\n- b) Đường thẳng đi qua O và vuông góc với AB cắt NM tại Q. Chứng minh rằng Q là trung điểm của đoạn MN.\n- c) Chứng minh rằng AB tiếp xúc với đường tròn đường kính MN.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 111,
+          "pageNumber": 112,
+          "printedPageNumber": 110,
+          "startLine": 5235,
+          "endLine": 5239
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 359,
+      "lessonChunkIndex": 5,
+      "pageNumber": 112,
+      "pageEndNumber": 112,
+      "printedPageNumbers": [
+        110
+      ],
+      "title": "Bài tập 5.31",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 16 và Bài 17",
+        "Bài tập"
+      ],
+      "chunkText": "**5.31.** Cho hai đường tròn (O) và (O') tiếp xúc ngoài với nhau tại A và cùng tiếp xúc với đường thẳng d tại B và C (khác A), trong đó  $B \\in (O)$  và  $C \\in (O')$ . Tiếp tuyến của (O) tại A cắt BC tại M. Chứng minh rằng:\n\n- a) Đường thẳng MA tiếp xúc với (O');\n- b) Điểm M là trung điểm của đoạn thẳng BC từ đó suy ra ABC là tam giác vuông.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 111,
+          "pageNumber": 112,
+          "printedPageNumber": 110,
+          "startLine": 5241,
+          "endLine": 5244
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-02",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 360,
+      "lessonChunkIndex": 6,
+      "pageNumber": 112,
+      "pageEndNumber": 113,
+      "printedPageNumbers": [
+        110,
+        111
+      ],
+      "title": "EM CÓ BIẾT ?",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Luyện tập chung — Bài 16 và Bài 17",
+        "Bài tập"
+      ],
+      "chunkText": "**EM CÓ BIẾT ?** (Đọc thêm)\n\n**Vẽ chắp nối trơn**\n\nTrong những bản tin dự báo thời tiết trên truyền hình, các em có thể bắt gặp hình biểu tượng của đám mây như Hình 5.40a. Quan sát đường viền của hình này, các em thấy có gì đáng chú ý?\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_111_Picture_11.jpeg)\n\n- Thứ nhất, đường viền gồm một đoạn thẳng và 4 cung tròn được chắp nối với nhau như Hình 5.40b.\n- Thứ hai, trên Hình 5.40b, ta thấy đường viền bị “gãy” tại những điểm C, D và E (đó là những điểm chắp nối giữa hai cung tròn). Trong khi đó tại điểm chắp nối giữa đoạn thẳng AB và cung tròn AqE, đường viền không bị “gãy”. Ta nói rằng đoạn thẳng AB được chắp nối trơn với cung AqE (tại điểm A). Tương tự, cung BmC cũng được chắp nối trơn với đoạn AB (tại điểm B).\n\n\n\nChấp nối trơn có nhiều ứng dụng trong thực tế đời sống. Chẳng hạn, tàu hoả phải chạy trên đường ray thẳng hoặc đường thẳng chấp nối trơn với đoạn đường cong (H.5.41).\n\nVậy muốn có chấp nối trơn ta làm thế nào? Trước hết, ta tìm hiểu về chấp nối trơn. Cách về chấp nối trơn được suy ra từ hai kết luận sau:\n\n1) Nếu một đoạn thẳng được chấp nối trơn với một cung tròn thì đoạn thẳng đó nằm trên tiếp tuyến của đường tròn chứa cung tròn đó tại điểm chấp nối.\n\n2) Nếu hai cung tròn được chấp nối trơn với nhau thì hai đường tròn chứa hai cung ấy tiếp xúc nhau tại điểm chấp nối.\n\nĐể hiểu thêm về chấp nối trơn, em hãy chuẩn bị thước kẻ và compa để về hình \"trái xoan\" (H.5.42) theo hướng dẫn sau đây:\n\n- Về hình chữ nhật  $ABCD$  (kích thước tuỳ ý).\n- Xác định trung điểm  $l$  của đoạn  $AB$  và trung điểm  $K$  của đoạn  $CD$ .\n- Tìm giao điểm  $E$  của  $AK$  và  $Dl$ ; giao điểm  $F$  của  $BK$  và  $Cl$ .\n- Về 4 cung:  $\\widehat{AmB}$  (tâm  $K$ ),  $\\widehat{CpD}$  (tâm  $l$ ),  $\\widehat{BnC}$  (tâm  $F$ ) và  $\\widehat{DqA}$  (tâm  $E$ ).\n\nBốn cung tròn vừa về tạo nên hình \"trái xoan\". Trong hình đó, tâm của hai cung liên tiếp, chẳng hạn, tâm  $K$  của cung  $AmB$  và tâm  $F$  của cung  $BnC$  thẳng hàng với điểm chấp nối  $B$ , chúng tỏ hai đường tròn ( $K$ ) và ( $F$ ) tiếp xúc nhau tại điểm  $B$ . Điều đó cho phép hai cung này chấp nối trơn với nhau tại  $B$ .\n\nEm hãy tìm hiểu điều tương tự đối với các cặp cung liên tiếp còn lại để hiểu tại sao các cung tròn đã về đều chấp nối trơn với nhau.\n\nBây giờ em hãy tự mình tìm hiểu và trao đổi với các bạn khác về cách về hai hình sau đây nhé!\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_9.jpeg)\n\nHình \"quả trúng\"\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_11.jpeg)\n\nBiểu tượng \"gió\" trong dự báo thời tiết\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_13.jpeg)\n\nHình 5.41\n\n![](../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_15.jpeg)\n\nHình 5.42",
+      "sourceRanges": [
+        {
+          "ocrPageId": 111,
+          "pageNumber": 112,
+          "printedPageNumber": 110,
+          "startLine": 5246,
+          "endLine": 5256
+        },
+        {
+          "ocrPageId": 111,
+          "pageNumber": 112,
+          "printedPageNumber": 110,
+          "startLine": 5258,
+          "endLine": 5258
+        },
+        {
+          "ocrPageId": 112,
+          "pageNumber": 113,
+          "printedPageNumber": 111,
+          "startLine": 5260,
+          "endLine": 5296
+        }
+      ],
+      "imageRefs": [
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_111_Picture_11.jpeg",
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_9.jpeg",
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_11.jpeg",
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_13.jpeg",
+        "../batch_111_120/SGK Toán 9, tập một-mau (1)/_page_112_Picture_15.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": null,
+      "unitKey": "chuong-05-luyen-tap-chung-02",
+      "contentType": "supplement",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

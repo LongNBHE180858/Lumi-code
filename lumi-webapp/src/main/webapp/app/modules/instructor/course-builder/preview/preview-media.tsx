@@ -12,6 +12,12 @@ interface MediaTarget {
 }
 
 const requestAccess = (target: MediaTarget) => {
+  if (target.source?.startsWith('http://') || target.source?.startsWith('https://')) {
+    return Promise.resolve({
+      url: target.source,
+      expiresAt: new Date(Date.now() + 86400000).toISOString(),
+    });
+  }
   if (target.kind === 'thumbnail') return getThumbnailAccessUrl(target.courseId);
   if (target.kind === 'intro') return getIntroVideoPlaybackUrl(target.courseId);
   return getLessonMediaAccess({ ...target, lessonId: target.lessonId!, kind: target.kind }, target.kind === 'video');

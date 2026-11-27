@@ -5,6 +5,7 @@ $admin-border: #d3e8f6;
 $admin-pale: #e6f5ff;
 
 .admin-user-management {
+  container-type: inline-size;
   min-width: 0;
   padding: 24px;
   border: 1px solid $admin-border;
@@ -14,14 +15,14 @@ $admin-pale: #e6f5ff;
 }
 
 .admin-user-management-toolbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 380px) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 20px;
 
   h2 {
+    margin: 0;
     color: $admin-navy;
     font-size: 20px;
     font-weight: 700;
@@ -35,6 +36,11 @@ $admin-pale: #e6f5ff;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.admin-user-management-actions {
+  justify-self: end;
+  flex-wrap: nowrap;
 }
 
 .admin-user-button.btn {
@@ -161,9 +167,8 @@ $admin-pale: #e6f5ff;
   display: flex;
   align-items: center;
   gap: 10px;
-  width: min(100%, 380px);
+  width: 100%;
   min-height: 40px;
-  margin: 0 auto 16px;
   padding: 0 12px;
   border: 1px solid $admin-border;
   border-radius: 9px;
@@ -571,9 +576,126 @@ $admin-pale: #e6f5ff;
   margin-top: 24px;
 }
 
+.admin-user-create-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+
+  > .mb-3 {
+    min-width: 0;
+    margin-bottom: 0 !important;
+  }
+
+  > .admin-user-create-wide,
+  > .admin-user-create-section,
+  > .admin-user-create-subject-label,
+  > .admin-user-form-actions,
+  > .admin-user-role-unavailable {
+    grid-column: 1 / -1;
+  }
+
+  > .admin-user-form-actions {
+    margin-top: 8px;
+  }
+}
+
+.admin-user-create-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid $admin-border;
+
+  &:not(:first-child) {
+    margin-top: 8px;
+  }
+
+  h2 {
+    margin: 0 0 4px;
+    color: $admin-navy;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $admin-muted;
+    font-size: 12px;
+  }
+}
+
+.admin-user-create-subject-label {
+  margin-bottom: -8px;
+  color: $admin-navy;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-user-create-grid > .admin-user-subject-option.form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid $admin-border;
+  border-radius: 9px;
+  background: #f8fcff;
+
+  .form-check-input {
+    float: none;
+    margin: 0;
+  }
+
+  .form-check-label {
+    margin: 0;
+    cursor: pointer;
+  }
+}
+
 .admin-user-role-unavailable {
   color: #d97706;
   font-size: 13px;
+}
+
+@container (max-width: 1100px) {
+  .admin-user-management-toolbar {
+    grid-template-columns: minmax(0, 380px) auto;
+    justify-content: space-between;
+
+    h2 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .admin-user-search {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .admin-user-management-actions {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@container (max-width: 680px) {
+  .admin-user-create-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-user-management-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-user-search {
+    grid-column: 1;
+    justify-self: center;
+    width: min(100%, 380px);
+  }
+
+  .admin-user-management-actions {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 700px) {

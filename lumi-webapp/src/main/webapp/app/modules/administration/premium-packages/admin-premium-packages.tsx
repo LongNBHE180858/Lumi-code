@@ -4,12 +4,13 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Pencil, Plus, RefreshCw } from 'lucide-react';
 
-import AdminLayout from '../layout/admin-layout';
+import AdminPremiumPagination from './admin-premium-pagination';
 import PremiumPackageForm, { aiPeriodLabels, packageTypeLabels } from './premium-package-form';
 import { premiumPackagesApi, type PremiumPackage, type PremiumPackageInput } from './premium-packages-api';
 
 const pageSize = 10;
 const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 });
+const isDiscontinued = (type: PremiumPackage['packageType']) => type === 'PARENT_PERSONAL' || type === 'INSTRUCTOR_CLASS';
 
 const errorMessage = (error: unknown) => {
   if (axios.isAxiosError(error)) {
@@ -98,116 +99,124 @@ const AdminPremiumPackages = () => {
   };
 
   return (
-    <AdminLayout>
-      <main className="admin-page-content admin-premium">
-        <section className="admin-premium-card">
-          <div className="admin-premium-heading">
-            <div>
-              <h1>Gói Premium</h1>
-              <p>Quản lý giá, thời hạn và quyền lợi của từng loại gói.</p>
-            </div>
-            <div className="admin-premium-actions">
-              <button type="button" className="admin-premium-button" onClick={() => setRefreshKey(value => value + 1)} disabled={loading}>
-                <RefreshCw size={16} aria-hidden="true" /> Làm mới
-              </button>
-              <button type="button" className="admin-premium-button primary" onClick={() => openForm(null)}>
-                <Plus size={16} aria-hidden="true" /> Thêm gói
-              </button>
-            </div>
+    <>
+      <section className="admin-premium-card" id="premium-packages">
+        <div className="admin-premium-heading">
+          <div>
+            <h2>Gói Premium</h2>
+            <p>Quản lý giá, thời hạn và quyền lợi của từng loại gói.</p>
           </div>
+          <div className="admin-premium-actions">
+            <button type="button" className="admin-premium-button" onClick={() => setRefreshKey(value => value + 1)} disabled={loading}>
+              <RefreshCw size={16} aria-hidden="true" /> Làm mới
+            </button>
+            <button type="button" className="admin-premium-button primary" onClick={() => openForm(null)}>
+              <Plus size={16} aria-hidden="true" /> Thêm gói
+            </button>
+          </div>
+        </div>
 
-          {loadError && (
-            <p className="admin-premium-error" role="alert">
-              {loadError}
-            </p>
-          )}
-          {notice && (
-            <p className="admin-premium-notice" role="status">
-              {notice}
-            </p>
-          )}
+        {loadError && (
+          <p className="admin-premium-error" role="alert">
+            {loadError}
+          </p>
+        )}
+        {notice && (
+          <p className="admin-premium-notice" role="status">
+            {notice}
+          </p>
+        )}
 
-          <div className="admin-premium-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Tên gói</th>
-                  <th scope="col">Loại</th>
-                  <th scope="col">Giá</th>
-                  <th scope="col">Thời hạn</th>
-                  <th scope="col">Hạn mức mỗi người</th>
-                  <th scope="col">Số lớp</th>
-                  <th scope="col">Phiên bản</th>
-                  <th scope="col">Trạng thái</th>
-                  <th scope="col">Thao tác</th>
+        <div className="admin-premium-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tên gói</th>
+                <th scope="col">Loại</th>
+                <th scope="col">Giá</th>
+                <th scope="col">Thời hạn</th>
+                <th scope="col">Hạn mức mỗi người</th>
+                <th scope="col">Số lớp</th>
+                <th scope="col">Phiên bản</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map(item => (
+                <tr key={item.id}>
+                  <td>
+                    <strong>{item.name}</strong>
+                  </td>
+                  <td>{item.packageType ? packageTypeLabels[item.packageType] : 'Chưa phân loại'}</td>
+                  <td>{currency.format(item.price)}</td>
+                  <td>{item.durationDays} ngày</td>
+                  <td>
+                    {item.storageQuotaMb.toLocaleString('vi-VN')} MB · {item.aiGenerationLimit.toLocaleString('vi-VN')} lượt AI /{' '}
+                    {aiPeriodLabels[item.aiLimitPeriod as keyof typeof aiPeriodLabels] ?? 'chưa xác định'}
+                  </td>
+                  <td>{item.maxClasses ?? '—'}</td>
+                  <td>{item.revision}</td>
+                  <td>
+                    <span className={`admin-premium-status${item.available && !isDiscontinued(item.packageType) ? ' active' : ''}`}>
+                      {isDiscontinued(item.packageType)
+                        ? 'Ngừng bán'
+                        : item.needsClassification
+                          ? 'Cần phân loại'
+                          : item.available
+                            ? 'Đang bán'
+                            : 'Ngừng bán'}
+                    </span>
+                  </td>
+                  <td>
+                    <div className="admin-premium-row-actions">
+                      <button
+                        type="button"
+                        disabled={isDiscontinued(item.packageType)}
+                        onClick={() => openForm(item)}
+                        aria-label={`Sửa ${item.name}`}
+                      >
+                        <Pencil size={14} aria-hidden="true" /> Sửa
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busyId === item.id || item.needsClassification || (isDiscontinued(item.packageType) && !item.available)}
+                        onClick={() => toggleAvailability(item)}
+                      >
+                        {item.available ? 'Ngừng bán' : 'Bật bán'}
+                      </button>
+                    </div>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {items.map(item => (
-                  <tr key={item.id}>
-                    <td>
-                      <strong>{item.name}</strong>
-                    </td>
-                    <td>{item.packageType ? packageTypeLabels[item.packageType] : 'Chưa phân loại'}</td>
-                    <td>{currency.format(item.price)}</td>
-                    <td>{item.durationDays} ngày</td>
-                    <td>
-                      {item.storageQuotaMb.toLocaleString('vi-VN')} MB · {item.aiGenerationLimit.toLocaleString('vi-VN')} lượt AI /{' '}
-                      {aiPeriodLabels[item.aiLimitPeriod as keyof typeof aiPeriodLabels] ?? 'chưa xác định'}
-                    </td>
-                    <td>{item.maxClasses ?? '—'}</td>
-                    <td>{item.revision}</td>
-                    <td>
-                      <span className={`admin-premium-status${item.available ? ' active' : ''}`}>
-                        {item.needsClassification ? 'Cần phân loại' : item.available ? 'Đang bán' : 'Ngừng bán'}
-                      </span>
-                    </td>
-                    <td>
-                      <div className="admin-premium-row-actions">
-                        <button type="button" onClick={() => openForm(item)} aria-label={`Sửa ${item.name}`}>
-                          <Pencil size={14} aria-hidden="true" /> Sửa
-                        </button>
-                        <button
-                          type="button"
-                          disabled={busyId === item.id || item.needsClassification}
-                          onClick={() => toggleAvailability(item)}
-                        >
-                          {item.available ? 'Ngừng bán' : 'Bật bán'}
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {!loading && items.length === 0 && (
-                  <tr>
-                    <td colSpan={9} className="admin-premium-empty">
-                      Chưa có gói Premium nào.
-                    </td>
-                  </tr>
-                )}
-                {loading && (
-                  <tr>
-                    <td colSpan={9} className="admin-premium-empty">
-                      Đang tải danh sách...
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-          <div className="admin-premium-pagination">
-            <span>{total === 0 ? '0 gói' : `${page * pageSize + 1}–${Math.min((page + 1) * pageSize, total)} / ${total} gói`}</span>
-            <div>
-              <button type="button" disabled={loading || page === 0} onClick={() => setPage(value => value - 1)}>
-                Trang trước
-              </button>
-              <button type="button" disabled={loading || (page + 1) * pageSize >= total} onClick={() => setPage(value => value + 1)}>
-                Trang sau
-              </button>
-            </div>
-          </div>
-        </section>
-      </main>
+              ))}
+              {!loading && items.length === 0 && (
+                <tr>
+                  <td colSpan={9} className="admin-premium-empty">
+                    Chưa có gói Premium nào.
+                  </td>
+                </tr>
+              )}
+              {loading && (
+                <tr>
+                  <td colSpan={9} className="admin-premium-empty">
+                    Đang tải danh sách...
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <AdminPremiumPagination
+          page={page}
+          pageSize={pageSize}
+          total={total}
+          itemCount={items.length}
+          itemLabel="gói"
+          ariaLabel="Phân trang gói Premium"
+          loading={loading}
+          onPageChange={setPage}
+        />
+      </section>
       {formOpen && (
         <PremiumPackageForm
           key={editing?.id ?? 'new'}
@@ -218,7 +227,7 @@ const AdminPremiumPackages = () => {
           onSave={save}
         />
       )}
-    </AdminLayout>
+    </>
   );
 };
 

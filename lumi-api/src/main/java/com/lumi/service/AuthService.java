@@ -141,7 +141,9 @@ public class AuthService implements IAuthService {
             session.setIsRevoked(true);
         }
         authSessionRepository.saveAll(activeSessions);
-        emailOtpRepository.invalidateUnused(user.getEmail(), OtpPurpose.LOGIN);
+        if (user.getEmail() != null) {
+            emailOtpRepository.invalidateUnused(user.getEmail(), OtpPurpose.LOGIN);
+        }
 
         LOG.info("Password reset successfully for user '{}' and all active sessions revoked", user.getLogin());
     }
@@ -186,7 +188,9 @@ public class AuthService implements IAuthService {
         var sessions = authSessionRepository.findAllByUserAndIsRevokedFalse(user);
         sessions.forEach(session -> session.setIsRevoked(true));
         authSessionRepository.saveAll(sessions);
-        emailOtpRepository.invalidateUnused(user.getEmail(), OtpPurpose.LOGIN);
+        if (user.getEmail() != null) {
+            emailOtpRepository.invalidateUnused(user.getEmail(), OtpPurpose.LOGIN);
+        }
 
         LOG.info("Password changed successfully for user '{}'", user.getLogin());
     }
@@ -417,6 +421,12 @@ public class AuthService implements IAuthService {
         boolean is2faEnabled = userProfileRepository.findOneByUserId(user.getId()).map(UserProfile::getIs2faEnabled).orElse(false);
 
         if (is2faEnabled) {
+            if (user.getEmail() == null) {
+                throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Tài khoản không có email không thể sử dụng xác thực 2 bước qua email."
+                );
+            }
             LOG.info("2FA is enabled for user {}. Sending OTP to email.", user.getLogin());
             String challengeId = otpService.startLoginChallenge(user, rememberMe, ipAddress);
             return Optional.of(AuthResponseDTO.require2fa(user.getEmail(), challengeId));
@@ -609,6 +619,12 @@ public class AuthService implements IAuthService {
             .findById(userId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy thông tin người dùng"));
 
+        if (user.getEmail() == null) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Tài khoản không có email không thể sử dụng xác thực 2 bước qua email."
+            );
+        }
         otpService.sendOtp(new SendOtpRequestDTO(user.getEmail(), OtpPurpose.STATUS2FA), ipAddress);
     }
 
@@ -622,6 +638,12 @@ public class AuthService implements IAuthService {
             .findById(userId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy thông tin người dùng"));
 
+        if (user.getEmail() == null) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Tài khoản không có email không thể sử dụng xác thực 2 bước qua email."
+            );
+        }
         String email = user.getEmail().toLowerCase().trim();
         otpService.verifyOtp(new VerifyOtpRequestDTO(email, OtpPurpose.STATUS2FA, request.getOtpCode()));
 
@@ -728,7 +750,10 @@ public class AuthService implements IAuthService {
     @Override
     public AuthResponseDTO registerParents(ParentRegisterRequestDTO registerRequestDTO, String clientDeviceInfo) {
         LOG.debug("REST request to register parent: {}", registerRequestDTO.getUsername());
-        return registerWithRole(registerRequestDTO, AuthoritiesConstants.PARENTS, clientDeviceInfo);
+        if (!AuthoritiesConstants.PARENT.equals(resolveTargetRole(registerRequestDTO.getRole()))) {
+            throw new BadRequestAlertException("Vai trò đăng ký phụ huynh phải là ROLE_PARENT.", "userManagement", "invalidParentRole");
+        }
+        return registerWithRole(registerRequestDTO, AuthoritiesConstants.PARENT, clientDeviceInfo);
     }
 
     @Override
@@ -740,6 +765,18 @@ public class AuthService implements IAuthService {
 
     @Override
     public AuthResponseDTO registerWithRole(RegisterRequestDTO registerRequestDTO, String targetRole, String clientDeviceInfo) {
+        if (
+            AuthoritiesConstants.STUDENT.equals(targetRole) &&
+            (!(registerRequestDTO instanceof StudentRegisterRequestDTO studentRequest) ||
+                studentRequest.getGradeLevel() == null ||
+                studentRequest.getGradeLevel() < 6)
+        ) {
+            throw new BadRequestAlertException(
+                "Học sinh lớp 1-5 phải đăng ký bằng mã phụ huynh; học sinh lớp 6 trở lên cần chọn khối lớp.",
+                "userManagement",
+                "parentCodeRequired"
+            );
+        }
         String login = registerRequestDTO.getUsername().toLowerCase().trim();
         String email = registerRequestDTO.getEmail().toLowerCase().trim();
 
@@ -780,7 +817,7 @@ public class AuthService implements IAuthService {
             }
 
             // 2. Kiểm tra đối với Giáo viên và Phụ huynh (phải từ 18 tuổi trở lên)
-            if (AuthoritiesConstants.INSTRUCTOR.equals(targetRole) || AuthoritiesConstants.PARENTS.equals(targetRole)) {
+            if (AuthoritiesConstants.INSTRUCTOR.equals(targetRole) || AuthoritiesConstants.PARENT.equals(targetRole)) {
                 if (age < 18) {
                     throw new BadRequestAlertException(
                         "Giáo viên và Phụ huynh phải từ 18 tuổi trở lên.",
@@ -865,7 +902,7 @@ public class AuthService implements IAuthService {
             return AuthoritiesConstants.STUDENT;
         }
         if (normalized.equals("PARENTS") || normalized.equals(AuthoritiesConstants.PARENTS)) {
-            return AuthoritiesConstants.PARENTS;
+            return AuthoritiesConstants.PARENT;
         }
         throw new BadRequestAlertException("Vai trò này hiện chưa được hỗ trợ đăng ký trực tuyến.", "userManagement", "roleNotSupported");
     }
@@ -900,6 +937,7 @@ public class AuthService implements IAuthService {
             case FORGOT_PASSWORD -> "Bạn vừa yêu cầu đặt lại mật khẩu cho tài khoản Lumi. Vui lòng nhập mã OTP dưới đây:";
             case LOGIN -> "Bạn đang thực hiện đăng nhập vào tài khoản Lumi. Vui lòng nhập mã OTP để xác nhận danh tính:";
             case STATUS2FA -> "Bạn đang thực hiện chức năng bảo mật 2 lớp. Vui lòng nhập mã OTP:";
+            case PARENT_LINK -> "Mã liên kết phụ huynh chỉ được tạo trong hồ sơ phụ huynh.";
         };
     }
 }

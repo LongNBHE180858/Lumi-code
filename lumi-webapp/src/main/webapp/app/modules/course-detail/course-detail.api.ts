@@ -11,6 +11,15 @@ export const getCourseOverview = async (id: number, signal: AbortSignal): Promis
   return body.data;
 };
 
+export const enrollFreeCourse = async (courseId: number): Promise<void> => {
+  const { data: body } = await axios.post<ApiResponse<{ courseId: number; enrollmentId: number; status: string }>>(
+    `api/student/courses/${courseId}/enrollment`,
+  );
+  if (body?.code !== 1000 || ![200, 201].includes(body.status) || body.data?.courseId !== courseId || body.data.status !== 'ACTIVE') {
+    throw new Error('Chưa xác nhận được quyền học. Vui lòng thử lại.');
+  }
+};
+
 export const getCourseReviews = async (
   id: number,
   page: number,

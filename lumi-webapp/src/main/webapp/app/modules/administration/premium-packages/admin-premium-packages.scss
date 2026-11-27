@@ -3,6 +3,26 @@ $navy: #102b59;
 $muted: #7894af;
 $border: #d3e8f6;
 
+.admin-premium {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+
+.admin-premium-page-heading {
+  h1 {
+    margin: 0 0 4px;
+    color: $navy;
+    font-size: 28px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+  }
+}
+
 .admin-premium-card {
   min-width: 0;
   padding: 24px;
@@ -15,8 +35,7 @@ $border: #d3e8f6;
 .admin-premium-heading,
 .admin-premium-actions,
 .admin-premium-row-actions,
-.admin-premium-dialog-actions,
-.admin-premium-pagination {
+.admin-premium-dialog-actions {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -27,7 +46,7 @@ $border: #d3e8f6;
   flex-wrap: wrap;
   margin-bottom: 24px;
 
-  h1 {
+  h2 {
     margin: 0 0 4px;
     font-size: 24px;
     font-weight: 800;
@@ -142,28 +161,62 @@ $border: #d3e8f6;
   }
 }
 
-.admin-premium-pagination {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin-top: 16px;
-  color: $muted;
-  font-size: 13px;
+.admin-premium-pagination-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 18px;
+}
 
-  div {
-    display: flex;
-    gap: 8px;
-  }
+.admin-premium-item-count {
+  color: $muted;
+  font-size: 12px;
+}
+
+.admin-premium-pagination {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid $border;
+  border-radius: 8px;
 
   button {
-    padding: 7px 10px;
-    border: 1px solid $border;
-    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    border: 0;
+    border-right: 1px solid $border;
     background: #fff;
-    color: $navy;
-  }
+    color: $muted;
+    font-size: 12px;
+    font-weight: 700;
 
-  button:disabled {
-    opacity: 0.5;
+    &:last-child {
+      border-right: 0;
+    }
+
+    &:hover:not(:disabled, .active) {
+      background: #e6f5ff;
+      color: $blue;
+    }
+
+    &:focus-visible {
+      position: relative;
+      outline: 2px solid $blue;
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    &.active {
+      background: $blue;
+      color: #fff;
+    }
   }
 }
 

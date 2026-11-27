@@ -1,0 +1,788 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bất đẳng thức và tính chất",
+  "lessonNumber": 5,
+  "lessonTitle": "Bất đẳng thức và tính chất",
+  "chapterNumber": 2,
+  "chunks": [
+    {
+      "chunkIndex": 78,
+      "lessonChunkIndex": 0,
+      "pageNumber": 33,
+      "pageEndNumber": 33,
+      "printedPageNumbers": [
+        31
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất"
+      ],
+      "chunkText": "# Bài 5\n\n## BẤT ĐẲNG THỨC VÀ TÍNH CHẤT\n\n| Khái niệm, thuật ngữ |\n|---|\n| <ul> <li>Bất đẳng thức</li> <li>Hai bất đẳng thức cùng chiều (ngược chiều)</li> <li>Tính chất bắc cầu</li> </ul> |\n\n| Kiến thức, kĩ năng |\n|---|\n| <ul> <li>Nhắc lại thứ tự trên tập số thực (các kí hiệu <math>&gt;</math>, <math>\\geq</math>, <math>&lt;</math>, <math>\\leq</math>).</li> <li>Nhận biết bất đẳng thức.</li> <li>Tính chất bắc cầu của bất đẳng thức.</li> <li>Tính chất của bất đẳng thức liên quan đến phép cộng.</li> <li>Tính chất của bất đẳng thức liên quan đến phép nhân.</li> </ul> |\n\nKhi đi đường, chúng ta có thể thấy các biển báo giao thông báo hiệu giới hạn tốc độ mà xe cơ giới được phép đi.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 32,
+          "pageNumber": 33,
+          "printedPageNumber": 31,
+          "startLine": 1403,
+          "endLine": 1415
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 79,
+      "lessonChunkIndex": 1,
+      "pageNumber": 33,
+      "pageEndNumber": 33,
+      "printedPageNumbers": [
+        31
+      ],
+      "title": "Em có biết ",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất"
+      ],
+      "chunkText": "Em có biết ý nghĩa của biển báo giao thông ở Hình 2.3 (biển báo giới hạn tốc độ tối đa cho phép theo xe, trên từng làn đường) không?\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Picture_6.jpeg)\n\nHình 2.3. Biển báo giao thông P.127c",
+      "sourceRanges": [
+        {
+          "ocrPageId": 32,
+          "pageNumber": 33,
+          "printedPageNumber": 31,
+          "startLine": 1417,
+          "endLine": 1421
+        }
+      ],
+      "imageRefs": [
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Picture_6.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "supplement",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 80,
+      "lessonChunkIndex": 2,
+      "pageNumber": 33,
+      "pageEndNumber": 34,
+      "printedPageNumbers": [
+        31,
+        32
+      ],
+      "title": "1 BẤT ĐẲNG THỨC",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "1 BẤT ĐẲNG THỨC"
+      ],
+      "chunkText": "### 1 BẤT ĐẲNG THỨC\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Picture_9.jpeg)\n\n#### Nhắc lại thứ tự trên tập số thực\n\nTrên tập số thực, với hai số  $a$  và  $b$  có ba trường hợp sau:\n\n1. Số  $a$  bằng số  $b$ , kí hiệu  $a = b$ ;\n2. Số  $a$  lớn hơn số  $b$ , kí hiệu  $a > b$ ;\n3. Số  $a$  nhỏ hơn số  $b$ , kí hiệu  $a < b$ .\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Picture_13.jpeg)\n\nThay  trong các biểu thức sau bằng dấu thích hợp ( $=$ ,  $>$ ,  $<$ ).\n\na)  $-34,2$    $-27$ ;\n\nb)  $\\frac{6}{-8}$    $-\\frac{3}{4}$ ;\n\nc)  $2\\ 024$    $1\\ 954$ .\n\nKhi biểu diễn số thực trên trục số, điểm biểu diễn số bé hơn nằm trước điểm biểu diễn số lớn hơn. Chẳng hạn,  $-2,5 < -1 < 1 < 1,5$ .\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Figure_19.jpeg)\n\n\n\nSố  $a$  lớn hơn hoặc bằng số  $b$ , tức là  $a > b$  hoặc  $a = b$ , kí hiệu là  $a \\geq b$ .\n\nSố  $a$  nhỏ hơn hoặc bằng số  $b$ , tức là  $a < b$  hoặc  $a = b$ , kí hiệu là  $a \\leq b$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 32,
+          "pageNumber": 33,
+          "printedPageNumber": 31,
+          "startLine": 1423,
+          "endLine": 1448
+        },
+        {
+          "ocrPageId": 32,
+          "pageNumber": 33,
+          "printedPageNumber": 31,
+          "startLine": 1450,
+          "endLine": 1450
+        },
+        {
+          "ocrPageId": 33,
+          "pageNumber": 34,
+          "printedPageNumber": 32,
+          "startLine": 1452,
+          "endLine": 1455
+        }
+      ],
+      "imageRefs": [
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Picture_9.jpeg",
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Picture_13.jpeg",
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_32_Figure_19.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 81,
+      "lessonChunkIndex": 3,
+      "pageNumber": 34,
+      "pageEndNumber": 34,
+      "printedPageNumbers": [
+        32
+      ],
+      "title": "Luyện tập 1",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "1 BẤT ĐẲNG THỨC"
+      ],
+      "chunkText": "### Luyện tập 1\n\nBiển báo giao thông R.306 (H.2.4) báo tốc độ tối thiểu cho các xe cơ giới. Biển có hiệu lực bắt buộc các loại xe cơ giới vận hành với tốc độ không nhỏ hơn trị số ghi trên biển trong điều kiện giao thông thuận lợi và an toàn. Nếu một ô tô đi trên đường đó với tốc độ  $a$  (km/h) thì  $a$  phải thoả mãn điều kiện nào trong các điều kiện sau?\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_33_Picture_4.jpeg)\n\nHình 2.4. Biển báo giao thông R.306\n\nA.  $a < 60$ .      B.  $a > 60$ .      C.  $a \\geq 60$ .      D.  $a \\leq 60$ .\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_33_Picture_7.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 33,
+          "pageNumber": 34,
+          "printedPageNumber": 32,
+          "startLine": 1457,
+          "endLine": 1467
+        }
+      ],
+      "imageRefs": [
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_33_Picture_4.jpeg",
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_33_Picture_7.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "practice",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 82,
+      "lessonChunkIndex": 4,
+      "pageNumber": 34,
+      "pageEndNumber": 34,
+      "printedPageNumbers": [
+        32
+      ],
+      "title": "Khái niệm bất đẳng thức",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "1 BẤT ĐẲNG THỨC"
+      ],
+      "chunkText": "### Khái niệm bất đẳng thức\n\nTa gọi hệ thức dạng  $a > b$  (hay  $a < b, a \\geq b, a \\leq b$ ) là bất đẳng thức và gọi  $a$  là vế trái,  $b$  là vế phải của bất đẳng thức.\n\n### Chú ý\n\nHai bất đẳng thức  $1 < 2$  và  $-3 < -2$  (hay  $6 > 3$  và  $8 > 5$ ) được gọi là *hai bất đẳng thức cùng chiều*. Hai bất đẳng thức  $1 < 2$  và  $-2 > -3$  (hay  $6 > 3$  và  $5 < 8$ ) được gọi là *hai bất đẳng thức ngược chiều*.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 33,
+          "pageNumber": 34,
+          "printedPageNumber": 32,
+          "startLine": 1469,
+          "endLine": 1475
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 83,
+      "lessonChunkIndex": 5,
+      "pageNumber": 34,
+      "pageEndNumber": 34,
+      "printedPageNumbers": [
+        32
+      ],
+      "title": "Ví dụ 1",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "1 BẤT ĐẲNG THỨC"
+      ],
+      "chunkText": "### Ví dụ 1\n\nXác định vế trái và vế phải của các bất đẳng thức sau:\n\na)  $-2 > -7$ ;      b)  $a^2 + 1 > 0$ .\n\n### Giải\n\na) Vế trái là  $-2$ , vế phải là  $-7$ .  \nb) Vế trái là  $a^2 + 1$ , vế phải là  $0$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 33,
+          "pageNumber": 34,
+          "printedPageNumber": 32,
+          "startLine": 1477,
+          "endLine": 1486
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 84,
+      "lessonChunkIndex": 6,
+      "pageNumber": 34,
+      "pageEndNumber": 35,
+      "printedPageNumbers": [
+        32,
+        33
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "1 BẤT ĐẲNG THỨC"
+      ],
+      "chunkText": "### Ví dụ 2\n\nViết bất đẳng thức để mô tả mỗi tình huống sau:\n\na) Tuần tới, nhiệt độ  $t$  ( $^{\\circ}\\text{C}$ ) tại Tokyo là trên  $-5^{\\circ}\\text{C}$ .  \nb) Nhiệt độ  $t$  ( $^{\\circ}\\text{C}$ ) bảo quản của một loại sữa là dưới  $4^{\\circ}\\text{C}$ .  \nc) Để được điều khiển xe máy điện thì số tuổi  $x$  của một người phải ít nhất là 16 tuổi.\n\n### Giải\n\na)  $t > -5$ ;      b)  $t < 4$ ;      c)  $x \\geq 16$ .\n\n\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Picture_0.jpeg)\n\nBất đẳng thức có tính chất quan trọng sau:\n\nNếu  $a < b$  và  $b < c$  thì  $a < c$  (tính chất bắc cầu của bất đẳng thức).\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Figure_3.jpeg)\n\n**Chú ý.** Tương tự, các thứ tự lớn hơn ( $>$ ), lớn hơn hoặc bằng ( $\\geq$ ), nhỏ hơn hoặc bằng ( $\\leq$ ) cũng có tính chất bắc cầu.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 33,
+          "pageNumber": 34,
+          "printedPageNumber": 32,
+          "startLine": 1488,
+          "endLine": 1499
+        },
+        {
+          "ocrPageId": 33,
+          "pageNumber": 34,
+          "printedPageNumber": 32,
+          "startLine": 1501,
+          "endLine": 1501
+        },
+        {
+          "ocrPageId": 34,
+          "pageNumber": 35,
+          "printedPageNumber": 33,
+          "startLine": 1503,
+          "endLine": 1512
+        }
+      ],
+      "imageRefs": [
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Picture_0.jpeg",
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Figure_3.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 85,
+      "lessonChunkIndex": 7,
+      "pageNumber": 35,
+      "pageEndNumber": 35,
+      "printedPageNumbers": [
+        33
+      ],
+      "title": "Ví dụ 3 và Luyện tập 2",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "1 BẤT ĐẲNG THỨC"
+      ],
+      "chunkText": "### Ví dụ 3\n\n$$\\text{Chứng minh } \\frac{2\\ 024}{2\\ 023} > \\frac{2\\ 021}{2\\ 022}.$$\n\n### Giải\n\nTa có  $\\frac{2\\ 024}{2\\ 023} = 1 + \\frac{1}{2\\ 023} > 1$  và  $\\frac{2\\ 021}{2\\ 022} = 1 - \\frac{1}{2\\ 022} < 1$  nên  $\\frac{2\\ 024}{2\\ 023} > \\frac{2\\ 021}{2\\ 022}$ .\n\n### Luyện tập 2\n\nChứng minh rằng:\n\na)  $\\frac{2\\ 024}{1\\ 000} > 1,9$ ;\n\nb)  $-\\frac{2\\ 022}{2\\ 023} > -1,1$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 34,
+          "pageNumber": 35,
+          "printedPageNumber": 33,
+          "startLine": 1514,
+          "endLine": 1528
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 86,
+      "lessonChunkIndex": 8,
+      "pageNumber": 35,
+      "pageEndNumber": 35,
+      "printedPageNumbers": [
+        33
+      ],
+      "title": "Vận dụng 1",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "1 BẤT ĐẲNG THỨC"
+      ],
+      "chunkText": "### Vận dụng 1\n\nViết các bất đẳng thức để mô tả tốc độ cho phép trong *tình huống mở đầu*:\n\na) Ô tô ở làn giữa;\n\nb) Xe máy ở làn bên phải.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 34,
+          "pageNumber": 35,
+          "printedPageNumber": 33,
+          "startLine": 1530,
+          "endLine": 1536
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        78
+      ]
+    },
+    {
+      "chunkIndex": 87,
+      "lessonChunkIndex": 9,
+      "pageNumber": 35,
+      "pageEndNumber": 35,
+      "printedPageNumbers": [
+        33
+      ],
+      "title": "2 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP CỘNG",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "2 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP CỘNG"
+      ],
+      "chunkText": "## 2 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP CỘNG\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Picture_18.jpeg)\n\nLiên hệ giữa thứ tự và phép cộng\n\n### HĐ1\n\nXét bất đẳng thức  $-1 < 2$ . (1)\n\n- a) Cộng 2 vào hai vế của bất đẳng thức (1) rồi so sánh kết quả thì ta được bất đẳng thức nào?\n- b) Cộng -2 vào hai vế của bất đẳng thức (1) rồi so sánh kết quả thì ta được bất đẳng thức nào?\n- c) Cộng vào hai vế của bất đẳng thức (1) với cùng một số  $c$  thì ta sẽ được bất đẳng thức nào?\n\nKhi cộng cùng một số vào hai vế của một bất đẳng thức ta được bất đẳng thức mới cùng chiều với bất đẳng thức đã cho.\n\nVới ba số  $a, b, c$ , ta có:\n\nNếu  $a < b$  thì  $a + c < b + c$ ;\n\nNếu  $a \\leq b$  thì  $a + c \\leq b + c$ ;\n\nNếu  $a > b$  thì  $a + c > b + c$ ;\n\nNếu  $a \\geq b$  thì  $a + c \\geq b + c$ .\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Picture_29.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 34,
+          "pageNumber": 35,
+          "printedPageNumber": 33,
+          "startLine": 1538,
+          "endLine": 1564
+        }
+      ],
+      "imageRefs": [
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Picture_18.jpeg",
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_34_Picture_29.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 88,
+      "lessonChunkIndex": 10,
+      "pageNumber": 35,
+      "pageEndNumber": 36,
+      "printedPageNumbers": [
+        33,
+        34
+      ],
+      "title": "Ví dụ 4 và Luyện tập 3",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "2 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP CỘNG"
+      ],
+      "chunkText": "### Ví dụ 4\n\nKhông thực hiện phép tính, hãy so sánh  $2\\ 023 + (-19)$  và  $2\\ 024 + (-19)$ .\n\n**Giải.** Vì  $2\\ 023 < 2\\ 024$  nên\n\n$$2\\ 023 + (-19) < 2\\ 024 + (-19) \\quad \\leftarrow \\text{cộng vào hai vế với cùng một số } -19.$$\n\n\n\n### Luyện tập 3 Không thực hiện phép tính, hãy so sánh:\n\na)  $19 + 2\\ 023$  và  $-31 + 2\\ 023$ ;\n\nb)  $\\sqrt{2} + 2$  và 4.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 34,
+          "pageNumber": 35,
+          "printedPageNumber": 33,
+          "startLine": 1566,
+          "endLine": 1573
+        },
+        {
+          "ocrPageId": 34,
+          "pageNumber": 35,
+          "printedPageNumber": 33,
+          "startLine": 1575,
+          "endLine": 1575
+        },
+        {
+          "ocrPageId": 35,
+          "pageNumber": 36,
+          "printedPageNumber": 34,
+          "startLine": 1577,
+          "endLine": 1582
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 89,
+      "lessonChunkIndex": 11,
+      "pageNumber": 36,
+      "pageEndNumber": 36,
+      "printedPageNumbers": [
+        34
+      ],
+      "title": "3 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP NHÂN",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "3 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "## 3 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP NHÂN\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_35_Picture_4.jpeg)\n\n### Liên hệ giữa thứ tự và phép nhân\n\n#### HĐ2 Cho bất đẳng thức $-2 < 5$ .\n\na) Nhân hai vế của bất đẳng thức với 7 rồi so sánh kết quả thì ta được bất đẳng thức nào?\n\nb) Nhân hai vế của bất đẳng thức với  $-7$  rồi so sánh kết quả thì ta được bất đẳng thức nào?\n\n– Khi nhân cả hai vế của một bất đẳng thức với cùng một số *dương* ta được bất đẳng thức mới *cùng chiều* với bất đẳng thức đã cho.\n\n– Khi nhân cả hai vế của một bất đẳng thức với cùng một số *âm* ta được bất đẳng thức mới *ngược chiều* với bất đẳng thức đã cho.\n\nVới ba số  $a, b, c$  và  $c > 0$ , ta có:\n\nNếu  $a < b$  thì  $ac < bc$ ;\n\nNếu  $a \\leq b$  thì  $ac \\leq bc$ ;\n\nNếu  $a > b$  thì  $ac > bc$ ;\n\nNếu  $a \\geq b$  thì  $ac \\geq bc$ .\n\nVới ba số  $a, b, c$  và  $c < 0$ , ta có:\n\nNếu  $a < b$  thì  $ac > bc$ ;\n\nNếu  $a \\leq b$  thì  $ac \\geq bc$ ;\n\nNếu  $a > b$  thì  $ac < bc$ ;\n\nNếu  $a \\geq b$  thì  $ac \\leq bc$ .\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_35_Picture_21.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 35,
+          "pageNumber": 36,
+          "printedPageNumber": 34,
+          "startLine": 1584,
+          "endLine": 1620
+        }
+      ],
+      "imageRefs": [
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_35_Picture_4.jpeg",
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_35_Picture_21.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 90,
+      "lessonChunkIndex": 12,
+      "pageNumber": 36,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        34,
+        35
+      ],
+      "title": "Ví dụ 5 và Luyện tập 4",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "3 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "#### Ví dụ 5 Thay ? trong các biểu thức sau bởi dấu thích hợp $(<, >)$ để được khẳng định đúng.\n\na)  $3 \\cdot (-7)$  ?  $3 \\cdot (-5)$ ;\n\nb)  $(-3) \\cdot (-7)$  ?  $(-3) \\cdot (-5)$ .\n\n#### Giải\n\na) Vì  $-7 < -5$  và  $3 > 0$  nên  $3 \\cdot (-7) < 3 \\cdot (-5)$ . ← nhân cả hai vế của bất đẳng thức với cùng một số dương.\n\nb) Vì  $-7 < -5$  và  $-3 < 0$  nên  $(-3) \\cdot (-7) > (-3) \\cdot (-5)$ . ← nhân cả hai vế của bất đẳng thức với cùng một số âm.\n\n\n\n**Luyện tập 4** Thay ? trong các biểu thức sau bởi dấu thích hợp ( $<$ ,  $>$ ) để được khẳng định đúng.\n\na)  $13 \\cdot (-10,5)$  ?  $13 \\cdot 11,2$ ;\n\nb)  $(-13) \\cdot (-10,5)$  ?  $(-13) \\cdot 11,2$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 35,
+          "pageNumber": 36,
+          "printedPageNumber": 34,
+          "startLine": 1622,
+          "endLine": 1633
+        },
+        {
+          "ocrPageId": 35,
+          "pageNumber": 36,
+          "printedPageNumber": 34,
+          "startLine": 1635,
+          "endLine": 1635
+        },
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1637,
+          "endLine": 1642
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 91,
+      "lessonChunkIndex": 13,
+      "pageNumber": 37,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        35
+      ],
+      "title": "Vận dụng 2",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "3 LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP NHÂN"
+      ],
+      "chunkText": "**Vận dụng 2** Một nhà tài trợ dự kiến tổ chức một buổi đi dã ngoại tập thể nhằm giúp các bạn học sinh vùng cao trải nghiệm thực tế tại một trang trại trong 1 ngày (từ 14h00 ngày hôm trước đến 12h00 ngày hôm sau). Cho biết số tiền tài trợ dự kiến là 30 triệu đồng và giá thuê các dịch vụ và phòng nghỉ là 17 triệu đồng 1 ngày, giá mỗi suất ăn trưa, ăn tối là 60 000 đồng và mỗi suất ăn sáng là 30 000 đồng. Hỏi có thể tổ chức cho nhiều nhất bao nhiêu bạn tham gia được?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1644,
+          "endLine": 1644
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 92,
+      "lessonChunkIndex": 14,
+      "pageNumber": 37,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        35
+      ],
+      "title": "Bài tập 2.6",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n**2.6.** Dùng kí hiệu để viết bất đẳng thức tương ứng với mỗi trường hợp sau:\n\n- a)  $x$  nhỏ hơn hoặc bằng  $-2$ ;\n- b)  $m$  là số âm;\n- c)  $y$  là số dương;\n- d)  $p$  lớn hơn hoặc bằng  $2\\ 024$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1646,
+          "endLine": 1653
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 93,
+      "lessonChunkIndex": 15,
+      "pageNumber": 37,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        35
+      ],
+      "title": "Bài tập 2.7",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "Bài tập"
+      ],
+      "chunkText": "**2.7.** Viết một bất đẳng thức phù hợp trong mỗi trường hợp sau:\n\n- a) Bạn phải ít nhất 18 tuổi mới được phép lái ô tô;\n- b) Xe buýt chở được tối đa 45 người;\n- c) Mức lương tối thiểu cho một giờ làm việc của người lao động là 20 000 đồng.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1655,
+          "endLine": 1659
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 94,
+      "lessonChunkIndex": 16,
+      "pageNumber": 37,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        35
+      ],
+      "title": "Bài tập 2.8",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "Bài tập"
+      ],
+      "chunkText": "**2.8.** Không thực hiện phép tính, hãy chứng minh:\n\n- a)  $2 \\cdot (-7) + 2\\ 023 < 2 \\cdot (-1) + 2\\ 023$ ;\n- b)  $(-3) \\cdot (-8) + 1\\ 975 > (-3) \\cdot (-7) + 1\\ 975$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1661,
+          "endLine": 1664
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 95,
+      "lessonChunkIndex": 17,
+      "pageNumber": 37,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        35
+      ],
+      "title": "Bài tập 2.9",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "Bài tập"
+      ],
+      "chunkText": "**2.9.** Cho  $a < b$ , hãy so sánh:\n\n- a)  $5a + 7$  và  $5b + 7$ ;\n- b)  $-3a - 9$  và  $-3b - 9$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1666,
+          "endLine": 1669
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 96,
+      "lessonChunkIndex": 18,
+      "pageNumber": 37,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        35
+      ],
+      "title": "Bài tập 2.10",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "Bài tập"
+      ],
+      "chunkText": "**2.10.** So sánh hai số  $a$  và  $b$ , nếu:\n\n- a)  $a + 1\\ 954 < b + 1\\ 954$ ;\n- b)  $-2a > -2b$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1671,
+          "endLine": 1674
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 97,
+      "lessonChunkIndex": 19,
+      "pageNumber": 37,
+      "pageEndNumber": 37,
+      "printedPageNumbers": [
+        35
+      ],
+      "title": "Bài tập 2.11",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 5",
+        "Bất đẳng thức và tính chất",
+        "Bài tập"
+      ],
+      "chunkText": "**2.11.** Chứng minh rằng:\n\n- a)  $-\\frac{2\\ 023}{2\\ 024} > -\\frac{2\\ 024}{2\\ 023}$ ;\n- b)  $\\frac{34}{11} > \\frac{26}{9}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 36,
+          "pageNumber": 37,
+          "printedPageNumber": 35,
+          "startLine": 1676,
+          "endLine": 1679
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 5,
+      "unitKey": "bai-05",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

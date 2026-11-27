@@ -128,6 +128,7 @@ public class CourseQueryService extends QueryService<Course> {
                     buildSpecification(criteria.getStatus(), Course_.status),
                     buildSpecification(criteria.getIsDeleted(), Course_.isDeleted),
                     buildSpecification(criteria.getIsSystemCourse(), Course_.isSystemCourse),
+                    buildRangeSpecification(criteria.getSemester(), Course_.semester),
                     buildRangeSpecification(criteria.getCreatedAt(), Course_.createdAt),
                     buildRangeSpecification(criteria.getUpdatedAt(), Course_.updatedAt),
                     buildRangeSpecification(criteria.getStorageLimitBytes(), Course_.storageLimitBytes),

@@ -15,9 +15,10 @@ export interface AccountInfoFields {
 interface AccountInfoSectionProps {
   fields: AccountInfoFields;
   onChange: (field: keyof AccountInfoFields, value: string) => void;
+  hideContactFields?: boolean;
 }
 
-export const AccountInfoSection: React.FC<AccountInfoSectionProps> = ({ fields, onChange }) => {
+export const AccountInfoSection: React.FC<AccountInfoSectionProps> = ({ fields, onChange, hideContactFields = false }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -28,7 +29,11 @@ export const AccountInfoSection: React.FC<AccountInfoSectionProps> = ({ fields, 
           <span className="section-badge-num">02</span>
           <span>Thông tin tài khoản & định danh</span>
         </div>
-        <p className="section-head-hint">Thông tin dùng để đăng nhập, liên hệ bảo mật và nhận thông báo từ hệ thống LUMI.</p>
+        <p className="section-head-hint">
+          {hideContactFields
+            ? 'Học sinh tiểu học đăng nhập bằng tên đăng nhập và mật khẩu; không cần email hay số điện thoại riêng.'
+            : 'Thông tin dùng để đăng nhập, liên hệ bảo mật và nhận thông báo từ hệ thống LUMI.'}
+        </p>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' }}>
@@ -67,38 +72,40 @@ export const AccountInfoSection: React.FC<AccountInfoSectionProps> = ({ fields, 
         </div>
 
         {/* Email & Phone */}
-        <div className="form-row-2col">
-          <div className="form-field-group">
-            <label className="form-label-title">
-              Email <span style={{ color: 'var(--color-primary, #24a8e8)' }}>*</span>
-            </label>
-            <div className="form-input-container">
-              <input
-                type="email"
-                className="form-input-element"
-                value={fields.email}
-                onChange={e => onChange('email', e.target.value)}
-                placeholder="name@example.com"
-                required
-              />
+        {!hideContactFields && (
+          <div className="form-row-2col">
+            <div className="form-field-group">
+              <label className="form-label-title">
+                Email <span style={{ color: 'var(--color-primary, #24a8e8)' }}>*</span>
+              </label>
+              <div className="form-input-container">
+                <input
+                  type="email"
+                  className="form-input-element"
+                  value={fields.email}
+                  onChange={e => onChange('email', e.target.value)}
+                  placeholder="name@example.com"
+                  required
+                />
+              </div>
+            </div>
+            <div className="form-field-group">
+              <label className="form-label-title">
+                Số điện thoại <span style={{ color: 'var(--color-primary, #24a8e8)' }}>*</span>
+              </label>
+              <div className="form-input-container">
+                <input
+                  type="tel"
+                  className="form-input-element"
+                  value={fields.phoneNumber}
+                  onChange={e => onChange('phoneNumber', e.target.value)}
+                  placeholder="09xx xxx xxx"
+                  required
+                />
+              </div>
             </div>
           </div>
-          <div className="form-field-group">
-            <label className="form-label-title">
-              Số điện thoại <span style={{ color: 'var(--color-primary, #24a8e8)' }}>*</span>
-            </label>
-            <div className="form-input-container">
-              <input
-                type="tel"
-                className="form-input-element"
-                value={fields.phoneNumber}
-                onChange={e => onChange('phoneNumber', e.target.value)}
-                placeholder="09xx xxx xxx"
-                required
-              />
-            </div>
-          </div>
-        </div>
+        )}
 
         {/* Username */}
         <div className="form-field-group">

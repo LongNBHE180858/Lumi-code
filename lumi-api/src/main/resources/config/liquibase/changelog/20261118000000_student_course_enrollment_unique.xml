@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261118000000-1" author="lumi">
+        <preConditions onFail="HALT" onError="HALT">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM (SELECT course_id, student_id FROM course_enrollments GROUP BY course_id, student_id HAVING COUNT(*) &gt; 1) duplicates</sqlCheck>
+        </preConditions>
+        <addUniqueConstraint tableName="course_enrollments" columnNames="course_id,student_id" constraintName="ux_course_enrollments_course_student"/>
+        <rollback><dropUniqueConstraint tableName="course_enrollments" constraintName="ux_course_enrollments_course_student"/></rollback>
+    </changeSet>
+</databaseChangeLog>

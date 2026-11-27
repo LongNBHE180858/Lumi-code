@@ -45,6 +45,7 @@ public class InstructorCourseServiceImpl {
     private final NotificationService notificationService;
     private final NotificationRepository notificationRepository;
     private final NotificationWebSocketService notificationWebSocketService;
+    private final com.lumi.service.SgkCurriculumCatalog sgkCurriculumCatalog;
 
     public InstructorCourseServiceImpl(
         CourseRepository courses,
@@ -63,7 +64,8 @@ public class InstructorCourseServiceImpl {
         com.lumi.service.storage.CourseStorageCleanup cleanup,
         NotificationService notificationService,
         NotificationRepository notificationRepository,
-        NotificationWebSocketService notificationWebSocketService
+        NotificationWebSocketService notificationWebSocketService,
+        com.lumi.service.SgkCurriculumCatalog sgkCurriculumCatalog
     ) {
         this.cleanup = cleanup;
         this.courses = courses;
@@ -82,6 +84,7 @@ public class InstructorCourseServiceImpl {
         this.notificationService = notificationService;
         this.notificationRepository = notificationRepository;
         this.notificationWebSocketService = notificationWebSocketService;
+        this.sgkCurriculumCatalog = sgkCurriculumCatalog;
     }
 
     private User currentInstructor() {
@@ -187,6 +190,7 @@ public class InstructorCourseServiceImpl {
                 c.getTitle(),
                 c.getSubject(),
                 c.getGrade(),
+                c.getSemester(),
                 c.getBookSeries(),
                 c.getStatus(),
                 c.getPrice(),
@@ -222,6 +226,7 @@ public class InstructorCourseServiceImpl {
                 c.getTitle(),
                 c.getSubject(),
                 c.getGrade(),
+                c.getSemester(),
                 c.getBookSeries(),
                 c.getStatus(),
                 c.getPrice(),
@@ -249,8 +254,16 @@ public class InstructorCourseServiceImpl {
             throw invalid("Complete all required review checklist items before publishing");
         }
         course.setStatus(RecordStatus.ACTIVE);
-        course.setUpdatedAt(Instant.now());
+        Instant now = Instant.now();
+        course.setUpdatedAt(now);
         courses.saveAndFlush(course);
+        lessons.findByChapterCourseIdOrderByOrderIndexAscIdAsc(course.getId()).forEach(l -> {
+            if (l.getStatus() != RecordStatus.ACTIVE) {
+                l.setStatus(RecordStatus.ACTIVE);
+                l.setUpdatedAt(now);
+                lessons.save(l);
+            }
+        });
         return builder(course);
     }
 
@@ -263,6 +276,71 @@ public class InstructorCourseServiceImpl {
         course.setUpdatedAt(Instant.now());
         courses.saveAndFlush(course);
         return builder(course);
+    }
+
+    public Builder initFromCurriculum(Long id, boolean overwrite) {
+        return initFromCurriculum(id, overwrite, null, true);
+    }
+
+    public Builder initFromCurriculum(Long id, boolean overwrite, Integer semester) {
+        return initFromCurriculum(id, overwrite, semester, true);
+    }
+
+    public Builder initFromCurriculum(Long id, boolean overwrite, Integer semester, Boolean includeTags) {
+        Course course = owned(id);
+        if (!Boolean.TRUE.equals(course.getIsSystemCourse())) {
+            throw invalid("Chỉ khóa học hệ thống (SGK) mới có thể khởi tạo theo khung mục lục chuẩn");
+        }
+        if (course.getStatus() == RecordStatus.BLOCKED || course.getStatus() == RecordStatus.ARCHIVED) {
+            throw conflict("Khóa học không ở trạng thái có thể chỉnh sửa");
+        }
+
+        List<Chapter> existingChapters = chapters.findByCourseIdOrderByOrderIndexAscIdAsc(id);
+        if (!existingChapters.isEmpty()) {
+            if (!overwrite) {
+                throw conflict("Khóa học đã có chương trình học. Hãy chọn ghi đè nếu bạn muốn tạo lại từ đầu.");
+            }
+            for (Chapter ch : existingChapters) {
+                for (Lesson lesson : lessons.findByChapterIdOrderByOrderIndexAscIdAsc(ch.getId())) {
+                    removeLesson(lesson);
+                }
+                chapters.delete(ch);
+            }
+            chapters.flush();
+        }
+
+        Integer targetSemester = semester != null && semester > 0 ? semester : course.getSemester();
+        List<com.lumi.service.SgkCurriculumCatalog.SgkChapterTemplate> templates = sgkCurriculumCatalog.getCurriculum(
+            course,
+            targetSemester,
+            includeTags
+        );
+        if (templates == null || templates.isEmpty()) {
+            throw invalid("Không tìm thấy mục lục SGK phù hợp cho môn học và khối lớp này");
+        }
+
+        int chOrder = 0;
+        for (var chTpl : templates) {
+            Chapter chapter = new Chapter().course(course).title(chTpl.title()).orderIndex(chOrder++);
+            chapter = chapters.save(chapter);
+
+            int lsOrder = 0;
+            for (String lessonTitle : chTpl.lessonTitles()) {
+                Lesson lesson = new Lesson()
+                    .chapter(chapter)
+                    .title(lessonTitle)
+                    .orderIndex(lsOrder++)
+                    .contentType("DOCUMENT")
+                    .status(RecordStatus.DRAFT)
+                    .isPreview(chOrder == 1 && lsOrder == 1)
+                    .updatedAt(Instant.now());
+                lessons.save(lesson);
+            }
+        }
+
+        course.setUpdatedAt(Instant.now());
+        courses.saveAndFlush(course);
+        return changed(course);
     }
 
     public void delete(Long id, Long version) {
@@ -280,6 +358,7 @@ public class InstructorCourseServiceImpl {
         if (input.subjectId() != null && course.getSubject() == null) throw invalid("subjectId not found");
         course.setGrade(input.gradeId() == null ? null : em.find(Grade.class, input.gradeId()));
         if (input.gradeId() != null && course.getGrade() == null) throw invalid("gradeId not found");
+        course.setSemester(input.semester());
         if (
             input.bookSeries() != null && !input.bookSeries().isBlank() && !"Kết nối tri thức với cuộc sống".equals(input.bookSeries())
         ) throw invalid("Unsupported book series");
@@ -367,6 +446,44 @@ public class InstructorCourseServiceImpl {
             }
         } catch (Exception e) {
             // Notification dispatch failure should not prevent course submission
+        }
+
+        // 3. Real-time broadcast for reviewer detail, course builder, and course list
+        try {
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-review/course/" + course.getId(),
+                Map.of(
+                    "courseId",
+                    course.getId(),
+                    "status",
+                    "PENDING",
+                    "action",
+                    "SUBMIT_REVIEW",
+                    "requestId",
+                    request.getId(),
+                    "courseVersion",
+                    course.getVersion(),
+                    "courseTitle",
+                    course.getTitle()
+                )
+            );
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-reviews",
+                Map.of(
+                    "courseId",
+                    course.getId(),
+                    "status",
+                    "PENDING",
+                    "action",
+                    "SUBMIT_REVIEW",
+                    "requestId",
+                    request.getId(),
+                    "courseTitle",
+                    course.getTitle()
+                )
+            );
+        } catch (Exception e) {
+            // Non-fatal
         }
 
         return builder(course);
@@ -458,6 +575,36 @@ public class InstructorCourseServiceImpl {
                     course.getTitle()
                 )
             );
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-review/course/" + course.getId(),
+                Map.of(
+                    "id",
+                    request.getId(),
+                    "courseId",
+                    course.getId(),
+                    "status",
+                    "DRAFT",
+                    "action",
+                    "WITHDRAW_REVIEW",
+                    "courseTitle",
+                    course.getTitle()
+                )
+            );
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-reviews",
+                Map.of(
+                    "courseId",
+                    course.getId(),
+                    "status",
+                    "DRAFT",
+                    "action",
+                    "WITHDRAW_REVIEW",
+                    "requestId",
+                    request.getId(),
+                    "courseTitle",
+                    course.getTitle()
+                )
+            );
         } catch (Exception e) {
             // Non-fatal
         }
@@ -521,6 +668,31 @@ public class InstructorCourseServiceImpl {
                 "/instructor/courses/" + id + "/builder",
                 "COURSE",
                 course.getId()
+            );
+        } catch (Exception e) {
+            // Non-fatal
+        }
+
+        // 3. Real-time broadcast
+        try {
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-review/course/" + course.getId(),
+                Map.of(
+                    "courseId",
+                    course.getId(),
+                    "status",
+                    "DRAFT",
+                    "action",
+                    "REQUEST_EDIT",
+                    "reason",
+                    reason != null ? reason : "",
+                    "courseTitle",
+                    course.getTitle()
+                )
+            );
+            notificationWebSocketService.broadcastToTopic(
+                "/topic/course-reviews",
+                Map.of("courseId", course.getId(), "status", "DRAFT", "action", "REQUEST_EDIT", "courseTitle", course.getTitle())
             );
         } catch (Exception e) {
             // Non-fatal

@@ -1,0 +1,125 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Pha chế dung dịch theo nồng độ yêu cầu",
+  "lessonNumber": null,
+  "lessonTitle": "Pha chế dung dịch theo nồng độ yêu cầu",
+  "chapterNumber": null,
+  "chunks": [
+    {
+      "chunkIndex": 370,
+      "lessonChunkIndex": 0,
+      "pageNumber": 116,
+      "pageEndNumber": 117,
+      "printedPageNumbers": [
+        114,
+        115
+      ],
+      "title": "Pha chế dung dịch theo nồng độ yêu cầu",
+      "headingPath": [
+        "Pha chế dung dịch theo nồng độ yêu cầu"
+      ],
+      "chunkText": "# HOẠT ĐỘNG THỰC HÀNH TRẢI NGHIỆM\n\n## PHA CHÉ DUNG DỊCH THEO NÔNG ĐỘ YÊU CẦU\n\n### Mục tiêu\n\nTìm hiểu về nông độ phân trăm và thiết kế bảng tính Excel để phục vụ việc tính toán lượng chất tan và dung môi theo yêu cầu.\n\n#### Chuẩn bị:\n\n- Ôn tập về nông độ phân trăm, cách giải hệ hai phương trình bậc nhất hai ẩn.\n- Nước tinh khiết; đường cát; muối tinh khiết; cốc đo thể tích; cân đồng hồ (loại 2 kg).\n- Nếu có điều kiện, mỗi nhóm chuẩn bị một máy tính cá nhân có phân mềm bảng tính Excel.\n\n#### CÁC BƯỚC THỰC HIỆN\n\n**HĐ1. Tính toán lượng chất tan và dung môi để pha chế dung dịch có nông độ phân trăm cho trước**\n\nTa cần tính số gam đường cát và số gam nước tinh khiết cần thiết để có thể tạo ra  $n=1000$  ml dung dịch có nông độ  $a\\%$ . Biết rằng khối lượng riêng của đường cát là  $d=1,1$  g/ml và 1 lít nước tinh khiết nặng 1 kg.\n\nNông độ phân trăm  $C$  của một dung dịch tính bằng công thức\n\n$$C\\% = \\frac{m_{ct}}{m_{dd}} \\cdot 100\\%$$\n\ntrong đó:\n\n- +  $m_{ct}$  : khối lượng chất tan;\n- +  $m_{dd}$  : khối lượng dung dịch.\n\n\n\na) Gọi  $x$  (gam) và  $y$  (gam) lần lượt là lượng đường cát và nước cần để pha chế. Lập biểu thức tính thể tích và nồng độ dung dịch để chứng minh rằng  $x$ ,  $y$  thoả mãn hệ phương trình\n\n$$\\begin{cases} \\frac{x}{1,1} + y = 1000 \\\\ \\frac{x}{x+y} \\cdot 100 = a. \\end{cases}$$\n\nb) Biến đổi hệ phương trình trên về dạng hệ hai phương trình bậc nhất hai ẩn\n\n$$\\begin{cases} x + 1,1y = 1100 \\\\ (100 - a)x - ay = 0. \\end{cases}$$\n\nTừ đó chứng tỏ nghiệm  $(x; y)$  của hệ phương trình này là\n\n$$\\begin{cases} x = \\frac{1100a}{110 - 0,1a} \\\\ y = \\frac{1100(100 - a)}{110 - 0,1a}. \\end{cases}$$\n\nc) Áp dụng: Tính lượng nước và đường cát tương ứng để pha  $n = 1000$  ml nước đường với nồng độ là  $a = 63\\%$ .\n\n**Chú ý.** Ở những lớp có điều kiện, có thể tiến hành thêm hoạt động sau.\n\n### HĐ2. Xây dựng bảng tính Excel\n\nThực hiện theo các bước sau để xây dựng bảng tính Excel tính toán lượng chất tan và dung môi cần thiết.\n\n**Bước 1.** Tạo bảng trên phần mềm Excel, điền các ô thông tin vào bảng tính.\n\n| | A | B | C | D | E |\n|---|---|---|---|---|---|\n| | Nồng độ phần trăm<br>(a %) | Thể tích dung dịch<br>(n ml) | Khôi lượng riêng<br>chất tan (g/ml) | Lượng chất tan<br>(g) | Lượng nước cần<br>pha (g) |\n| 1 | | | | | |\n| 2 | | | | | |\n| 3 | | | | | |\n\n**Bước 2.** Nhập số liệu vào cột nồng độ phần trăm, thể tích dung dịch, khối lượng riêng của đường (1,1 g/ml).\n\n**Bước 3.** Sử dụng công thức nghiệm ở HĐ1 để nhập công thức vào cột lượng chất tan và lượng nước cần pha.\n\n**Bước 4.** Hoàn thiện bảng tính: Làm tròn số liệu sau dấu phẩy một chữ số và thêm dấu phần cách hàng nghìn cho thể tích dung dịch và khối lượng. Đóng khung cho bảng.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 115,
+          "pageNumber": 116,
+          "printedPageNumber": 114,
+          "startLine": 5402,
+          "endLine": 5430
+        },
+        {
+          "ocrPageId": 115,
+          "pageNumber": 116,
+          "printedPageNumber": 114,
+          "startLine": 5432,
+          "endLine": 5432
+        },
+        {
+          "ocrPageId": 116,
+          "pageNumber": 117,
+          "printedPageNumber": 115,
+          "startLine": 5434,
+          "endLine": 5468
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": null,
+      "lessonNumber": null,
+      "unitKey": "trai-nghiem-01",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 371,
+      "lessonChunkIndex": 1,
+      "pageNumber": 117,
+      "pageEndNumber": 117,
+      "printedPageNumbers": [
+        115
+      ],
+      "title": "Thực hành",
+      "headingPath": [
+        "Pha chế dung dịch theo nồng độ yêu cầu"
+      ],
+      "chunkText": "### Thực hành\n\nTính số gam muối tinh khiết và số gam nước tinh khiết cần thiết để có thể pha chế được 1 000 ml dung dịch nước muối sinh lí 0,9%, biết rằng khối lượng riêng của muối tinh khiết là 2,16 g/ml.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 116,
+          "pageNumber": 117,
+          "printedPageNumber": 115,
+          "startLine": 5470,
+          "endLine": 5472
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": null,
+      "lessonNumber": null,
+      "unitKey": "trai-nghiem-01",
+      "contentType": "activity",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

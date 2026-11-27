@@ -22,7 +22,8 @@ interface SentMessage {
   assistantMessageId: number;
   result: { status: GenerationStatus; answer: string; citations: Citation[] };
 }
-export const createConversation = async () => (await axios.post<{ conversationId: number }>('api/ai/conversations', {})).data;
+export const createConversation = async (lessonId?: number) =>
+  (await axios.post<{ conversationId: number }>('api/ai/conversations', lessonId == null ? {} : { lessonId })).data;
 export const getHistory = async (id: number, signal?: AbortSignal) =>
   (await axios.get<ChatMessage[]>(`api/ai/conversations/${id}/messages`, { signal })).data;
 export const sendQuestion = async (id: number, question: string) =>

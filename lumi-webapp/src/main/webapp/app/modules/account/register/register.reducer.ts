@@ -1,5 +1,11 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { apiRegister, apiRegisterStudent, apiRegisterInstructor, apiRegisterParents } from 'app/shared/api/auth.api';
+import {
+  apiRegister,
+  apiRegisterStudent,
+  apiRegisterPrimaryStudent,
+  apiRegisterInstructor,
+  apiRegisterParents,
+} from 'app/shared/api/auth.api';
 
 import { serializeAxiosError } from 'app/shared/reducers/reducer.utils';
 
@@ -23,11 +29,24 @@ export interface RegisterPayload {
   deviceInfo?: string;
 }
 
+export interface PrimaryStudentRegisterPayload {
+  username: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  birthDate: string;
+  gradeLevel: number;
+  schoolName?: string;
+  parentCode: string;
+  langKey?: string;
+}
+
 const initialState = {
   loading: false,
   registrationSuccess: false,
   registrationFailure: false,
   registeredEmail: '' as string,
+  primaryRegistration: false,
   errorMessage: null as string | null,
   successMessage: null as string | null,
 };
@@ -49,6 +68,15 @@ export const handleRegisterStudent = createAsyncThunk(
   async (data: RegisterPayload) => {
     const res = await apiRegisterStudent({ ...data, login: data.username });
     return { data: res.data, email: data.email };
+  },
+  { serializeError: serializeAxiosError },
+);
+
+export const handleRegisterPrimaryStudent = createAsyncThunk(
+  'register/create_primary_student_account',
+  async (data: PrimaryStudentRegisterPayload) => {
+    const res = await apiRegisterPrimaryStudent(data);
+    return res.data;
   },
   { serializeError: serializeAxiosError },
 );
@@ -112,6 +140,23 @@ export const RegisterSlice = createSlice({
         state.registrationSuccess = true;
         state.registeredEmail = action.payload.email;
         state.successMessage = 'Đăng ký tài khoản Học sinh thành công! Vui lòng xác thực tài khoản.';
+      })
+      .addCase(handleRegisterPrimaryStudent.pending, state => {
+        state.loading = true;
+        state.registrationFailure = false;
+        state.errorMessage = null;
+      })
+      .addCase(handleRegisterPrimaryStudent.rejected, (state, action) => {
+        state.loading = false;
+        state.registrationFailure = true;
+        state.errorMessage = action.error.message || 'Không tạo được tài khoản học sinh. Vui lòng kiểm tra mã phụ huynh.';
+      })
+      .addCase(handleRegisterPrimaryStudent.fulfilled, state => {
+        state.loading = false;
+        state.registrationSuccess = true;
+        state.primaryRegistration = true;
+        state.registeredEmail = '';
+        state.successMessage = 'Tài khoản đã được liên kết với phụ huynh. Bạn có thể đăng nhập.';
       })
       .addCase(handleRegisterInstructor.pending, state => {
         state.loading = true;

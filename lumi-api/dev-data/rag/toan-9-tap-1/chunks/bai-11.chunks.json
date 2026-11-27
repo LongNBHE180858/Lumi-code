@@ -1,0 +1,813 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Tỉ số lượng giác của góc nhọn",
+  "lessonNumber": 11,
+  "lessonTitle": "Tỉ số lượng giác của góc nhọn",
+  "chapterNumber": 4,
+  "chunks": [
+    {
+      "chunkIndex": 226,
+      "lessonChunkIndex": 0,
+      "pageNumber": 68,
+      "pageEndNumber": 68,
+      "printedPageNumbers": [
+        66
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn"
+      ],
+      "chunkText": "## Bài 11\n\n### TỈ SỐ LƯỢNG GIÁC CỦA GÓC NHỌN\n\n#### Khái niệm, thuật ngữ\n\n- Tỉ số lượng giác của góc nhọn\n- Sin, côsin, tang, côtang\n\n#### Kiến thức, kĩ năng\n\n- Nhận biết sin, côsin, tang, côtang của góc nhọn.\n- Giải thích bằng tỉ số lượng giác của các góc  $30^\\circ$ ,  $45^\\circ$ ,  $60^\\circ$ .\n- Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.\n- Biết dùng máy tính cắm tay để tính sin, côsin, tang, côtang của một góc nhọn.\n\nTa có thể xác định “góc dốc”  $\\alpha$  của một đoạn đường dốc khi biết độ dài của dốc là  $a$  và độ cao của đỉnh dốc so với đường nằm ngang là  $h$  không? (H.4.1). (Trong các toà chung cư, người ta thường thiết kế đoạn dốc cho người đi xe lăn với góc dốc bé hơn  $6^\\circ$ ).\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_67_Diagram_12.jpeg)\n\nHình 4.1",
+      "sourceRanges": [
+        {
+          "ocrPageId": 67,
+          "pageNumber": 68,
+          "printedPageNumber": 66,
+          "startLine": 3135,
+          "endLine": 3155
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_67_Diagram_12.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 227,
+      "lessonChunkIndex": 1,
+      "pageNumber": 69,
+      "pageEndNumber": 69,
+      "printedPageNumbers": [
+        67
+      ],
+      "title": "1 KHÁI NIỆM TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "1 KHÁI NIỆM TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "# 1 KHÁI NIỆM TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN\n\nCho tam giác  $ABC$  vuông tại  $A$ . Xét góc nhọn  $B$ . Cạnh  $AC$  gọi là *cạnh đối* của góc  $B$ , cạnh  $AB$  gọi là *cạnh kể* của góc  $B$  (H.4.2).\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_2.jpeg)\n\nHình 4.2\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_4.jpeg)\n\nHình 4.3\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_6.jpeg)\n\nXét góc  $C$  của tam giác  $ABC$  vuông tại  $A$  (H.4.3). Hãy chỉ ra cạnh đối và cạnh kể của góc  $C$ .\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_8.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 68,
+          "pageNumber": 69,
+          "printedPageNumber": 67,
+          "startLine": 3161,
+          "endLine": 3177
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_2.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_4.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_6.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_8.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 228,
+      "lessonChunkIndex": 2,
+      "pageNumber": 69,
+      "pageEndNumber": 70,
+      "printedPageNumbers": [
+        67,
+        68
+      ],
+      "title": "Khái niệm sin, côsin, tang, côtang của góc nhọn  $\\alpha$",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "1 KHÁI NIỆM TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "**Khái niệm sin, côsin, tang, côtang của góc nhọn  $\\alpha$** \n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_10.jpeg)\n\n**HĐ1** Cho tam giác  $ABC$  vuông tại  $A$  và tam giác  $A'B'C'$  vuông tại  $A'$  có  $\\hat{B} = \\hat{B}' = \\alpha$ . Chứng minh rằng:\n\na)  $\\Delta ABC \\approx \\Delta A'B'C'$ ;\n\nb)  $\\frac{AC}{BC} = \\frac{A'C'}{B'C'}$ ;  $\\frac{AB}{BC} = \\frac{A'B'}{B'C'}$ ;  $\\frac{AC}{AB} = \\frac{A'C'}{A'B'}$ ;  $\\frac{AB}{AC} = \\frac{A'B'}{A'C'}$ .\n\n**Nhận xét.** Trong Hình 4.4, các tam giác vuông có cùng một góc nhọn  $\\alpha$  là đồng dạng với nhau. Vì vậy các tỉ số giữa cạnh đối và cạnh huyền (cạnh kể và cạnh huyền), cạnh đối và cạnh kể (cạnh kể và cạnh đối) của góc nhọn  $\\alpha$  là như nhau, cho dù độ dài các cạnh đối (các cạnh kể) của góc  $\\alpha$  và các cạnh huyền có thể khác nhau với từng tam giác.\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_15.jpeg)\n\nHình 4.4\n\n\n\nCho góc nhọn  $\\alpha$ . Xét tam giác  $ABC$  vuông tại  $A$  có góc nhọn  $B$  bằng  $\\alpha$  (H.4.5). Ta có:\n\n- Tỉ số giữa cạnh đối của góc  $\\alpha$  và cạnh huyền gọi là sin của  $\\alpha$ , kí hiệu sin  $\\alpha$ .\n- Tỉ số giữa cạnh kề của góc  $\\alpha$  và cạnh huyền gọi là côsin của  $\\alpha$ , kí hiệu  $\\cos \\alpha$ .\n- Tỉ số giữa cạnh đối và cạnh kề của góc  $\\alpha$  gọi là tang của  $\\alpha$ , kí hiệu tan  $\\alpha$ .\n- Tỉ số giữa cạnh kề và cạnh đối của góc  $\\alpha$  gọi là côtang của  $\\alpha$ , kí hiệu  $\\cot \\alpha$ .\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Diagram_2.jpeg)\n\nHình 4.5\n\n**Chú ý.** Ta có:\n\n$$\\bullet \\sin \\alpha = \\frac{\\text{cạnh đối}}{\\text{cạnh huyền}}; \\quad \\cos \\alpha = \\frac{\\text{cạnh kề}}{\\text{cạnh huyền}};$$\n\n$$\\tan \\alpha = \\frac{\\text{cạnh đối}}{\\text{cạnh kề}}; \\quad \\cot \\alpha = \\frac{\\text{cạnh kề}}{\\text{cạnh đối}}.$$\n\n$$\\bullet \\cot \\alpha = \\frac{1}{\\tan \\alpha}.$$\n\n- sin  $\\alpha$ , cos  $\\alpha$ , tan  $\\alpha$ , cot  $\\alpha$  gọi là các tỉ số lượng giác của góc nhọn  $\\alpha$ .\n\nsin, côsin của góc nhọn luôn dương và bé hơn 1 vì trong tam giác vuông, cạnh huyền dài nhất.\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Picture_10.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 68,
+          "pageNumber": 69,
+          "printedPageNumber": 67,
+          "startLine": 3179,
+          "endLine": 3194
+        },
+        {
+          "ocrPageId": 68,
+          "pageNumber": 69,
+          "printedPageNumber": 67,
+          "startLine": 3196,
+          "endLine": 3196
+        },
+        {
+          "ocrPageId": 69,
+          "pageNumber": 70,
+          "printedPageNumber": 68,
+          "startLine": 3198,
+          "endLine": 3222
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_10.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_68_Picture_15.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Diagram_2.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Picture_10.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 229,
+      "lessonChunkIndex": 3,
+      "pageNumber": 70,
+      "pageEndNumber": 71,
+      "printedPageNumbers": [
+        68,
+        69
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "1 KHÁI NIỆM TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "### Ví dụ 1\n\nCho tam giác  $ABC$  vuông tại  $A$ , có  $AB = 3$  cm,  $AC = 4$  cm (H.4.6).\n\nHãy tính các tỉ số lượng giác sin  $\\alpha$ , cos  $\\alpha$ , tan  $\\alpha$  với  $\\alpha = \\hat{B}$ .\n\n### Giải\n\nXét  $\\triangle ABC$  vuông tại  $A$ ,  $\\hat{B} = \\alpha$ .\n\nTheo định lí Pythagore, ta có:\n\n$$BC^2 = AC^2 + AB^2 = 4^2 + 3^2 = 25 \\text{ nên } BC = 5 \\text{ (cm)}.$$\n\nTheo định nghĩa của tỉ số lượng giác sin, côsin, tang, ta có\n\n$$\\sin \\alpha = \\frac{AC}{BC} = \\frac{4}{5}, \\quad \\cos \\alpha = \\frac{AB}{BC} = \\frac{3}{5}, \\quad \\tan \\alpha = \\frac{AC}{AB} = \\frac{4}{3}.$$\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Diagram_20.jpeg)\n\nHình 4.6\n\nsin  $\\alpha$  còn được viết là sin  $\\hat{B}$  hay sin  $B$ . Tương tự cho  $\\cos \\alpha$ , tan  $\\alpha$  và cot  $\\alpha$ .\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Picture_23.jpeg)\n\n### Luyện tập 1\n\nCho tam giác  $ABC$  vuông tại  $A$  có  $AB = 5$  cm,  $AC = 12$  cm.\n\nHãy tính các tỉ số lượng giác của góc  $B$ .\n\n\n\n\n\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Picture_0.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 69,
+          "pageNumber": 70,
+          "printedPageNumber": 68,
+          "startLine": 3224,
+          "endLine": 3255
+        },
+        {
+          "ocrPageId": 69,
+          "pageNumber": 70,
+          "printedPageNumber": 68,
+          "startLine": 3257,
+          "endLine": 3257
+        },
+        {
+          "ocrPageId": 69,
+          "pageNumber": 70,
+          "printedPageNumber": 68,
+          "startLine": 3259,
+          "endLine": 3261
+        },
+        {
+          "ocrPageId": 70,
+          "pageNumber": 71,
+          "printedPageNumber": 69,
+          "startLine": 3263,
+          "endLine": 3264
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Diagram_20.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_69_Picture_23.jpeg",
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Picture_0.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 230,
+      "lessonChunkIndex": 4,
+      "pageNumber": 71,
+      "pageEndNumber": 71,
+      "printedPageNumbers": [
+        69
+      ],
+      "title": "Giá trị lượng giác sin, côsin, tang, côtang của các góc  $30^\\circ$ ,  $45^\\circ$ ,  $60^\\circ$",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "1 KHÁI NIỆM TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "**Giá trị lượng giác sin, côsin, tang, côtang của các góc  $30^\\circ$ ,  $45^\\circ$ ,  $60^\\circ$** \n\n**HĐ2** Cho tam giác  $ABC$  vuông cân tại  $A$  và\n\n$$AB = AC = a \\text{ (H.4.7a).}$$\n\na) Hãy tính  $BC$  và các tỉ số  $\\frac{AB}{BC}$ ,  $\\frac{AC}{BC}$ .\n\nTừ đó suy ra sin  $45^\\circ$ ,  $\\cos 45^\\circ$ .\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Diagram_6.jpeg)\n\nHình 4.7a\n\nb) Hãy tính các tỉ số  $\\frac{AB}{AC}$  và  $\\frac{AC}{AB}$ . Từ đó suy ra\n\ntan  $45^\\circ$ ,  $\\cot 45^\\circ$ .\n\n**HĐ3** Xét tam giác đều  $ABC$  có cạnh bằng  $2a$ .\n\na) Tính đường cao  $AH$  của tam giác  $ABC$  (H.4.7b).\n\nb) Tính sin  $30^\\circ$ ,  $\\cos 30^\\circ$ , sin  $60^\\circ$  và  $\\cos 60^\\circ$ .\n\nc) Tính tan  $30^\\circ$ ,  $\\cot 30^\\circ$ , tan  $60^\\circ$  và  $\\cot 60^\\circ$ .\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Diagram_14.jpeg)\n\nHình 4.7b\n\nTừ HĐ2 và HĐ3, ta có bảng sau:\n\n| $\\alpha$ | $30^\\circ$ | $45^\\circ$ | $60^\\circ$ |\n|---|---|---|---|\n| $\\sin \\alpha$ | $\\frac{1}{2}$ | $\\frac{\\sqrt{2}}{2}$ | $\\frac{\\sqrt{3}}{2}$ |\n| $\\cos \\alpha$ | $\\frac{\\sqrt{3}}{2}$ | $\\frac{\\sqrt{2}}{2}$ | $\\frac{1}{2}$ |\n| $\\tan \\alpha$ | $\\frac{\\sqrt{3}}{3}$ | 1 | $\\sqrt{3}$ |\n| $\\cot \\alpha$ | $\\sqrt{3}$ | 1 | $\\frac{\\sqrt{3}}{3}$ |",
+      "sourceRanges": [
+        {
+          "ocrPageId": 70,
+          "pageNumber": 71,
+          "printedPageNumber": 69,
+          "startLine": 3266,
+          "endLine": 3303
+        }
+      ],
+      "imageRefs": [
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Diagram_6.jpeg",
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Diagram_14.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 231,
+      "lessonChunkIndex": 5,
+      "pageNumber": 71,
+      "pageEndNumber": 72,
+      "printedPageNumbers": [
+        69,
+        70
+      ],
+      "title": "Ví dụ 2 và Luyện tập 2",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "1 KHÁI NIỆM TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "**Ví dụ 2** Cho tam giác  $ABC$  vuông tại  $A$  có  $\\hat{C} = 30^\\circ$ \n\nvà  $BC = a$  (H.4.8). Tính các cạnh  $AB$ ,  $AC$  theo  $a$ .\n\n**Giải**\n\nTa có sin  $C = \\frac{AB}{BC}$ , suy ra  $AB = BC \\cdot \\sin C = a \\cdot \\sin 30^\\circ$ ,\n\nmà sin  $30^\\circ = \\frac{1}{2}$  nên  $AB = \\frac{a}{2}$ .\n\nTương tự, ta có  $\\cos C = \\frac{AC}{BC}$ , suy ra  $AC = BC \\cdot \\cos C = a \\cdot \\cos 30^\\circ = \\frac{a\\sqrt{3}}{2}$ .\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Diagram_24.jpeg)\n\nHình 4.8\n\n\n\n## Luyện tập 2\n\nCho tam giác  $ABC$  vuông tại  $A$  có  $\\hat{C} = 45^\\circ$  và  $AB = c$ . Tính  $BC$  và  $AC$  theo  $c$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 70,
+          "pageNumber": 71,
+          "printedPageNumber": 69,
+          "startLine": 3305,
+          "endLine": 3320
+        },
+        {
+          "ocrPageId": 70,
+          "pageNumber": 71,
+          "printedPageNumber": 69,
+          "startLine": 3322,
+          "endLine": 3322
+        },
+        {
+          "ocrPageId": 71,
+          "pageNumber": 72,
+          "printedPageNumber": 70,
+          "startLine": 3324,
+          "endLine": 3327
+        }
+      ],
+      "imageRefs": [
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_70_Diagram_24.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 232,
+      "lessonChunkIndex": 6,
+      "pageNumber": 72,
+      "pageEndNumber": 72,
+      "printedPageNumbers": [
+        70
+      ],
+      "title": "Tỉ số lượng giác của hai góc phụ nhau",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "2 TỈ SỐ LƯỢNG GIÁC CỦA HAI GÓC PHỤ NHAU"
+      ],
+      "chunkText": "## 2 TỈ SỐ LƯỢNG GIÁC CỦA HAI GÓC PHỤ NHAU\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_3.jpeg)\n\n### Tỉ số lượng giác của hai góc phụ nhau\n\n**HĐ4**\n\nCho tam giác  $ABC$  vuông tại  $C$ , có  $\\hat{A} = \\alpha$ ,  $\\hat{B} = \\beta$  (H.4.9). Hãy viết các tỉ số lượng giác của góc  $\\alpha$ ,  $\\beta$  theo độ dài các cạnh của tam giác  $ABC$ . Trong các tỉ số đó, cho biết các cặp tỉ số bằng nhau.\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_7.jpeg)\n\nHình 4.9\n\n### Định lí\n\nNếu hai góc phụ nhau thì sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia.\n\n**Chú ý.** Cho  $\\alpha$  và  $\\beta$  là hai góc phụ nhau (H.4.9), khi đó:  \n $\\sin \\alpha = \\cos \\beta$ ,  $\\cos \\alpha = \\sin \\beta$ ,  $\\tan \\alpha = \\cot \\beta$ ,  $\\cot \\alpha = \\tan \\beta$ .\n\nHai góc phụ nhau có thể coi là hai góc nhọn của một tam giác vuông.\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_13.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 71,
+          "pageNumber": 72,
+          "printedPageNumber": 70,
+          "startLine": 3329,
+          "endLine": 3352
+        }
+      ],
+      "imageRefs": [
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_3.jpeg",
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_7.jpeg",
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_13.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 233,
+      "lessonChunkIndex": 7,
+      "pageNumber": 72,
+      "pageEndNumber": 72,
+      "printedPageNumbers": [
+        70
+      ],
+      "title": "Ví dụ 3 và Luyện tập 3",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "2 TỈ SỐ LƯỢNG GIÁC CỦA HAI GÓC PHỤ NHAU"
+      ],
+      "chunkText": "## Ví dụ 3\n\nHãy viết các tỉ số lượng giác sau thành tỉ số lượng giác của góc nhỏ hơn  $45^\\circ$ :\n\n $\\sin 60^\\circ$ ,  $\\cos 75^\\circ$ ,  $\\sin 52^\\circ 30'$ ,  $\\tan 80^\\circ$ ,  $\\cot 82^\\circ$ .\n\n### Giải\n\nTa có:\n\n$$\\sin 60^\\circ = \\cos (90^\\circ - 60^\\circ) = \\cos 30^\\circ;$$\n\n$$\\cos 75^\\circ = \\sin (90^\\circ - 75^\\circ) = \\sin 15^\\circ;$$\n\n$$\\sin 52^\\circ 30' = \\cos (90^\\circ - 52^\\circ 30') = \\cos 37^\\circ 30';$$\n\n$$\\tan 80^\\circ = \\cot (90^\\circ - 80^\\circ) = \\cot 10^\\circ;$$\n\n$$\\cot 82^\\circ = \\tan (90^\\circ - 82^\\circ) = \\tan 8^\\circ.$$\n\nVề số đo góc, dưới đơn vị độ ( $^\\circ$ ) còn có các đơn vị phút (') và giây (\") với  $1^\\circ = 60'$ ,  $1' = 60''$ .\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_25.jpeg)\n\n## Luyện tập 3\n\nHãy giải thích tại sao  $\\sin 35^\\circ = \\cos 55^\\circ$ ,  $\\tan 35^\\circ = \\cot 55^\\circ$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 71,
+          "pageNumber": 72,
+          "printedPageNumber": 70,
+          "startLine": 3354,
+          "endLine": 3380
+        }
+      ],
+      "imageRefs": [
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_71_Picture_25.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 234,
+      "lessonChunkIndex": 8,
+      "pageNumber": 73,
+      "pageEndNumber": 73,
+      "printedPageNumbers": [
+        71
+      ],
+      "title": "Ví dụ 4 và Luyện tập 4",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "3 SỬ DỤNG MÁY TÍNH CẦM TAY TÍNH TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "### 3 SỬ DỤNG MÁY TÍNH CẦM TAY TÍNH TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN\n\n#### Ví dụ 4\n\nDùng MTCT, tính sin  $27^\\circ$ ,  $\\cos 32^\\circ 15'$ , tan  $52^\\circ 12'$  và cot  $35^\\circ 23'$  (làm tròn đến chữ số thập phân thứ ba).\n\n#### Giải\n\n| Để tính | Bấm phím | Kết quả |\n|---|---|---|\n| $\\sin 27^\\circ$ | [sin] [2] [7] [°′″] [=] | 0,4539904997 |\n| $\\cos 32^\\circ 15'$ | [cos] [3] [2] [°′″] [1] [5] [°′″] [=] | 0,8457278217 |\n| $\\tan 52^\\circ 12'$ | [tan] [5] [2] [°′″] [1] [2] [°′″] [=] | 1,289192232 |\n| $\\cot 35^\\circ 23'$ | [tan] [3] [5] [°′″] [2] [3] [°′″] [=] [x⁻¹] [=] | 1,408003909 |\n\nLàm tròn đến chữ số thập phân thứ ba ta được  $\\sin 27^\\circ \\approx 0,454$ ;  $\\cos 32^\\circ 15' \\approx 0,846$ ;  $\\tan 52^\\circ 12' \\approx 1,289$ ;  $\\cot 35^\\circ 23' \\approx 1,408$ .\n\n$$\\text{Lưu ý, } \\cot 35^\\circ 23' = \\frac{1}{\\tan 35^\\circ 23'}$$\n\n**Nhận xét.** Để tính cot  $35^\\circ 23'$ , ta có thể tính trực tiếp như trên, hoặc có thể tìm góc phụ với góc  $35^\\circ 23'$  là  $54^\\circ 37'$  rồi dùng MTCT tính tan  $54^\\circ 37'$  và suy ra kết quả.\n\n#### Luyện tập 4\n\nSử dụng MTCT tính các tỉ số lượng giác và làm tròn kết quả đến chữ số thập phân thứ ba:\n\n| a) $\\sin 40^\\circ 54'$ ; | b) $\\cos 52^\\circ 15'$ ; |\n|---|---|\n| c) $\\tan 69^\\circ 36'$ ; | d) $\\cot 25^\\circ 18'$ . |\n\n**Chú ý.** Sử dụng MTCT, ta còn có thể tìm được góc khi biết một trong các tỉ số lượng giác của góc đó.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 72,
+          "pageNumber": 73,
+          "printedPageNumber": 71,
+          "startLine": 3386,
+          "endLine": 3415
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 235,
+      "lessonChunkIndex": 9,
+      "pageNumber": 73,
+      "pageEndNumber": 74,
+      "printedPageNumbers": [
+        71,
+        72
+      ],
+      "title": "Ví dụ 5 và Luyện tập 5",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "3 SỬ DỤNG MÁY TÍNH CẦM TAY TÍNH TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "#### Ví dụ 5\n\nDùng MTCT, tìm các góc (làm tròn đến phút) biết  $\\sin \\alpha_1 = 0,3214$ ;  $\\cos \\alpha_2 = 0,4321$ ;  $\\tan \\alpha_3 = 1,2742$  và  $\\cot \\alpha_4 = 1,5384$ .\n\n\n\n## Giải\n\n| Biết | Bấm phím | Kết quả | Bấm tiếp [°′″] |\n|---|---|---|---|\n| $\\sin \\alpha_1 = 0,3214$ | [SHIFT] [sin] [0] [.] [3] [2] [1] [4] [=] | 18,74761209 | $18^\\circ 44' 51,4''$ |\n| $\\cos \\alpha_2 = 0,4321$ | [SHIFT] [cos] [0] [.] [4] [3] [2] [1] [=] | 64,39909458 | $64^\\circ 23' 56,74''$ |\n| $\\tan \\alpha_3 = 1,2742$ | [SHIFT] [tan] [1] [.] [2] [7] [4] [2] [=] | 51,87495892 | $51^\\circ 52' 29,85''$ |\n| $\\cot \\alpha_4 = 1,5384$ | [SHIFT] [tan] [1] [.] [5] [3] [8] [4] [x⁻¹] [=] | 33,02491482 | $33^\\circ 1' 29,69''$ |\n\nLàm tròn đến phút ta được  $\\alpha_1 \\approx 18^\\circ 45'$ ;  $\\alpha_2 \\approx 64^\\circ 24'$ ;  $\\alpha_3 \\approx 51^\\circ 52'$ ;  $\\alpha_4 \\approx 33^\\circ 1'$ .\n\n**Chú ý.** Để tìm góc  $\\alpha$  khi biết  $\\cot \\alpha$ , ta có thể tìm góc  $(90^\\circ - \\alpha)$  (vì  $\\tan (90^\\circ - \\alpha) = \\cot \\alpha$ ) rồi suy ra  $\\alpha$ .\n\n**Luyện tập 5** Dùng MTCT, tìm các góc  $\\alpha$  (làm tròn đến phút), biết:\n\na)  $\\sin \\alpha = 0,3782$ ;                      b)  $\\cos \\alpha = 0,6251$ ;                      c)  $\\tan \\alpha = 2,154$ ;                      d)  $\\cot \\alpha = 3,253$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 72,
+          "pageNumber": 73,
+          "printedPageNumber": 71,
+          "startLine": 3417,
+          "endLine": 3420
+        },
+        {
+          "ocrPageId": 72,
+          "pageNumber": 73,
+          "printedPageNumber": 71,
+          "startLine": 3422,
+          "endLine": 3422
+        },
+        {
+          "ocrPageId": 73,
+          "pageNumber": 74,
+          "printedPageNumber": 72,
+          "startLine": 3424,
+          "endLine": 3440
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 236,
+      "lessonChunkIndex": 10,
+      "pageNumber": 74,
+      "pageEndNumber": 74,
+      "printedPageNumbers": [
+        72
+      ],
+      "title": "Vận dụng",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "3 SỬ DỤNG MÁY TÍNH CẦM TAY TÍNH TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "### Vận dụng\n\nTrở lại bài toán ở *tình huống mở đầu*. Trong một toà chung cư, biết đoạn dốc vào sảnh toà nhà dài 4 m, độ cao của đỉnh dốc bằng 0,4 m.\n\na) Hãy tính góc dốc.  \n b) Hỏi góc đó có đúng tiêu chuẩn của dốc cho người đi xe lăn không?\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_9.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 73,
+          "pageNumber": 74,
+          "printedPageNumber": 72,
+          "startLine": 3442,
+          "endLine": 3449
+        }
+      ],
+      "imageRefs": [
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_9.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        226
+      ]
+    },
+    {
+      "chunkIndex": 237,
+      "lessonChunkIndex": 11,
+      "pageNumber": 74,
+      "pageEndNumber": 74,
+      "printedPageNumbers": [
+        72
+      ],
+      "title": "Tranh luận",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "3 SỬ DỤNG MÁY TÍNH CẦM TAY TÍNH TỈ SỐ LƯỢNG GIÁC CỦA MỘT GÓC NHỌN"
+      ],
+      "chunkText": "### Tranh luận\n\nĐể tính khoảng cách giữa hai địa điểm A, B không đo trực tiếp được, chẳng hạn A và B là hai địa điểm ở hai bên sông, người ta lấy điểm C về phía bờ sông có chứa B sao cho tam giác  $ABC$  vuông tại B. Ở bên bờ sông chứa B, người ta đo được  $\\widehat{ACB} = \\alpha$  và  $BC = a$  (H.4.10). Với các dữ liệu đó, đã tính được khoảng cách  $AB$  chưa? Nếu được, hãy tính  $AB$ , biết  $\\alpha = 55^\\circ$ ,  $a = 70$  m.\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_12.jpeg)\n\nHình 4.10\n\nKhông thể tính được  $AB$  vì trong tam giác vuông  $ABC$ , theo định lí Pythagore, phải biết được hai cạnh mới tính được cạnh thứ ba.\n\nVới các dữ liệu đã biết là có thể tính được khoảng cách  $AB$  rồi.\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_16.jpeg)\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_17.jpeg)\n\nEm hãy cho biết ý kiến của mình.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 73,
+          "pageNumber": 74,
+          "printedPageNumber": 72,
+          "startLine": 3451,
+          "endLine": 3467
+        }
+      ],
+      "imageRefs": [
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_12.jpeg",
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_16.jpeg",
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_73_Picture_17.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "discussion",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 238,
+      "lessonChunkIndex": 12,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "Bài tập 4.1",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n4.1. Cho tam giác  $ABC$  vuông tại  $A$ . Tính các tỉ số lượng giác sin, côsin, tang, côtang của các góc nhọn  $B$  và  $C$  khi biết:\n\n1. $AB = 8$  cm,  $BC = 17$  cm;\n2. $AC = 0,9$  cm,  $AB = 1,2$  cm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3473,
+          "endLine": 3478
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 239,
+      "lessonChunkIndex": 13,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "Bài tập 4.2",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "4.2. Cho tam giác vuông có một góc nhọn  $60^\\circ$  và cạnh kề với góc  $60^\\circ$  bằng 3 cm. Hãy tính cạnh đối của góc này.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3480,
+          "endLine": 3480
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 240,
+      "lessonChunkIndex": 14,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "Bài tập 4.3",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "4.3. Cho tam giác vuông có một góc nhọn bằng  $30^\\circ$  và cạnh đối với góc này bằng 5 cm. Tính độ dài cạnh huyền của tam giác.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3482,
+          "endLine": 3482
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 241,
+      "lessonChunkIndex": 15,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "Bài tập 4.4",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "4.4. Cho hình chữ nhật có chiều dài và chiều rộng lần lượt là 3 và  $\\sqrt{3}$ . Tính góc giữa đường chéo và cạnh ngắn hơn của hình chữ nhật (sử dụng bảng giá trị lượng giác trang 69).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3484,
+          "endLine": 3484
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 242,
+      "lessonChunkIndex": 16,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "Bài tập 4.5",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "4.5. a) Viết các tỉ số lượng giác sau thành tỉ số lượng giác của các góc nhỏ hơn  $45^\\circ$ :  \n $\\sin 55^\\circ, \\cos 62^\\circ, \\tan 57^\\circ, \\cot 64^\\circ$ .  \n b) Tính  $\\frac{\\tan 25^\\circ}{\\cot 65^\\circ}$ ,  $\\tan 34^\\circ - \\cot 56^\\circ$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3486,
+          "endLine": 3488
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 243,
+      "lessonChunkIndex": 17,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "Bài tập 4.6",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "4.6. Dùng MTCT, tính (làm tròn đến chữ số thập phân thứ ba):\n\n1. $\\sin 40^\\circ 12'$ ;\n2. $\\cos 52^\\circ 54'$ ;\n3. $\\tan 63^\\circ 36'$ ;\n4. $\\cot 35^\\circ 20'$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3490,
+          "endLine": 3495
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 244,
+      "lessonChunkIndex": 18,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "Bài tập 4.7",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "4.7. Dùng MTCT, tìm số đo của góc nhọn  $x$  (làm tròn đến phút), biết rằng:\n\n1. $\\sin x = 0,2368$ ;\n2. $\\cos x = 0,6224$ ;\n3. $\\tan x = 1,236$ ;\n4. $\\cot x = 2,154$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3497,
+          "endLine": 3502
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 245,
+      "lessonChunkIndex": 19,
+      "pageNumber": 75,
+      "pageEndNumber": 75,
+      "printedPageNumbers": [
+        73
+      ],
+      "title": "EM CÓ BIẾT ?",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài 11",
+        "Tỉ số lượng giác của góc nhọn",
+        "Bài tập"
+      ],
+      "chunkText": "## EM CÓ BIẾT ?\n\n(Đọc thêm)\n\n### LỊCH SỬ RA ĐỜI CÁC TỪ sin, côsin, tang, côtang\n\nỞ thế kỉ II, nhà thiên văn người Hy Lạp Ptolemy (85 – 165) đã nghiên cứu mối liên hệ giữa độ dài cung tròn và dây căng cung tròn đó. Sau đó, những nhà thiên văn người Hindu đã nghiên cứu mối liên hệ giữa bán cung và nửa dây, gọi dây căng cung là *jiva*. Nhà thiên văn người Â Rập Al-Battani (850 – 929) đã phiên âm *jiva* thành *djiba* mà nghĩa đen là “nếp gấp”. Đến năm 1150, nhà phiên dịch người Ý Gerard de Cremone (1114 – 1187) dịch *djiba* sang tiếng Latinh thành *sinus* viết tắt là sin (trên hình: (O) là đường tròn bán kính bằng 1,  $P$  là điểm chính giữa của cung nhỏ  $MN$ ,  $H$  là trung điểm của dây  $MN$ , khi đó  $\\sin \\overline{MOP} = HM$ ).\n\n![](../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_74_Picture_6.jpeg)\n\nNăm 1583, nhà vật lí và toán học người Đức Thomas Finck đã đưa vào từ “tang” (trong từ ngữ khoa học Â Rập, chữ *tang* có nghĩa là bóng của một vật) và các kí hiệu sin.com, tan.com (chữ com là viết tắt của chữ complementary, ý nói góc phụ). Mãi 40 năm sau, người ta mới dùng kí hiệu *côsin*, *côtang* thay cho sin.com, tan.com.\n\n(theo Stella Baruk, Dictionnaire de mathématiques élémentaires, Seuil, Pháp, 1992)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 74,
+          "pageNumber": 75,
+          "printedPageNumber": 73,
+          "startLine": 3504,
+          "endLine": 3516
+        }
+      ],
+      "imageRefs": [
+        "../batch_071_080/SGK Toán 9, tập một-mau (1)/_page_74_Picture_6.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": 11,
+      "unitKey": "bai-11",
+      "contentType": "supplement",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

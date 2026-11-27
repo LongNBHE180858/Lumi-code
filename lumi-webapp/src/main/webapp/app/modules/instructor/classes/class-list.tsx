@@ -17,7 +17,7 @@ const statusLabels: Record<ClassStatus, string> = {
   DRAFT: 'Bản nháp',
   PENDING: 'Chờ duyệt',
   ACTIVE: 'Đang hoạt động',
-  HIDDEN: 'Đang ẩn',
+  HIDDEN: 'Cần cập nhật trạng thái',
   ARCHIVED: 'Đã lưu trữ',
   BLOCKED: 'Đã khóa',
 };
@@ -119,6 +119,10 @@ export const ClassList: React.FC = () => {
   };
 
   const changeJoinMode = async (item: InstructorClass) => {
+    if (item.status !== 'DRAFT' && item.status !== 'ACTIVE' && item.status !== 'ARCHIVED') {
+      setListError('Hãy chỉnh sửa và chọn trạng thái hợp lệ cho lớp trước khi đổi cách tham gia.');
+      return;
+    }
     setSaving(true);
     setListError(null);
     try {
@@ -326,7 +330,10 @@ export const ClassList: React.FC = () => {
                 <button
                   type="button"
                   className="classroom-secondary-action"
-                  disabled={saving}
+                  disabled={saving || !['DRAFT', 'ACTIVE', 'ARCHIVED'].includes(selectedClass.status)}
+                  title={
+                    !['DRAFT', 'ACTIVE', 'ARCHIVED'].includes(selectedClass.status) ? 'Chọn trạng thái mới khi chỉnh sửa lớp' : undefined
+                  }
                   onClick={() => void changeJoinMode(selectedClass)}
                 >
                   {selectedClass.joinMode === 'INVITE_ONLY' ? 'Mở lại bằng mã' : 'Tạm dừng dùng mã'}

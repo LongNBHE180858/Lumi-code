@@ -57,6 +57,63 @@ public class LessonProgress implements Serializable {
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
+    @Column(name = "last_content_type")
+    private String lastContentType;
+
+    @Column(name = "last_pdf_page_number")
+    private Integer lastPdfPageNumber;
+
+    @Column(name = "last_pdf_revision")
+    private String lastPdfRevision;
+
+    @Column(name = "last_video_revision")
+    private String lastVideoRevision;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "last_pdf_material_id")
+    @JsonIgnoreProperties(value = { "lesson", "learningDocument" }, allowSetters = true)
+    private CourseMaterial lastPdfMaterial;
+
+    public String getLastContentType() {
+        return lastContentType;
+    }
+
+    public void setLastContentType(String lastContentType) {
+        this.lastContentType = lastContentType;
+    }
+
+    public Integer getLastPdfPageNumber() {
+        return lastPdfPageNumber;
+    }
+
+    public void setLastPdfPageNumber(Integer lastPdfPageNumber) {
+        this.lastPdfPageNumber = lastPdfPageNumber;
+    }
+
+    public String getLastPdfRevision() {
+        return lastPdfRevision;
+    }
+
+    public void setLastPdfRevision(String lastPdfRevision) {
+        this.lastPdfRevision = lastPdfRevision;
+    }
+
+    public String getLastVideoRevision() {
+        return lastVideoRevision;
+    }
+
+    public void setLastVideoRevision(String lastVideoRevision) {
+        this.lastVideoRevision = lastVideoRevision;
+    }
+
+    public CourseMaterial getLastPdfMaterial() {
+        return lastPdfMaterial;
+    }
+
+    public void setLastPdfMaterial(CourseMaterial lastPdfMaterial) {
+        this.lastPdfMaterial = lastPdfMaterial;
+    }
+
     public Long getId() {
         return this.id;
     }

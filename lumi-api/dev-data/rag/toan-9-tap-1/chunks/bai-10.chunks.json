@@ -1,0 +1,552 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Căn bậc ba và căn thức bậc ba",
+  "lessonNumber": 10,
+  "lessonTitle": "Căn bậc ba và căn thức bậc ba",
+  "chapterNumber": 3,
+  "chunks": [
+    {
+      "chunkIndex": 196,
+      "lessonChunkIndex": 0,
+      "pageNumber": 62,
+      "pageEndNumber": 62,
+      "printedPageNumbers": [
+        60
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba"
+      ],
+      "chunkText": "# Bài 10\n\n## CĂN BẬC BA VÀ CĂN THỨC BẬC BA\n\n| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |\n|---|---|\n| <ul> <li>Căn bậc ba</li> <li>Căn thức bậc ba</li> </ul> | <ul> <li>Nhận biết căn bậc ba của một số thực.</li> <li>Tính giá trị đúng, gần đúng của căn bậc ba của một số bằng máy tính cầm tay.</li> <li>Nhận biết căn thức bậc ba của một biểu thức đại số.</li> </ul> |\n\nCăn bậc hai của một số thực (dương) có một vai trò quan trọng trong đời sống và toán học. Căn bậc hai của số thực  $a$  không âm là các số thực  $x$  thoả mãn điều kiện  $x^2 = a$ . Trong bài học này, các em sẽ được làm quen với khái niệm căn bậc ba, một khái niệm tương tự khái niệm căn bậc hai.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 61,
+          "pageNumber": 62,
+          "printedPageNumber": 60,
+          "startLine": 2863,
+          "endLine": 2871
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 197,
+      "lessonChunkIndex": 1,
+      "pageNumber": 62,
+      "pageEndNumber": 62,
+      "printedPageNumbers": [
+        60
+      ],
+      "title": "1 CĂN BẬC BA",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "1 CĂN BẬC BA"
+      ],
+      "chunkText": "### 1 CĂN BẬC BA\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_61_Picture_5.jpeg)\n\n#### Căn bậc ba của một số thực\n\n**HĐ** Kí hiệu  $V$  là thể tích của hình lập phương với cạnh  $x$ . Hãy thay dấu “?” trong bảng sau bằng các giá trị thích hợp.\n\n| $x$ | $V = x^3$ |\n|---|---|\n| 2 | 8 |\n| ? | 27 |\n| ? | 64 |\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_61_Picture_9.jpeg)\n\nTổng quát, ta định nghĩa:\n\n**Căn bậc ba** của số thực  $a$  là số thực  $x$  thoả mãn  $x^3 = a$ .\n\n**Chú ý.** Mỗi số  $a$  đều có duy nhất một căn bậc ba. Căn bậc ba của số  $a$  được kí hiệu là  $\\sqrt[3]{a}$ . Trong kí hiệu  $\\sqrt[3]{a}$ , số 3 được gọi là *chỉ số* của căn. Phép tìm căn bậc ba của một số gọi là *phép khai căn bậc ba*.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 61,
+          "pageNumber": 62,
+          "printedPageNumber": 60,
+          "startLine": 2873,
+          "endLine": 2893
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_61_Picture_5.jpeg",
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_61_Picture_9.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 198,
+      "lessonChunkIndex": 2,
+      "pageNumber": 62,
+      "pageEndNumber": 63,
+      "printedPageNumbers": [
+        60,
+        61
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "1 CĂN BẬC BA"
+      ],
+      "chunkText": "#### Ví dụ 1\n\na) Chứng tỏ rằng  $\\sqrt[3]{64} = 4$ .      b) Tính  $\\sqrt[3]{0}$  và  $\\sqrt[3]{-27}$ .\n\n**Giải.** a) Vì  $4^3 = 64$  nên  $\\sqrt[3]{64} = 4$ .\n\nb) Vì  $0^3 = 0$  nên  $\\sqrt[3]{0} = 0$ . Vì  $(-3)^3 = -27$  nên  $\\sqrt[3]{-27} = -3$ .\n\n**Nhận xét.** Từ định nghĩa căn bậc ba, ta có  $(\\sqrt[3]{a})^3 = \\sqrt[3]{a^3} = a$  với mọi số thực  $a$ . Do đó có thể giải Ví dụ 1 như sau:  $\\sqrt[3]{64} = \\sqrt[3]{4^3} = 4$ .\n\n\n\n**Luyện tập 1** Tính: a)  $\\sqrt[3]{125}$ ;b)  $\\sqrt[3]{0,008}$ ;c)  $\\sqrt[3]{\\frac{-8}{27}}$ .![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_4.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 61,
+          "pageNumber": 62,
+          "printedPageNumber": 60,
+          "startLine": 2895,
+          "endLine": 2904
+        },
+        {
+          "ocrPageId": 61,
+          "pageNumber": 62,
+          "printedPageNumber": 60,
+          "startLine": 2906,
+          "endLine": 2906
+        },
+        {
+          "ocrPageId": 62,
+          "pageNumber": 63,
+          "printedPageNumber": 61,
+          "startLine": 2908,
+          "endLine": 2909
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_4.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 199,
+      "lessonChunkIndex": 3,
+      "pageNumber": 63,
+      "pageEndNumber": 63,
+      "printedPageNumbers": [
+        61
+      ],
+      "title": "Tính căn bậc ba của một số bằng máy tính cầm tay",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "1 CĂN BẬC BA"
+      ],
+      "chunkText": "**Tính căn bậc ba của một số bằng máy tính cầm tay** Ta có thể sử dụng loại MTCT thích hợp để tính căn bậc ba của một số. Chẳng hạn, để tính  $\\sqrt[3]{12}$  và  $\\sqrt[3]{343}$  ta làm như sau:\n\n| Phép tính | Bấm các phím | Kết quả |\n|---|---|---|\n| $\\sqrt[3]{343}$ | SHIFT [√] [3] [4] [3] [=] | 7 |\n| $\\sqrt[3]{12}$ | SHIFT [√] [1] [2] [=] | 2,289428485 |\n\n**Chú ý.** Màn hình MTCT chỉ hiển thị được một số hữu hạn chữ số nên các kết quả là số thập phân vô hạn (tuần hoàn hay không tuần hoàn) đều được làm tròn, chẳng hạn:  $\\sqrt[3]{12} \\approx 2,289428485$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 62,
+          "pageNumber": 63,
+          "printedPageNumber": 61,
+          "startLine": 2911,
+          "endLine": 2918
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 200,
+      "lessonChunkIndex": 4,
+      "pageNumber": 63,
+      "pageEndNumber": 63,
+      "printedPageNumbers": [
+        61
+      ],
+      "title": "Ví dụ 2 và Luyện tập 2",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "1 CĂN BẬC BA"
+      ],
+      "chunkText": "**Ví dụ 2** Sử dụng MTCT, tính  $\\sqrt[3]{3,25}$  rồi làm tròn kết quả đến chữ số thập phân thứ hai.\n\n**Giải.** Bấm các phím SHIFT [√] [3] [.] [2] [5] [=] , màn hình hiện kết quả 1,481248034. Làm tròn kết quả đến chữ số thập phân thứ hai ta được  $\\sqrt[3]{3,25} \\approx 1,48$ .\n\n**Luyện tập 2** Sử dụng MTCT, tính  $\\sqrt[3]{45}$  và làm tròn kết quả với độ chính xác 0,005.\n\n![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_14.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 62,
+          "pageNumber": 63,
+          "printedPageNumber": 61,
+          "startLine": 2920,
+          "endLine": 2926
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_14.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 201,
+      "lessonChunkIndex": 5,
+      "pageNumber": 63,
+      "pageEndNumber": 63,
+      "printedPageNumbers": [
+        61
+      ],
+      "title": "Thử thách nhỏ",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "1 CĂN BẬC BA"
+      ],
+      "chunkText": "**Thử thách nhỏ** ![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_16.jpeg)\n\nCó thể xếp 125 khối lập phương đơn vị (có cạnh bằng 1 cm) thành một khối lập phương lớn được không nhỉ?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 62,
+          "pageNumber": 63,
+          "printedPageNumber": 61,
+          "startLine": 2928,
+          "endLine": 2930
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_16.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "challenge",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 202,
+      "lessonChunkIndex": 6,
+      "pageNumber": 63,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        61,
+        62
+      ],
+      "title": "2 CĂN THỨC BẬC BA",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "2 CĂN THỨC BẬC BA"
+      ],
+      "chunkText": "**2 CĂN THỨC BẬC BA** ![](../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_19.jpeg)\n\n**Nhận biết căn thức bậc ba** Tương tự như căn thức bậc hai, ta có định nghĩa sau:\n\n**Căn thức bậc ba** là biểu thức có dạng  $\\sqrt[3]{A}$ , trong đó A là một biểu thức đại số.\n\n\n\n### Chú ý\n\n- Tương tự căn bậc ba của một số, ta cũng có  $(\\sqrt[3]{A})^3 = \\sqrt[3]{A^3} = A$  ( $A$  là một biểu thức).\n- Để tính giá trị của  $\\sqrt[3]{A}$  tại những giá trị cho trước của biến, ta thay các giá trị cho trước của biến vào căn thức rồi tính giá trị của biểu thức số nhận được.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 62,
+          "pageNumber": 63,
+          "printedPageNumber": 61,
+          "startLine": 2932,
+          "endLine": 2937
+        },
+        {
+          "ocrPageId": 62,
+          "pageNumber": 63,
+          "printedPageNumber": 61,
+          "startLine": 2939,
+          "endLine": 2939
+        },
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2941,
+          "endLine": 2945
+        }
+      ],
+      "imageRefs": [
+        "../batch_061_070/SGK Toán 9, tập một-mau (1)/_page_62_Picture_19.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 203,
+      "lessonChunkIndex": 7,
+      "pageNumber": 64,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        62
+      ],
+      "title": "Ví dụ 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "2 CĂN THỨC BẬC BA"
+      ],
+      "chunkText": "**Ví dụ 3** Tính giá trị của căn thức  $\\sqrt[3]{2x+5}$  tại:\n\na)  $x = 60$ ; b)  $x = -6,5$ .\n\n### Giải\n\na) Với  $x = 60$  ta có  $\\sqrt[3]{2 \\cdot 60 + 5} = \\sqrt[3]{125} = \\sqrt[3]{5^3} = 5$ .\n\nb) Với  $x = -6,5$  ta có  $\\sqrt[3]{2 \\cdot (-6,5) + 5} = \\sqrt[3]{-8} = \\sqrt[3]{(-2)^3} = -2$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2947,
+          "endLine": 2955
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 204,
+      "lessonChunkIndex": 8,
+      "pageNumber": 64,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        62
+      ],
+      "title": "Ví dụ 4 và Luyện tập 3",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "2 CĂN THỨC BẬC BA"
+      ],
+      "chunkText": "**Ví dụ 4** Rút gọn biểu thức  $-x + 5 + \\sqrt[3]{x^3 + 3x^2 + 3x + 1}$ .\n\n### Giải\n\nTa có  $x^3 + 3x^2 + 3x + 1 = (x + 1)^3$ . ← hằng đẳng thức lập phương của một tổng\n\nDo đó  $-x + 5 + \\sqrt[3]{x^3 + 3x^2 + 3x + 1} = -x + 5 + \\sqrt[3]{(x + 1)^3} = -x + 5 + (x + 1) = 6$ .\n\n### Luyện tập 3\n\na) Tính giá trị của căn thức  $\\sqrt[3]{5x-1}$  tại  $x = 0$  và tại  $x = -1,4$ .\n\nb) Rút gọn biểu thức  $\\sqrt[3]{x^3 - 3x^2 + 3x - 1}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2957,
+          "endLine": 2969
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 205,
+      "lessonChunkIndex": 9,
+      "pageNumber": 64,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        62
+      ],
+      "title": "Bài tập 3.23",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "Bài tập"
+      ],
+      "chunkText": "### BÀI TẬP\n\n**3.23.** Tính:\n\na)  $\\sqrt[3]{216}$ ; b)  $\\sqrt[3]{-512}$ ; c)  $\\sqrt[3]{-0,001}$ ; d)  $\\sqrt[3]{1,331}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2971,
+          "endLine": 2975
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 206,
+      "lessonChunkIndex": 10,
+      "pageNumber": 64,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        62
+      ],
+      "title": "Bài tập 3.24",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "Bài tập"
+      ],
+      "chunkText": "**3.24.** Sử dụng MTCT, tính các căn bậc ba sau đây (làm tròn kết quả đến chữ số thập phân thứ hai):\n\na)  $\\sqrt[3]{2,1}$ ; b)  $\\sqrt[3]{-18}$ ; c)  $\\sqrt[3]{-28}$ ; d)  $\\sqrt[3]{0,35}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2977,
+          "endLine": 2979
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 207,
+      "lessonChunkIndex": 11,
+      "pageNumber": 64,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        62
+      ],
+      "title": "Bài tập 3.25",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "Bài tập"
+      ],
+      "chunkText": "**3.25.** Một người thợ muốn làm một thùng tôn hình lập phương có thể tích bằng  $730 \\text{ dm}^3$ . Em hãy ước lượng chiều dài cạnh thùng khoảng bao nhiêu decimét.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2981,
+          "endLine": 2981
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 208,
+      "lessonChunkIndex": 12,
+      "pageNumber": 64,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        62
+      ],
+      "title": "Bài tập 3.26",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "Bài tập"
+      ],
+      "chunkText": "**3.26.** Rút gọn các biểu thức sau:\n\na)  $\\sqrt[3]{(1 - \\sqrt{2})^3}$ ; b)  $\\sqrt[3]{(2\\sqrt{2} + 1)^3}$ ; c)  $(\\sqrt[3]{\\sqrt{2} + 1})^3$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2983,
+          "endLine": 2985
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 209,
+      "lessonChunkIndex": 13,
+      "pageNumber": 64,
+      "pageEndNumber": 64,
+      "printedPageNumbers": [
+        62
+      ],
+      "title": "Bài tập 3.27",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài 10",
+        "Căn bậc ba và căn thức bậc ba",
+        "Bài tập"
+      ],
+      "chunkText": "**3.27.** Rút gọn rồi tính giá trị của biểu thức  $\\sqrt[3]{27x^3 - 27x^2 + 9x - 1}$  tại  $x = 7$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 63,
+          "pageNumber": 64,
+          "printedPageNumber": 62,
+          "startLine": 2987,
+          "endLine": 2987
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": 10,
+      "unitKey": "bai-10",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

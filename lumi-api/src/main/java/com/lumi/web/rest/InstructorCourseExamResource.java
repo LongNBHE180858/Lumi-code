@@ -130,6 +130,15 @@ public class InstructorCourseExamResource {
         return ResponseEntity.ok(examService.addQuestionToExam(courseId, examId, input));
     }
 
+    @PostMapping("/exams/{examId}/questions/batch")
+    public ResponseEntity<ExamDetailDTO> addQuestionsBatchToExam(
+        @PathVariable Long courseId,
+        @PathVariable Long examId,
+        @Valid @RequestBody List<QuestionInput> inputs
+    ) {
+        return ResponseEntity.ok(examService.addQuestionsBatchToExam(courseId, examId, inputs));
+    }
+
     @PutMapping("/exams/{examId}/questions/{questionId}")
     public ResponseEntity<ExamDetailDTO> updateQuestionInExam(
         @PathVariable Long courseId,

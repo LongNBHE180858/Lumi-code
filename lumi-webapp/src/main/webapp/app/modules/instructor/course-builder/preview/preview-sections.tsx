@@ -190,24 +190,27 @@ export const PreviewPricing = ({
   edit: EditPreview;
   isStudentView?: boolean;
 }) => {
+  const isSystemCourse = Boolean(data.course?.isSystemCourse);
   const pricing = savedPricing(data.course);
   const lessons = data.chapters.flatMap(chapter => chapter.lessons.map(node => node.lesson));
   return (
     <Card className="preview-pricing preview-panel p-4 rounded-4 border-0 shadow-sm">
       <div className="d-flex justify-content-between align-items-center mb-2">
-        <h5 className="preview-eyebrow mb-0">Học phí trọn khóa</h5>
-        {!isStudentView && (
+        <h5 className="preview-eyebrow mb-0">{isSystemCourse ? 'Gói học hệ thống' : 'Học phí trọn khóa'}</h5>
+        {!isStudentView && !isSystemCourse && (
           <Button variant="outline-primary" size="sm" className="preview-edit-shortcut" onClick={() => edit('pricing')}>
             <FontAwesomeIcon icon={faPen} />
             <span>Chỉnh sửa → Học phí</span>
           </Button>
         )}
       </div>
-      <div className="preview-price">{pricing.priceText}</div>
+      <div className="preview-price">{isSystemCourse ? 'Bao gồm trong Gói học kỳ' : pricing.priceText}</div>
       <div className="text-muted small mb-3">
-        {[pricing.paymentText, pricing.durationValid ? `Truy cập ${pricing.durationText}` : pricing.durationText]
-          .filter(Boolean)
-          .join(' • ')}
+        {isSystemCourse
+          ? 'Khóa học chuẩn SGK của hệ thống LUMI. Phụ huynh đăng ký theo học kỳ để mở khóa toàn bộ nội dung.'
+          : [pricing.paymentText, pricing.durationValid ? `Truy cập ${pricing.durationText}` : pricing.durationText]
+              .filter(Boolean)
+              .join(' • ')}
       </div>
       <hr />
       <div className="preview-benefits-list d-flex flex-column gap-2 mb-3">
@@ -221,27 +224,33 @@ export const PreviewPricing = ({
           <FontAwesomeIcon icon={faFileLines} />
           <span>{data.totalMaterials} tài liệu đính kèm</span>
         </div>
-        {pricing.durationValid && (
+        {!isSystemCourse && pricing.durationValid && (
           <div className="preview-benefit">
             <FontAwesomeIcon icon={faClock} />
             <span>{pricing.durationText} kể từ khi đăng ký thành công</span>
           </div>
         )}
-        {/* <div className="preview-benefit text-muted">
-          <FontAwesomeIcon icon={faCertificate} />
-          <span>Cấp giấy chứng nhận sau khi hoàn thành</span>
-        </div> */}
+        {isSystemCourse && (
+          <div className="preview-benefit">
+            <FontAwesomeIcon icon={faClock} />
+            <span>Theo thời hạn gói học kỳ phụ huynh kích hoạt</span>
+          </div>
+        )}
         <div className="preview-benefit text-muted">
           <FontAwesomeIcon icon={faDesktopAlt} />
           <span>Học tập tốt nhất trên google chrome</span>
         </div>
       </div>
       <Button disabled variant="secondary" className="w-100 rounded-pill py-2.5 fw-bold preview-enroll-button">
-        Đăng ký học
+        {isSystemCourse ? 'Đăng ký theo gói học kỳ' : 'Đăng ký học'}
       </Button>
       <div className="preview-enrollment-note mt-3">
         <FontAwesomeIcon icon={faShieldHalved} className="text-primary opacity-75" />
-        <span>Chưa mở đăng ký. Đây là bản xem trước của khóa học chưa xuất bản.</span>
+        <span>
+          {isSystemCourse
+            ? 'Khóa học hệ thống. Quản trị viên/Reviewer có thể xuất bản trực tiếp.'
+            : 'Chưa mở đăng ký. Đây là bản xem trước của khóa học chưa xuất bản.'}
+        </span>
       </div>
     </Card>
   );

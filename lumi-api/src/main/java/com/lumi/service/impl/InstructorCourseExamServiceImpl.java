@@ -317,11 +317,16 @@ public class InstructorCourseExamServiceImpl {
         eq.setOrderIndex(input.orderIndex() != null ? input.orderIndex() : 0);
         examQuestions.saveAndFlush(eq);
 
+        if (input.similarQuestions() != null && !input.similarQuestions().isEmpty()) {
+            saveSimilarQuestions(question, input.similarQuestions(), author);
+        }
+
         return examMapper.toDetailDto(exam);
     }
 
     public ExamDetailDTO updateQuestionInExam(Long courseId, Long examId, Long questionId, QuestionInput input) {
         Exam exam = ownedExam(courseId, examId);
+        User author = currentInstructor();
 
         Question question = questions.findById(questionId).orElseThrow(() -> InstructorCourseHelper.missing("Question"));
         InstructorCourseHelper.validateOptions(input.options());
@@ -337,6 +342,16 @@ public class InstructorCourseExamServiceImpl {
         // Update options: delete old, insert new
         questionOptions.deleteByQuestionId(question.getId());
         InstructorCourseHelper.saveOptions(question, input.options(), questionOptions);
+
+        // Update similar questions if provided
+        if (input.similarQuestions() != null) {
+            List<Question> oldSims = questions.findByPreviousQuestionIdAndIsDeletedFalseOrderByCreatedAtAsc(question.getId());
+            for (Question oldSim : oldSims) {
+                oldSim.setIsDeleted(true);
+                questions.save(oldSim);
+            }
+            saveSimilarQuestions(question, input.similarQuestions(), author);
+        }
 
         // Update ExamQuestion score/orderIndex if provided
         List<ExamQuestion> eqList = examQuestions.findByExamIdOrderByOrderIndexAsc(exam.getId());
@@ -356,6 +371,82 @@ public class InstructorCourseExamServiceImpl {
         Exam exam = ownedExam(courseId, examId);
 
         examQuestions.deleteByExamIdAndQuestionId(examId, questionId);
+        List<Question> oldSims = questions.findByPreviousQuestionIdAndIsDeletedFalseOrderByCreatedAtAsc(questionId);
+        for (Question oldSim : oldSims) {
+            oldSim.setIsDeleted(true);
+            questions.save(oldSim);
+        }
         return examMapper.toDetailDto(exam);
+    }
+
+    public ExamDetailDTO addQuestionsBatchToExam(Long courseId, Long examId, List<QuestionInput> inputs) {
+        Exam exam = ownedExam(courseId, examId);
+        User author = currentInstructor();
+
+        if (inputs == null || inputs.isEmpty()) {
+            return examMapper.toDetailDto(exam);
+        }
+
+        List<ExamQuestion> existing = examQuestions.findByExamIdOrderByOrderIndexAsc(exam.getId());
+        int startOrder = existing.size();
+
+        for (int i = 0; i < inputs.size(); i++) {
+            QuestionInput input = inputs.get(i);
+            if (input.content() == null || input.content().isBlank()) continue;
+            InstructorCourseHelper.validateOptions(input.options());
+
+            Question question = new Question();
+            question.setContent(input.content().trim());
+            question.setType(input.type() != null ? input.type() : "MCQ");
+            question.setDifficulty(input.getNumericDifficulty());
+            question.setExplanation(input.explanation());
+            question.setSourceType("IMPORT");
+            question.setVisibility("PRIVATE");
+            question.setVersion(0L);
+            question.setIsDeleted(false);
+            question.setCreatedBy(author);
+            question.setCreatedAt(Instant.now());
+            question.setUpdatedAt(Instant.now());
+            questions.saveAndFlush(question);
+
+            InstructorCourseHelper.saveOptions(question, input.options(), questionOptions);
+
+            ExamQuestion eq = new ExamQuestion();
+            eq.setExam(exam);
+            eq.setQuestion(question);
+            eq.setScore(input.score() != null ? input.score() : BigDecimal.ONE);
+            eq.setOrderIndex(input.orderIndex() != null ? input.orderIndex() : startOrder + i);
+            examQuestions.saveAndFlush(eq);
+
+            if (input.similarQuestions() != null && !input.similarQuestions().isEmpty()) {
+                saveSimilarQuestions(question, input.similarQuestions(), author);
+            }
+        }
+
+        return examMapper.toDetailDto(exam);
+    }
+
+    private void saveSimilarQuestions(Question parent, List<QuestionInput> similarInputs, User author) {
+        for (QuestionInput simInput : similarInputs) {
+            if (simInput.content() == null || simInput.content().isBlank()) continue;
+            if (simInput.options() == null || simInput.options().isEmpty()) continue;
+
+            Question sim = new Question();
+            sim.setContent(simInput.content().trim());
+            sim.setType(simInput.type() != null ? simInput.type() : "MCQ");
+            sim.setDifficulty(simInput.getNumericDifficulty());
+            sim.setExplanation(simInput.explanation());
+            sim.setSourceType("SIMILAR");
+            sim.setVisibility("PRIVATE");
+            sim.setVersion(0L);
+            sim.setIsDeleted(false);
+            sim.setCreatedBy(author);
+            sim.setCreatedAt(Instant.now());
+            sim.setUpdatedAt(Instant.now());
+            sim.setPreviousQuestion(parent);
+            questions.saveAndFlush(sim);
+
+            InstructorCourseHelper.saveOptions(sim, simInput.options(), questionOptions);
+        }
     }
 }

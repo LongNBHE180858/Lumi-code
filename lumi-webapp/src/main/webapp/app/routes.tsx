@@ -26,6 +26,9 @@ import FeedbackSubmit from 'app/entities/feedback/feedback-submit';
 import TicketList from 'app/modules/support-tickets/ticket-list';
 import TicketDetail from 'app/modules/support-tickets/ticket-detail';
 import ParentRefunds from 'app/modules/finance/parent-refunds';
+import PremiumPlans from 'app/modules/premium-purchase/premium-plans';
+import PremiumPayment from 'app/modules/premium-purchase/premium-payment';
+import MyPremium from 'app/modules/premium-purchase/my-premium';
 
 const loading = <div>loading ...</div>;
 
@@ -82,6 +85,23 @@ const AppRoutes = () => {
           <Route path="instructors/:id" element={<InstructorProfile />} />
           <Route path="courses" element={<Courses />} />
           <Route path="courses/:id" element={<CourseDetail />} />
+          <Route path="premium" element={<PremiumPlans />} />
+          <Route
+            path="premium/orders/:orderId/payment"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.PARENT, Authority.INSTRUCTOR]}>
+                <PremiumPayment />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="premium/my"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.PARENT, Authority.INSTRUCTOR]}>
+                <MyPremium />
+              </PrivateRoute>
+            }
+          />
           <Route
             path="course-orders/:orderId/payment"
             element={

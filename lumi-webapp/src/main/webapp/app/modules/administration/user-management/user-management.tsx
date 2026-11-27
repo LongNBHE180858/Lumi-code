@@ -151,6 +151,16 @@ export const UserManagement = () => {
         <h2 id="user-management-page-heading" data-cy="UserManagementHeading">
           <Translate contentKey="userManagement.home.title">Users</Translate>
         </h2>
+        <div className="admin-user-search">
+          <Search size={18} aria-hidden="true" />
+          <input
+            type="search"
+            value={searchInput}
+            onChange={event => setSearchInput(event.target.value)}
+            placeholder="Tìm theo tên hoặc email"
+            aria-label="Tìm tài khoản theo tên hoặc email"
+          />
+        </div>
         <div className="admin-user-management-actions">
           <Button variant="light" className="admin-user-button admin-user-button-secondary" onClick={handleSyncList} disabled={loading}>
             <RefreshCw size={16} className="align-middle" aria-hidden="true" /> Làm mới
@@ -160,16 +170,6 @@ export const UserManagement = () => {
             <Translate contentKey="userManagement.home.createLabel">Create a new user</Translate>
           </Link>
         </div>
-      </div>
-      <div className="admin-user-search">
-        <Search size={18} aria-hidden="true" />
-        <input
-          type="search"
-          value={searchInput}
-          onChange={event => setSearchInput(event.target.value)}
-          placeholder="Tìm theo tên hoặc email"
-          aria-label="Tìm tài khoản theo tên hoặc email"
-        />
       </div>
       {activationError && (
         <p className="admin-user-activation-error" role="alert">

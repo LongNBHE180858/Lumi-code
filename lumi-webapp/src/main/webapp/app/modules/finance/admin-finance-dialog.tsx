@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { useBodyScrollLock } from 'app/shared/util/use-body-scroll-lock';
 import { moneyLabel } from './finance-api';
 import type { FinanceAction } from './admin-finance';
 
@@ -12,6 +13,7 @@ interface AdminFinanceDialogProps {
 }
 
 const AdminFinanceDialog = ({ action, busy, error, onClose, onConfirm }: AdminFinanceDialogProps) => {
+  useBodyScrollLock();
   const [detail, setDetail] = useState('');
   const { item, kind, step } = action;
   const subject = kind === 'payout' ? 'rút tiền' : 'hoàn tiền';

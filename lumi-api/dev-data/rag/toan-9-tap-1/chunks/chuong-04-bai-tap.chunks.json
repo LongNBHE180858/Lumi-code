@@ -1,0 +1,373 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bài tập cuối chương IV",
+  "lessonNumber": null,
+  "lessonTitle": "Bài tập cuối chương IV",
+  "chapterNumber": 4,
+  "chunks": [
+    {
+      "chunkIndex": 271,
+      "lessonChunkIndex": 0,
+      "pageNumber": 83,
+      "pageEndNumber": 83,
+      "printedPageNumbers": [
+        81
+      ],
+      "title": "Bài tập 4.21",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "# BÀI TẬP CUỐI CHƯƠNG IV\n\n## A. TRẮC NGHIỆM\n\n4.21. Trong Hình 4.32,  $\\cos \\alpha$  bằng\n\nA.  $\\frac{5}{3}$ .\n\nB.  $\\frac{3}{4}$ .\n\nC.  $\\frac{3}{5}$ .\n\nD.  $\\frac{4}{5}$ .\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_7.jpeg)\n\nHình 4.32",
+      "sourceRanges": [
+        {
+          "ocrPageId": 82,
+          "pageNumber": 83,
+          "printedPageNumber": 81,
+          "startLine": 3882,
+          "endLine": 3898
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_7.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 272,
+      "lessonChunkIndex": 1,
+      "pageNumber": 83,
+      "pageEndNumber": 83,
+      "printedPageNumbers": [
+        81
+      ],
+      "title": "Bài tập 4.22",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "4.22. Trong tam giác  $MNP$  vuông tại  $M$  (H.4.33), sin  $\\widehat{MNP}$  bằng\n\nA.  $\\frac{PN}{NM}$ .\n\nB.  $\\frac{MP}{PN}$ .\n\nC.  $\\frac{MN}{PN}$ .\n\nD.  $\\frac{MN}{MP}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 82,
+          "pageNumber": 83,
+          "printedPageNumber": 81,
+          "startLine": 3900,
+          "endLine": 3908
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 273,
+      "lessonChunkIndex": 2,
+      "pageNumber": 83,
+      "pageEndNumber": 83,
+      "printedPageNumbers": [
+        81
+      ],
+      "title": "Bài tập 4.23",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "4.23. Trong tam giác  $ABC$  vuông tại  $A$  (H.4.34), tan  $B$  bằng\n\nA.  $\\frac{AB}{AC}$ .\n\nB.  $\\frac{AC}{AB}$ .\n\nC.  $\\frac{AB}{BC}$ .\n\nD.  $\\frac{BC}{AC}$ .\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_19.jpeg)\n\nHình 4.33",
+      "sourceRanges": [
+        {
+          "ocrPageId": 82,
+          "pageNumber": 83,
+          "printedPageNumber": 81,
+          "startLine": 3910,
+          "endLine": 3922
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_19.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 274,
+      "lessonChunkIndex": 3,
+      "pageNumber": 83,
+      "pageEndNumber": 83,
+      "printedPageNumbers": [
+        81
+      ],
+      "title": "Bài tập 4.24",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "4.24. Với mọi góc nhọn  $\\alpha$ , ta có\n\nA.  $\\sin(90^\\circ - \\alpha) = \\cos \\alpha$ .\n\nB.  $\\tan(90^\\circ - \\alpha) = \\cos \\alpha$ .\n\nC.  $\\cot(90^\\circ - \\alpha) = 1 - \\tan \\alpha$ .\n\nD.  $\\cot(90^\\circ - \\alpha) = \\sin \\alpha$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 82,
+          "pageNumber": 83,
+          "printedPageNumber": 81,
+          "startLine": 3924,
+          "endLine": 3932
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 275,
+      "lessonChunkIndex": 4,
+      "pageNumber": 83,
+      "pageEndNumber": 83,
+      "printedPageNumbers": [
+        81
+      ],
+      "title": "Bài tập 4.25",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "4.25. Giá trị tan  $30^\\circ$  bằng\n\nA.  $\\sqrt{3}$ .\n\nB.  $\\frac{\\sqrt{3}}{2}$ .\n\nC.  $\\frac{1}{\\sqrt{3}}$ .\n\nD. 1.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 82,
+          "pageNumber": 83,
+          "printedPageNumber": 81,
+          "startLine": 3934,
+          "endLine": 3942
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 276,
+      "lessonChunkIndex": 5,
+      "pageNumber": 83,
+      "pageEndNumber": 83,
+      "printedPageNumbers": [
+        81
+      ],
+      "title": "Bài tập 4.26",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "## B. TỰ LUẬN\n\n4.26. Xét các tam giác vuông có một góc nhọn bằng hai lần góc nhọn còn lại. Hồi các tam giác đó có đồng dạng với nhau không? Tính sin và côsin của góc nhọn lớn hơn.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 82,
+          "pageNumber": 83,
+          "printedPageNumber": 81,
+          "startLine": 3944,
+          "endLine": 3946
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 277,
+      "lessonChunkIndex": 6,
+      "pageNumber": 83,
+      "pageEndNumber": 83,
+      "printedPageNumbers": [
+        81
+      ],
+      "title": "Bài tập 4.27",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "4.27. Hình 4.35 là mô hình của một túp lêu. Tìm góc  $\\alpha$  giữa cạnh mái lêu và mặt đất (làm tròn kết quả đến phút).\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_34.jpeg)\n\nHình 4.35\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_36.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 82,
+          "pageNumber": 83,
+          "printedPageNumber": 81,
+          "startLine": 3948,
+          "endLine": 3954
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_34.jpeg",
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_82_Diagram_36.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 278,
+      "lessonChunkIndex": 7,
+      "pageNumber": 84,
+      "pageEndNumber": 84,
+      "printedPageNumbers": [
+        82
+      ],
+      "title": "Bài tập 4.28",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "4.28. Một cây cao bị gãy, ngọn cây đổ xuống mặt đất. Ba điểm: gốc cây, điểm gãy, ngọn cây tạo thành một tam giác vuông. Đoạn cây gãy tạo với mặt đất góc  $20^\\circ$  và chắn ngang lối đi một đoạn 5 m (H.4.36). Hỏi trước khi bị gãy, cây cao khoảng bao nhiêu mét (làm tròn kết quả đến hàng phân mười)?\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_83_Picture_1.jpeg)\n\nHình 4.36",
+      "sourceRanges": [
+        {
+          "ocrPageId": 83,
+          "pageNumber": 84,
+          "printedPageNumber": 82,
+          "startLine": 3960,
+          "endLine": 3964
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_83_Picture_1.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 279,
+      "lessonChunkIndex": 8,
+      "pageNumber": 84,
+      "pageEndNumber": 84,
+      "printedPageNumbers": [
+        82
+      ],
+      "title": "Bài tập 4.29",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "4.29. Cho tam giác  $ABC$  vuông tại  $A$ , có  $\\hat{B} = \\alpha$  (H.4.37).\n\n1. Hãy viết các tỉ số lượng giác sin  $\\alpha$ ,  $\\cos \\alpha$ .\n2. Sử dụng định lí Pythagore, chúng minh rằng  $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$ .\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_83_Picture_5.jpeg)\n\nHình 4.37",
+      "sourceRanges": [
+        {
+          "ocrPageId": 83,
+          "pageNumber": 84,
+          "printedPageNumber": 82,
+          "startLine": 3966,
+          "endLine": 3973
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_83_Picture_5.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 280,
+      "lessonChunkIndex": 9,
+      "pageNumber": 84,
+      "pageEndNumber": 84,
+      "printedPageNumbers": [
+        82
+      ],
+      "title": "Bài tập 4.30",
+      "headingPath": [
+        "Chương 4. Hệ thức lượng trong tam giác vuông",
+        "Bài tập cuối chương IV"
+      ],
+      "chunkText": "**4.30. ĐỐ VUI. Chu vi Trái Đất bằng bao nhiêu?**\n\nVào khoảng năm 200 trước Công nguyên, Eratosthenes (Ö-ra-tô-xten), một nhà toán học và thiên văn học người Hy Lạp, đã ước lượng được “chu vi” của Trái Đất (chu vi của đường Xích Đạo) nhờ hai quan sát sau:\n\n1. 1. Hỏi đó, hằng năm cứ vào trưa ngày Hạ chí ( $21/6$ ), người ta thấy tia sáng mặt trời chiếu thẳng xuống đáy một cái giếng sâu nổi tiếng ở thành phố Syene (Xy-en), tức là tia sáng chiếu thẳng đứng.\n2. 2. Cũng vào trưa một ngày Hạ chí, ở thành phố Alexandria (A-lếch-xăng-đri-a) cách Syene 800 km, Eratosthenes thấy một tháp cao 25 m có bóng trên mặt đất dài 3,1 m.\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_83_Picture_10.jpeg)\n\nHình 4.38\n\nTừ hai quan sát trên, ông có thể tính xấp xỉ “chu vi” của Trái Đất như thế nào? (trên Hình 4.38, điểm O là tâm Trái Đất, điểm S tượng trưng cho thành phố Syene, điểm A tượng trưng cho thành phố Alexandria, điểm H là đỉnh của tháp, bóng của tháp trên mặt đất được coi là đoạn thẳng  $AB$ ).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 83,
+          "pageNumber": 84,
+          "printedPageNumber": 82,
+          "startLine": 3975,
+          "endLine": 3986
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_83_Picture_10.jpeg"
+      ],
+      "chapterNumber": 4,
+      "lessonNumber": null,
+      "unitKey": "chuong-04-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

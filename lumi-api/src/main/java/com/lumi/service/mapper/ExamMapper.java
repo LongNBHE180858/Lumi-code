@@ -3,6 +3,7 @@ package com.lumi.service.mapper;
 import com.lumi.domain.*;
 import com.lumi.repository.ExamQuestionRepository;
 import com.lumi.repository.QuestionOptionRepository;
+import com.lumi.repository.QuestionRepository;
 import com.lumi.service.dto.InstructorExamDTOs.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -14,10 +15,12 @@ public class ExamMapper {
 
     private final ExamQuestionRepository examQuestions;
     private final QuestionOptionRepository questionOptions;
+    private final QuestionRepository questions;
 
-    public ExamMapper(ExamQuestionRepository examQuestions, QuestionOptionRepository questionOptions) {
+    public ExamMapper(ExamQuestionRepository examQuestions, QuestionOptionRepository questionOptions, QuestionRepository questions) {
         this.examQuestions = examQuestions;
         this.questionOptions = questionOptions;
+        this.questions = questions;
     }
 
     public ExamSummaryDTO toSummaryDto(Exam exam) {
@@ -60,6 +63,31 @@ public class ExamMapper {
                 .map(o -> new OptionDTO(o.getId(), o.getContent(), o.getIsCorrect(), o.getOrderIndex()))
                 .toList();
 
+            List<QuestionDetailDTO> similarDTOs = new ArrayList<>();
+            if (questions != null) {
+                List<Question> similarQuestions = questions.findByPreviousQuestionIdAndIsDeletedFalseOrderByCreatedAtAsc(q.getId());
+                for (Question sq : similarQuestions) {
+                    List<QuestionOption> sqOptions = questionOptions.findByQuestionIdOrderByOrderIndexAsc(sq.getId());
+                    List<OptionDTO> sqOptDTOs = sqOptions
+                        .stream()
+                        .map(o -> new OptionDTO(o.getId(), o.getContent(), o.getIsCorrect(), o.getOrderIndex()))
+                        .toList();
+                    similarDTOs.add(
+                        new QuestionDetailDTO(
+                            sq.getId(),
+                            sq.getContent(),
+                            sq.getType(),
+                            sq.getDifficulty(),
+                            sq.getExplanation(),
+                            BigDecimal.ONE,
+                            0,
+                            sqOptDTOs,
+                            List.of()
+                        )
+                    );
+                }
+            }
+
             questionDTOs.add(
                 new QuestionDetailDTO(
                     q.getId(),
@@ -69,7 +97,8 @@ public class ExamMapper {
                     q.getExplanation(),
                     eq.getScore(),
                     eq.getOrderIndex(),
-                    optDTOs
+                    optDTOs,
+                    similarDTOs
                 )
             );
         }

@@ -1,0 +1,609 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bất phương trình bậc nhất một ẩn",
+  "lessonNumber": 6,
+  "lessonTitle": "Bất phương trình bậc nhất một ẩn",
+  "chapterNumber": 2,
+  "chunks": [
+    {
+      "chunkIndex": 105,
+      "lessonChunkIndex": 0,
+      "pageNumber": 40,
+      "pageEndNumber": 40,
+      "printedPageNumbers": [
+        38
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn"
+      ],
+      "chunkText": "# Bài 6\n\n## BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN\n\n| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |\n|---|---|\n| <ul> <li>Bất phương trình bậc nhất một ẩn</li> <li>Nghiệm của bất phương trình</li> </ul> | <ul> <li>Khái niệm bất phương trình bậc nhất một ẩn.</li> <li>Khái niệm nghiệm của bất phương trình bậc nhất một ẩn.</li> <li>Giải bất phương trình bậc nhất một ẩn.</li> </ul> |\n\nBạn Thanh có 100 nghìn đồng. Bạn muốn mua một cái bút giá 18 nghìn đồng và một số quyển vở, mỗi quyển vở giá 7 nghìn đồng. Hỏi bạn Thanh mua được nhiều nhất bao nhiêu quyển vở?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 39,
+          "pageNumber": 40,
+          "printedPageNumber": 38,
+          "startLine": 1783,
+          "endLine": 1791
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 106,
+      "lessonChunkIndex": 1,
+      "pageNumber": 40,
+      "pageEndNumber": 40,
+      "printedPageNumbers": [
+        38
+      ],
+      "title": "Khái niệm bất phương trình bậc nhất một ẩn",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "1 KHÁI NIỆM BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "### 1 KHÁI NIỆM BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN\n\n![](../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_39_Picture_5.jpeg)\n\n#### Khái niệm bất phương trình bậc nhất một ẩn\n\nTrong bài toán ở *tình huống mở đầu*, gọi  $x$  (quyển) là số vở mà Thanh có thể mua ( $x \\in \\mathbb{N}^*$ ) thì  $x$  phải thoả mãn hệ thức  $7x + 18 \\leq 100$ . Khi đó ta nói hệ thức\n\n$$7x + 18 \\leq 100$$\n\nlà *bất phương trình* với ẩn là  $x$ .\n\nTrong bất phương trình này, ta gọi  $7x + 18$  là *vế trái*, 100 là *vế phải*.\n\nTa có thể biến đổi bất phương trình này về dạng  $7x - 82 \\leq 0$ .\n\nHệ thức này là bất phương trình bậc nhất với ẩn là  $x$ .\n\nBất phương trình dạng  $ax + b < 0$  (hoặc  $ax + b > 0$ ;  $ax + b \\leq 0$ ;  $ax + b \\geq 0$ ) trong đó  $a, b$  là hai số đã cho,  $a \\neq 0$  được gọi là *bất phương trình bậc nhất một ẩn*  $x$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 39,
+          "pageNumber": 40,
+          "printedPageNumber": 38,
+          "startLine": 1793,
+          "endLine": 1811
+        }
+      ],
+      "imageRefs": [
+        "../batch_031_040/SGK Toán 9, tập một-mau (1)/_page_39_Picture_5.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        105
+      ]
+    },
+    {
+      "chunkIndex": 107,
+      "lessonChunkIndex": 2,
+      "pageNumber": 40,
+      "pageEndNumber": 41,
+      "printedPageNumbers": [
+        38,
+        39
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "1 KHÁI NIỆM BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "#### Ví dụ 1\n\nBất phương trình nào sau đây là bất phương trình bậc nhất một ẩn  $x$ ?\n\na)  $3x + 16 \\leq 0$ ;\n\nb)  $-5x + 5 > 0$ ;\n\nc)  $x^2 - 4 > 0$ ;\n\nd)  $-3x < 0$ .\n\n#### Giải\n\nBất phương trình ở câu a), b), d) là bất phương trình bậc nhất một ẩn  $x$ .\n\nBất phương trình ở câu c) không là bất phương trình bậc nhất một ẩn  $x$  vì  $x^2 - 4$  là một đa thức bậc hai.\n\n\n\n\n\n\n**Luyện tập 1** Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn  $x$ ?\n\na)  $-3x + 7 \\leq 0$ ;      b)  $4x - \\frac{3}{2} > 0$ ;      c)  $x^3 > 0$ .\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_40_Picture_2.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 39,
+          "pageNumber": 40,
+          "printedPageNumber": 38,
+          "startLine": 1813,
+          "endLine": 1830
+        },
+        {
+          "ocrPageId": 39,
+          "pageNumber": 40,
+          "printedPageNumber": 38,
+          "startLine": 1832,
+          "endLine": 1832
+        },
+        {
+          "ocrPageId": 39,
+          "pageNumber": 40,
+          "printedPageNumber": 38,
+          "startLine": 1834,
+          "endLine": 1836
+        },
+        {
+          "ocrPageId": 40,
+          "pageNumber": 41,
+          "printedPageNumber": 39,
+          "startLine": 1838,
+          "endLine": 1843
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_40_Picture_2.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 108,
+      "lessonChunkIndex": 3,
+      "pageNumber": 41,
+      "pageEndNumber": 41,
+      "printedPageNumbers": [
+        39
+      ],
+      "title": "Nghiệm của bất phương trình",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "1 KHÁI NIỆM BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "### Nghiệm của bất phương trình\n\n- Xét bất phương trình  $3x + 8 < 20$ .\n\nKhi thay giá trị  $x = \\frac{4}{3}$  vào bất phương trình, ta được  $3 \\cdot \\frac{4}{3} + 8 < 20$  là một khẳng định đúng.\n\nTa nói số  $\\frac{4}{3}$  (hay giá trị  $x = \\frac{4}{3}$ ) là một **nghiệm** của bất phương trình.\n\nKhi thay giá trị  $x = 5$  vào bất phương trình, ta được  $3 \\cdot 5 + 8 < 20$  là một khẳng định sai.\n\nTa nói số 5 (hay giá trị  $x = 5$ ) không phải là nghiệm của bất phương trình.\n\n- Số  $x_0$  là một nghiệm của bất phương trình  $A(x) < B(x)$  nếu  $A(x_0) < B(x_0)$  là khẳng định đúng.\n- Giải một bất phương trình là tìm tất cả các nghiệm của bất phương trình đó.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 40,
+          "pageNumber": 41,
+          "printedPageNumber": 39,
+          "startLine": 1845,
+          "endLine": 1858
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 109,
+      "lessonChunkIndex": 4,
+      "pageNumber": 41,
+      "pageEndNumber": 41,
+      "printedPageNumbers": [
+        39
+      ],
+      "title": "Luyện tập 2",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "1 KHÁI NIỆM BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "### Luyện tập 2\n\nTrong các số  $-2$ ;  $0$ ;  $5$ , những số nào là nghiệm của bất phương trình  $2x - 10 < 0$ ?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 40,
+          "pageNumber": 41,
+          "printedPageNumber": 39,
+          "startLine": 1860,
+          "endLine": 1862
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "practice",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 110,
+      "lessonChunkIndex": 5,
+      "pageNumber": 41,
+      "pageEndNumber": 41,
+      "printedPageNumbers": [
+        39
+      ],
+      "title": "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "## 2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_40_Picture_13.jpeg)\n\n### Cách giải bất phương trình bậc nhất một ẩn\n\n**HĐ**\n\nXét bất phương trình  $5x + 3 < 0$ . (1)\n\nHãy thực hiện các yêu cầu sau để giải bất phương trình (1):\n\na) Sử dụng tính chất của bất đẳng thức, cộng vào hai vế của bất phương trình (1) với  $-3$ , ta được một bất phương trình, kí hiệu là (2).\n\nb) Sử dụng tính chất của bất đẳng thức, nhân vào hai vế của bất phương trình (2)\n\nvới  $\\frac{1}{5}$  (tức là chia cả hai vế của bất phương trình (2) cho hệ số của  $x$  là 5) để tìm\n\nnghiệm của bất phương trình.\n\nBất phương trình bậc nhất một ẩn  $ax + b < 0$  ( $a \\neq 0$ ) được giải như sau:\n\n$$ax + b < 0$$\n\n$$ax < -b$$\n\n- Nếu  $a > 0$  thì  $x < -\\frac{b}{a}$ .\n\n- Nếu  $a < 0$  thì  $x > -\\frac{b}{a}$ .\n\n**Chú ý.** Các bất phương trình  $ax + b > 0$ ,  $ax + b \\leq 0$ ,  $ax + b \\geq 0$  được giải tương tự.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 40,
+          "pageNumber": 41,
+          "printedPageNumber": 39,
+          "startLine": 1864,
+          "endLine": 1894
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_40_Picture_13.jpeg"
+      ],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 111,
+      "lessonChunkIndex": 6,
+      "pageNumber": 42,
+      "pageEndNumber": 42,
+      "printedPageNumbers": [
+        40
+      ],
+      "title": "Ví dụ 2 và Luyện tập 3",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "**Ví dụ 2** Giải bất phương trình  $-2x - 4 > 0$ .\n\n**Giải.** Ta có  $-2x - 4 > 0$ \n\n$$-2x > 0 + 4 \\leftarrow \\text{Cộng hai vế của bất phương trình với 4.}$$\n\n$$-2x > 4$$\n\n$$x < 4 \\cdot \\left(-\\frac{1}{2}\\right) \\leftarrow \\text{nhân hai vế với số âm } -\\frac{1}{2} \\text{ và đổi chiều bất đẳng thức.}$$\n\n$$x < -2.$$\n\nVậy nghiệm của bất phương trình là  $x < -2$ .\n\n**Luyện tập 3** Giải các bất phương trình:\n\na)  $6x + 5 < 0$ ;\n\nb)  $-2x - 7 > 0$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 41,
+          "pageNumber": 42,
+          "printedPageNumber": 40,
+          "startLine": 1900,
+          "endLine": 1918
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 112,
+      "lessonChunkIndex": 7,
+      "pageNumber": 42,
+      "pageEndNumber": 42,
+      "printedPageNumbers": [
+        40
+      ],
+      "title": "Ví dụ 3",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "**Ví dụ 3** Giải bài toán ở tình huống mở đầu.\n\n**Giải**\n\nGọi  $x$  (quyển) là số vở mà Thanh có thể mua. Theo bài ra, ta có bất phương trình:\n\n$$7x + 18 \\leq 100$$\n\n$$7x \\leq 100 - 18$$\n\n$$7x \\leq 82$$\n\n$$x \\leq \\frac{82}{7}.$$\n\nVì số vở là số tự nhiên nên Thanh có thể mua nhiều nhất 11 quyển vở.\n\n**Chú ý.** Ta cũng có thể giải được các bất phương trình một ẩn đưa được về dạng  $ax + b < 0$ ,  $ax + b > 0$ ,  $ax + b \\leq 0$ ,  $ax + b \\geq 0$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 41,
+          "pageNumber": 42,
+          "printedPageNumber": 40,
+          "startLine": 1920,
+          "endLine": 1936
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        105
+      ]
+    },
+    {
+      "chunkIndex": 113,
+      "lessonChunkIndex": 8,
+      "pageNumber": 42,
+      "pageEndNumber": 42,
+      "printedPageNumbers": [
+        40
+      ],
+      "title": "Ví dụ 4",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "**Ví dụ 4** Giải các bất phương trình:\n\na)  $2x + 5 < 3x - 4$ ;\n\nb)  $-3x + 5 \\geq -4x + 3$ .\n\n**Giải**\n\na) Ta có  $2x + 5 < 3x - 4$ \n\n$$2x - 3x < -4 - 5$$\n\n$$-x < -9$$\n\n$$x > 9.$$\n\nVậy nghiệm của bất phương trình là  $x > 9$ .\n\nb) Ta có  $-3x + 5 \\geq -4x + 3$ \n\n$$-3x + 4x \\geq 3 - 5$$\n\n$$x \\geq -2.$$\n\nVậy nghiệm của bất phương trình là  $x \\geq -2$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 41,
+          "pageNumber": 42,
+          "printedPageNumber": 40,
+          "startLine": 1938,
+          "endLine": 1962
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 114,
+      "lessonChunkIndex": 9,
+      "pageNumber": 43,
+      "pageEndNumber": 43,
+      "printedPageNumbers": [
+        41
+      ],
+      "title": "Ví dụ 5 và Luyện tập 4",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "**Ví dụ 5** Một ngân hàng đang áp dụng lãi suất gửi tiết kiệm kì hạn 12 tháng là 7,4%/năm. Bà Mai dự kiến gửi một khoản tiền vào ngân hàng này và cần số tiền lãi hằng năm ít nhất là 60 triệu để chi tiêu. Hỏi số tiền bà Mai cần gửi tiết kiệm ít nhất là bao nhiêu (làm tròn đến triệu đồng)?\n\n**Giải.** Gọi  $x$  (triệu đồng) là số tiền bà Mai cần gửi tiết kiệm. Ta có số tiền lãi gửi tiết kiệm  $x$  (triệu đồng) trong một năm là  $0,074 \\cdot x$  (triệu đồng).\n\nĐể có số tiền lãi ít nhất là 60 triệu đồng/năm thì ta phải có:\n\n$$0,074x \\geq 60$$\n\n$$x \\geq 60 : 0,074$$\n\n$$x \\geq 810,81.$$\n\nVậy bà Mai cần gửi ngân hàng ít nhất 811 triệu đồng.\n\n**Luyện tập 4** Giải các bất phương trình sau:\n\na)  $5x + 7 > 8x - 5$ ;\n\nb)  $-4x + 3 \\leq 3x - 1$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 42,
+          "pageNumber": 43,
+          "printedPageNumber": 41,
+          "startLine": 1968,
+          "endLine": 1986
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 115,
+      "lessonChunkIndex": 10,
+      "pageNumber": 43,
+      "pageEndNumber": 43,
+      "printedPageNumbers": [
+        41
+      ],
+      "title": "Vận dụng",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "**Vận dụng** Trong một cuộc thi tuyển dụng việc làm, ban tổ chức quy định mỗi người ứng tuyển phải trả lời 25 câu hỏi ở vòng sơ tuyển. Mỗi câu hỏi này có sẵn bốn đáp án, trong đó chỉ có một đáp án đúng. Người ứng tuyển chọn đáp án đúng sẽ được cộng thêm 2 điểm, chọn đáp án sai bị trừ đi 1 điểm. Ở vòng sơ tuyển, ban tổ chức tặng cho mỗi người dự thi 5 điểm và theo quy định người ứng tuyển phải trả lời hết 25 câu hỏi; người nào có số điểm từ 25 trở lên mới được dự thi vòng tiếp theo. Hỏi người ứng tuyển phải trả lời chính xác ít nhất bao nhiêu câu hỏi ở vòng sơ tuyển thì mới được vào vòng tiếp theo?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 42,
+          "pageNumber": 43,
+          "printedPageNumber": 41,
+          "startLine": 1988,
+          "endLine": 1988
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 116,
+      "lessonChunkIndex": 11,
+      "pageNumber": 43,
+      "pageEndNumber": 43,
+      "printedPageNumbers": [
+        41
+      ],
+      "title": "Bài tập 2.16",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "**BÀI TẬP** 2.16. Giải các bất phương trình sau:\n\na)  $x - 5 \\geq 0$ ;\n\nb)  $x + 5 \\leq 0$ ;\n\nc)  $-2x - 6 > 0$ ;\n\nd)  $4x - 12 < 0$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 42,
+          "pageNumber": 43,
+          "printedPageNumber": 41,
+          "startLine": 1990,
+          "endLine": 1998
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 117,
+      "lessonChunkIndex": 12,
+      "pageNumber": 43,
+      "pageEndNumber": 43,
+      "printedPageNumbers": [
+        41
+      ],
+      "title": "Bài tập 2.17",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "2.17. Giải các bất phương trình sau:\n\na)  $3x + 2 > 2x + 3$ ;\n\nb)  $5x + 4 < -3x - 2$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 42,
+          "pageNumber": 43,
+          "printedPageNumber": 41,
+          "startLine": 2000,
+          "endLine": 2004
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 118,
+      "lessonChunkIndex": 13,
+      "pageNumber": 43,
+      "pageEndNumber": 43,
+      "printedPageNumbers": [
+        41
+      ],
+      "title": "Bài tập 2.18",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "2.18. Một ngân hàng đang áp dụng lãi suất gửi tiết kiệm kì hạn 1 tháng là 0,4%/tháng. Hỏi nếu muốn có số tiền lãi hằng tháng ít nhất là 3 triệu đồng thì số tiền gửi tiết kiệm ít nhất là bao nhiêu (làm tròn đến triệu đồng)?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 42,
+          "pageNumber": 43,
+          "printedPageNumber": 41,
+          "startLine": 2006,
+          "endLine": 2006
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 119,
+      "lessonChunkIndex": 14,
+      "pageNumber": 43,
+      "pageEndNumber": 43,
+      "printedPageNumbers": [
+        41
+      ],
+      "title": "Bài tập 2.19",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "2.19. Một hãng taxi có giá mở cửa là 15 nghìn đồng và giá 12 nghìn đồng cho mỗi kilômét tiếp theo. Hỏi với 200 nghìn đồng thì hành khách có thể di chuyển được tối đa bao nhiêu kilômét (làm tròn đến hàng đơn vị)?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 42,
+          "pageNumber": 43,
+          "printedPageNumber": 41,
+          "startLine": 2008,
+          "endLine": 2008
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 120,
+      "lessonChunkIndex": 15,
+      "pageNumber": 43,
+      "pageEndNumber": 43,
+      "printedPageNumbers": [
+        41
+      ],
+      "title": "Bài tập 2.20",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài 6",
+        "Bất phương trình bậc nhất một ẩn",
+        "2 CÁCH GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN"
+      ],
+      "chunkText": "2.20. Người ta dùng một loại xe tải để chở sữa tươi cho một nhà máy. Biết mỗi thùng sữa loại 180 ml nặng trung bình 10 kg. Theo khuyến nghị, trọng tải của xe (tức là tổng khối lượng tối đa cho phép mà xe có thể chở) là 5,25 tấn. Hỏi xe có thể chở được tối đa bao nhiêu thùng sữa như vậy, biết bác lái xe nặng 65 kg?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 42,
+          "pageNumber": 43,
+          "printedPageNumber": 41,
+          "startLine": 2010,
+          "endLine": 2010
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": 6,
+      "unitKey": "bai-06",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

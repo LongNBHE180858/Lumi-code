@@ -24,9 +24,10 @@ interface CoursePreviewProps {
   onBack: () => void;
   onNext: () => void;
   onNavigateTab?: (tab: PreviewEditTab) => void;
+  isSystemCourse?: boolean;
 }
 
-export const CoursePreview = ({ onBack, onNext, onNavigateTab }: CoursePreviewProps) => {
+export const CoursePreview = ({ onBack, onNext, onNavigateTab, isSystemCourse }: CoursePreviewProps) => {
   const dispatch = useAppDispatch();
   const { data, loading, saving, errorStatus, errorMessage } = useAppSelector(state => state.courseBuilder);
   const [selectedLesson, setSelectedLesson] = useState<number | null>(null);
@@ -34,7 +35,7 @@ export const CoursePreview = ({ onBack, onNext, onNavigateTab }: CoursePreviewPr
 
   const edit = (tab: PreviewEditTab) => onNavigateTab?.(tab);
 
-  if (loading)
+  if (loading && !data)
     return (
       <div role="status" className="p-5 text-center preview-loading-state">
         <Spinner className="me-2 text-primary" />
@@ -128,7 +129,7 @@ export const CoursePreview = ({ onBack, onNext, onNavigateTab }: CoursePreviewPr
           </span>
         </div>
         <div className="small text-muted">
-          Kiểm tra cẩn thận trước khi bấm <strong>Gửi duyệt</strong>.
+          Kiểm tra cẩn thận trước khi bấm <strong>{isSystemCourse ? 'Xuất bản' : 'Gửi duyệt'}</strong>.
         </div>
       </div>
 
@@ -247,10 +248,10 @@ export const CoursePreview = ({ onBack, onNext, onNavigateTab }: CoursePreviewPr
       {/* 5. Chân trang điều hướng */}
       <div className="preview-footer d-flex flex-wrap justify-content-between gap-3 shadow-sm">
         <Button variant="outline-secondary" className="rounded-pill px-4" onClick={onBack} disabled={saving}>
-          ← Học phí
+          {isSystemCourse ? '← Đề kiểm tra' : '← Học phí'}
         </Button>
         <Button variant="primary" className="rounded-pill px-4" onClick={onNext} disabled={saving}>
-          Tiếp: Gửi duyệt →
+          {isSystemCourse ? 'Tiếp: Xuất bản →' : 'Tiếp: Gửi duyệt →'}
         </Button>
       </div>
 

@@ -31,6 +31,7 @@ export const CourseBasicInfo = ({ onSaved, onDirtyChange, isSystemCourse }: Cour
   const [title, setTitle] = useState('');
   const [subjectId, setSubjectId] = useState<number | undefined>();
   const [gradeId, setGradeId] = useState<number | undefined>();
+  const [semester, setSemester] = useState<number | undefined>();
   const [bookSeries, setBookSeries] = useState('Kết nối tri thức với cuộc sống');
   const [shortDesc, setShortDesc] = useState('');
   const [fullDesc, setFullDesc] = useState('');
@@ -61,6 +62,7 @@ export const CourseBasicInfo = ({ onSaved, onDirtyChange, isSystemCourse }: Cour
       setTitle(course.title || '');
       setSubjectId(course.subject?.id);
       setGradeId(course.grade?.id);
+      setSemester(course.semester ?? undefined);
       setBookSeries(course.bookSeries || 'Kết nối tri thức với cuộc sống');
       setShortDesc(course.shortDescription || '');
       setFullDesc(course.description || '');
@@ -94,6 +96,7 @@ export const CourseBasicInfo = ({ onSaved, onDirtyChange, isSystemCourse }: Cour
       title: title.trim(),
       subjectId: subjectId ?? null,
       gradeId: gradeId ?? null,
+      semester: semester ?? null,
       bookSeries,
       shortDescription: shortDesc,
       description: fullDesc,
@@ -142,6 +145,30 @@ export const CourseBasicInfo = ({ onSaved, onDirtyChange, isSystemCourse }: Cour
     }
   };
 
+  const effectiveIsSystem = isSystemCourse || Boolean(course?.isSystemCourse);
+  const selectedSubject = subjectsList.find(s => s.id === subjectId);
+  const isHistorySubject = selectedSubject?.name?.toLowerCase().includes('sử') || subjectId === 1100;
+
+  const handleSubjectChange = (newSubjectId?: number) => {
+    setSubjectId(newSubjectId);
+    const subj = subjectsList.find(s => s.id === newSubjectId);
+    const isHistory = subj?.name?.toLowerCase().includes('sử') || newSubjectId === 1100;
+    if (isHistory && gradeId) {
+      const curGrade = gradesList.find(g => g.id === gradeId);
+      const lvl = curGrade?.level ?? parseInt(curGrade?.name?.replace(/\D/g, '') || '0', 10);
+      if (lvl < 4) {
+        setGradeId(undefined);
+      }
+    }
+  };
+
+  const availableGrades = isHistorySubject
+    ? gradesList.filter(g => {
+        const lvl = g.level ?? parseInt(g.name?.replace(/\D/g, '') || '0', 10);
+        return lvl >= 4;
+      })
+    : gradesList;
+
   return (
     <form id="course-basic-info-form" onSubmit={handleSave}>
       <fieldset disabled={saving || submitting || readOnly} className="border-0 p-0 m-0">
@@ -165,16 +192,16 @@ export const CourseBasicInfo = ({ onSaved, onDirtyChange, isSystemCourse }: Cour
                 {/* <Form.Text className="text-muted small">✓ Tên khóa học hợp lệ và dễ nhận biết.</Form.Text> */}
               </Form.Group>
 
-              {/* Môn học & Lớp */}
+              {/* Môn học & Lớp & Học kỳ */}
               <Row className="g-3 mb-3">
-                <Col md={6}>
+                <Col md={effectiveIsSystem ? 4 : 6}>
                   <Form.Group>
                     <Form.Label className="fw-semibold">
                       Môn học <span className="text-danger">*</span>
                     </Form.Label>
                     <Form.Select
                       value={subjectId || ''}
-                      onChange={e => setSubjectId(e.target.value ? Number(e.target.value) : undefined)}
+                      onChange={e => handleSubjectChange(e.target.value ? Number(e.target.value) : undefined)}
                       className="py-2 rounded-3"
                     >
                       <option value="">-- Chọn môn học --</option>
@@ -186,7 +213,7 @@ export const CourseBasicInfo = ({ onSaved, onDirtyChange, isSystemCourse }: Cour
                     </Form.Select>
                   </Form.Group>
                 </Col>
-                <Col md={6}>
+                <Col md={effectiveIsSystem ? 4 : 6}>
                   <Form.Group>
                     <Form.Label className="fw-semibold">
                       Lớp <span className="text-danger">*</span>
@@ -197,14 +224,32 @@ export const CourseBasicInfo = ({ onSaved, onDirtyChange, isSystemCourse }: Cour
                       className="py-2 rounded-3"
                     >
                       <option value="">-- Chọn lớp --</option>
-                      {gradesList.map(g => (
+                      {availableGrades.map(g => (
                         <option key={g.id} value={g.id}>
                           {g.name}
                         </option>
                       ))}
                     </Form.Select>
+                    {isHistorySubject && <Form.Text className="text-muted small">Môn Lịch sử áp dụng từ Lớp 4 đến Lớp 9.</Form.Text>}
                   </Form.Group>
                 </Col>
+                {effectiveIsSystem && (
+                  <Col md={4}>
+                    <Form.Group>
+                      <Form.Label className="fw-semibold">Học kỳ</Form.Label>
+                      <Form.Select
+                        value={semester ?? ''}
+                        onChange={e => setSemester(e.target.value ? Number(e.target.value) : undefined)}
+                        className="py-2 rounded-3"
+                      >
+                        <option value="">-- Chọn học kỳ --</option>
+                        <option value="1">Học kỳ 1</option>
+                        <option value="2">Học kỳ 2</option>
+                        <option value="0">Cả năm học</option>
+                      </Form.Select>
+                    </Form.Group>
+                  </Col>
+                )}
               </Row>
 
               {/* Bộ sách giáo khoa */}

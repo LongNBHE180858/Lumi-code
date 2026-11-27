@@ -21,6 +21,7 @@ import {
   faTimes,
 } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
+import { notificationWebSocketService } from 'app/shared/notification/notification-websocket.service';
 import {
   COURSES_API,
   ICourseListItem,
@@ -180,6 +181,20 @@ export const CourseList = () => {
       });
     return () => controller.abort();
   }, [revision]);
+
+  // Lắng nghe các sự kiện cập nhật trạng thái khóa học thời gian thực
+  useEffect(() => {
+    const unsubscribe = notificationWebSocketService.subscribeTopic('/topic/course-reviews', (data: any) => {
+      if (data && data.courseId) {
+        // Tự động làm mới bảng danh sách và số đếm thống kê tab
+        setRevision(v => v + 1);
+      }
+    });
+
+    return () => {
+      unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261118030000-1" author="lumi">
+        <addDefaultValue tableName="course_materials" columnName="material_purpose" columnDataType="varchar(20)" defaultValue="THEORY"/>
+        <rollback>
+            <addDefaultValue tableName="course_materials" columnName="material_purpose" columnDataType="varchar(20)" defaultValue="SUPPLEMENT"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

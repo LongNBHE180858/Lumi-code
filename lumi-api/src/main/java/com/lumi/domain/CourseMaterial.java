@@ -74,6 +74,29 @@ public class CourseMaterial implements Serializable {
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
+    @Column(name = "material_purpose", length = 20, nullable = false)
+    private String materialPurpose = "THEORY";
+
+    @Min(1)
+    @Column(name = "page_count")
+    private Integer pageCount;
+
+    public String getMaterialPurpose() {
+        return materialPurpose;
+    }
+
+    public void setMaterialPurpose(String materialPurpose) {
+        this.materialPurpose = materialPurpose;
+    }
+
+    public Integer getPageCount() {
+        return pageCount;
+    }
+
+    public void setPageCount(Integer pageCount) {
+        this.pageCount = pageCount;
+    }
+
     public Long getId() {
         return this.id;
     }

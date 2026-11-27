@@ -22,8 +22,22 @@ public final class InstructorExamDTOs {
         String explanation,
         @DecimalMin("0.0") BigDecimal score,
         Integer orderIndex,
-        @NotEmpty List<@Valid OptionInput> options
+        @NotEmpty List<@Valid OptionInput> options,
+        List<QuestionInput> similarQuestions
     ) {
+        public QuestionInput(
+            Long id,
+            String content,
+            String type,
+            Object difficulty,
+            String explanation,
+            BigDecimal score,
+            Integer orderIndex,
+            List<OptionInput> options
+        ) {
+            this(id, content, type, difficulty, explanation, score, orderIndex, options, null);
+        }
+
         public Integer getNumericDifficulty() {
             if (difficulty == null) return 3;
             if (difficulty instanceof Number n) {
@@ -52,8 +66,22 @@ public final class InstructorExamDTOs {
         String explanation,
         BigDecimal score,
         Integer orderIndex,
-        List<OptionDTO> options
-    ) {}
+        List<OptionDTO> options,
+        List<QuestionDetailDTO> similarQuestions
+    ) {
+        public QuestionDetailDTO(
+            Long id,
+            String content,
+            String type,
+            Integer difficulty,
+            String explanation,
+            BigDecimal score,
+            Integer orderIndex,
+            List<OptionDTO> options
+        ) {
+            this(id, content, type, difficulty, explanation, score, orderIndex, options, List.of());
+        }
+    }
 
     public record CreateExamInput(
         @NotBlank @Size(max = 255) String title,

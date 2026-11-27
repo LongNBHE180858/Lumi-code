@@ -286,4 +286,9 @@ a.anchor-btn:hover {
   text-decoration: none;
 }
 
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}
+
 /* jhipster-needle-scss-add-main JHipster will add new css style */

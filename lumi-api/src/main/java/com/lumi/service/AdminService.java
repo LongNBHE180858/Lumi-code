@@ -15,6 +15,7 @@ import com.lumi.repository.UserProfileRepository;
 import com.lumi.repository.UserRepository;
 import com.lumi.security.AuthoritiesConstants;
 import com.lumi.security.SecurityUtils;
+import com.lumi.service.dto.AdminInstructorProfileDTO;
 import com.lumi.service.dto.AdminUserDTO;
 import com.lumi.service.dto.GradeDTO;
 import com.lumi.service.dto.InstructorApplicationDTO;
@@ -23,6 +24,8 @@ import com.lumi.web.rest.errors.BadRequestAlertException;
 import com.lumi.web.rest.errors.EmailAlreadyUsedException;
 import com.lumi.web.rest.errors.LoginAlreadyUsedException;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -40,7 +43,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import tech.jhipster.security.RandomUtil;
 
 @Service
 @Transactional
@@ -168,6 +170,44 @@ public class AdminService {
         if (userDTO.getEmail() != null && userRepository.findOneByEmailIgnoreCase(userDTO.getEmail()).isPresent()) {
             throw new EmailAlreadyUsedException();
         }
+        Set<Authority> managedAuthorities = resolveManagedAuthorities(userDTO.getAuthorities());
+        boolean instructor = managedAuthorities.stream().anyMatch(authority -> AuthoritiesConstants.INSTRUCTOR.equals(authority.getName()));
+        AdminInstructorProfileDTO instructorProfile = userDTO.getInstructorProfile();
+        if (instructor && instructorProfile == null) {
+            throw new BadRequestAlertException("Instructor profile is required", "userManagement", "instructorProfileRequired");
+        }
+        if (!instructor && instructorProfile != null) {
+            throw new BadRequestAlertException("Instructor profile requires instructor role", "userManagement", "invalidInstructorProfile");
+        }
+        if (instructor) {
+            if (
+                userDTO.getFirstName() == null ||
+                userDTO.getFirstName().isBlank() ||
+                userDTO.getLastName() == null ||
+                userDTO.getLastName().isBlank() ||
+                instructorProfile.phoneNumber() == null ||
+                instructorProfile.phoneNumber().isBlank() ||
+                instructorProfile.birthDate() == null ||
+                instructorProfile.gradeLevel() == null ||
+                instructorProfile.gradeLevel() < 1 ||
+                instructorProfile.gradeLevel() > 9
+            ) {
+                throw new BadRequestAlertException(
+                    "Instructor information is incomplete",
+                    "userManagement",
+                    "instructorInformationRequired"
+                );
+            }
+            if (
+                instructorProfile.birthDate().isAfter(LocalDate.now()) ||
+                ChronoUnit.YEARS.between(instructorProfile.birthDate(), LocalDate.now()) < 18
+            ) {
+                throw new BadRequestAlertException("Instructor must be at least 18 years old", "userManagement", "instructorTooYoung");
+            }
+            if (userProfileRepository.existsByPhoneNumber(instructorProfile.phoneNumber().trim())) {
+                throw new BadRequestAlertException("Phone number already in use", "userManagement", "phoneAlreadyUsed");
+            }
+        }
         User user = new User();
 
         user.setLogin(userDTO.getLogin().toLowerCase());
@@ -181,15 +221,26 @@ public class AdminService {
         user.setImageUrl(userDTO.getImageUrl());
         user.setLangKey(userDTO.getLangKey() == null ? Constants.DEFAULT_LANGUAGE : userDTO.getLangKey());
 
-        String rawPassword = RandomUtil.generatePassword();
-        user.setPassword(passwordEncoder.encode(rawPassword));
-        user.setResetKey(RandomUtil.generateResetKey());
-        user.setResetDate(Instant.now());
+        user.setPassword(passwordEncoder.encode(Constants.ADMIN_CREATED_USER_PASSWORD));
         user.setActivated(true);
 
-        user.setAuthorities(resolveManagedAuthorities(userDTO.getAuthorities()));
+        user.setAuthorities(managedAuthorities);
 
         User savedUser = userRepository.save(user);
+        if (instructor) {
+            UserProfile profile = new UserProfile();
+            profile.setUser(savedUser);
+            profile.setPhoneNumber(instructorProfile.phoneNumber().trim());
+            profile.setBirthDate(instructorProfile.birthDate());
+            profile.setSchoolName(instructorProfile.schoolName());
+            profile.setGradeLevel(instructorProfile.gradeLevel());
+            profile.setBio(instructorProfile.bio());
+            profile.setIs2faEnabled(false);
+            profile.setInstructorStatus(InstructorApplicationStatus.ACTIVE);
+            profile.setInstructorReviewedAt(Instant.now());
+            profile.setUpdatedAt(Instant.now());
+            userProfileRepository.save(profile);
+        }
         userService.clearUserCaches(savedUser);
         LOG.debug("Created Information for User: {}", savedUser);
 

@@ -4,9 +4,14 @@ import { MemoryRouter } from 'react-router';
 
 import { render, waitFor } from '@testing-library/react';
 
-import { AccountMenu } from './account';
+import { AccountMenu, getRoleLabel } from './account';
 
 describe('AccountMenu', () => {
+  it('labels current and legacy parent roles as phụ huynh', () => {
+    expect(getRoleLabel(['ROLE_USER', 'ROLE_PARENT'])).toBe('Phụ huynh');
+    expect(getRoleLabel(['ROLE_USER', 'ROLE_PARENTS'])).toBe('Phụ huynh');
+    expect(getRoleLabel(['ROLE_USER'])).toBe('Thành viên');
+  });
   let mountedWrapper: string | undefined;
 
   const authenticatedWrapper = async () => {

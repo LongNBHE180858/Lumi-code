@@ -5,6 +5,7 @@ import com.lumi.service.finance.FinanceService;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -55,8 +56,16 @@ public class FinanceResource {
 
     @GetMapping("/admin/payouts")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<PayoutView>> payouts() {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.allPayouts());
+    public ResponseEntity<List<PayoutView>> payouts(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size
+    ) {
+        if (page < 0 || size < 1 || size > 100) return ResponseEntity.badRequest().build();
+        Page<PayoutView> result = service.allPayouts(page, size);
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .header("X-Total-Count", String.valueOf(result.getTotalElements()))
+            .body(result.getContent());
     }
 
     @PostMapping("/admin/payouts/{id}/decision")
@@ -73,8 +82,16 @@ public class FinanceResource {
 
     @GetMapping("/admin/refunds")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<RefundView>> refunds() {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.allRefunds());
+    public ResponseEntity<List<RefundView>> refunds(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size
+    ) {
+        if (page < 0 || size < 1 || size > 100) return ResponseEntity.badRequest().build();
+        Page<RefundView> result = service.allRefunds(page, size);
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .header("X-Total-Count", String.valueOf(result.getTotalElements()))
+            .body(result.getContent());
     }
 
     @PostMapping("/admin/refunds/{id}/decision")

@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router';
+import { useAppSelector } from 'app/config/store';
 
-import { getCourseOverview, getCourseReviews } from './course-detail.api';
+import { enrollFreeCourse, getCourseOverview, getCourseReviews } from './course-detail.api';
 import type { CourseReviewSort } from './course-detail.model';
 
 interface ResourceState<T> {
@@ -60,8 +62,57 @@ const useCourseResource = <T>(key: string | null, load: (signal: AbortSignal) =>
 };
 
 export const useCourseOverview = (id: number | null) => {
+  const viewer = useAppSelector(state =>
+    JSON.stringify({
+      authenticated: state.authentication.isAuthenticated,
+      id: state.authentication.account.id ?? null,
+      authorities: state.authentication.account.authorities ?? [],
+    }),
+  );
   const load = useCallback((signal: AbortSignal) => getCourseOverview(id!, signal), [id]);
-  return useCourseResource(id === null ? null : String(id), load);
+  return useCourseResource(id === null ? null : `${id}:${viewer}`, load);
+};
+
+export const useFreeCourseEnrollment = (courseId: number) => {
+  const navigate = useNavigate();
+  const lockedRef = useRef(false);
+  const mountedRef = useRef(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+  const enroll = async () => {
+    if (lockedRef.current) return;
+    lockedRef.current = true;
+    setBusy(true);
+    setError(null);
+    try {
+      await enrollFreeCourse(courseId);
+      if (mountedRef.current) navigate(`/student/courses/${courseId}/learning`);
+    } catch (cause) {
+      if (!mountedRef.current) return;
+      const status = axios.isAxiosError(cause) ? cause.response?.status : null;
+      setError(
+        status === 401
+          ? 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'
+          : status === 403
+            ? 'Bạn chưa đủ điều kiện đăng ký miễn phí khóa học này.'
+            : status === 404
+              ? 'Khóa học không còn khả dụng.'
+              : status === 409
+                ? 'Chưa thể đăng ký: quyền học cũ đã kết thúc hoặc thời hạn khóa học chưa hợp lệ. Vui lòng tải lại trang để kiểm tra.'
+                : 'Chưa đăng ký được khóa học. Vui lòng thử lại.',
+      );
+    } finally {
+      lockedRef.current = false;
+      if (mountedRef.current) setBusy(false);
+    }
+  };
+  return { enroll, busy, error };
 };
 
 export const useCourseReviews = (id: number, page: number, sort: CourseReviewSort) => {

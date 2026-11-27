@@ -9,4 +9,5 @@ public enum OtpPurpose {
     FORGOT_PASSWORD,
     LOGIN,
     STATUS2FA,
+    PARENT_LINK,
 }

@@ -310,6 +310,19 @@ export const CourseReviewDetail = () => {
       } else if (data.action === 'REQUEST_REVISION' || data.action === 'REQUEST_EDIT') {
         setRequest(prev => (prev ? { ...prev, course: { ...prev.course, status: 'DRAFT' } } : prev));
         toast.info(`Khóa học đã chuyển về bản nháp để chỉnh sửa (${data.reason || 'Yêu cầu chỉnh sửa'}).`);
+      } else if (data.action === 'WITHDRAW_REVIEW' || data.action === 'WITHDRAWN') {
+        setRequest(prev => (prev ? { ...prev, status: 'WITHDRAWN', course: { ...prev.course, status: 'DRAFT' } } : prev));
+        setDialogMode(null);
+        toast.warning('⚠️ Tác giả vừa rút lại yêu cầu duyệt khóa học này để chỉnh sửa thêm.', { autoClose: 8000 });
+      } else if (data.action === 'APPROVE') {
+        setRequest(prev => (prev ? { ...prev, status: 'APPROVED', course: { ...prev.course, status: 'ACTIVE' } } : prev));
+      } else if (data.action === 'REJECT') {
+        setRequest(prev => (prev ? { ...prev, status: 'REJECTED', course: { ...prev.course, status: 'DRAFT' } } : prev));
+      } else if (data.action === 'SUBMIT_REVIEW' && id) {
+        courseReviewApi
+          .get(id)
+          .then(res => setRequest(res.data))
+          .catch(() => {});
       }
     });
 

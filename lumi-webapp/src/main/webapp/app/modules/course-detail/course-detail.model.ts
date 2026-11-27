@@ -38,6 +38,13 @@ export interface CourseOverview {
   gradeName: string | null;
   price: number | null;
   validDurationDays: number | null;
+  accessDurationValue: number | null;
+  accessDurationUnit: 'DAY' | 'MONTH' | 'YEAR' | null;
+  studentAccess: {
+    accessStatus: 'NOT_ENROLLED' | 'ACTIVE' | 'EXPIRED' | 'REVOKED' | 'UNAVAILABLE';
+    learningStatus: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED' | null;
+    expiresAt: string | null;
+  } | null;
   author: InstructorPublicProfile | null;
   chapterCount: number;
   lessonCount: number;

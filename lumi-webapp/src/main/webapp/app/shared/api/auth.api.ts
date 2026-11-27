@@ -54,6 +54,8 @@ export const apiGetAccount = () => axios.get<any>('api/account');
 // --- Registration APIs ---
 export const apiRegister = (data: any) => axios.post<any>(`${AUTH_API}/register`, data);
 export const apiRegisterStudent = (data: any) => axios.post<any>(`${AUTH_API}/student/register`, data);
+export const apiRegisterPrimaryStudent = (data: any) => axios.post<any>(`${AUTH_API}/student/primary/register`, data);
+export const apiCreateParentLinkCode = () => axios.post<any>('api/parent/student-link-code');
 export const apiRegisterInstructor = (data: any) => axios.post<any>(`${AUTH_API}/instructor/register`, data);
 export const apiRegisterParents = (data: any) => axios.post<any>(`${AUTH_API}/parents/register`, data);
 

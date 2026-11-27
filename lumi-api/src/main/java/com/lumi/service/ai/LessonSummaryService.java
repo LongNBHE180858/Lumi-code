@@ -82,9 +82,9 @@ public class LessonSummaryService {
     public record DocumentExtraction(String content, String fileType, int pageCount, boolean ocrUsed) {}
 
     public LessonSummaryService(
-        @Value("${spring.ai.openai.base-url:https://api.openai.com/v1/}") String summaryBaseUrl,
-        @Value("${spring.ai.openai.api-key:dummy}") String summaryApiKey,
-        @Value("${spring.ai.openai.chat.model:qwen3-8b-lumi}") String summaryModel,
+        @Value("${lumi.ai.summary.base-url:${spring.ai.openai.base-url:https://api.openai.com/v1/}}") String summaryBaseUrl,
+        @Value("${lumi.ai.summary.api-key:${spring.ai.openai.api-key:dummy}}") String summaryApiKey,
+        @Value("${lumi.ai.summary.model:${spring.ai.openai.chat.model:qwen3-8b-lumi}}") String summaryModel,
         @Value("${lumi.ai.vision.base-url:https://generativelanguage.googleapis.com/v1beta/openai/}") String visionBaseUrl,
         @Value("${lumi.ai.vision.api-key:${UNIPASS_AI_GEMINI_API_KEY:${GEMINI_API_KEY:${LUMI_AI_API_KEY:}}}}") String visionApiKey,
         @Value("${lumi.ai.vision.model:gemini-flash-lite-latest}") String visionModel,

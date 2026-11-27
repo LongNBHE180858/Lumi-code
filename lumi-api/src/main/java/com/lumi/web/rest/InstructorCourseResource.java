@@ -68,6 +68,16 @@ public class InstructorCourseResource {
         return service.unpublishSystemCourse(courseId, input.version());
     }
 
+    @PostMapping("/{courseId}/init-from-curriculum")
+    public Builder initFromCurriculum(
+        @PathVariable Long courseId,
+        @RequestParam(name = "overwrite", defaultValue = "false") boolean overwrite,
+        @RequestParam(name = "semester", required = false) Integer semester,
+        @RequestParam(name = "includeTags", required = false, defaultValue = "true") Boolean includeTags
+    ) {
+        return service.initFromCurriculum(courseId, overwrite, semester, includeTags);
+    }
+
     @DeleteMapping("/{courseId}")
     public ResponseEntity<Void> delete(@PathVariable Long courseId, @RequestParam @Min(0) Long version) {
         service.delete(courseId, version);

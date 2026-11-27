@@ -1,0 +1,83 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Mở đầu chương III",
+  "lessonNumber": null,
+  "lessonTitle": "Mở đầu chương III",
+  "chapterNumber": 3,
+  "chunks": [
+    {
+      "chunkIndex": 134,
+      "lessonChunkIndex": 0,
+      "pageNumber": 46,
+      "pageEndNumber": 46,
+      "printedPageNumbers": [
+        44
+      ],
+      "title": "Mở đầu chương III",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Mở đầu chương III"
+      ],
+      "chunkText": "Chương  \nIII\n\n**CĂN BẬC HAI  \nVÀ CĂN BẬC BA**\n\n**ĐẠI SỐ**\n\nỞ lớp 7, các em đã làm quen với khái niệm căn bậc hai số học; biết cách tìm căn bậc hai số học của một số thực không âm và biết cách so sánh các căn bậc hai số học của hai số không âm. Trong chương này, chúng ta sẽ mở rộng khái niệm căn bậc hai số học.\n\n$$D = \\sqrt{h^2 + 2rh}$$\n\n![](../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_45_Picture_5.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 45,
+          "pageNumber": 46,
+          "printedPageNumber": 44,
+          "startLine": 2098,
+          "endLine": 2110
+        }
+      ],
+      "imageRefs": [
+        "../batch_041_050/SGK Toán 9, tập một-mau (1)/_page_45_Picture_5.jpeg"
+      ],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-mo-dau",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

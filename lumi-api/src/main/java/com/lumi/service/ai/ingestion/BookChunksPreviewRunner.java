@@ -4,7 +4,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
-
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,7 +36,7 @@ public class BookChunksPreviewRunner implements ApplicationRunner {
     public void run(ApplicationArguments args) throws Exception {
         // 1. Đọc file JSON chứa các chunk đã chia sẵn.
         // Đường dẫn tính từ thư mục chạy backend: lumi-api.
-        Path path = Path.of("dev-data/rag/sach-mau/bai-01.chunks.json");
+        Path path = Path.of("dev-data/rag/toan-9-tap-1/chunks/book.chunks.json");
 
         String json = Files.readString(path, StandardCharsets.UTF_8);
         var root = objectMapper.readTree(json);
@@ -51,7 +50,14 @@ public class BookChunksPreviewRunner implements ApplicationRunner {
         for (int i = 0; i < chunks.size(); i++) {
             var chunk = chunks.get(i);
 
-            if (!chunk.path("chunkIndex").isIntegralNumber() || chunk.path("chunkIndex").asInt(-1) != i || !chunk.path("pageNumber").isIntegralNumber() || chunk.path("pageNumber").asInt(-1) < 1 || !chunk.path("chunkText").isTextual() || chunk.path("chunkText").asText("").isBlank()) {
+            if (
+                !chunk.path("chunkIndex").isIntegralNumber() ||
+                chunk.path("chunkIndex").asInt(-1) != i ||
+                !chunk.path("pageNumber").isIntegralNumber() ||
+                chunk.path("pageNumber").asInt(-1) < 1 ||
+                !chunk.path("chunkText").isTextual() ||
+                chunk.path("chunkText").asText("").isBlank()
+            ) {
                 throw new IllegalStateException("Chunk không hợp lệ tại vị trí " + i);
             }
         }
@@ -60,7 +66,8 @@ public class BookChunksPreviewRunner implements ApplicationRunner {
 
         // 2. Giữ JSON nguồn trong source_metadata để bảo toàn metadata
         // như môn/lớp, trang in, vị trí trong Markdown và liên kết ảnh.
-        @SuppressWarnings("unchecked") Map<String, Object> metadata = objectMapper.convertValue(root, Map.class);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> metadata = objectMapper.convertValue(root, Map.class);
 
         // Tạo tài liệu nguồn hoặc lấy lại ID nếu đã nạp trước đó.
         Long documentId = bookDocumentSaveService.saveDocument(ownerLogin, root.path("title").asText(""), metadata);

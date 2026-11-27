@@ -1,0 +1,298 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bài tập cuối chương III",
+  "lessonNumber": null,
+  "lessonTitle": "Bài tập cuối chương III",
+  "chapterNumber": 3,
+  "chunks": [
+    {
+      "chunkIndex": 217,
+      "lessonChunkIndex": 0,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.32",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "# BÀI TẬP CUỐI CHƯƠNG III\n\n## A. TRẮC NGHIỆM\n\n3.32. Căn bậc hai của 4 là\n\nA. 2.          B. -2.          C. 2 và -2.          D.  $\\sqrt{2}$  và  $-\\sqrt{2}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3075,
+          "endLine": 3081
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 218,
+      "lessonChunkIndex": 1,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.33",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "3.33. Căn bậc hai số học của 49 là\n\nA. 7.          B. -7.          C. 7 và -7.          D.  $\\sqrt{7}$  và  $-\\sqrt{7}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3083,
+          "endLine": 3085
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 219,
+      "lessonChunkIndex": 2,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.34",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "3.34. Rút gọn biểu thức  $\\sqrt[3]{(4 - \\sqrt{17})^3}$  ta được\n\nA.  $4 + \\sqrt{17}$ .      B.  $4 - \\sqrt{17}$ .      C.  $\\sqrt{17} - 4$ .      D.  $-4 - \\sqrt{17}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3087,
+          "endLine": 3089
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 220,
+      "lessonChunkIndex": 3,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.35",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "3.35. Độ dài đường kính (mét) của hình tròn có diện tích 4 m<sup>2</sup> sau khi làm tròn kết quả đến chữ số thập phân thứ hai bằng\n\nA. 2,26.      B. 2,50.      C. 1,13.      D. 1,12.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3091,
+          "endLine": 3093
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 221,
+      "lessonChunkIndex": 4,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.36",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "3.36. Một vật rơi tự do từ độ cao 396,9 m. Biết quãng đường chuyển động S (mét) của vật phụ thuộc vào thời gian  $t$  (giây) bởi công thức  $S = 4,9t^2$ . Vật chạm đất sau\n\nA. 8 giây.      B. 5 giây.      C. 11 giây.      D. 9 giây.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3095,
+          "endLine": 3097
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 222,
+      "lessonChunkIndex": 5,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.37",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "## B. TỰ LUẬN\n\n3.37. Không sử dụng MTCT, tính giá trị của biểu thức\n\n$$A = \\sqrt{(\\sqrt{3} - 2)^2} + \\sqrt{4(2 + \\sqrt{3})^2} - \\frac{1}{2 - \\sqrt{3}}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3099,
+          "endLine": 3103
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 223,
+      "lessonChunkIndex": 6,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.38",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "3.38. Cho biểu thức  $A = \\frac{\\sqrt{x} + 2}{\\sqrt{x} - 2} - \\frac{4}{\\sqrt{x} + 2}$  ( $x \\geq 0$  và  $x \\neq 4$ ).\n\na) Rút gọn biểu thức A.  \nb) Tính giá trị của A tại  $x = 14$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3105,
+          "endLine": 3108
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 224,
+      "lessonChunkIndex": 7,
+      "pageNumber": 67,
+      "pageEndNumber": 67,
+      "printedPageNumbers": [
+        65
+      ],
+      "title": "Bài tập 3.39",
+      "headingPath": [
+        "Chương 3. Căn bậc hai và căn bậc ba",
+        "Bài tập cuối chương III"
+      ],
+      "chunkText": "3.39. Biết rằng nhiệt lượng toả ra trên dây dẫn được tính bởi công thức  $Q = I^2Rt$ , trong đó  $Q$  là nhiệt lượng tính bằng đơn vị Joule (J),  $R$  là điện trở tính bằng đơn vị Ohm ( $\\Omega$ ),  $I$  là cường độ dòng điện tính bằng đơn vị Ampe (A),  $t$  là thời gian tính bằng giây (s). Dòng điện chạy qua một dây dẫn có  $R = 10 \\ \\Omega$  trong thời gian 5 giây.\n\na) Thay dấu “?” trong bảng sau bằng các giá trị thích hợp.\n\n| $I(A)$ | 1 | 1,5 | 2 |\n|---|---|---|---|\n| $Q(J)$ | ? | ? | ? |\n\nb) Cường độ dòng điện là bao nhiêu Ampe để nhiệt lượng toả ra trên dây dẫn đạt 800 J?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 66,
+          "pageNumber": 67,
+          "printedPageNumber": 65,
+          "startLine": 3110,
+          "endLine": 3118
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 3,
+      "lessonNumber": null,
+      "unitKey": "chuong-03-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

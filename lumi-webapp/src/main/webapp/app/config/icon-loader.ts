@@ -24,6 +24,7 @@ import {
   faSignInAlt,
   faSignOutAlt,
   faSort,
+  faStar,
   faSync,
   faTachometerAlt,
   faTasks,
@@ -34,6 +35,7 @@ import {
   faUserPlus,
   faUsers,
   faUsersCog,
+  faWallet,
   faWrench,
 } from '@fortawesome/free-solid-svg-icons';
 
@@ -63,6 +65,7 @@ export const loadIcons = () => {
     faSignInAlt,
     faSignOutAlt,
     faSort,
+    faStar,
     faSync,
     faTachometerAlt,
     faTasks,
@@ -73,6 +76,7 @@ export const loadIcons = () => {
     faUserPlus,
     faUsers,
     faUsersCog,
+    faWallet,
     faWrench,
   );
 };

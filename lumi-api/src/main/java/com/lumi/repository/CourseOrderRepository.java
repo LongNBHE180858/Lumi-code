@@ -2,10 +2,10 @@ package com.lumi.repository;
 
 import com.lumi.domain.CourseOrder;
 import com.lumi.domain.enumeration.OrderStatus;
+import jakarta.persistence.LockModeType;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
-import java.time.Instant;
-import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
@@ -17,6 +17,7 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface CourseOrderRepository extends JpaRepository<CourseOrder, Long>, JpaSpecificationExecutor<CourseOrder> {
+    List<CourseOrder> findByStudentIdAndCourseIdAndOrderType(Long studentId, Long courseId, String orderType);
     Optional<CourseOrder> findByIdempotencyKey(String idempotencyKey);
 
     interface PaymentParticipants {
@@ -25,7 +26,9 @@ public interface CourseOrderRepository extends JpaRepository<CourseOrder, Long>,
     }
 
     // Chỉ đọc ID trước khi khóa tài khoản, tránh giữ entity có trạng thái cũ trong persistence context.
-    @Query("select o.buyer.id as buyerId, o.student.id as studentId from CourseOrder o where o.id = :id and o.orderType = 'COURSE' and o.buyer is not null")
+    @Query(
+        "select o.buyer.id as buyerId, o.student.id as studentId from CourseOrder o where o.id = :id and o.orderType = 'COURSE' and o.buyer is not null"
+    )
     Optional<PaymentParticipants> findPaymentParticipants(@Param("id") Long id);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -36,19 +39,16 @@ public interface CourseOrderRepository extends JpaRepository<CourseOrder, Long>,
     Optional<CourseOrder> findByIdAndBuyerIdAndOrderType(Long id, Long buyerId, String orderType);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
-    @Query("""
+    @Query(
+        """
         update CourseOrder o set o.status = com.lumi.domain.enumeration.OrderStatus.EXPIRED, o.updatedAt = :now
         where o.id = :id and o.buyer.id = :buyerId and o.orderType = 'COURSE'
         and o.status = com.lumi.domain.enumeration.OrderStatus.PENDING and o.expiresAt <= :now
-        """)
+        """
+    )
     int expirePendingOrder(@Param("id") Long id, @Param("buyerId") Long buyerId, @Param("now") Instant now);
 
-    List<CourseOrder> findByStudentIdAndCourseIdAndOrderTypeAndStatus(
-        Long studentId,
-        Long courseId,
-        String orderType,
-        OrderStatus status
-    );
+    List<CourseOrder> findByStudentIdAndCourseIdAndOrderTypeAndStatus(Long studentId, Long courseId, String orderType, OrderStatus status);
 
     @Query("select courseOrder from CourseOrder courseOrder where courseOrder.student.login = ?#{authentication.name}")
     List<CourseOrder> findByStudentIsCurrentUser();

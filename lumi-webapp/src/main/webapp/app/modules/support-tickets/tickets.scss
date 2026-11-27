@@ -165,31 +165,6 @@
   justify-content: flex-end;
 }
 
-.ticket-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-
-  label {
-    display: grid;
-    gap: 6px;
-    min-width: 180px;
-    color: #7894af;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  select {
-    min-height: 38px;
-    padding: 7px 10px;
-    border: 1px solid #d3e8f6;
-    border-radius: 9px;
-    background: #fff;
-    color: #102b59;
-  }
-}
-
 .ticket-error {
   margin: 10px 0;
   padding: 10px 12px;
@@ -262,8 +237,42 @@
   }
 }
 
+.ticket-table-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  label {
+    white-space: nowrap;
+  }
+
+  select {
+    max-width: 125px;
+    min-height: 27px;
+    padding: 3px 6px;
+    border: 1px solid #d3e8f6;
+    border-radius: 7px;
+    background: #fff;
+    color: #102b59;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #24a8e8;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.ticket-table .ticket-table-empty {
+  padding: 30px 14px;
+  color: #7894af;
+  text-align: center;
+}
+
 .ticket-subject-link,
-.ticket-row-link,
 .ticket-detail-back a {
   color: #168ecb;
   font-weight: 700;
@@ -312,6 +321,66 @@
   margin-top: 20px;
   color: #7894af;
   font-size: 13px;
+}
+
+.ticket-admin-pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 18px;
+}
+
+.ticket-admin-item-count {
+  color: #7894af;
+  font-size: 12px;
+}
+
+.ticket-admin-pagination-nav {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid #d3e8f6;
+  border-radius: 8px;
+
+  button {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    border: 0;
+    border-right: 1px solid #d3e8f6;
+    background: #fff;
+    color: #7894af;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    &:hover:not(:disabled, .active) {
+      background: #e6f5ff;
+      color: #24a8e8;
+    }
+
+    &:focus-visible {
+      position: relative;
+      outline: 2px solid #24a8e8;
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    &.active {
+      background: #24a8e8;
+      color: #fff;
+    }
+  }
 }
 
 .ticket-detail-back {

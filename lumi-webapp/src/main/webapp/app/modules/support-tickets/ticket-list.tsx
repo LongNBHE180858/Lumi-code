@@ -1,7 +1,7 @@
 import './tickets.scss';
 
 import React, { useEffect, useState, type FormEvent } from 'react';
-import { ArrowRight, Plus, RefreshCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Plus, RefreshCw } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 
 import AdminLayout from 'app/modules/administration/layout/admin-layout';
@@ -89,14 +89,16 @@ const TicketList = ({ admin = false }: { admin?: boolean }) => {
 
   const detailBase = admin ? '/admin/support-tickets' : '/support-tickets';
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const visiblePageCount = Math.min(5, pageCount);
+  const firstVisiblePage = Math.max(0, Math.min(page - 2, pageCount - visiblePageCount));
+  const visiblePages = Array.from({ length: visiblePageCount }, (_, index) => firstVisiblePage + index);
   const main = (
     <main className={`ticket-page${admin ? ' ticket-page-admin admin-page-content' : ' ticket-page-user'}`}>
       <div className="ticket-panel">
         <div className="ticket-heading">
           <div>
-            <span className="ticket-eyebrow">TRUNG TÂM HỖ TRỢ</span>
             <h1>{admin ? 'Quản lý yêu cầu hỗ trợ' : 'Yêu cầu hỗ trợ của tôi'}</h1>
-            <p>{admin ? 'Theo dõi và trả lời các yêu cầu từ người dùng.' : 'Gửi câu hỏi và trao đổi trực tiếp với đội ngũ LUMI.'}</p>
+            {!admin && <p>Gửi câu hỏi và trao đổi trực tiếp với đội ngũ LUMI.</p>}
           </div>
           <div className="ticket-heading-actions">
             <button
@@ -173,56 +175,19 @@ const TicketList = ({ admin = false }: { admin?: boolean }) => {
           </form>
         )}
 
-        {admin && (
-          <div className="ticket-filters">
-            <label>
-              <span>Trạng thái</span>
-              <select
-                value={statusFilter}
-                onChange={event => {
-                  setStatusFilter(event.target.value as TicketStatus | '');
-                  setPage(0);
-                }}
-              >
-                <option value="">Tất cả</option>
-                <option value="OPEN">Mới</option>
-                <option value="IN_PROGRESS">Đang xử lý</option>
-                <option value="RESOLVED">Đã giải quyết</option>
-              </select>
-            </label>
-            <label>
-              <span>Loại yêu cầu</span>
-              <select
-                value={typeFilter}
-                onChange={event => {
-                  setTypeFilter(event.target.value);
-                  setPage(0);
-                }}
-              >
-                <option value="">Tất cả</option>
-                {ticketTypes.map(item => (
-                  <option key={item.value} value={item.value}>
-                    {item.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        )}
-
         {loadError && (
           <p className="ticket-error" role="alert">
             {loadError}
           </p>
         )}
-        {loading ? (
+        {loading && !admin ? (
           <p className="ticket-muted" role="status">
             Đang tải danh sách yêu cầu...
           </p>
-        ) : tickets.length === 0 ? (
+        ) : tickets.length === 0 && !admin ? (
           <div className="ticket-empty">
             <h2>Chưa có yêu cầu nào</h2>
-            <p>{admin ? 'Thử thay đổi bộ lọc hoặc tìm kiếm.' : 'Khi cần hỗ trợ, bạn có thể tạo yêu cầu mới tại đây.'}</p>
+            <p>Khi cần hỗ trợ, bạn có thể tạo yêu cầu mới tại đây.</p>
           </div>
         ) : (
           <div className="ticket-table-wrap">
@@ -231,67 +196,154 @@ const TicketList = ({ admin = false }: { admin?: boolean }) => {
                 <tr>
                   <th>Mã</th>
                   <th>Tiêu đề</th>
-                  <th>Loại</th>
-                  {admin && <th>Người tạo</th>}
-                  <th>Trạng thái</th>
-                  <th>Ngày tạo</th>
                   <th>
-                    <span className="visually-hidden">Xem</span>
+                    {admin ? (
+                      <div className="ticket-table-filter">
+                        <label htmlFor="ticket-type-filter">Loại</label>
+                        <select
+                          id="ticket-type-filter"
+                          value={typeFilter}
+                          onChange={event => {
+                            setTypeFilter(event.target.value);
+                            setPage(0);
+                          }}
+                        >
+                          <option value="">Tất cả</option>
+                          {ticketTypes.map(item => (
+                            <option key={item.value} value={item.value}>
+                              {item.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : (
+                      'Loại'
+                    )}
                   </th>
+                  {admin && <th>Người tạo</th>}
+                  <th>
+                    {admin ? (
+                      <div className="ticket-table-filter">
+                        <label htmlFor="ticket-status-filter">Trạng thái</label>
+                        <select
+                          id="ticket-status-filter"
+                          value={statusFilter}
+                          onChange={event => {
+                            setStatusFilter(event.target.value as TicketStatus | '');
+                            setPage(0);
+                          }}
+                        >
+                          <option value="">Tất cả</option>
+                          <option value="OPEN">Mới</option>
+                          <option value="IN_PROGRESS">Đang xử lý</option>
+                          <option value="RESOLVED">Đã giải quyết</option>
+                        </select>
+                      </div>
+                    ) : (
+                      'Trạng thái'
+                    )}
+                  </th>
+                  <th>Ngày tạo</th>
                 </tr>
               </thead>
               <tbody>
-                {tickets.map(ticket => (
-                  <tr key={ticket.id}>
-                    <td>#{ticket.id}</td>
-                    <td>
-                      <Link className="ticket-subject-link" to={`${detailBase}/${ticket.id}`}>
-                        {ticket.subject}
-                      </Link>
-                    </td>
-                    <td>{typeLabel(ticket.type)}</td>
-                    {admin && <td>{ticket.userLogin}</td>}
-                    <td>
-                      <span className={`ticket-status ticket-status-${ticket.status.toLowerCase()}`}>{statusLabel(ticket.status)}</span>
-                    </td>
-                    <td>{ticketDate(ticket.createdAt)}</td>
-                    <td>
-                      <Link className="ticket-row-link" to={`${detailBase}/${ticket.id}`} aria-label={`Xem yêu cầu #${ticket.id}`}>
-                        <ArrowRight size={17} />
-                      </Link>
+                {admin && loading && (
+                  <tr>
+                    <td colSpan={6} className="ticket-table-empty">
+                      Đang tải danh sách yêu cầu...
                     </td>
                   </tr>
-                ))}
+                )}
+                {admin && !loading && tickets.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="ticket-table-empty">
+                      {statusFilter || typeFilter || search
+                        ? 'Không có yêu cầu phù hợp. Hãy thay đổi bộ lọc hoặc tìm kiếm.'
+                        : 'Chưa có yêu cầu nào.'}
+                    </td>
+                  </tr>
+                )}
+                {!loading &&
+                  tickets.map(ticket => (
+                    <tr key={ticket.id}>
+                      <td>#{ticket.id}</td>
+                      <td>
+                        <Link className="ticket-subject-link" to={`${detailBase}/${ticket.id}`}>
+                          {ticket.subject}
+                        </Link>
+                      </td>
+                      <td>{typeLabel(ticket.type)}</td>
+                      {admin && <td>{ticket.userLogin}</td>}
+                      <td>
+                        <span className={`ticket-status ticket-status-${ticket.status.toLowerCase()}`}>{statusLabel(ticket.status)}</span>
+                      </td>
+                      <td>{ticketDate(ticket.createdAt)}</td>
+                    </tr>
+                  ))}
               </tbody>
             </table>
           </div>
         )}
 
-        {!loading && total > 0 && (
-          <div className="ticket-pagination">
-            <span>
-              Trang {page + 1}/{pageCount} · {total} yêu cầu
-            </span>
-            <div>
-              <button
-                type="button"
-                className="ticket-button ticket-button-outline"
-                disabled={page === 0}
-                onClick={() => setPage(value => value - 1)}
-              >
-                Trước
-              </button>
-              <button
-                type="button"
-                className="ticket-button ticket-button-outline"
-                disabled={page + 1 >= pageCount}
-                onClick={() => setPage(value => value + 1)}
-              >
-                Sau
-              </button>
+        {!loading &&
+          (admin ? total > 0 : total > pageSize) &&
+          (admin ? (
+            <div className="ticket-admin-pagination">
+              <div className="ticket-admin-item-count">
+                Hiển thị {page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} trong tổng số {total} yêu cầu.
+              </div>
+              <nav className="ticket-admin-pagination-nav" aria-label="Phân trang yêu cầu hỗ trợ">
+                <button type="button" aria-label="Trang đầu" disabled={page === 0} onClick={() => setPage(0)}>
+                  <ChevronsLeft size={16} aria-hidden="true" />
+                </button>
+                <button type="button" aria-label="Trang trước" disabled={page === 0} onClick={() => setPage(page - 1)}>
+                  <ChevronLeft size={16} aria-hidden="true" />
+                </button>
+                {visiblePages.map(visiblePage => (
+                  <button
+                    key={visiblePage}
+                    type="button"
+                    className={visiblePage === page ? 'active' : undefined}
+                    aria-label={`Trang ${visiblePage + 1}`}
+                    aria-current={visiblePage === page ? 'page' : undefined}
+                    onClick={() => setPage(visiblePage)}
+                  >
+                    {visiblePage + 1}
+                  </button>
+                ))}
+                <button type="button" aria-label="Trang sau" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+                <button type="button" aria-label="Trang cuối" disabled={page + 1 >= pageCount} onClick={() => setPage(pageCount - 1)}>
+                  <ChevronsRight size={16} aria-hidden="true" />
+                </button>
+              </nav>
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="ticket-pagination">
+              <span>
+                Trang {page + 1}/{pageCount} · {total} yêu cầu
+              </span>
+              <div>
+                <button
+                  type="button"
+                  className="ticket-button ticket-button-outline"
+                  disabled={page === 0}
+                  onClick={() => setPage(value => value - 1)}
+                >
+                  Trước
+                </button>
+                <button
+                  type="button"
+                  className="ticket-button ticket-button-outline"
+                  disabled={page + 1 >= pageCount}
+                  onClick={() => setPage(value => value + 1)}
+                >
+                  Sau
+                </button>
+              </div>
+            </div>
+          ))}
       </div>
     </main>
   );

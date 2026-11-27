@@ -17,7 +17,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PayoutRequestRepository extends JpaRepository<PayoutRequest, Long>, JpaSpecificationExecutor<PayoutRequest> {
     List<PayoutRequest> findByWalletInstructorIdOrderByCreatedAtDesc(Long instructorId);
-    List<PayoutRequest> findAllByOrderByCreatedAtDesc();
     boolean existsByWalletIdAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(Long walletId, Instant from, Instant to);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

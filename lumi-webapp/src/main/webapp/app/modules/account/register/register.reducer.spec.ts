@@ -4,7 +4,7 @@ import { TranslatorContext } from 'react-jhipster';
 import { configureStore } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-import register, { handleRegister, reset } from './register.reducer';
+import register, { handleRegister, handleRegisterPrimaryStudent, reset } from './register.reducer';
 
 describe('Creating account tests', () => {
   const initialState = {
@@ -12,6 +12,7 @@ describe('Creating account tests', () => {
     registrationSuccess: false,
     registrationFailure: false,
     registeredEmail: '',
+    primaryRegistration: false,
     errorMessage: null,
     successMessage: null,
   };
@@ -41,6 +42,7 @@ describe('Creating account tests', () => {
           registrationSuccess: true,
           registrationFailure: true,
           registeredEmail: 'test@lumi.edu.vn',
+          primaryRegistration: true,
           errorMessage: '',
           successMessage: '',
         },
@@ -76,6 +78,15 @@ describe('Creating account tests', () => {
       ...initialState,
       registrationFailure: true,
       errorMessage: error.message,
+    });
+  });
+
+  it('marks primary student registration for direct login', () => {
+    expect(register(undefined, { type: handleRegisterPrimaryStudent.fulfilled.type })).toEqual({
+      ...initialState,
+      registrationSuccess: true,
+      primaryRegistration: true,
+      successMessage: 'Tài khoản đã được liên kết với phụ huynh. Bạn có thể đăng nhập.',
     });
   });
 

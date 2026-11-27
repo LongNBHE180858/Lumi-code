@@ -9,6 +9,7 @@ import {
   type TransactionView,
   type WalletView,
 } from './finance-api';
+import BankSelector from './bank-selector';
 import './finance.scss';
 
 const InstructorFinance = () => {
@@ -43,6 +44,10 @@ const InstructorFinance = () => {
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!bankCode) {
+      setError('Vui lòng chọn ngân hàng nhận tiền từ danh sách gợi ý.');
+      return;
+    }
     setSaving(true);
     setError('');
     setMessage('');
@@ -98,10 +103,7 @@ const InstructorFinance = () => {
                 onChange={event => setAmount(event.target.value)}
               />
             </label>
-            <label className="finance-field">
-              Ngân hàng
-              <input required maxLength={50} value={bankCode} onChange={event => setBankCode(event.target.value)} />
-            </label>
+            <BankSelector bankCode={bankCode} onChange={setBankCode} label="Ngân hàng nhận tiền" />
             <label className="finance-field">
               Số tài khoản
               <input required maxLength={100} value={bankAccount} onChange={event => setBankAccount(event.target.value)} />

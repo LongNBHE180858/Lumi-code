@@ -82,6 +82,9 @@ class InstructorCourseServiceTest {
     @Mock
     NotificationWebSocketService notificationWebSocketService;
 
+    @Mock
+    SgkCurriculumCatalog sgkCurriculumCatalog;
+
     @Spy
     @InjectMocks
     InstructorCourseServiceImpl service;
@@ -405,5 +408,37 @@ class InstructorCourseServiceTest {
         assertThatThrownBy(() -> service.withdrawReview(1L, new WithdrawReview(1L)))
             .isInstanceOf(ResponseStatusException.class)
             .hasMessageContaining("Only a pending course review can be withdrawn");
+    }
+
+    @Test
+    void initFromCurriculum_NotSystemCourse_Throws() {
+        course.setIsSystemCourse(false);
+        when(courses.findById(1L)).thenReturn(Optional.of(course));
+
+        assertThatThrownBy(() -> service.initFromCurriculum(1L, false))
+            .isInstanceOf(ResponseStatusException.class)
+            .hasMessageContaining("Chỉ khóa học hệ thống (SGK) mới có thể khởi tạo");
+    }
+
+    @Test
+    void initFromCurriculum_Success() {
+        course.setIsSystemCourse(true);
+        course.setStatus(RecordStatus.DRAFT);
+        when(courses.findById(1L)).thenReturn(Optional.of(course));
+        when(chapters.findByCourseIdOrderByOrderIndexAscIdAsc(1L)).thenReturn(List.of());
+        when(sgkCurriculumCatalog.getCurriculum(eq(course), any(), any())).thenReturn(
+            List.of(new SgkCurriculumCatalog.SgkChapterTemplate("Chương I", List.of("Bài 1", "Bài 2")))
+        );
+        when(chapters.save(any(Chapter.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(lessons.save(any(Lesson.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        doReturn(mockBuilder).when(service).changed(course);
+
+        Builder result = service.initFromCurriculum(1L, false);
+
+        assertThat(result).isNotNull();
+        verify(chapters).save(any(Chapter.class));
+        verify(lessons, times(2)).save(any(Lesson.class));
+        verify(courses).saveAndFlush(course);
+        verify(service).changed(course);
     }
 }

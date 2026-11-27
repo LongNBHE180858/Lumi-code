@@ -187,7 +187,7 @@ public class AuthController {
 
     @PostMapping("/parents/register")
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Đăng ký tài khoản dành cho Parents")
+    @Operation(summary = "Đăng ký tài khoản dành cho phụ huynh")
     public ResponseEntity<APIResponse<AuthResponseDTO>> registerParents(
         @Valid @RequestBody ParentRegisterRequestDTO registerRequestDTO,
         HttpServletRequest request
@@ -206,7 +206,7 @@ public class AuthController {
                 APIResponse.<AuthResponseDTO>builder()
                     .status(HttpStatus.CREATED.value())
                     .code(1000)
-                    .message("Đăng ký tài khoản Giáo viên thành công. Vui lòng xác thực mã OTP gửi về email để kích hoạt tài khoản.")
+                    .message("Đăng ký tài khoản Phụ huynh thành công. Vui lòng xác thực mã OTP gửi về email để kích hoạt tài khoản.")
                     .data(response)
                     .build()
             );

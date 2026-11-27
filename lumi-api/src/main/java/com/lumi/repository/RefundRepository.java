@@ -16,7 +16,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface RefundRepository extends JpaRepository<Refund, Long>, JpaSpecificationExecutor<Refund> {
     List<Refund> findByOrderBuyerIdOrderByCreatedAtDesc(Long buyerId);
-    List<Refund> findAllByOrderByCreatedAtDesc();
     boolean existsByOrderIdAndStatusIn(Long orderId, List<String> statuses);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

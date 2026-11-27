@@ -52,4 +52,6 @@ public interface QuestionRepository extends JpaRepository<Question, Long>, JpaSp
     @Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
     @Query("select question from Question question where question.id = :id")
     Optional<Question> findByIdForUpdate(@Param("id") Long id);
+
+    List<Question> findByPreviousQuestionIdAndIsDeletedFalseOrderByCreatedAtAsc(Long parentQuestionId);
 }

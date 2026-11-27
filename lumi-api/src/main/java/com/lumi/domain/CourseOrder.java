@@ -1,5 +1,6 @@
 package com.lumi.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.lumi.domain.enumeration.OrderStatus;
 import jakarta.persistence.*;
@@ -108,8 +109,7 @@ public class CourseOrder implements Serializable {
     @Column(name = "pricing_snapshot", columnDefinition = "text")
     private String pricingSnapshot;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne
     private User student;
 
     /** Account that purchased the order; null for legacy orders. */
@@ -448,6 +448,12 @@ public class CourseOrder implements Serializable {
     public CourseOrder student(User user) {
         this.setStudent(user);
         return this;
+    }
+
+    @JsonIgnore
+    @AssertTrue(message = "student is required for non-premium orders")
+    public boolean isStudentPresentWhenRequired() {
+        return "PREMIUM".equals(orderType) || student != null;
     }
 
     public Course getCourse() {

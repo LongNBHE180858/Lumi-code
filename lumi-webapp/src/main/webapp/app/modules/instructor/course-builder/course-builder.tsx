@@ -20,6 +20,7 @@ import {
 
 import { useAppDispatch, useAppSelector, type IRootState } from 'app/config/store';
 import { getCourseBuilder, resetCourseBuilder, requestCourseEdit } from './course-builder.reducer';
+import { notificationWebSocketService } from 'app/shared/notification/notification-websocket.service';
 
 import CourseBasicInfo from './basic-info/course-basic-info';
 import CurriculumTab, { CurriculumNavigation } from './curriculum/curriculum-tab';
@@ -82,9 +83,9 @@ export const CourseBuilder = ({ mode }: CourseBuilderProps = {}) => {
   // Lấy state trực tiếp từ Redux Store
   const { data: builderData, loading, saving, lastSavedTime } = useAppSelector(state => state.courseBuilder);
   const course = builderData?.course;
-  const lifecycle = courseLifecycle(builderData);
-  const readOnly = isBuilderReadOnly(builderData);
   const isSystemMode = mode === 'system' || location.pathname.includes('/admin/system-courses') || Boolean(course?.isSystemCourse);
+  const lifecycle = courseLifecycle(builderData);
+  const readOnly = isBuilderReadOnly(builderData, isSystemMode);
   const homeUrl = isSystemMode ? '/admin/system-courses' : '/instructor/courses';
 
   const [activeTab, setActiveTab] = useState<BuilderTabType>(() => initialBuilderTab(searchParams.get('step')));
@@ -159,6 +160,41 @@ export const CourseBuilder = ({ mode }: CourseBuilderProps = {}) => {
       request.abort();
     };
   }, [courseId, dispatch, store, homeUrl]);
+
+  // Lắng nghe thay đổi trạng thái khóa học theo thời gian thực (duyệt, từ chối, tạm ẩn, mở lại, rút duyệt...)
+  useEffect(() => {
+    if (!courseId) return;
+
+    const unsubscribe = notificationWebSocketService.subscribeTopic(`/topic/course-review/course/${courseId}`, (data: any) => {
+      if (!data) return;
+      if (data.action === 'APPROVE') {
+        toast.success('🎉 Khóa học đã được phê duyệt và chính thức xuất bản!');
+        void dispatch(getCourseBuilder(courseId));
+      } else if (data.action === 'REJECT' || data.action === 'REQUEST_REVISION') {
+        const reason = data.reason || data.feedback || '';
+        toast.warning(`⚠️ Khóa học cần chỉnh sửa thêm: ${reason || 'Vui lòng kiểm tra góp ý từ người duyệt.'}`, {
+          autoClose: 8000,
+        });
+        void dispatch(getCourseBuilder(courseId));
+      } else if (data.action === 'HIDE') {
+        toast.info(`ℹ️ Khóa học đã được tạm ẩn (${data.reason || 'Kiểm tra chất lượng'}).`);
+        void dispatch(getCourseBuilder(courseId));
+      } else if (data.action === 'UNHIDE') {
+        toast.success('Khóa học đã được mở lại thành công.');
+        void dispatch(getCourseBuilder(courseId));
+      } else if (data.action === 'SUBMIT_REVIEW') {
+        void dispatch(getCourseBuilder(courseId));
+      } else if (data.action === 'WITHDRAW_REVIEW') {
+        void dispatch(getCourseBuilder(courseId));
+      } else if (data.action === 'REQUEST_EDIT') {
+        void dispatch(getCourseBuilder(courseId));
+      }
+    });
+
+    return () => {
+      unsubscribe();
+    };
+  }, [courseId, dispatch]);
 
   const handleBasicInfoSaved = (savedCourseId: number, goNext: boolean) => {
     const nextTab = goNext ? 'curriculum' : 'basic-info';
@@ -328,7 +364,7 @@ export const CourseBuilder = ({ mode }: CourseBuilderProps = {}) => {
         </div>
       </Card>
 
-      {readOnly && (
+      {!isSystemMode && readOnly && (
         <Alert
           variant={course?.status === 'ACTIVE' || course?.status === 'HIDDEN' ? 'warning' : 'info'}
           className="rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 mb-4"
@@ -438,6 +474,7 @@ export const CourseBuilder = ({ mode }: CourseBuilderProps = {}) => {
           navigationRef={curriculumNavigationRef}
           onBack={() => setActiveTab('basic-info')}
           onNext={() => setActiveTab('exams')}
+          isSystemCourse={isSystemMode}
         />
       )}
       {activeTab === 'exams' && course && (
@@ -446,6 +483,7 @@ export const CourseBuilder = ({ mode }: CourseBuilderProps = {}) => {
           disabled={readOnly}
           onBack={() => setActiveTab('curriculum')}
           onNext={() => setActiveTab(isSystemMode ? 'preview' : 'pricing')}
+          isSystemCourse={isSystemMode}
         />
       )}
       {!isSystemMode && activeTab === 'pricing' && (
@@ -461,6 +499,7 @@ export const CourseBuilder = ({ mode }: CourseBuilderProps = {}) => {
           onBack={() => setActiveTab(isSystemMode ? 'exams' : 'pricing')}
           onNext={() => setActiveTab('review')}
           onNavigateTab={tab => setActiveTab(tab)}
+          isSystemCourse={isSystemMode}
         />
       )}
       {activeTab === 'review' && (

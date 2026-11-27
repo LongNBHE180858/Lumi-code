@@ -1,0 +1,83 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Mở đầu chương I",
+  "lessonNumber": null,
+  "lessonTitle": "Mở đầu chương I",
+  "chapterNumber": 1,
+  "chunks": [
+    {
+      "chunkIndex": 0,
+      "lessonChunkIndex": 0,
+      "pageNumber": 7,
+      "pageEndNumber": 7,
+      "printedPageNumbers": [
+        5
+      ],
+      "title": "Mở đầu chương I",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Mở đầu chương I"
+      ],
+      "chunkText": "Chương  \n**I**\n\n# PHƯƠNG TRÌNH VÀ HỆ HAI PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN\n\nĐẠI SỐ\n\n![](../batch_001_010/SGK Toán 9, tập một-mau (1)/_page_6_Picture_3.jpeg)\n\nKhi giải bài toán bằng cách lập phương trình, chúng ta dùng một chữ cái (thường là *x*) để thay thế cho một đại lượng chưa biết và thiết lập phương trình một ẩn. Tuy nhiên, có những bài toán có nhiều hơn một đại lượng chưa biết. Khi đó ta cũng có thể làm tương tự. Chẳng hạn, chọn hai chữ cái (*x* và *y*) thay thế cho hai đại lượng chưa biết. Nhưng khi đó ta cần thiết lập cái gì và làm như thế nào? Chương này sẽ giúp các em hiểu được những nội dung cơ bản nhất liên quan đến vấn đề đó.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 6,
+          "pageNumber": 7,
+          "printedPageNumber": 5,
+          "startLine": 180,
+          "endLine": 189
+        }
+      ],
+      "imageRefs": [
+        "../batch_001_010/SGK Toán 9, tập một-mau (1)/_page_6_Picture_3.jpeg"
+      ],
+      "chapterNumber": 1,
+      "lessonNumber": null,
+      "unitKey": "chuong-01-mo-dau",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

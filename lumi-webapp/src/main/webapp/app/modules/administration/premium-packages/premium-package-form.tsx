@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
+import { useBodyScrollLock } from 'app/shared/util/use-body-scroll-lock';
 
 import type { PremiumAiLimitPeriod, PremiumPackage, PremiumPackageInput, PremiumPackageType } from './premium-packages-api';
 
@@ -10,7 +11,10 @@ export const packageTypeLabels: Record<PremiumPackageType, string> = {
   INSTRUCTOR_CLASS: 'Giảng viên và một lớp',
 };
 
-const typeOptions = Object.entries(packageTypeLabels) as [PremiumPackageType, string][];
+const typeOptions: [PremiumPackageType, string][] = [
+  ['PARENT_FAMILY', packageTypeLabels.PARENT_FAMILY],
+  ['INSTRUCTOR_PERSONAL', packageTypeLabels.INSTRUCTOR_PERSONAL],
+];
 export const aiPeriodLabels: Record<PremiumAiLimitPeriod, string> = {
   DAY: 'Mỗi ngày',
   MONTH: 'Mỗi tháng',
@@ -54,6 +58,7 @@ interface PremiumPackageFormProps {
 }
 
 const PremiumPackageForm = ({ item, saving, error, onClose, onSave }: PremiumPackageFormProps) => {
+  useBodyScrollLock();
   const [values, setValues] = useState<FormValues>(() => valuesFrom(item));
   const [validationError, setValidationError] = useState('');
   const instructor = values.packageType === 'INSTRUCTOR_PERSONAL' || values.packageType === 'INSTRUCTOR_CLASS';
@@ -132,11 +137,6 @@ const PremiumPackageForm = ({ item, saving, error, onClose, onSave }: PremiumPac
           </label>
           {values.packageType === 'PARENT_FAMILY' && (
             <p className="admin-premium-help">Tối đa 4 người: phụ huynh mua gói và tối đa 3 học sinh đã liên kết.</p>
-          )}
-          {values.packageType === 'INSTRUCTOR_CLASS' && (
-            <p className="admin-premium-help">
-              Áp dụng cho giảng viên và một lớp được chọn. Học sinh vào lớp sau lúc mua không được hưởng quyền lợi của lượt mua đó.
-            </p>
           )}
           <label>
             Giá (VNĐ)

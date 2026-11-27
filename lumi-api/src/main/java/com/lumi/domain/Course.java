@@ -90,6 +90,9 @@ public class Course implements Serializable {
     @Column(name = "is_system_course")
     private Boolean isSystemCourse = false;
 
+    @Column(name = "semester")
+    private Integer semester;
+
     @Column(name = "created_at")
     private Instant createdAt;
 
@@ -422,6 +425,19 @@ public class Course implements Serializable {
 
     public void setIsSystemCourse(Boolean isSystemCourse) {
         this.isSystemCourse = isSystemCourse;
+    }
+
+    public Integer getSemester() {
+        return this.semester;
+    }
+
+    public Course semester(Integer semester) {
+        this.setSemester(semester);
+        return this;
+    }
+
+    public void setSemester(Integer semester) {
+        this.semester = semester;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

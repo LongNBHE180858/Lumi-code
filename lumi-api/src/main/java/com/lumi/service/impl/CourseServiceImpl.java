@@ -15,7 +15,10 @@ import com.lumi.repository.ChapterRepository;
 import com.lumi.repository.CourseRepository;
 import com.lumi.repository.CourseReviewRepository;
 import com.lumi.repository.LessonRepository;
+import com.lumi.security.AuthoritiesConstants;
+import com.lumi.security.SecurityUtils;
 import com.lumi.service.CourseService;
+import com.lumi.service.StudentCourseService;
 import com.lumi.service.UserProfileService;
 import com.lumi.service.dto.CourseBrowseRequest;
 import com.lumi.service.dto.CourseBrowseResponse;
@@ -60,6 +63,7 @@ public class CourseServiceImpl implements CourseService {
     private final UserProfileService userProfileService;
     private final CourseEnrollmentRepository courseEnrollmentRepository;
     private final ParentPurchaseAccessService purchaseAccessService;
+    private final StudentCourseService studentCourseService;
 
     private final CourseMapper courseMapper;
 
@@ -71,7 +75,8 @@ public class CourseServiceImpl implements CourseService {
         ChapterRepository chapterRepository,
         UserProfileService userProfileService,
         CourseEnrollmentRepository courseEnrollmentRepository,
-        ParentPurchaseAccessService purchaseAccessService
+        ParentPurchaseAccessService purchaseAccessService,
+        StudentCourseService studentCourseService
     ) {
         this.courseRepository = courseRepository;
         this.courseMapper = courseMapper;
@@ -81,6 +86,7 @@ public class CourseServiceImpl implements CourseService {
         this.userProfileService = userProfileService;
         this.courseEnrollmentRepository = courseEnrollmentRepository;
         this.purchaseAccessService = purchaseAccessService;
+        this.studentCourseService = studentCourseService;
     }
 
     @Override
@@ -218,6 +224,11 @@ public class CourseServiceImpl implements CourseService {
             .gradeName(grade.getName())
             .price(course.getPrice())
             .validDurationDays(course.getValidDurationDays())
+            .accessDurationValue(course.getAccessDurationValue())
+            .accessDurationUnit(course.getAccessDurationUnit())
+            .studentAccess(
+                SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.STUDENT) ? studentCourseService.getAccess(id) : null
+            )
             .author(getPublicAuthor(course.getAuthor()))
             .chapterCount(chapterItems.size())
             .lessonCount(lessons.size())

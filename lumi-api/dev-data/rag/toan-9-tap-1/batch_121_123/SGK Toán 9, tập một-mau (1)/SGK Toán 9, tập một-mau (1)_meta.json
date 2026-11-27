@@ -1,0 +1,204 @@
+{
+  "table_of_contents": [
+    {
+      "title": "B\u1ea2NG GI\u1ea2I TH\u00cdCH THU\u1eacT NG\u1eee",
+      "heading_level": null,
+      "page_id": 120,
+      "polygon": [
+        [
+          95.178,
+          78.336
+        ],
+        [
+          492.30000000000007,
+          78.336
+        ],
+        [
+          492.30000000000007,
+          124.416
+        ],
+        [
+          95.178,
+          124.416
+        ]
+      ]
+    },
+    {
+      "title": "Ch\u1ecbu tr\u00e1ch nhi\u1ec7m xu\u1ea5t b\u1ea3n:",
+      "heading_level": null,
+      "page_id": 121,
+      "polygon": [
+        [
+          133.468,
+          367.104
+        ],
+        [
+          420.09599999999995,
+          367.104
+        ],
+        [
+          420.09599999999995,
+          397.824
+        ],
+        [
+          133.468,
+          397.824
+        ]
+      ]
+    },
+    {
+      "title": "Ch\u1ecbu tr\u00e1ch nhi\u1ec7m n\u1ed9i dung:",
+      "heading_level": null,
+      "page_id": 121,
+      "polygon": [
+        [
+          133.468,
+          460.79999999999995
+        ],
+        [
+          423.37800000000004,
+          460.79999999999995
+        ],
+        [
+          423.37800000000004,
+          488.448
+        ],
+        [
+          133.468,
+          488.448
+        ]
+      ]
+    },
+    {
+      "title": "TO\u00c1N 9 - T\u1eacP M\u1ed8T",
+      "heading_level": null,
+      "page_id": 121,
+      "polygon": [
+        [
+          133.468,
+          1095.168
+        ],
+        [
+          340.23400000000004,
+          1095.168
+        ],
+        [
+          340.23400000000004,
+          1122.816
+        ],
+        [
+          133.468,
+          1122.816
+        ]
+      ]
+    },
+    {
+      "title": "B\u1ed8 S\u00c1CH GI\u00c1O KHOA L\u1edaP 9 \u2013 K\u1ebeT N\u1ed0I TRI TH\u1ee8C V\u1edaI CU\u1ed8C S\u1ed0NG",
+      "heading_level": null,
+      "page_id": 122,
+      "polygon": [
+        [
+          171.60100000000003,
+          821.76
+        ],
+        [
+          936.7009999999999,
+          821.76
+        ],
+        [
+          936.7009999999999,
+          857.0880000000001
+        ],
+        [
+          171.60100000000003,
+          857.0880000000001
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 120,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 121,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Text",
+          22
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 122,
+      "text_extraction_method": "surya",
+      "block_counts": [
+        [
+          "Text",
+          6
+        ],
+        [
+          "Picture",
+          4
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/SGK To\u00e1n 9, t\u1eadp m\u1ed9t-mau (1)"
+}

@@ -1,0 +1,629 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+  "lessonNumber": 15,
+  "lessonTitle": "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+  "chapterNumber": 5,
+  "chunks": [
+    {
+      "chunkIndex": 303,
+      "lessonChunkIndex": 0,
+      "pageNumber": 93,
+      "pageEndNumber": 93,
+      "printedPageNumbers": [
+        91
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên"
+      ],
+      "chunkText": "Bài 15\n\n# ĐỘ DÀI CỦA CUNG TRÒN. DIỆN TÍCH HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN\n\n| Khái niệm, thuật ngữ | Kiến thức, kĩ năng |\n|---|---|\n| <ul> <li>Hình quạt tròn</li> <li>Hình vành khuyên</li> </ul> | <ul> <li>Tính độ dài cung tròn.</li> <li>Tính diện tích hình quạt tròn và hình vành khuyên.</li> </ul> |\n\nSố người trên một địa bàn đã được tiêm mũi 4 phòng dịch Covid-19 đạt 40% trong tổng số các đối tượng cần được tiêm. Để hoàn thành một biểu đồ hình quạt tròn, Trang cần vẽ hình quạt tròn biểu thị số liệu 40%. Em có thể giúp bạn Trang được không?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 92,
+          "pageNumber": 93,
+          "printedPageNumber": 91,
+          "startLine": 4392,
+          "endLine": 4400
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 304,
+      "lessonChunkIndex": 1,
+      "pageNumber": 93,
+      "pageEndNumber": 93,
+      "printedPageNumbers": [
+        91
+      ],
+      "title": "1 ĐỘ DÀI CỦA CUNG TRÒN",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "1 ĐỘ DÀI CỦA CUNG TRÒN"
+      ],
+      "chunkText": "## 1 ĐỘ DÀI CỦA CUNG TRÒN\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_92_Picture_5.jpeg)\n\n### Công thức tính độ dài của cung tròn\n\nNgười ta chứng minh được rằng tỉ số giữa chu vi và đường kính của một đường tròn luôn bằng một số vô tỉ không đổi gọi là số  $\\pi$  (đọc là pi). Ta có thể tìm được giá trị gần đúng của  $\\pi$  nhờ máy tính cầm tay. Trong đời sống, ta thường lấy  $\\pi \\approx 3,14$ .\n\nDo đó, ta có công thức tính độ dài  $C$  của đường tròn ( $O; R$ ), đường kính  $d = 2R$  là:\n\n$$C = \\pi d = 2\\pi R. \\quad (1)$$\n\n**HĐ1**\n\nBiết rằng trên một đường tròn, hai cung bằng nhau thì có cùng độ dài và độ dài của cung tỉ lệ với số đo của nó. Từ đó hãy lập công thức tính độ dài cung  $n^\\circ$  của đường tròn bán kính  $R$  bằng cách thực hiện các bước sau:\n\na) Từ (1), tính độ dài của cung  $1^\\circ$ .\n\nb) Tính độ dài  $l$  của cung  $n^\\circ$ .\n\nTa có công thức tính độ dài  $l$  của cung  $n^\\circ$  trên đường tròn ( $O; R$ ):\n\n$$l = \\frac{n}{180} \\pi R. \\quad (2)$$\n\n**Nhận xét.** Từ hai công thức (1) và (2), ta được  $l = \\frac{n}{360} \\pi d = \\frac{n}{360} C$  hay  $\\frac{l}{C} = \\frac{n}{360}$ , nghĩa là:\n\nTỉ số giữa độ dài cung  $n^\\circ$  và độ dài đường tròn (cùng bán kính) đúng bằng  $\\frac{n}{360}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 92,
+          "pageNumber": 93,
+          "printedPageNumber": 91,
+          "startLine": 4402,
+          "endLine": 4428
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_92_Picture_5.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 305,
+      "lessonChunkIndex": 2,
+      "pageNumber": 93,
+      "pageEndNumber": 94,
+      "printedPageNumbers": [
+        91,
+        92
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "1 ĐỘ DÀI CỦA CUNG TRÒN"
+      ],
+      "chunkText": "### Ví dụ 1\n\nCho  $A$  và  $B$  là hai điểm trên đường tròn ( $O; 3$  cm) sao cho  $\\widehat{AOB} = 120^\\circ$ . Tính số đo và độ dài các cung có hai mút  $A, B$ .\n\n\n\n### Giải (H.5.13)\n\nTa có hai cung:\n\n- Cung nhỏ  $AB$  bị chắn bởi góc ở tâm  $AOB$ .\n\n$$\\text{Do đó sđ } \\widehat{AB} = \\widehat{AOB} = 120^\\circ;$$\n\nĐộ dài  $l_1$  của cung  $AB$  là:\n\n$$l_1 = \\frac{120}{180} \\pi \\cdot 3 = 2\\pi \\text{ (cm).}$$\n\n- Cung lớn  $AmB$  có số đo là:\n\n$$\\text{sđ } \\widehat{AmB} = 360^\\circ - 120^\\circ = 240^\\circ.$$\n\nĐộ dài  $l_2$  của cung  $AmB$  là:\n\n$$l_2 = \\frac{240}{180} \\pi \\cdot 3 = 4\\pi \\text{ (cm).}$$\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_10.jpeg)\n\nHình 5.13\n\n### Luyện tập 1\n\nTính độ dài cung  $40^\\circ$  của đường tròn bán kính 9 cm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 92,
+          "pageNumber": 93,
+          "printedPageNumber": 91,
+          "startLine": 4430,
+          "endLine": 4433
+        },
+        {
+          "ocrPageId": 92,
+          "pageNumber": 93,
+          "printedPageNumber": 91,
+          "startLine": 4435,
+          "endLine": 4435
+        },
+        {
+          "ocrPageId": 93,
+          "pageNumber": 94,
+          "printedPageNumber": 92,
+          "startLine": 4437,
+          "endLine": 4464
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_10.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 306,
+      "lessonChunkIndex": 3,
+      "pageNumber": 94,
+      "pageEndNumber": 94,
+      "printedPageNumbers": [
+        92
+      ],
+      "title": "Vận dụng 1",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "1 ĐỘ DÀI CỦA CUNG TRÒN"
+      ],
+      "chunkText": "### Vận dụng 1\n\nBánh xe (khi bơm căng) của một chiếc xe đạp có đường kính 650 mm. Biết rằng khi giò đĩa quay một vòng thì bánh xe quay được khoảng 3,3 vòng (H.5.14). Hỏi chiếc xe đạp di chuyển được quãng đường dài bao nhiêu mét sau khi người đi xe đạp 10 vòng liên tục?\n\n*Hướng dẫn:* Khi bánh xe quay 3,3 vòng thì mỗi điểm trên bánh xe di chuyển được một độ dài bằng 3,3 lần chu vi đường tròn.\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_17.jpeg)\n\nGiò đĩa\n\nHình 5.14",
+      "sourceRanges": [
+        {
+          "ocrPageId": 93,
+          "pageNumber": 94,
+          "printedPageNumber": 92,
+          "startLine": 4466,
+          "endLine": 4476
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_17.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 307,
+      "lessonChunkIndex": 4,
+      "pageNumber": 94,
+      "pageEndNumber": 95,
+      "printedPageNumbers": [
+        92,
+        93
+      ],
+      "title": "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN"
+      ],
+      "chunkText": "## 2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_21.jpeg)\n\n### Hình tròn, hình quạt tròn và hình vành khuyên\n\n1) **Hình quạt tròn** là phần hình tròn giới hạn bởi một cung tròn và hai bán kính đi qua hai đầu mút của cung đó (H.5.15).\n\n2) **Hình vành khuyên** (còn gọi là hình vành khăn) (H.5.16) là phần nằm giữa hai đường tròn có cùng tâm và bán kính khác nhau (còn gọi là *hai đường tròn đồng tâm*).\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_25.jpeg)\n\nHình 5.15\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_27.jpeg)\n\nHình 5.16\n\n\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_94_Picture_0.jpeg)\n\nEm hãy tìm một số hình ảnh của hình quạt tròn và hình vành khuyên trong thực tế.\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_94_Picture_2.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 93,
+          "pageNumber": 94,
+          "printedPageNumber": 92,
+          "startLine": 4478,
+          "endLine": 4495
+        },
+        {
+          "ocrPageId": 93,
+          "pageNumber": 94,
+          "printedPageNumber": 92,
+          "startLine": 4497,
+          "endLine": 4497
+        },
+        {
+          "ocrPageId": 94,
+          "pageNumber": 95,
+          "printedPageNumber": 93,
+          "startLine": 4499,
+          "endLine": 4504
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_21.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_25.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_93_Picture_27.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_94_Picture_0.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_94_Picture_2.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 308,
+      "lessonChunkIndex": 5,
+      "pageNumber": 95,
+      "pageEndNumber": 95,
+      "printedPageNumbers": [
+        93
+      ],
+      "title": "Diện tích hình quạt tròn và hình vành khuyên",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN"
+      ],
+      "chunkText": "### Diện tích hình quạt tròn và hình vành khuyên\n\nTa đã biết, diện tích hình tròn bán kính  $R$  được tính theo công thức  $S = \\pi R^2$ . Hãy thực hiện các hoạt động sau để tìm công thức tính diện tích của hình quạt tròn và hình vành khuyên.\n\n**HĐ2**\n\nBiết rằng hai hình quạt tròn ứng với hai cung bằng nhau trên một đường tròn thì có diện tích bằng nhau và diện tích hình quạt tròn tỉ lệ với số đo của cung tương ứng với nó. Hãy thiết lập công thức tính diện tích hình quạt tròn bán kính  $R$  ứng với cung  $n^\\circ$  bằng cách thực hiện từng bước sau:\n\n1. Tính diện tích hình quạt tròn ứng với cung  $1^\\circ$ ;\n2. Tính diện tích hình quạt tròn ứng với cung  $n^\\circ$ .\n\n**HĐ3**\n\nThiết lập công thức tính diện tích hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính là  $R$  và  $r$  ( $R > r$ ).\n\n- *Diện tích  $S_q$  của hình quạt tròn bán kính  $R$  ứng với cung  $n^\\circ$ :*\n\n$$S_q = \\frac{n}{360} \\pi R^2 = \\frac{l \\cdot R}{2}. \\quad (3)$$\n\n- *Diện tích  $S_v$  của hình vành khuyên tạo bởi hai đường tròn đồng tâm có bán kính  $R$  và  $r$ :*\n\n$$S_v = \\pi(R^2 - r^2) \\quad (\\text{với } R > r). \\quad (4)$$\n\n### Nhận xét\n\nCông thức (3) có thể viết là  $S_q = \\frac{n}{360} S$  hay  $\\frac{S_q}{S} = \\frac{n}{360} = \\frac{l}{C}$ , nghĩa là:\n\nTỉ số giữa diện tích hình quạt tròn ứng với cung  $n^\\circ$  và diện tích hình tròn (cùng bán kính) đúng bằng  $\\frac{n}{360}$  và bằng tỉ số giữa độ dài cung  $n^\\circ$  và độ dài đường tròn.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 94,
+          "pageNumber": 95,
+          "printedPageNumber": 93,
+          "startLine": 4506,
+          "endLine": 4533
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 309,
+      "lessonChunkIndex": 6,
+      "pageNumber": 95,
+      "pageEndNumber": 95,
+      "printedPageNumbers": [
+        93
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN"
+      ],
+      "chunkText": "### Ví dụ 2\n\nTính diện tích của hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính là 3 m và 5 m.\n\n### Giải\n\nGọi  $S_v$  là diện tích cần tính.\n\nTa có  $S_v = \\pi(5^2 - 3^2) = 16\\pi (\\text{m}^2)$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 94,
+          "pageNumber": 95,
+          "printedPageNumber": 93,
+          "startLine": 4535,
+          "endLine": 4543
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 310,
+      "lessonChunkIndex": 7,
+      "pageNumber": 96,
+      "pageEndNumber": 96,
+      "printedPageNumbers": [
+        94
+      ],
+      "title": "Ví dụ 3",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN"
+      ],
+      "chunkText": "### Ví dụ 3\n\nTính diện tích của hình quạt tròn bán kính 5 cm và có độ dài cung tương ứng với nó bằng  $4\\pi$  cm.\n\n### Giải\n\nTheo đề bài, hình quạt tròn có độ dài cung tương ứng với nó là  $l = 4\\pi$  cm, bán kính là  $R = 5$  cm. Do đó theo (3), diện tích  $S$  của nó là:\n\n$$S = \\frac{l \\cdot R}{2} = \\frac{4\\pi \\cdot 5}{2} = 10\\pi \\text{ (cm}^2\\text{)}.$$",
+      "sourceRanges": [
+        {
+          "ocrPageId": 95,
+          "pageNumber": 96,
+          "printedPageNumber": 94,
+          "startLine": 4549,
+          "endLine": 4557
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 311,
+      "lessonChunkIndex": 8,
+      "pageNumber": 96,
+      "pageEndNumber": 96,
+      "printedPageNumbers": [
+        94
+      ],
+      "title": "Thực hành",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN"
+      ],
+      "chunkText": "### Thực hành\n\nTrở lại *tình huống mở đầu*. Hãy vẽ (tô màu) hình quạt tròn theo hướng dẫn sau:\n\n- Vẽ đường tròn tâm  $O$  (với bán kính tuỳ chọn).\n- Hình quạt tròn cần vẽ ứng với cung có số đo bằng 40% của  $360^\\circ$ . Tính số đo của cung cần vẽ.\n- Vẽ góc ở tâm có số đo tìm được và tô màu hình quạt tròn tương ứng.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 95,
+          "pageNumber": 96,
+          "printedPageNumber": 94,
+          "startLine": 4559,
+          "endLine": 4565
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "activity",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        303
+      ]
+    },
+    {
+      "chunkIndex": 312,
+      "lessonChunkIndex": 9,
+      "pageNumber": 96,
+      "pageEndNumber": 96,
+      "printedPageNumbers": [
+        94
+      ],
+      "title": "Luyện tập 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN"
+      ],
+      "chunkText": "### Luyện tập 2\n\nTính diện tích của hình quạt tròn đã vẽ trong Thực hành trên nếu bán kính của nó bằng 4 cm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 95,
+          "pageNumber": 96,
+          "printedPageNumber": 94,
+          "startLine": 4567,
+          "endLine": 4569
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "practice",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": [
+        311
+      ]
+    },
+    {
+      "chunkIndex": 313,
+      "lessonChunkIndex": 10,
+      "pageNumber": 96,
+      "pageEndNumber": 96,
+      "printedPageNumbers": [
+        94
+      ],
+      "title": "Vận dụng 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "2 HÌNH QUẠT TRÒN VÀ HÌNH VÀNH KHUYÊN"
+      ],
+      "chunkText": "### Vận dụng 2\n\nMột tấm bia tạo bởi năm đường tròn đồng tâm lần lượt có bán kính là 5 cm, 10 cm, 15 cm, 20 cm và 30 cm (H.5.17). Giả thiết rằng người chơi ném phi tiêu một cách ngẫu nhiên và luôn trúng bia. Tính xác suất ném trúng vòng 8 (hình vành khuyên nằm giữa đường tròn thứ hai và thứ ba), biết rằng xác suất cần tìm bằng tỉ số giữa diện tích của hình vành khuyên tương ứng với diện tích của hình tròn lớn nhất.\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_95_Picture_12.jpeg)\n\nHình 5.17",
+      "sourceRanges": [
+        {
+          "ocrPageId": 95,
+          "pageNumber": 96,
+          "printedPageNumber": 94,
+          "startLine": 4571,
+          "endLine": 4577
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_95_Picture_12.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "application",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 314,
+      "lessonChunkIndex": 11,
+      "pageNumber": 96,
+      "pageEndNumber": 96,
+      "printedPageNumbers": [
+        94
+      ],
+      "title": "Bài tập 5.9",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "Bài tập"
+      ],
+      "chunkText": "### BÀI TẬP\n\n5.9. Cho đường tròn ( $O$ ; 4 cm) và ba điểm  $A, B, C$  trên đường tròn đó sao cho tam giác  $ABC$  cân tại đỉnh  $A$  và số đo của cung nhỏ  $BC$  bằng  $70^\\circ$ .\n\n1. Giải thích tại sao hai cung nhỏ  $AB$  và  $AC$  bằng nhau.\n2. Tính độ dài của các cung  $BC, AB$  và  $AC$  (làm tròn kết quả đến hàng phần mười).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 95,
+          "pageNumber": 96,
+          "printedPageNumber": 94,
+          "startLine": 4579,
+          "endLine": 4584
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 315,
+      "lessonChunkIndex": 12,
+      "pageNumber": 97,
+      "pageEndNumber": 97,
+      "printedPageNumbers": [
+        95
+      ],
+      "title": "Bài tập 5.10",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "Bài tập"
+      ],
+      "chunkText": "**5.10.** Tính diện tích của hình quạt tròn bán kính 4 cm, ứng với cung  $36^\\circ$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 96,
+          "pageNumber": 97,
+          "printedPageNumber": 95,
+          "startLine": 4590,
+          "endLine": 4590
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 316,
+      "lessonChunkIndex": 13,
+      "pageNumber": 97,
+      "pageEndNumber": 97,
+      "printedPageNumbers": [
+        95
+      ],
+      "title": "Bài tập 5.11",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "Bài tập"
+      ],
+      "chunkText": "**5.11.** Tính diện tích hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính là 6 cm và 4 cm.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 96,
+          "pageNumber": 97,
+          "printedPageNumber": 95,
+          "startLine": 4592,
+          "endLine": 4592
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 317,
+      "lessonChunkIndex": 14,
+      "pageNumber": 97,
+      "pageEndNumber": 97,
+      "printedPageNumbers": [
+        95
+      ],
+      "title": "Bài tập 5.12",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "Bài tập"
+      ],
+      "chunkText": "**5.12.** Có hai chiếc bánh pizza hình tròn (H.5.18). Chiếc bánh thứ nhất có đường kính 16 cm được cắt thành 6 miếng đều nhau có dạng hình quạt tròn. Chiếc bánh thứ hai có đường kính 18 cm được cắt thành 8 miếng đều nhau có dạng hình quạt tròn. Hãy so sánh diện tích bề mặt của hai miếng bánh cắt ra từ chiếc bánh thứ nhất và thứ hai.\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_96_Picture_3.jpeg)\n\nHình 5.18",
+      "sourceRanges": [
+        {
+          "ocrPageId": 96,
+          "pageNumber": 97,
+          "printedPageNumber": 95,
+          "startLine": 4594,
+          "endLine": 4598
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_96_Picture_3.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 318,
+      "lessonChunkIndex": 15,
+      "pageNumber": 97,
+      "pageEndNumber": 97,
+      "printedPageNumbers": [
+        95
+      ],
+      "title": "Bài tập 5.13",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 15",
+        "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "Bài tập"
+      ],
+      "chunkText": "**5.13.** Một chiếc quạt giấy khi xoè ra có dạng nửa hình tròn bán kính 2,2 dm như Hình 5.19. Tính diện tích phân giấy của chiếc quạt, biết rằng khi gấp lại, phân giấy có chiều dài khoảng 1,6 dm (làm tròn kết quả đến hàng phân trăm của  $\\text{dm}^2$ ).\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_96_Picture_6.jpeg)\n\nHình 5.19",
+      "sourceRanges": [
+        {
+          "ocrPageId": 96,
+          "pageNumber": 97,
+          "printedPageNumber": 95,
+          "startLine": 4600,
+          "endLine": 4604
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_96_Picture_6.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 15,
+      "unitKey": "bai-15",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

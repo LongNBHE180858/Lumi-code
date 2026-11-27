@@ -3,6 +3,7 @@
     xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
     <property name="now" value="current_timestamp" dbms="postgresql"/>
     <property name="floatType" value="float4" dbms="postgresql"/>
     <property name="clobType" value="text" dbms="postgresql"/>
@@ -11,6 +12,7 @@
     <property name="datetimeType" value="datetime" dbms="postgresql"/>
     <property name="timeType" value="time(6)" dbms="postgresql"/>
 
+    <!-- Schema Entities -->
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261012230434_added_entity_UserProfile.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261012230435_added_entity_TeacherVerification.xml" relativeToChangelogFile="false"/>
@@ -72,6 +74,8 @@
     <include file="config/liquibase/changelog/20261101222545_added_entity_AiGeneratedContent.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261101222546_added_entity_QuestionKnowledgeLink.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+
+    <!-- Entity Constraints -->
     <include file="config/liquibase/changelog/20261012230434_added_entity_constraints_UserProfile.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261012230435_added_entity_constraints_TeacherVerification.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261012230436_added_entity_constraints_ParentStudentLink.xml" relativeToChangelogFile="false"/>
@@ -129,14 +133,16 @@
     <include file="config/liquibase/changelog/20261101222545_added_entity_constraints_AiGeneratedContent.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261101222546_added_entity_constraints_QuestionKnowledgeLink.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+
+    <!-- Incremental & Custom ChangeLogs -->
     <include file="config/liquibase/changelog/20261018174000_added_entity_EmailOtp.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
     <include file="config/liquibase/changelog/20261021000000_unique_pending_course_review.xml" relativeToChangelogFile="false"/>
-
+<!--    <include file="config/liquibase/changelog/20261021120000_added_learning_roles.xml" relativeToChangelogFile="false"/>-->
     <include file="config/liquibase/changelog/20261022120000_instructor_review_metadata.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261026110000_seed_knowledge_graph_subjects.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261103000000_enable_vector_extensions.xml" relativeToChangelogFile="false"/>
-    
+
     <include file="config/liquibase/changelog/20261107020000_add_course_chapter_to_exams.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261110000000_otp_hardening.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261110010000_login_challenge_columns.xml" relativeToChangelogFile="false"/>
@@ -152,4 +158,15 @@
     <include file="config/liquibase/changelog/20261116000000_class_material_progress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261117000000_remove_class_material_progress.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261117010000_class_assignment_media.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261124000000_premium_order_student_optional.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261125000000_orders_student_by_type.xml" relativeToChangelogFile="false"/>
+
+    <include file="config/liquibase/changelog/20261118000000_student_course_enrollment_unique.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261118010000_student_course_learning_metadata.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261118020000_student_lesson_progress_unique.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261118030000_default_material_purpose_theory.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261118000000_add_course_semester.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261118040000_normalize_parent_role.xml" relativeToChangelogFile="false"/>
+
+    <include file="config/liquibase/changelog/20261104230000_classroom_materials_and_enrollment.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

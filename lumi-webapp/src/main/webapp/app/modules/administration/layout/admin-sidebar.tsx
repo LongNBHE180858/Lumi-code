@@ -43,7 +43,7 @@ const navigation: { title: string; items: NavItem[] }[] = [
   {
     title: 'KINH DOANH',
     items: [
-      { label: 'Gói Premium', icon: Package, to: '/admin/premium-packages' },
+      { label: 'Premium', icon: Package, to: '/admin/premium-packages' },
       { label: 'Rút tiền & Hoàn tiền', icon: Wallet, to: '/admin/finance' },
       { label: 'Báo cáo & Thống kê', icon: ChartNoAxesCombined },
     ],

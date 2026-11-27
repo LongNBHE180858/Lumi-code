@@ -47,6 +47,35 @@ const statusLabels: Record<string, { label: string; className: string }> = {
   PENDING: { label: 'Chờ duyệt', className: 'status-draft' },
 };
 
+const SystemCourseThumbnail = ({ item }: { item: ISystemCourseItem }) => {
+  const [url, setUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setUrl(null);
+    if (item.thumbnailUrl) {
+      axios
+        .get<{ url: string }>(`/api/instructor/courses/${item.id}/thumbnail/access`, { signal: controller.signal })
+        .then(response => {
+          if (!controller.signal.aborted) setUrl(response.data.url);
+        })
+        .catch(() => {
+          /* Giữ placeholder nếu không tải được ảnh */
+        });
+    }
+    return () => controller.abort();
+  }, [item.id, item.thumbnailUrl, item.updatedAt]);
+
+  return url ? (
+    <img src={url} alt={item.title} onError={() => setUrl(null)} />
+  ) : (
+    <div className="thumb-fallback">
+      <FontAwesomeIcon icon={faBookOpen} size="2x" />
+      <span>Kho tài liệu SGK</span>
+    </div>
+  );
+};
+
 export const AdminSystemCourseList = () => {
   const navigate = useNavigate();
   const [courses, setCourses] = useState<ISystemCourseItem[]>([]);
@@ -219,14 +248,7 @@ export const AdminSystemCourseList = () => {
               return (
                 <div key={item.id} className="course-card">
                   <div className="card-thumb">
-                    {item.thumbnailUrl ? (
-                      <img src={item.thumbnailUrl} alt={item.title} />
-                    ) : (
-                      <div className="thumb-fallback">
-                        <FontAwesomeIcon icon={faBookOpen} size="2x" />
-                        <span>Kho tài liệu SGK</span>
-                      </div>
-                    )}
+                    <SystemCourseThumbnail item={item} />
                     <span className="badge-system">SGK Hệ thống</span>
                     <span className={`badge-status ${statusCfg.className}`}>{statusCfg.label}</span>
                   </div>

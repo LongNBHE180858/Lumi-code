@@ -1,0 +1,310 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Giải bài toán bằng cách lập hệ phương trình",
+  "lessonNumber": 3,
+  "lessonTitle": "Giải bài toán bằng cách lập hệ phương trình",
+  "chapterNumber": 1,
+  "chunks": [
+    {
+      "chunkIndex": 46,
+      "lessonChunkIndex": 0,
+      "pageNumber": 23,
+      "pageEndNumber": 23,
+      "printedPageNumbers": [
+        21
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài 3",
+        "Giải bài toán bằng cách lập hệ phương trình"
+      ],
+      "chunkText": "# Bài 3\n\n## GIẢI BÀI TOÁN BẰNG CÁCH LẬP HỆ PHƯƠNG TRÌNH\n\n### Kiến thức, kĩ năng\n\nGiải một số bài toán bằng cách lập hệ phương trình bậc nhất hai ẩn.\n\n**Bài toán.** Một vật có khối lượng 124 g và thể tích  $15 \\text{ cm}^3$  là hợp kim của đồng và kẽm. Tính xem trong đó có bao nhiêu gam đồng và bao nhiêu gam kẽm, biết rằng  $1 \\text{ cm}^3$  đồng nặng 8,9 g và  $1 \\text{ cm}^3$  kẽm nặng 7 g.\n\n![](../batch_021_030/SGK Toán 9, tập một-mau (1)/_page_22_Picture_5.jpeg)\n\n### Giải bài toán bằng cách lập hệ phương trình\n\nXét bài toán ở *tình huống mở đầu*. Gọi  $x$  là số gam đồng,  $y$  là số gam kẽm cần tính.\n\n- **HĐ1** Biểu thị khối lượng của vật qua  $x$  và  $y$ .\n- **HĐ2** Biểu thị thể tích của vật qua  $x$  và  $y$ .\n- **HĐ3** Giải hệ gồm hai phương trình bậc nhất hai ẩn  $x$ ,  $y$  nhận được ở HĐ1 và HĐ2. Từ đó trả lời câu hỏi ở *tình huống mở đầu*.\n\n**Nhận xét.** Các bước giải một bài toán bằng cách lập hệ phương trình:\n\n*Bước 1.* Lập hệ phương trình:\n\n- Chọn ẩn số (thường chọn hai ẩn số) và đặt điều kiện thích hợp cho các ẩn số;\n- Biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết;\n- Lập hệ phương trình biểu thị mối quan hệ giữa các đại lượng.\n\n*Bước 2.* Giải hệ phương trình.\n\n*Bước 3.* Trả lời: Kiểm tra xem trong các nghiệm tìm được của hệ phương trình, nghiệm nào thoả mãn, nghiệm nào không thoả mãn điều kiện của ẩn, rồi kết luận.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 22,
+          "pageNumber": 23,
+          "printedPageNumber": 21,
+          "startLine": 986,
+          "endLine": 1016
+        }
+      ],
+      "imageRefs": [
+        "../batch_021_030/SGK Toán 9, tập một-mau (1)/_page_22_Picture_5.jpeg"
+      ],
+      "chapterNumber": 1,
+      "lessonNumber": 3,
+      "unitKey": "bai-03",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 47,
+      "lessonChunkIndex": 1,
+      "pageNumber": 23,
+      "pageEndNumber": 24,
+      "printedPageNumbers": [
+        21,
+        22
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài 3",
+        "Giải bài toán bằng cách lập hệ phương trình"
+      ],
+      "chunkText": "### Ví dụ 1\n\nTìm hai số tự nhiên có tổng bằng 1 006, biết rằng nếu lấy số lớn chia cho số nhỏ thì được thương là 2 và số dư là 124.\n\n### Giải\n\n- Gọi hai số cần tìm là  $x$  và  $y$ , trong đó  $x < y$ . Số dư trong phép chia  $y$  cho  $x$  là 124 nên  $x > 124$ . Vậy điều kiện của hai ẩn là  $x, y \\in \\mathbb{N}$  và  $124 < x < y$ .\n\nTổng hai số bằng 1 006 nên ta có phương trình  $x + y = 1 006$ .\n\nKhi chia  $y$  cho  $x$  ta được thương là 2, dư 124 nên ta có phương trình  $y = 2x + 124$ .\n\n$$\\text{Do đó, ta có hệ phương trình } \\begin{cases} x + y = 1 006 & (1) \\\\ y = 2x + 124. & (2) \\end{cases}$$\n\n\n\n- Giải hệ phương trình:\n\nTừ (2) thế  $y = 2x + 124$  vào (1), ta được  $3x + 124 = 1\\ 006$  hay  $3x = 882$ , suy ra  $x = 294$ .\n\nTừ đó ta được  $y = 2 \\cdot 294 + 124 = 712$ .\n\n- Các giá trị  $x = 294$  và  $y = 712$  thoả mãn các điều kiện của ẩn.\n\nVậy hai số cần tìm là 294 và 712.\n\n### Luyện tập 1\n\nMột chiếc xe khách đi từ Thành phố Hồ Chí Minh đến Cần Thơ, quãng đường dài 170 km. Sau khi xe khách xuất phát 1 giờ 40 phút, một chiếc xe tải bắt đầu đi từ Cần Thơ về Thành phố Hồ Chí Minh (trên cùng một tuyến đường với xe khách) và gặp xe khách sau đó 40 phút. Tính vận tốc của mỗi xe, biết rằng mỗi giờ xe khách đi nhanh hơn xe tải 15 km.\n\n*Hướng dẫn.* Gọi  $x$  (km/h) là vận tốc của xe tải và  $y$  (km/h) là vận tốc xe khách ( $x, y > 0$ ). Chú ý rằng hai xe (đi ngược chiều) gặp nhau khi tổng quãng đường hai xe đã đi bằng 170 km.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 22,
+          "pageNumber": 23,
+          "printedPageNumber": 21,
+          "startLine": 1018,
+          "endLine": 1031
+        },
+        {
+          "ocrPageId": 22,
+          "pageNumber": 23,
+          "printedPageNumber": 21,
+          "startLine": 1033,
+          "endLine": 1033
+        },
+        {
+          "ocrPageId": 23,
+          "pageNumber": 24,
+          "printedPageNumber": 22,
+          "startLine": 1035,
+          "endLine": 1050
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": 3,
+      "unitKey": "bai-03",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 48,
+      "lessonChunkIndex": 2,
+      "pageNumber": 24,
+      "pageEndNumber": 25,
+      "printedPageNumbers": [
+        22,
+        23
+      ],
+      "title": "Ví dụ 2 và Luyện tập 2",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài 3",
+        "Giải bài toán bằng cách lập hệ phương trình"
+      ],
+      "chunkText": "### Ví dụ 2\n\nHai đội công nhân cùng làm một đoạn đường trong 24 ngày thì xong. Mỗi ngày, đội I làm được nhiều gấp rưỡi đội II. Hỏi nếu làm một mình thì mỗi đội làm xong đoạn đường đó trong bao lâu? (Giả sử năng suất của mỗi đội là không đổi).\n\n#### Giải\n\n- Gọi  $x$  là số ngày để đội I hoàn thành công việc nếu làm một mình;  $y$  là số ngày để đội II hoàn thành công việc nếu làm một mình. Điều kiện:  $x > 0$  và  $y > 0$ .\n\nMỗi ngày đội I làm được  $\\frac{1}{x}$  (công việc) và đội II làm được  $\\frac{1}{y}$  (công việc).\n\nMỗi ngày đội I làm được nhiều gấp rưỡi đội II nên ta có phương trình  $\\frac{1}{x} = 1,5 \\cdot \\frac{1}{y}$  hay\n\n$$\\frac{1}{x} = \\frac{3}{2} \\cdot \\frac{1}{y} \\quad (1)$$\n\nHai đội làm chung trong 24 ngày thì xong công việc nên mỗi ngày, hai đội làm chung thì được  $\\frac{1}{24}$  (công việc). Ta có phương trình\n\n$$\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{24} \\quad (2)$$\n\nTừ (1) và (2), ta có hệ phương trình (I)  $\\begin{cases} \\frac{1}{x} = \\frac{3}{2} \\cdot \\frac{1}{y} \\\\ \\frac{1}{x} + \\frac{1}{y} = \\frac{1}{24} \\end{cases}$ \n\n- Nếu đặt  $u = \\frac{1}{x}$  và  $v = \\frac{1}{y}$  thì ta có hệ phương trình bậc nhất hai ẩn mới là  $u$  và  $v$ :\n\n$$(II) \\quad \\begin{cases} u = \\frac{3}{2}v \\\\ u + v = \\frac{1}{24} \\end{cases} \\quad (3) \\quad (4)$$\n\n\n\nGiải hệ (II): Thế  $u = \\frac{3}{2}v$  vào phương trình (4), ta được  $\\frac{3}{2}v + v = \\frac{1}{24}$ , hay  $\\frac{5}{2}v = \\frac{1}{24}$ , suy ra  $v = \\frac{1}{60}$ . Do đó  $u = \\frac{3}{2}v = \\frac{3}{2} \\cdot \\frac{1}{60} = \\frac{1}{40}$ .\n\nTừ đó, ta có:\n\n$$u = \\frac{1}{x} = \\frac{1}{40} \\text{ suy ra } x = 40; \\quad v = \\frac{1}{y} = \\frac{1}{60} \\text{ suy ra } y = 60.$$\n\n- Các giá trị tìm được của  $x$  và  $y$  thoả mãn điều kiện của ẩn.\n\n*Trả lời:* Nếu làm một mình thì đội I làm xong đoạn đường đó trong 40 ngày, còn đội II làm xong trong 60 ngày.\n\n### Luyện tập 2\n\nNếu hai vòi nước cùng chảy vào một bể không có nước thì bể sẽ đầy trong 1 giờ 20 phút. Nếu mở riêng vòi thứ nhất trong 10 phút và vòi thứ hai trong 12 phút thì chỉ được  $\\frac{2}{15}$  bể nước. Hỏi nếu mở riêng từng vòi thì thời gian để mỗi vòi chảy đầy bể nước là bao nhiêu phút?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 23,
+          "pageNumber": 24,
+          "printedPageNumber": 22,
+          "startLine": 1052,
+          "endLine": 1075
+        },
+        {
+          "ocrPageId": 23,
+          "pageNumber": 24,
+          "printedPageNumber": 22,
+          "startLine": 1077,
+          "endLine": 1077
+        },
+        {
+          "ocrPageId": 24,
+          "pageNumber": 25,
+          "printedPageNumber": 23,
+          "startLine": 1079,
+          "endLine": 1092
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": 3,
+      "unitKey": "bai-03",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 49,
+      "lessonChunkIndex": 3,
+      "pageNumber": 25,
+      "pageEndNumber": 25,
+      "printedPageNumbers": [
+        23
+      ],
+      "title": "Bài tập 1.15",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài 3",
+        "Giải bài toán bằng cách lập hệ phương trình",
+        "Bài tập"
+      ],
+      "chunkText": "### BÀI TẬP\n\n**1.15.** Tìm số tự nhiên  $n$  có hai chữ số, biết rằng tổng của hai chữ số đó bằng 12, và nếu viết hai chữ số đó theo thứ tự ngược lại thì được một số lớn hơn  $n$  là 36 đơn vị.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 24,
+          "pageNumber": 25,
+          "printedPageNumber": 23,
+          "startLine": 1094,
+          "endLine": 1096
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": 3,
+      "unitKey": "bai-03",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 50,
+      "lessonChunkIndex": 4,
+      "pageNumber": 25,
+      "pageEndNumber": 25,
+      "printedPageNumbers": [
+        23
+      ],
+      "title": "Bài tập 1.16",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài 3",
+        "Giải bài toán bằng cách lập hệ phương trình",
+        "Bài tập"
+      ],
+      "chunkText": "**1.16.** Điểm số trung bình của một vận động viên bản súng sau 100 lần bản là 8,69 điểm. Kết quả cụ thể được ghi trong bảng sau, trong đó có hai ô bị mờ không đọc được (đánh dấu \"?\"):\n\n| Điểm số của mỗi lần bản | 10 | 9 | 8 | 7 | 6 |\n|---|---|---|---|---|---|\n| Số lần bản | 25 | 42 | ? | 15 | ? |\n\nEm hãy tìm lại các số bị mờ trong hai ô đó.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 24,
+          "pageNumber": 25,
+          "printedPageNumber": 23,
+          "startLine": 1098,
+          "endLine": 1104
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": 3,
+      "unitKey": "bai-03",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 51,
+      "lessonChunkIndex": 5,
+      "pageNumber": 25,
+      "pageEndNumber": 25,
+      "printedPageNumbers": [
+        23
+      ],
+      "title": "Bài tập 1.17",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài 3",
+        "Giải bài toán bằng cách lập hệ phương trình",
+        "Bài tập"
+      ],
+      "chunkText": "**1.17.** Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được 3 600 tấn thóc. Năm nay, hai đơn vị thu hoạch được 4 095 tấn thóc. Hỏi năm nay, mỗi đơn vị thu hoạch được bao nhiêu tấn thóc, biết rằng năm nay, đơn vị thứ nhất làm vượt mức 15%, đơn vị thứ hai làm vượt mức 12% so với năm ngoái?\n\nHãy dùng máy tính cầm tay để kiểm tra lại kết quả thu được.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 24,
+          "pageNumber": 25,
+          "printedPageNumber": 23,
+          "startLine": 1106,
+          "endLine": 1108
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": 3,
+      "unitKey": "bai-03",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 52,
+      "lessonChunkIndex": 6,
+      "pageNumber": 25,
+      "pageEndNumber": 25,
+      "printedPageNumbers": [
+        23
+      ],
+      "title": "Bài tập 1.18",
+      "headingPath": [
+        "Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "Bài 3",
+        "Giải bài toán bằng cách lập hệ phương trình",
+        "Bài tập"
+      ],
+      "chunkText": "**1.18.** Hai người thợ cùng làm một công việc trong 16 giờ thì xong. Nếu người thứ nhất làm trong 3 giờ và người thứ hai làm trong 6 giờ thì chỉ hoàn thành được 25% công việc. Hỏi nếu làm riêng thì mỗi người hoàn thành công việc trong bao lâu?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 24,
+          "pageNumber": 25,
+          "printedPageNumber": 23,
+          "startLine": 1110,
+          "endLine": 1110
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 1,
+      "lessonNumber": 3,
+      "unitKey": "bai-03",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

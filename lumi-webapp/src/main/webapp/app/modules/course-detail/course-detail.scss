@@ -813,3 +813,10 @@ $detail-soft: #e6f5ff;
     }
   }
 }
+$course-detail-error: #a94428;
+
+.lumi-course-detail .course-detail-enrollment-error {
+  margin-top: 10px;
+  color: $course-detail-error;
+  font-size: 13px;
+}

@@ -14,6 +14,7 @@ import {
   faTrash,
   faRightLeft,
   faListCheck,
+  faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons';
 
 import LessonEditor, { ILessonData } from './lesson/lesson-editor';
@@ -36,6 +37,7 @@ import {
   createChapterExam,
   getChapterExams,
   deleteExam,
+  initFromCurriculum,
   IExamSummaryDTO,
 } from '../course-builder.reducer';
 
@@ -43,6 +45,7 @@ interface CurriculumTabProps {
   onBack: () => void;
   onNext: () => void;
   navigationRef?: React.Ref<CurriculumNavigation>;
+  isSystemCourse?: boolean;
 }
 
 export interface CurriculumNavigation {
@@ -101,11 +104,52 @@ const getLessonEditorState = (chapter: IChapterItem | undefined, activeLessonId:
   return { currentLesson, currentLessonIndex, editorLesson, hasLessonChanges, lessonTitleError };
 };
 
-export const CurriculumTab = ({ onBack, onNext, navigationRef }: CurriculumTabProps) => {
+export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }: CurriculumTabProps) => {
   const dispatch = useAppDispatch();
   const store = useStore<IRootState>();
 
   const { data, loading, saving, errorMessage, errorStatus } = useAppSelector(state => state.courseBuilder);
+
+  const [showSgkModal, setShowSgkModal] = useState(false);
+  const [initingSgk, setInitingSgk] = useState(false);
+  const [selectedSemester, setSelectedSemester] = useState<number>(1);
+  const [includeDisciplineTags, setIncludeDisciplineTags] = useState<boolean>(true);
+
+  const openSgkModal = () => {
+    if (data?.course?.semester !== undefined && data.course.semester !== null) {
+      setSelectedSemester(data.course.semester);
+    } else {
+      const title = data?.course?.title || '';
+      if (/học\s*kỳ\s*2|học\s*kì\s*2|hk\s*2|hk2/i.test(title)) {
+        setSelectedSemester(2);
+      } else {
+        setSelectedSemester(1);
+      }
+    }
+    setShowSgkModal(true);
+  };
+
+  const handleInitSgkCurriculum = async (overwrite: boolean) => {
+    if (!data?.course?.id) return;
+    setInitingSgk(true);
+    try {
+      await dispatch(
+        initFromCurriculum({
+          courseId: data.course.id,
+          overwrite,
+          semester: selectedSemester,
+          includeTags: includeDisciplineTags,
+        }),
+      ).unwrap();
+      toast.success('Đã khởi tạo thành công toàn bộ khung chương và bài học theo chuẩn SGK!');
+      setShowSgkModal(false);
+      setLessonDraft(null);
+    } catch (err: any) {
+      toast.error(builderErrorText(err, 'Không thể khởi tạo khung bài học SGK.'));
+    } finally {
+      setInitingSgk(false);
+    }
+  };
 
   const [activeChapterId, setActiveChapterId] = useState<number | null>(null);
   const [activeLessonId, setActiveLessonId] = useState<number | null>(null);
@@ -742,7 +786,31 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef }: CurriculumTabPr
             </div>
 
             <div className="d-flex flex-column gap-3">
-              {chapters.length === 0 && <div className="text-muted text-center py-4">Khóa học chưa có chương nào.</div>}
+              {chapters.length === 0 &&
+                (isSystemCourse ? (
+                  <div className="p-4 text-center rounded-4 border border-primary-subtle bg-primary-subtle bg-opacity-25 my-2">
+                    <div className="mb-2 text-primary" style={{ fontSize: '2rem' }}>
+                      <FontAwesomeIcon icon={faWandMagicSparkles} />
+                    </div>
+                    <h6 className="fw-bold text-primary mb-1">Khởi tạo nhanh khung bài học SGK</h6>
+                    <p className="small text-muted mb-3">
+                      Hệ thống có thể tự động tạo sẵn toàn bộ các Chương và Bài học theo chuẩn SGK{' '}
+                      <strong>{data?.course?.bookSeries || 'Kết nối tri thức'}</strong> cho môn{' '}
+                      <strong>{data?.course?.subject?.name || ''}</strong> {data?.course?.grade?.name || ''}.
+                    </p>
+                    <Button
+                      variant="primary"
+                      className="rounded-pill px-4 fw-semibold shadow-sm"
+                      disabled={controlsDisabled || initingSgk}
+                      onClick={openSgkModal}
+                    >
+                      <FontAwesomeIcon icon={faWandMagicSparkles} className="me-2" />
+                      {initingSgk ? 'Đang tạo...' : '⚡ Khởi tạo bài học theo SGK'}
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="text-muted text-center py-4">Khóa học chưa có chương nào.</div>
+                ))}
               {visibleChapters.map((ch, index) => {
                 const isExpanded = ch.id === currentChapter?.id;
                 const isDragging = draggedIndex === index;
@@ -1121,6 +1189,18 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef }: CurriculumTabPr
               Thêm chương mới
             </Button>
 
+            {isSystemCourse && chapters.length > 0 && (
+              <Button
+                variant="outline-primary"
+                className="w-100 rounded-pill mt-2 py-2 fw-semibold"
+                onClick={openSgkModal}
+                disabled={controlsDisabled || initingSgk}
+              >
+                <FontAwesomeIcon icon={faWandMagicSparkles} className="me-1" />
+                Đồng bộ lại khung bài học SGK
+              </Button>
+            )}
+
             <div className="text-muted small mt-3 text-center">
               Thời lượng đề cương được tính từ các bài học trong khóa học.
               {/* Mỗi video: 30 phút. Video giới thiệu không nằm trong tổng thời lượng đề cương. */}
@@ -1247,6 +1327,94 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef }: CurriculumTabPr
           </Button>
           <Button variant="danger" size="sm" onClick={handleConfirmDeleteChapterExam}>
             Xác nhận xóa đề
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      {/* Modal xác nhận khởi tạo khung bài học SGK */}
+      <Modal show={showSgkModal} onHide={() => !initingSgk && setShowSgkModal(false)} centered backdrop="static">
+        <Modal.Header closeButton={!initingSgk}>
+          <Modal.Title className="h6 fw-bold d-flex align-items-center gap-2 text-primary">
+            <FontAwesomeIcon icon={faWandMagicSparkles} />
+            Khởi tạo khung bài học theo SGK
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p className="mb-3">Hệ thống sẽ tự động tạo khung Chương và Bài học rỗng theo đúng mục lục SGK chuẩn của Bộ GD&ĐT:</p>
+          <div className="bg-light p-3 rounded-3 small mb-3 border">
+            <div>
+              • <strong>Bộ sách:</strong> {data?.course?.bookSeries || 'Kết nối tri thức với cuộc sống'}
+            </div>
+            <div>
+              • <strong>Môn học:</strong> {data?.course?.subject?.name || 'Toán'}
+            </div>
+            <div>
+              • <strong>Khối lớp:</strong> {data?.course?.grade?.name || 'Chưa chọn'}
+            </div>
+            <div>
+              • <strong>Khóa học:</strong> {data?.course?.title || ''}
+            </div>
+          </div>
+          <div className="mb-3">
+            <label className="form-label fw-bold small text-muted">Chọn học kỳ khởi tạo:</label>
+            <Form.Select
+              size="sm"
+              value={selectedSemester}
+              onChange={e => setSelectedSemester(Number(e.target.value))}
+              disabled={initingSgk}
+              className="fw-semibold py-2 rounded-2"
+            >
+              <option value={1}>Học kỳ 1 (Tập 1)</option>
+              <option value={2}>Học kỳ 2 (Tập 2)</option>
+              <option value={0}>Cả năm học (Bao gồm cả 2 tập)</option>
+            </Form.Select>
+            <div className="form-text small text-muted mt-1">
+              {selectedSemester === 1 && 'Hệ thống sẽ chỉ nạp các chương và bài học thuộc Học kỳ 1 theo SGK.'}
+              {selectedSemester === 2 && 'Hệ thống sẽ chỉ nạp các chương và bài học thuộc Học kỳ 2 theo SGK.'}
+              {selectedSemester === 0 && 'Hệ thống sẽ nạp toàn bộ các chương và bài học của cả năm học.'}
+            </div>
+          </div>
+
+          {/* Tùy chọn gắn nhãn phân môn */}
+          {((data?.course?.subject?.name || '').toLowerCase().includes('sử') ||
+            (data?.course?.subject?.name || '').toLowerCase().includes('địa')) && (
+            <div className="p-3 bg-light rounded-3 border mb-3">
+              <Form.Check
+                type="checkbox"
+                id="include-tags-check"
+                className="small fw-semibold"
+                label="Gắn nhãn phân môn [Lịch sử] / [Địa lí] vào tên bài học để dễ phân biệt"
+                checked={includeDisciplineTags}
+                onChange={e => setIncludeDisciplineTags(e.target.checked)}
+                disabled={initingSgk}
+              />
+              <div className="form-text small text-muted mt-1 ms-4">
+                • <strong>Bật (Khuyên dùng):</strong> Bài học có nhãn <em>&quot;[Địa lí]&quot;</em> hoặc <em>&quot;[Lịch sử]&quot;</em> giúp
+                giáo viên và học sinh phân biệt ngay bài nào là Sử, bài nào là Địa.
+                <br />• <strong>Tắt:</strong> Giữ nguyên văn tiêu đề 100% y hệt từng chữ theo sách giáo khoa.
+              </div>
+            </div>
+          )}
+          {chapters.length > 0 && (
+            <div className="alert alert-warning small mb-0">
+              <strong>Chú ý:</strong> Khóa học hiện đã có <strong>{chapters.length} chương</strong>. Việc khởi tạo lại sẽ{' '}
+              <strong>ghi đè và xóa các chương/bài rỗng hiện tại</strong> để thay thế bằng mục lục SGK chuẩn.
+            </div>
+          )}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" disabled={initingSgk} onClick={() => setShowSgkModal(false)}>
+            Hủy
+          </Button>
+          <Button variant="primary" disabled={initingSgk} onClick={() => void handleInitSgkCurriculum(chapters.length > 0)}>
+            {initingSgk ? (
+              <>
+                <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true" />
+                Đang khởi tạo...
+              </>
+            ) : (
+              'Xác nhận tạo khung bài học'
+            )}
           </Button>
         </Modal.Footer>
       </Modal>

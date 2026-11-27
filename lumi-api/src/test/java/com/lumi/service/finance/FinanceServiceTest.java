@@ -18,7 +18,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.server.ResponseStatusException;
@@ -215,12 +218,23 @@ class FinanceServiceTest {
         Refund refund = new Refund();
         refund.setReason("Lý do cũ");
         refund.setOrder(new CourseOrder());
-        when(refunds.findAllByOrderByCreatedAtDesc()).thenReturn(List.of(refund));
+        when(refunds.findAll(any(Pageable.class))).thenReturn(new PageImpl<>(List.of(refund)));
 
-        var result = service.allRefunds().getFirst();
+        var result = service.allRefunds(0, 10).getContent().getFirst();
 
         assertThat(result.reason()).isEqualTo("Lý do cũ");
         assertThat(result.bankCode()).isNull();
+    }
+
+    @Test
+    void adminQueuesRequestOnlyTheSelectedPage() {
+        when(payouts.findAll(any(Pageable.class))).thenReturn(new PageImpl<>(List.of(), PageRequest.of(1, 10), 11));
+        when(refunds.findAll(any(Pageable.class))).thenReturn(new PageImpl<>(List.of(), PageRequest.of(2, 10), 21));
+
+        assertThat(service.allPayouts(1, 10).getTotalElements()).isEqualTo(11);
+        assertThat(service.allRefunds(2, 10).getTotalElements()).isEqualTo(21);
+        verify(payouts).findAll(eq(PageRequest.of(1, 10, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))));
+        verify(refunds).findAll(eq(PageRequest.of(2, 10, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))));
     }
 
     @Test

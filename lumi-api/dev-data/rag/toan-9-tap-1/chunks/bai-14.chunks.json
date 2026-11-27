@@ -1,0 +1,413 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Cung và dây của một đường tròn",
+  "lessonNumber": 14,
+  "lessonTitle": "Cung và dây của một đường tròn",
+  "chapterNumber": 5,
+  "chunks": [
+    {
+      "chunkIndex": 293,
+      "lessonChunkIndex": 0,
+      "pageNumber": 89,
+      "pageEndNumber": 89,
+      "printedPageNumbers": [
+        87
+      ],
+      "title": "Mở đầu và mục tiêu bài học",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn"
+      ],
+      "chunkText": "# Bài 14\n\n## CUNG VÀ DÂY CỦA MỘT ĐƯỜNG TRÒN\n\n### Khái niệm, thuật ngữ\n\n- Cung, dây cung\n- Đường kính, nửa đường tròn\n- Góc ở tâm, cung bị chắn\n- Số đo cung\n\n### Kiến thức, kĩ năng\n\n- Nhận biết cung, dây cung, đường kính của đường tròn và quan hệ giữa độ dài dây và đường kính.\n- Nhận biết góc ở tâm, cung bị chắn.\n- Nhận biết và xác định số đo của một cung.\n\nTrong các cuộc thi đấu thể thao, người ta thường tổ chức thi bắn cung. Thuở xưa, cây cung được làm ra bằng cách buộc một sợi dây (gọi là dây cung) vào hai đầu của một đoạn tre (hoặc gỗ) có tính đàn hồi cao. Đoạn tre bị kéo căng, cong lại tạo nên hình ảnh của một phần đường tròn, đó cũng chính là hình ảnh của “cung” trong Toán học. Trong bài này chúng ta sẽ tìm hiểu về những vấn đề liên quan đến khái niệm này.\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_7.jpeg)",
+      "sourceRanges": [
+        {
+          "ocrPageId": 88,
+          "pageNumber": 89,
+          "printedPageNumber": 87,
+          "startLine": 4188,
+          "endLine": 4207
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_7.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "introduction",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 294,
+      "lessonChunkIndex": 1,
+      "pageNumber": 89,
+      "pageEndNumber": 89,
+      "printedPageNumbers": [
+        87
+      ],
+      "title": "Khái niệm dây và đường kính của đường tròn",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "1 DÂY VÀ ĐƯỜNG KÍNH CỦA ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "### 1 DÂY VÀ ĐƯỜNG KÍNH CỦA ĐƯỜNG TRÒN\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_9.jpeg)\n\n#### Khái niệm dây và đường kính của đường tròn\n\n- Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn gọi là một **dây** (hay ** dây cung**) của đường tròn.\n- Mỗi dây đi qua tâm là một **đường kính** của đường tròn. Dễ thấy đường kính của đường tròn bán kính  $R$  có độ dài bằng  $2R$ .\n\nTrên Hình 5.6,  $CD$  là một dây,  $AB$  là một đường kính của  $(O)$ .\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_13.jpeg)\n\nHình 5.6\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_15.jpeg)\n\n#### Quan hệ giữa dây và đường kính\n\n**HĐ**\n\nXét dây  $AB$  tuỳ ý không đi qua tâm của đường tròn  $(O; R)$  (H.5.7).\n\nDựa vào quan hệ giữa các cạnh của tam giác  $AOB$ , chúng minh  $AB < 2R$ .\n\n#### Định lí\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_21.jpeg)\n\nHình 5.7\n\nTrong một đường tròn, đường kính là dây cung lớn nhất.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 88,
+          "pageNumber": 89,
+          "printedPageNumber": 87,
+          "startLine": 4209,
+          "endLine": 4240
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_9.jpeg",
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_13.jpeg",
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_15.jpeg",
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_88_Picture_21.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 295,
+      "lessonChunkIndex": 2,
+      "pageNumber": 90,
+      "pageEndNumber": 90,
+      "printedPageNumbers": [
+        88
+      ],
+      "title": "Ví dụ 1 và Luyện tập 1",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "1 DÂY VÀ ĐƯỜNG KÍNH CỦA ĐƯỜNG TRÒN"
+      ],
+      "chunkText": "## Ví dụ 1\n\nTứ giác lồi  $ABCD$  có  $\\widehat{BAC} = \\widehat{BDC} = 90^\\circ$ . Chứng minh bốn điểm  $A, B, C, D$  cùng nằm trên một đường tròn và  $AD < BC$ .\n\n### Giải (H.5.8)\n\nGọi  $O$  là trung điểm của đoạn  $BC$ . Tam giác  $ABC$  vuông tại  $A$  ( $\\widehat{BAC} = 90^\\circ$ ) nên đường trung tuyến  $AO$  bằng nửa cạnh huyền, nghĩa là  $OA = OB = OC = \\frac{BC}{2}$ . Do đó điểm  $A$  nằm trên đường tròn ( $O$ ) đường kính  $BC$ .\n\nTương tự, bằng cách xét tam giác  $DBC$  ta cũng suy ra điểm  $D$  thuộc đường tròn ( $O$ ). Vậy  $AD$  là một dây (không đi qua tâm) của đường tròn ( $O$ ). Áp dụng định lí trên ta có  $AD < BC$ .\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_89_Picture_5.jpeg)\n\nHình 5.8\n\n## Luyện tập 1\n\nCho đường tròn đường kính  $BC$ . Chứng minh rằng với điểm  $A$  bất kì (khác  $B$  và  $C$ ) nằm trên đường tròn, ta đều có  $BC < AB + AC < 2BC$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 89,
+          "pageNumber": 90,
+          "printedPageNumber": 88,
+          "startLine": 4246,
+          "endLine": 4262
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_89_Picture_5.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 296,
+      "lessonChunkIndex": 3,
+      "pageNumber": 90,
+      "pageEndNumber": 90,
+      "printedPageNumbers": [
+        88
+      ],
+      "title": "Khái niệm góc ở tâm và cung tròn",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "2 GÓC Ở TÂM, CUNG VÀ SỐ ĐO CỦA MỘT CUNG"
+      ],
+      "chunkText": "## 2 GÓC Ở TÂM, CUNG VÀ SỐ ĐO CỦA MỘT CUNG\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_89_Picture_10.jpeg)\n\n### Khái niệm góc ở tâm và cung tròn\n\nCho hai điểm  $A$  và  $B$  cùng thuộc một đường tròn. Hai điểm ấy chia đường tròn thành hai phần, mỗi phần gọi là một **cung tròn** (hay ** cung**). Hai điểm  $A$  và  $B$  gọi là hai mút (hay đầu mút) của mỗi cung đó.\n\n**Góc ở tâm** là góc có đỉnh trùng với tâm của đường tròn.\n\nTrên Hình 5.9 ta có hai cung, kí hiệu là  $\\widehat{AmB}$  và  $\\widehat{AnB}$  nhưng chỉ có một góc ở tâm là  $\\widehat{AOB}$ .\n\n![](../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_89_Picture_15.jpeg)\n\nHình 5.9\n\n### Chú ý\n\n- Khi góc  $AOB$  không bẹt thì cung nằm trong góc  $AOB$  gọi là *cung nhỏ* (trên Hình 5.9,  $\\widehat{AmB}$  là cung nhỏ). Khi đó  $\\widehat{AmB}$  còn có thể kí hiệu gọn là  $\\widehat{AB}$ . Cung còn lại,  $\\widehat{AnB}$  gọi là *cung lớn*. Khi góc  $AOB$  bẹt thì mỗi cung  $AB$  được gọi là một *nửa đường tròn*.\n- Ta còn nói góc  $AOB$  chắn cung  $AB$  hay cung  $AB$  bị chắn bởi góc  $AOB$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 89,
+          "pageNumber": 90,
+          "printedPageNumber": 88,
+          "startLine": 4264,
+          "endLine": 4283
+        }
+      ],
+      "imageRefs": [
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_89_Picture_10.jpeg",
+        "../batch_081_090/SGK Toán 9, tập một-mau (1)/_page_89_Picture_15.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "concept",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 297,
+      "lessonChunkIndex": 4,
+      "pageNumber": 91,
+      "pageEndNumber": 91,
+      "printedPageNumbers": [
+        89
+      ],
+      "title": "Ví dụ 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "2 GÓC Ở TÂM, CUNG VÀ SỐ ĐO CỦA MỘT CUNG"
+      ],
+      "chunkText": "## Ví dụ 2\n\nCho ba điểm  $A, B$  và  $C$  thuộc đường tròn ( $O$ ) như Hình 5.10.\n\n1. Tìm các góc ở tâm có hai cạnh đi qua hai trong ba điểm  $A, B, C$ .\n2. Tìm các cung có hai mút là hai trong ba điểm  $A, B, C$ .\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_3.jpeg)\n\nHình 5.10\n\n### Giải\n\n1. Các góc ở tâm cần tìm là  $\\widehat{AOB}, \\widehat{BOC}$  và  $\\widehat{COA}$ .\n2. - • Các cung có hai mút  $A, B$  là  $\\widehat{AB}, \\widehat{ACB}$ .\n   - • Các cung có hai mút  $A, C$  là  $\\widehat{AC}, \\widehat{ABC}$ .\n   - • Các cung có hai mút  $B, C$  là  $\\widehat{BAC}, \\widehat{BaC}$ .\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_7.jpeg)\n\n### Cách xác định số đo của một cung\n\n1) **Số đo của một cung** được xác định như sau:\n\n- Số đo của nửa đường tròn bằng  $180^\\circ$ .\n- Số đo của cung nhỏ bằng số đo của góc ở tâm chần cung đó.\n- Số đo của cung lớn bằng hiệu giữa  $360^\\circ$  và số đo của cung nhỏ có chung hai mút.\n\n2) Số đo của cung  $AB$  được kí hiệu là sđ  $\\widehat{AB}$ . Trên Hình 5.9, ta có:\n\n$$\\text{sđ } \\widehat{AmB} = \\widehat{AOB} = \\alpha \\quad (0^\\circ < \\alpha \\leq 180^\\circ); \\quad \\text{sđ } \\widehat{AnB} = 360^\\circ - \\alpha.$$\n\n### Chú ý\n\n- Cung có số đo  $n^\\circ$  còn gọi là cung  $n^\\circ$ . Cả đường tròn được coi là cung  $360^\\circ$ . Đôi khi ta cũng coi một điểm là cung  $0^\\circ$ .\n- Hai cung trên một đường tròn gọi là bằng nhau nếu chúng có cùng số đo.\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_15.jpeg)\n\nTại sao số đo cung lớn của một đường tròn luôn lớn hơn  $180^\\circ$ ?\n\n### Nhận xét\n\nNếu  $A$  là một điểm thuộc cung  $BAC$  thì sđ  $\\widehat{BAC} = \\text{sđ } \\widehat{BA} + \\text{sđ } \\widehat{AC}$  (H.5.10).\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_19.jpeg)\n\nHình 5.11",
+      "sourceRanges": [
+        {
+          "ocrPageId": 90,
+          "pageNumber": 91,
+          "printedPageNumber": 89,
+          "startLine": 4293,
+          "endLine": 4340
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_3.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_7.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_15.jpeg",
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_90_Picture_19.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 298,
+      "lessonChunkIndex": 5,
+      "pageNumber": 91,
+      "pageEndNumber": 92,
+      "printedPageNumbers": [
+        89,
+        90
+      ],
+      "title": "Ví dụ 3 và Luyện tập 2",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "2 GÓC Ở TÂM, CUNG VÀ SỐ ĐO CỦA MỘT CUNG"
+      ],
+      "chunkText": "## Ví dụ 3\n\nTính số đo của các cung có các đầu mút là hai trong các điểm  $A, B, C$  trong Hình 5.11, biết rằng  $ABC$  là tam giác vuông cân tại đỉnh  $A$ .\n\n\n\n## Giải\n\n- Trên Hình 5.11, ta thấy  $\\widehat{AB}$  và  $\\widehat{AC}$  là các cung nhỏ bị chắn bởi các góc ở tâm thứ tự là  $\\widehat{AOB}$  và  $\\widehat{AOC}$ . Do tam giác  $ABC$  vuông cân tại  $A$  nên đường trung tuyến  $AO$  cũng là đường cao, tức là  $AO \\perp BC$ . Do đó  $\\widehat{AOB} = \\widehat{AOC} = 90^\\circ$ , suy ra sđ  $\\widehat{AB} = \\text{sđ } \\widehat{AC} = 90^\\circ$ .\n\n- $\\widehat{ACB}$  là cung lớn có chung hai mút  $A, B$  với cung nhỏ  $AB$  nên\n\n$$\\text{sđ } \\widehat{ACB} = 360^\\circ - \\text{sđ } \\widehat{AB} = 360^\\circ - 90^\\circ = 270^\\circ.$$\n\nTương tự, ta có:  $\\text{sđ } \\widehat{ABC} = 360^\\circ - \\text{sđ } \\widehat{AC} = 360^\\circ - 90^\\circ = 270^\\circ$ .\n\nNgoài ra còn có hai nửa đường tròn có chung hai mút  $A$  và  $B$ , có số đo bằng  $180^\\circ$ .\n\n## Luyện tập 2\n\nCho điểm  $C$  nằm trên đường tròn ( $O$ ). Đường trung trực của đoạn  $OC$  cắt ( $O$ ) tại  $A$  và  $B$ . Tính số đo của các cung  $\\widehat{ACB}$  và  $\\widehat{ABC}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 90,
+          "pageNumber": 91,
+          "printedPageNumber": 89,
+          "startLine": 4342,
+          "endLine": 4345
+        },
+        {
+          "ocrPageId": 90,
+          "pageNumber": 91,
+          "printedPageNumber": 89,
+          "startLine": 4347,
+          "endLine": 4347
+        },
+        {
+          "ocrPageId": 91,
+          "pageNumber": 92,
+          "printedPageNumber": 90,
+          "startLine": 4349,
+          "endLine": 4364
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "example",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 299,
+      "lessonChunkIndex": 6,
+      "pageNumber": 92,
+      "pageEndNumber": 92,
+      "printedPageNumbers": [
+        90
+      ],
+      "title": "Bài tập 5.5",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "## BÀI TẬP\n\n5.5. Cho nửa đường tròn đường kính  $AB$  và một điểm  $M$  tuỳ ý thuộc nửa đường tròn đó.\n\nChứng minh rằng khoảng cách từ  $M$  đến  $AB$  không lớn hơn  $\\frac{AB}{2}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 91,
+          "pageNumber": 92,
+          "printedPageNumber": 90,
+          "startLine": 4366,
+          "endLine": 4370
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 300,
+      "lessonChunkIndex": 7,
+      "pageNumber": 92,
+      "pageEndNumber": 92,
+      "printedPageNumbers": [
+        90
+      ],
+      "title": "Bài tập 5.6",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "5.6. Cho đường tròn ( $O$ ; 5 cm) và  $AB$  là một dây bất kì của đường tròn đó. Biết  $AB = 6$  cm.\n\n1. Tính khoảng cách từ  $O$  đến đường thẳng  $AB$ .\n2. Tính tan  $\\alpha$  nếu góc ở tâm chắn cung  $AB$  bằng  $2\\alpha$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 91,
+          "pageNumber": 92,
+          "printedPageNumber": 90,
+          "startLine": 4372,
+          "endLine": 4375
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 301,
+      "lessonChunkIndex": 8,
+      "pageNumber": 92,
+      "pageEndNumber": 92,
+      "printedPageNumbers": [
+        90
+      ],
+      "title": "Bài tập 5.7",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "5.7. Tâm  $O$  của một đường tròn cách dây  $AB$  của nó một khoảng 3 cm. Tính bán kính của đường tròn ( $O$ ), biết rằng cung nhỏ  $AB$  có số đo bằng  $100^\\circ$  (làm tròn kết quả đến hàng phần mười).",
+      "sourceRanges": [
+        {
+          "ocrPageId": 91,
+          "pageNumber": 92,
+          "printedPageNumber": 90,
+          "startLine": 4377,
+          "endLine": 4377
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 302,
+      "lessonChunkIndex": 9,
+      "pageNumber": 92,
+      "pageEndNumber": 92,
+      "printedPageNumbers": [
+        90
+      ],
+      "title": "Bài tập 5.8",
+      "headingPath": [
+        "Chương 5. Đường tròn",
+        "Bài 14",
+        "Cung và dây của một đường tròn",
+        "Bài tập"
+      ],
+      "chunkText": "5.8. Trên mặt một chiếc đồng hồ có các vạch chia như Hình 5.12. Hồi cứ sau mỗi khoảng thời gian 36 phút:\n\n1. Đầu kim phút vạch nên một cung có số đo bằng bao nhiêu độ?\n2. Đầu kim giờ vạch nên một cung có số đo bằng bao nhiêu độ?\n\n![](../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_91_Picture_16.jpeg)\n\nHình 5.12",
+      "sourceRanges": [
+        {
+          "ocrPageId": 91,
+          "pageNumber": 92,
+          "printedPageNumber": 90,
+          "startLine": 4379,
+          "endLine": 4386
+        }
+      ],
+      "imageRefs": [
+        "../batch_091_100/SGK Toán 9, tập một-mau (1)/_page_91_Picture_16.jpeg"
+      ],
+      "chapterNumber": 5,
+      "lessonNumber": 14,
+      "unitKey": "bai-14",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

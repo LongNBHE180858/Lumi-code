@@ -55,30 +55,23 @@ class AdminPremiumPackageResourceIT {
     }
 
     @Test
-    void createsPersonalAndClassPackageTypes() throws Exception {
-        for (PremiumPackageType type : new PremiumPackageType[] {
-            PremiumPackageType.PARENT_PERSONAL,
-            PremiumPackageType.INSTRUCTOR_PERSONAL,
-            PremiumPackageType.INSTRUCTOR_CLASS,
-        }) {
-            Integer maxClasses = type == PremiumPackageType.PARENT_PERSONAL ? null : 2;
-            mvc.perform(
-                post(URL)
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(objectMapper.writeValueAsBytes(request(type, maxClasses)))
-            )
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.packageType").value(type.name()))
-                .andExpect(jsonPath("$.available").value(false));
-        }
+    void createsInstructorPersonalPackage() throws Exception {
+        mvc.perform(
+            post(URL)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsBytes(request(PremiumPackageType.INSTRUCTOR_PERSONAL, 2)))
+        )
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.packageType").value("INSTRUCTOR_PERSONAL"))
+            .andExpect(jsonPath("$.available").value(false));
     }
 
     @Test
     void updateCreatesRevisionAndPreservesOldValues() throws Exception {
-        SystemPlan first = repository.saveAndFlush(plan(PremiumPackageType.INSTRUCTOR_CLASS));
+        SystemPlan first = repository.saveAndFlush(plan(PremiumPackageType.INSTRUCTOR_PERSONAL));
         PremiumPackageRequest changed = new PremiumPackageRequest(
             "New name",
-            PremiumPackageType.INSTRUCTOR_CLASS,
+            PremiumPackageType.INSTRUCTOR_PERSONAL,
             new BigDecimal("200000"),
             60,
             2048L,
@@ -143,6 +136,42 @@ class AdminPremiumPackageResourceIT {
     }
 
     @Test
+    void discontinuedClassPackageCannotBeUpdatedOrPublished() throws Exception {
+        SystemPlan oldClass = repository.saveAndFlush(plan(PremiumPackageType.INSTRUCTOR_CLASS));
+        mvc.perform(
+            put(URL + "/{id}", oldClass.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsBytes(request(PremiumPackageType.INSTRUCTOR_CLASS, 2)))
+        ).andExpect(status().isBadRequest());
+        mvc.perform(
+            patch(URL + "/{id}/availability", oldClass.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"available\":true}")
+        ).andExpect(status().isBadRequest());
+        assertThat(repository.findById(oldClass.getId()).orElseThrow().getStatus()).isEqualTo(PremiumPackageStatus.UNAVAILABLE.name());
+    }
+
+    @Test
+    void discontinuedParentPersonalPackageCannotBeCreatedUpdatedOrPublished() throws Exception {
+        mvc.perform(
+            post(URL)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsBytes(request(PremiumPackageType.PARENT_PERSONAL, null)))
+        ).andExpect(status().isBadRequest());
+        SystemPlan oldPersonal = repository.saveAndFlush(plan(PremiumPackageType.PARENT_PERSONAL));
+        mvc.perform(
+            put(URL + "/{id}", oldPersonal.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsBytes(request(PremiumPackageType.PARENT_PERSONAL, null)))
+        ).andExpect(status().isBadRequest());
+        mvc.perform(
+            patch(URL + "/{id}/availability", oldPersonal.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"available\":true}")
+        ).andExpect(status().isBadRequest());
+    }
+
+    @Test
     void classifiesLegacyPackageAsNewRevision() throws Exception {
         SystemPlan legacy = repository.saveAndFlush(plan(null));
         PremiumPackageRequest classified = request(PremiumPackageType.PARENT_FAMILY, null);
@@ -174,7 +203,7 @@ class AdminPremiumPackageResourceIT {
 
     @Test
     void rejectsInvalidPackageShapesAndFractionalVnd() throws Exception {
-        PremiumPackageRequest parentWithClasses = request(PremiumPackageType.PARENT_PERSONAL, 2);
+        PremiumPackageRequest parentWithClasses = request(PremiumPackageType.PARENT_FAMILY, 2);
         mvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsBytes(parentWithClasses))).andExpect(
             status().isBadRequest()
         );
@@ -193,9 +222,15 @@ class AdminPremiumPackageResourceIT {
             status().isBadRequest()
         );
 
-        PremiumPackageRequest instructorWithoutClasses = request(PremiumPackageType.INSTRUCTOR_CLASS, null);
+        PremiumPackageRequest instructorWithoutClasses = request(PremiumPackageType.INSTRUCTOR_PERSONAL, null);
         mvc.perform(
             post(URL).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsBytes(instructorWithoutClasses))
+        ).andExpect(status().isBadRequest());
+
+        mvc.perform(
+            post(URL)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsBytes(request(PremiumPackageType.INSTRUCTOR_CLASS, 2)))
         ).andExpect(status().isBadRequest());
 
         SystemPlan parent = repository.saveAndFlush(plan(PremiumPackageType.PARENT_FAMILY));
@@ -207,7 +242,7 @@ class AdminPremiumPackageResourceIT {
 
         PremiumPackageRequest negativePrice = new PremiumPackageRequest(
             "Invalid",
-            PremiumPackageType.PARENT_PERSONAL,
+            PremiumPackageType.PARENT_FAMILY,
             new BigDecimal("-1"),
             30,
             0L,

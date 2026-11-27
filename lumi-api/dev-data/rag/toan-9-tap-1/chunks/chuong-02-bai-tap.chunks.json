@@ -1,0 +1,437 @@
+{
+  "demoOnly": true,
+  "subjectName": "Toán",
+  "gradeLevel": 9,
+  "bookName": "SGK Toán 9, tập một — Kết nối tri thức với cuộc sống",
+  "sourceNote": "Học liệu trích sách thật, đã hiệu đính các lỗi được ghi trong corrections.json. Chưa được phê duyệt; chưa đối chiếu toàn bộ từng dòng của 123 trang. demoOnly=true giữ trạng thái thử nghiệm của mẫu.",
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    7,
+    17,
+    47,
+    50,
+    51,
+    52,
+    53,
+    56,
+    57,
+    58,
+    59,
+    60,
+    63,
+    65,
+    73,
+    74,
+    103,
+    105,
+    109,
+    111,
+    121
+  ],
+  "pdfComparisonNote": "Đã xem các phần nghi lỗi trên những trang này; không có nghĩa toàn bộ mỗi trang đã được soát hết.",
+  "sourceFiles": {
+    "markdown": "../full_book.corrected.md",
+    "rawMarkdown": "../full_book.md",
+    "metadata": "../run_info.json",
+    "pdf": "../SGK Toán 9, tập một-mau (1).pdf"
+  },
+  "sourceMarkdownSha256": "b6e6111410d5f47d0ce2a192c15fcfcdf4ce02e8e4f00c7d446b9556a0a46f57",
+  "sourcePdfSha256": "588938e49f24943eed46cce9925e6416536667f442ef89ce5a9aeee6be267ff4",
+  "pageNumberConvention": "pageNumber/pageEndNumber là trang PDF đếm từ 1; ocrPageId đếm từ 0; printedPageNumbers là số trang in, bằng trang PDF trừ 2 trong phần nội dung này.",
+  "sourceRangeConvention": "startLine/endLine đếm từ 1, bao gồm hai đầu, trong full_book.corrected.md. Hiệu đính giữ nguyên số dòng nên có thể đối chiếu cùng dòng của full_book.md. Không phải tọa độ PDF.",
+  "chunkingNote": "Chia theo bài, mục kiến thức, ví dụ và lời giải, luyện tập, vận dụng, câu bài tập. Không cắt theo trang/kí tự; ghép phần tiếp nối qua trang. Giữ Markdown, LaTeX, ảnh. chunkIndex duy nhất trong toàn sách, lessonChunkIndex đếm lại trong từng file. Ảnh là liên kết tương đối với thư mục chunks; ảnh chưa được embedding hay mô tả bổ sung.",
+  "title": "Toán 9, tập một — Bài tập cuối chương II",
+  "lessonNumber": null,
+  "lessonTitle": "Bài tập cuối chương II",
+  "chapterNumber": 2,
+  "chunks": [
+    {
+      "chunkIndex": 121,
+      "lessonChunkIndex": 0,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.21",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "# BÀI TẬP CUỐI CHƯƠNG II\n\n## A. TRẮC NGHIỆM\n\n2.21. Nghiệm của bất phương trình  $-2x + 1 < 0$  là\n\nA.  $x < \\frac{1}{2}$ .      B.  $x > \\frac{1}{2}$ .      C.  $x \\leq \\frac{1}{2}$ .      D.  $x \\geq \\frac{1}{2}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2016,
+          "endLine": 2022
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 122,
+      "lessonChunkIndex": 1,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.22",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.22. Điều kiện xác định của phương trình  $\\frac{x}{2x+1} + \\frac{3}{x-5} = \\frac{x}{(2x+1)(x-5)}$  là\n\nA.  $x \\neq -\\frac{1}{2}$ .      B.  $x \\neq -\\frac{1}{2}$  và  $x \\neq -5$ .      C.  $x \\neq 5$ .      D.  $x \\neq -\\frac{1}{2}$  và  $x \\neq 5$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2024,
+          "endLine": 2026
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 123,
+      "lessonChunkIndex": 2,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.23",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.23. Phương trình  $x - 1 = m + 4$  có nghiệm lớn hơn 1 với\n\nA.  $m \\geq -4$ .      B.  $m \\leq 4$ .      C.  $m > -4$ .      D.  $m < -4$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2028,
+          "endLine": 2030
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 124,
+      "lessonChunkIndex": 3,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.24",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.24. Nghiệm của bất phương trình  $1 - 2x \\geq 2 - x$  là\n\nA.  $x > \\frac{1}{2}$ .      B.  $x < \\frac{1}{2}$ .      C.  $x \\leq -1$ .      D.  $x \\geq -1$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2032,
+          "endLine": 2034
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 125,
+      "lessonChunkIndex": 4,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.25",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.25. Cho  $a > b$ . Khi đó ta có:\n\nA.  $2a > 3b$ .      B.  $2a > 2b + 1$ .      C.  $5a + 1 > 5b + 1$ .      D.  $-3a < -3b - 3$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2036,
+          "endLine": 2038
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 126,
+      "lessonChunkIndex": 5,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.26",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "## B. TỰ LUẬN\n\n2.26. Giải các phương trình sau:\n\na)  $(3x - 1)^2 - (x + 2)^2 = 0$ ;      b)  $x(x + 1) = 2(x^2 - 1)$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2040,
+          "endLine": 2044
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 127,
+      "lessonChunkIndex": 6,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.27",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.27. Giải các phương trình sau:\n\na)  $\\frac{x}{x-5} - \\frac{2}{x+5} = \\frac{x^2}{x^2-25}$ ;      b)  $\\frac{1}{x+1} - \\frac{x}{x^2-x+1} = \\frac{3}{x^3+1}$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2046,
+          "endLine": 2048
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 128,
+      "lessonChunkIndex": 7,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.28",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.28. Cho  $a < b$ , hãy so sánh:\n\na)  $a + b + 5$  với  $2b + 5$ ;      b)  $-2a - 3$  với  $-(a + b) - 3$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2050,
+          "endLine": 2052
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 129,
+      "lessonChunkIndex": 8,
+      "pageNumber": 44,
+      "pageEndNumber": 44,
+      "printedPageNumbers": [
+        42
+      ],
+      "title": "Bài tập 2.29",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.29. Giải các bất phương trình:\n\na)  $2x + 3(x + 1) > 5x - (2x - 4)$ ;      b)  $(x + 1)(2x - 1) < 2x^2 - 4x + 1$ .",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2054,
+          "endLine": 2056
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 130,
+      "lessonChunkIndex": 9,
+      "pageNumber": 44,
+      "pageEndNumber": 45,
+      "printedPageNumbers": [
+        42,
+        43
+      ],
+      "title": "Bài tập 2.30",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "2.30. Một hãng viễn thông nước ngoài có hai gói cước như sau:\n\n| Gói cước A | Gói cước B |\n|---|---|\n| Cước thuê bao hằng tháng 32 USD<br>45 phút miễn phí<br>0,4 USD cho mỗi phút thêm | Cước thuê bao hằng tháng là 44 USD<br>Không có phút miễn phí<br>0,25 USD/phút |\n\n\n\na) Hãy viết một phương trình xác định thời gian gọi (phút) mà phí phải trả trong cùng một tháng của hai gói cước là như nhau và giải phương trình đó.\n\nb) Nếu khách hàng chỉ gọi tối đa là 180 phút trong 1 tháng thì nên dùng gói cước nào? Nếu khách hàng gọi 500 phút trong 1 tháng thì nên dùng gói cước nào?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2058,
+          "endLine": 2063
+        },
+        {
+          "ocrPageId": 43,
+          "pageNumber": 44,
+          "printedPageNumber": 42,
+          "startLine": 2065,
+          "endLine": 2065
+        },
+        {
+          "ocrPageId": 44,
+          "pageNumber": 45,
+          "printedPageNumber": 43,
+          "startLine": 2067,
+          "endLine": 2070
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 131,
+      "lessonChunkIndex": 10,
+      "pageNumber": 45,
+      "pageEndNumber": 45,
+      "printedPageNumbers": [
+        43
+      ],
+      "title": "Bài tập 2.31",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "**2.31.** Thanh tham dự một kì kiểm tra năng lực tiếng Anh gồm 4 bài kiểm tra nghe, nói, đọc và viết. Mỗi bài kiểm tra có điểm là số nguyên từ 0 đến 10. Điểm trung bình của ba bài kiểm tra nghe, nói, đọc của Thanh là 6,7. Hỏi bài kiểm tra viết của Thanh cần được bao nhiêu điểm để điểm trung bình cả 4 bài kiểm tra được từ 7,0 trở lên? Biết điểm trung bình được tính gần đúng đến chữ số thập phân thứ nhất.",
+      "sourceRanges": [
+        {
+          "ocrPageId": 44,
+          "pageNumber": 45,
+          "printedPageNumber": 43,
+          "startLine": 2072,
+          "endLine": 2072
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    },
+    {
+      "chunkIndex": 132,
+      "lessonChunkIndex": 11,
+      "pageNumber": 45,
+      "pageEndNumber": 45,
+      "printedPageNumbers": [
+        43
+      ],
+      "title": "Bài tập 2.32",
+      "headingPath": [
+        "Chương 2. Phương trình và bất phương trình bậc nhất một ẩn",
+        "Bài tập cuối chương II"
+      ],
+      "chunkText": "**2.32.** Để lập đội tuyển năng khiếu về bóng rổ của trường, thầy thể dục đưa ra quy định tuyển chọn như sau: mỗi bạn dự tuyển sẽ được ném 15 quả bóng vào rổ, quả bóng vào rổ được cộng 2 điểm; quả bóng ném ra ngoài bị trừ 1 điểm. Nếu bạn nào có số điểm từ 15 điểm trở lên thì sẽ được chọn vào đội tuyển. Hỏi một học sinh muốn được chọn vào đội tuyển thì phải ném ít nhất bao nhiêu quả vào rổ?",
+      "sourceRanges": [
+        {
+          "ocrPageId": 44,
+          "pageNumber": 45,
+          "printedPageNumber": 43,
+          "startLine": 2074,
+          "endLine": 2074
+        }
+      ],
+      "imageRefs": [],
+      "chapterNumber": 2,
+      "lessonNumber": null,
+      "unitKey": "chuong-02-bai-tap",
+      "contentType": "exercise",
+      "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+      "contextChunkIndexes": []
+    }
+  ]
+}

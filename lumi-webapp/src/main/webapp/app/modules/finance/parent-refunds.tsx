@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { dateLabel, errorLabel, financeApi, moneyLabel, statusLabel, type RefundView } from './finance-api';
+import BankSelector from './bank-selector';
 import './finance.scss';
 
 const ParentRefunds = () => {
@@ -28,6 +29,10 @@ const ParentRefunds = () => {
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!bankCode) {
+      setError('Vui lòng chọn ngân hàng nhận tiền từ danh sách gợi ý.');
+      return;
+    }
     setSaving(true);
     setError('');
     setMessage('');
@@ -46,7 +51,7 @@ const ParentRefunds = () => {
   return (
     <main className="finance-page">
       <h1>Yêu cầu hoàn tiền</h1>
-      <p>Đơn được thanh toán chưa đủ 7 ngày có thể yêu cầu hoàn 80% số tiền đã trả. Admin sẽ kiểm tra và xử lý chuyển khoản.</p>
+      <p>Đơn được thanh toán chưa đủ 7 ngày có thể yêu cầu hoàn 80% số tiền đã trả.</p>
       {error && (
         <p className="finance-error" role="alert">
           {error}
@@ -63,12 +68,16 @@ const ParentRefunds = () => {
           <div className="finance-grid">
             <label className="finance-field">
               Mã đơn hàng
-              <input required type="number" min="1" step="1" value={orderId} onChange={event => setOrderId(event.target.value)} />
+              <input
+                required
+                type="text"
+                inputMode="numeric"
+                pattern="[1-9][0-9]*"
+                value={orderId}
+                onChange={event => setOrderId(event.target.value)}
+              />
             </label>
-            <label className="finance-field">
-              Ngân hàng nhận tiền
-              <input required maxLength={50} value={bankCode} onChange={event => setBankCode(event.target.value)} />
-            </label>
+            <BankSelector bankCode={bankCode} onChange={setBankCode} label="Ngân hàng nhận tiền" />
             <label className="finance-field">
               Số tài khoản
               <input required maxLength={100} value={bankAccount} onChange={event => setBankAccount(event.target.value)} />
