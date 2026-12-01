@@ -17,13 +17,11 @@ describe('Header', () => {
     currentLocale: 'en',
     ribbonEnv: 'dev',
     isInProduction: false,
-    isOpenAPIEnabled: true,
   };
   const prodProps = {
     ...devProps,
     ribbonEnv: 'prod',
     isInProduction: true,
-    isOpenAPIEnabled: false,
   };
   const userProps = {
     ...prodProps,
@@ -54,19 +52,15 @@ describe('Header', () => {
     mountedWrapper = undefined;
   });
 
-  it('should render a Header component in dev profile with LoadingBar, Navbar, Nav and dev ribbon', () => {
+  it('should render a Header component in dev profile with LoadingBar, Navbar, and Nav', () => {
     const html = wrapper();
 
     // Find Navbar component
     expect(html).toContain('navbar');
     // Find AdminMenu component
     expect(html).toContain('admin-menu');
-    // Find EntitiesMenu component
-    expect(html).toContain('entity-menu');
     // Find AccountMenu component
     expect(html).toContain('account-menu');
-    // Ribbon
-    expect(html).toContain('ribbon');
   });
 
   it('should render a Header component in prod profile with LoadingBar, Navbar, Nav', () => {
@@ -76,12 +70,8 @@ describe('Header', () => {
     expect(html).toContain('navbar');
     // Find AdminMenu component
     expect(html).toContain('admin-menu');
-    // Find EntitiesMenu component
-    expect(html).toContain('entity-menu');
     // Find AccountMenu component
     expect(html).toContain('account-menu');
-    // No Ribbon
-    expect(html).not.toContain('ribbon');
   });
 
   it('should render a Header component in prod profile with logged-in User', () => {
@@ -91,8 +81,6 @@ describe('Header', () => {
     expect(html).toContain('navbar');
     // Not find AdminMenu component
     expect(html).not.toContain('admin-menu');
-    // Find EntitiesMenu component
-    expect(html).toContain('entity-menu');
     // Find AccountMenu component
     expect(html).toContain('account-menu');
   });
@@ -104,8 +92,6 @@ describe('Header', () => {
     expect(html).toContain('navbar');
     // Not find AdminMenu component
     expect(html).not.toContain('admin-menu');
-    // Not find EntitiesMenu component
-    expect(html).not.toContain('entity-menu');
     // Find AccountMenu component
     expect(html).toContain('account-menu');
   });

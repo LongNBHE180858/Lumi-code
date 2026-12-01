@@ -20,6 +20,7 @@ public class AdminDashboardService {
     with classified as (
         select u.id,
             case
+                when exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_REVIEWER') then 'reviewer'
                 when exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_INSTRUCTOR') then 'instructor'
                 when exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_PARENT') then 'parent'
                 when exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_STUDENT') then 'student'
@@ -65,10 +66,12 @@ public class AdminDashboardService {
                 select 'USER_REGISTERED' as kind, u.id, u.created_date as occurred_at, 'Người dùng mới đăng ký' as label from jhi_user u
                 where u.created_date is not null
                     and not exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_ADMIN')
+                    and not exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_REVIEWER')
                     and exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name in ('ROLE_STUDENT', 'ROLE_PARENT', 'ROLE_INSTRUCTOR'))
                 union all
                 select 'INSTRUCTOR_APPROVED', p.user_id, p.instructor_reviewed_at, 'Giảng viên mới tham gia' from user_profiles p
                 where p.instructor_status = 'ACTIVE' and p.instructor_reviewed_at is not null
+                    and not exists (select 1 from jhi_user_authority a where a.user_id = p.user_id and a.authority_name = 'ROLE_REVIEWER')
                 union all
                 select 'COURSE_CREATED', c.id, c.created_at, 'Khóa học mới được tạo' from courses c where c.created_at is not null
                 union all
@@ -96,6 +99,7 @@ public class AdminDashboardService {
                 from user_profiles p join jhi_user u on u.id = p.user_id
                 where p.instructor_status = 'PENDING' and u.activated = true
                     and exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_INSTRUCTOR')
+                    and not exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_REVIEWER')
                 union all
                 select 'COURSE_REVIEW', r.id, concat('Khóa học: ', c.title), r.submitted_at
                 from course_review_requests r join courses c on c.id = r.course_id
@@ -138,6 +142,7 @@ public class AdminDashboardService {
             select count(*) from user_profiles p join jhi_user u on u.id = p.user_id
             where p.instructor_status = 'PENDING' and u.activated = true
                 and exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_INSTRUCTOR')
+                and not exists (select 1 from jhi_user_authority a where a.user_id = u.id and a.authority_name = 'ROLE_REVIEWER')
             """,
             Long.class
         );

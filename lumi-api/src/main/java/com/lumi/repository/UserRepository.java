@@ -74,6 +74,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
                and exists (select a from u.authorities a where a.name = 'ROLE_PARENT')
                and not exists (select a from u.authorities a where a.name in ('ROLE_ADMIN', 'ROLE_REVIEWER', 'ROLE_INSTRUCTOR')))
            or (:role = 'ROLE_STUDENT'
+               and exists (select a from u.authorities a where a.name = 'ROLE_STUDENT')
                and not exists (select a from u.authorities a where a.name in ('ROLE_ADMIN', 'ROLE_REVIEWER', 'ROLE_INSTRUCTOR', 'ROLE_PARENT'))))
         """
     )

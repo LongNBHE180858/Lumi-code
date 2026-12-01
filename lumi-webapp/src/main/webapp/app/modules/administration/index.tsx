@@ -3,11 +3,6 @@ import { Navigate, Route } from 'react-router';
 
 import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
 
-import Configuration from './configuration/configuration';
-import Docs from './docs/docs';
-import Health from './health/health';
-import Logs from './logs/logs';
-import Metrics from './metrics/metrics';
 import UserManagement from './user-management';
 import AdminLayout from './layout/admin-layout';
 import InstructorApplications from './instructor-applications/instructor-applications';
@@ -58,11 +53,6 @@ const AdministrationRoutes = () => (
       <Route path="feedback" element={<FeedbackAdminList />} />
       <Route path="feedback/:id" element={<FeedbackAdminDetail />} />
       <Route path="knowledge-graph" element={<KnowledgeGraphAdmin />} />
-      <Route path="health" element={<Health />} />
-      <Route path="metrics" element={<Metrics />} />
-      <Route path="configuration" element={<Configuration />} />
-      <Route path="logs" element={<Logs />} />
-      <Route path="docs" element={<Docs />} />
     </ErrorBoundaryRoutes>
   </div>
 );

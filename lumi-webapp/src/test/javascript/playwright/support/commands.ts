@@ -45,12 +45,6 @@ export const emailResetPasswordSelector = '[data-cy="emailResetPassword"]';
 export const submitInitResetPasswordSelector = '[data-cy="submit"]';
 
 // Administration
-export const swaggerFrameSelector = 'iframe[data-cy="swagger-frame"]';
-export const swaggerPageSelector = '[id="swagger-ui"]';
-export const metricsPageHeadingSelector = '[data-cy="metricsPageHeading"]';
-export const healthPageHeadingSelector = '[data-cy="healthPageHeading"]';
-export const logsPageHeadingSelector = '[data-cy="logsPageHeading"]';
-export const configurationPageHeadingSelector = '[data-cy="configurationPageHeading"]';
 
 // ***********************************************
 // End Specific Selector Attributes

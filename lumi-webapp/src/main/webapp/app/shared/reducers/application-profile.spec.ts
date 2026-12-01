@@ -8,7 +8,6 @@ describe('Profile reducer tests', () => {
   const initialState = {
     ribbonEnv: '',
     inProduction: true,
-    isOpenAPIEnabled: false,
   };
   describe('Common tests', () => {
     it('should return the initial state', () => {
@@ -27,11 +26,10 @@ describe('Profile reducer tests', () => {
       expect(profile(undefined, { type: getProfile.fulfilled.type, payload })).toEqual({
         ribbonEnv: 'awesome ribbon stuff',
         inProduction: true,
-        isOpenAPIEnabled: false,
       });
     });
 
-    it('should return the right payload in dev with OpenAPI enabled', () => {
+    it('should return the right payload in dev', () => {
       const payload = {
         data: {
           'display-ribbon-on-profiles': 'awesome ribbon stuff',
@@ -42,7 +40,6 @@ describe('Profile reducer tests', () => {
       expect(profile(undefined, { type: getProfile.fulfilled.type, payload })).toEqual({
         ribbonEnv: 'awesome ribbon stuff',
         inProduction: false,
-        isOpenAPIEnabled: true,
       });
     });
   });

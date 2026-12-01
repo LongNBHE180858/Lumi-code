@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.lumi.IntegrationTest;
+import com.lumi.domain.Authority;
 import com.lumi.domain.User;
 import com.lumi.repository.UserRepository;
 import com.lumi.security.AuthoritiesConstants;
@@ -347,12 +348,16 @@ class UserResourceIT {
     @Test
     @Transactional
     void filterUsersByDisplayedRoleBeforePagination() throws Exception {
+        user.setAuthorities(Set.of(em.getReference(Authority.class, AuthoritiesConstants.STUDENT)));
         userRepository.saveAndFlush(user);
+        User userOnly = createEntity();
+        userRepository.saveAndFlush(userOnly);
 
         restUserMockMvc
             .perform(get("/api/admin/users?role=ROLE_STUDENT&size=1&sort=id,desc"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.[*].login").value(hasItem(DEFAULT_LOGIN)));
+            .andExpect(jsonPath("$.[*].login").value(hasItem(user.getLogin())))
+            .andExpect(jsonPath("$.[*].login").value(not(hasItem(userOnly.getLogin()))));
 
         restUserMockMvc
             .perform(get("/api/admin/users?role=ROLE_ADMIN&sort=id,desc"))
@@ -360,6 +365,8 @@ class UserResourceIT {
             .andExpect(jsonPath("$.[*].login").value(not(hasItem(DEFAULT_LOGIN))));
 
         restUserMockMvc.perform(get("/api/admin/users?role=UNKNOWN")).andExpect(status().isBadRequest());
+        userRepository.delete(userOnly);
+        userRepository.flush();
     }
 
     @Test
@@ -368,6 +375,7 @@ class UserResourceIT {
         user.setFirstName("Lucia");
         user.setLastName("Nguyen");
         user.setEmail("lucia.unique@example.com");
+        user.setAuthorities(Set.of(em.getReference(Authority.class, AuthoritiesConstants.STUDENT)));
         userRepository.saveAndFlush(user);
 
         User other = createEntity();
@@ -392,6 +400,8 @@ class UserResourceIT {
             .andExpect(status().isOk())
             .andExpect(header().string("X-Total-Count", "1"))
             .andExpect(jsonPath("$.[0].email").value("lucia.unique@example.com"));
+        userRepository.delete(other);
+        userRepository.flush();
     }
 
     @Test

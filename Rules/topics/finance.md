@@ -1,5 +1,5 @@
 # Ví giảng viên, rút tiền và hoàn tiền
-- Giai đoạn hiện tại, mỗi đơn mua khóa học có doanh thu cố định 80% cho giảng viên và 20% cho LUMI. Ghi nhận ví theo phần doanh thu giảng viên đã lưu trên đơn; chưa triển khai tỷ lệ riêng cho nguồn giới thiệu hoặc cấu hình tỷ lệ linh hoạt. Có thể mở rộng các chính sách này sau.
+- Quy tắc nghiệp vụ được chốt cho tài liệu: phí dịch vụ của LUMI mặc định 20% cho mọi đơn mua khóa học; admin có thể cấu hình tỷ lệ áp dụng cho các đơn mới. Mỗi đơn lưu tỷ lệ tại thời điểm tạo; thay đổi sau đó không tính lại đơn đã hoàn tất. Phần còn lại thuộc giảng viên. Code hiện tại vẫn cố định 80% cho giảng viên và 20% cho LUMI, chưa có giao diện/API cấu hình; không mô tả cấu hình là chức năng đã triển khai.
 - Luồng mua khóa học hiện do phụ huynh thanh toán cho học sinh. Chỉ phụ huynh đứng tên đơn được gửi yêu cầu hoàn tiền; quyền học của học sinh là đối tượng bị ảnh hưởng.
 - Đơn Premium do phụ huynh hoặc giảng viên thanh toán thật bằng QR/SePay, không có luồng yêu cầu hoàn tiền. Giao dịch sai hoặc trùng cần đối soát thủ công, không tự động cấp gói.
 - Khi yêu cầu hoàn tiền đang chờ duyệt, học sinh vẫn giữ quyền học. Chỉ thu hồi quyền học sau khi admin duyệt hoàn tiền.

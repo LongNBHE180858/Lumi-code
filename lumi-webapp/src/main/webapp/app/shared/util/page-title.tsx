@@ -18,10 +18,6 @@ const TITLE_MAP: Record<string, { vi: string; en: string }> = {
   '/admin/user-management': { vi: 'Quản lý người dùng - LUMI', en: 'User Management - LUMI' },
   '/admin/instructor-applications': { vi: 'Quản lý giảng viên - LUMI', en: 'Instructor Applications - LUMI' },
   '/admin/catalog': { vi: 'Quản lý danh mục - LUMI', en: 'Catalog Management - LUMI' },
-  '/admin/metrics': { vi: 'Chỉ số hệ thống - LUMI', en: 'Application Metrics - LUMI' },
-  '/admin/health': { vi: 'Trạng thái hệ thống - LUMI', en: 'System Health - LUMI' },
-  '/admin/logs': { vi: 'Nhật ký hệ thống - LUMI', en: 'System Logs - LUMI' },
-  '/admin/docs': { vi: 'Tài liệu API - LUMI', en: 'API Docs - LUMI' },
 };
 
 export const PageTitleUpdater = () => {

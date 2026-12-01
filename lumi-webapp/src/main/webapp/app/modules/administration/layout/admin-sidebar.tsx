@@ -5,11 +5,9 @@ import { Authority } from 'app/shared/jhipster/constants';
 import {
   Bell,
   BookOpen,
-  ChartNoAxesCombined,
   ContactRound,
   Folder,
   GitFork,
-  GraduationCap,
   LayoutDashboard,
   Leaf,
   LogOut,
@@ -32,7 +30,6 @@ const navigation: { title: string; items: NavItem[] }[] = [
     title: 'QUẢN LÝ',
     items: [
       { label: 'Người dùng', icon: UsersRound, to: '/admin/user-management' },
-      { label: 'Học sinh', icon: GraduationCap },
       { label: 'Giảng viên', icon: ContactRound, to: '/admin/instructor-applications' },
       { label: 'Khóa học', icon: BookOpen, to: '/admin/course-review' },
       { label: 'Cây tri thức', icon: GitFork, to: '/admin/knowledge-graph' },
@@ -45,7 +42,6 @@ const navigation: { title: string; items: NavItem[] }[] = [
     items: [
       { label: 'Premium', icon: Package, to: '/admin/premium-packages' },
       { label: 'Rút tiền & Hoàn tiền', icon: Wallet, to: '/admin/finance' },
-      { label: 'Báo cáo & Thống kê', icon: ChartNoAxesCombined },
     ],
   },
   {

@@ -1,0 +1,142 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram id="p6MK_C4Fi3WuYZ_VzNy8" name="Main Features">
+    <mxGraphModel dx="1582" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="group_student" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="355" width="630" x="20" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="group_teacher" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="190" width="550" x="700" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="group_reviewer" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="205" width="550" x="700" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="group_parent" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="195" width="550" x="700" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="heading_student" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#111111;fontSize=17;fontStyle=1;" value="Student Features" vertex="1">
+          <mxGeometry height="30" width="600" x="35" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="heading_teacher" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#111111;fontSize=17;fontStyle=1;" value="Teacher Features" vertex="1">
+          <mxGeometry height="30" width="520" x="715" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="heading_reviewer" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#111111;fontSize=17;fontStyle=1;" value="Content Reviewer Features" vertex="1">
+          <mxGeometry height="30" width="520" x="715" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="heading_parent" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#111111;fontSize=17;fontStyle=1;" value="Parent Features" vertex="1">
+          <mxGeometry height="30" width="520" x="715" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="student_pdf" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E0EFFC;strokeColor=#1765B3;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="MOET PDF Textbooks" vertex="1">
+          <mxGeometry height="70" width="270" x="45" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="student_summary" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E0EFFC;strokeColor=#1765B3;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="AI Summaries &amp; Explanations" vertex="1">
+          <mxGeometry height="70" width="270" x="45" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="student_tutor" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E0EFFC;strokeColor=#1765B3;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Contextual AI Assistant" vertex="1">
+          <mxGeometry height="70" width="270" x="45" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="student_tests" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E0EFFC;strokeColor=#1765B3;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Practice Tests" vertex="1">
+          <mxGeometry height="70" width="270" x="355" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="student_gaps" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E0EFFC;strokeColor=#1765B3;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Skill-Gap Analysis" vertex="1">
+          <mxGeometry height="70" width="270" x="355" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="student_targeted" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E0EFFC;strokeColor=#1765B3;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Targeted Practice" vertex="1">
+          <mxGeometry height="70" width="270" x="355" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher_course" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E8F3E8;strokeColor=#257A2B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Course &amp; Lesson Builder" vertex="1">
+          <mxGeometry height="55" width="220" x="735" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher_exam" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E8F3E8;strokeColor=#257A2B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Auto Exam Generation (from PDF)" vertex="1">
+          <mxGeometry height="55" width="230" x="985" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher_class" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E8F3E8;strokeColor=#257A2B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Class Assignments" vertex="1">
+          <mxGeometry height="55" width="220" x="735" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher_security" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E8F3E8;strokeColor=#257A2B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Exam Security (Tab Monitoring)" vertex="1">
+          <mxGeometry height="55" width="230" x="985" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="reviewer_system" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F1E9F7;strokeColor=#75339B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=15;" value="Publish MOET System Courses" vertex="1">
+          <mxGeometry height="60" width="220" x="735" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="reviewer_course" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F1E9F7;strokeColor=#75339B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=15;" value="Review Teacher Courses" vertex="1">
+          <mxGeometry height="60" width="230" x="985" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="reviewer_ai" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F1E9F7;strokeColor=#75339B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=15;" value="Review AI-Generated Content" vertex="1">
+          <mxGeometry height="60" width="220" x="735" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="reviewer_decision" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F1E9F7;strokeColor=#75339B;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=15;" value="Approve or Request Changes" vertex="1">
+          <mxGeometry height="60" width="230" x="985" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="parent_dashboard" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFF0DC;strokeColor=#E36A16;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Parent Dashboard: Progress &amp; Gaps" vertex="1">
+          <mxGeometry height="55" width="470" x="740" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="parent_alerts" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFF0DC;strokeColor=#E36A16;strokeWidth=1.7;fontFamily=Arial;fontColor=#30343B;fontSize=16;" value="Reports &amp; Exam Alerts (Email)" vertex="1">
+          <mxGeometry height="55" width="470" x="740" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="student_read_to_summary" edge="1" parent="1" source="student_pdf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="student_summary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="student_summary_to_tutor" edge="1" parent="1" source="student_summary" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="student_tutor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="student_test_to_gaps" edge="1" parent="1" source="student_tests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="student_gaps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="student_gaps_to_targeted" edge="1" parent="1" source="student_gaps" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="student_targeted">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher_course_to_class" edge="1" parent="1" source="teacher_course" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="teacher_class">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher_exam_to_security" edge="1" parent="1" source="teacher_exam" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="teacher_security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reviewer_course_to_decision" edge="1" parent="1" source="reviewer_course" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="reviewer_decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="parent_dashboard_to_alerts" edge="1" parent="1" source="parent_dashboard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="parent_alerts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher_submits_course" edge="1" parent="1" source="teacher_course" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=1.5;dashed=1;dashPattern=3 3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="reviewer_course">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="92" />
+              <mxPoint x="970" y="230" />
+              <mxPoint x="1100" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="teacher_assigns_exams" edge="1" parent="1" source="teacher_exam" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=1.5;dashed=1;dashPattern=3 3;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="student_tests">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="965" y="92" />
+              <mxPoint x="965" y="220" />
+              <mxPoint x="675" y="220" />
+              <mxPoint x="675" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="student_sends_insights" edge="1" parent="1" source="student_gaps" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=1.5;dashed=1;dashPattern=3 3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="parent_dashboard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="675" y="450" />
+              <mxPoint x="675" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_submit" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#4B5563;fontSize=13;" value="Submits course" vertex="1">
+          <mxGeometry height="18" width="130" x="1035" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="label_exams" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#4B5563;fontSize=13;" value="Assigns exams" vertex="1">
+          <mxGeometry height="18" width="125" x="720" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="label_insights" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#4B5563;fontSize=13;" value="Sends insights" vertex="1">
+          <mxGeometry height="18" width="120" x="606" y="505" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -82,13 +82,13 @@ Luồng đang dùng: `user-management.tsx` / `user-management-create.tsx` / `use
 
 ## API và quy tắc
 
-| Thao tác | Endpoint | Hành vi |
-| --- | --- | --- |
-| Liệt kê | `GET /api/admin/users` | Phân trang, sắp xếp; nhận `role` và `search`; tổng số qua header `X-Total-Count` |
-| Xem | `GET /api/admin/users/{login}` | Trả thông tin tài khoản theo login |
-| Tạo | `POST /api/admin/users` | Tạo tài khoản đang kích hoạt với mật khẩu ban đầu `123456789Lg@`; gửi email đăng nhập, không dùng reset key cũ; Giảng viên có hồ sơ `ACTIVE` |
-| Đổi trạng thái | `PATCH /api/admin/users/{login}/activation` | Nhận `{ "activated": true/false }`; từ chối tài khoản admin |
-| Vai trò có thể tạo | `GET /api/admin/roles` | Trả `ROLE_INSTRUCTOR`, `ROLE_STUDENT`, `ROLE_PARENT`, `ROLE_REVIEWER`; không trả `ROLE_ADMIN` |
+| Thao tác              | Endpoint                                      | Hành vi                                                                                                                                                                |
+| ---------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Liệt kê              | `GET /api/admin/users`                      | Phân trang, sắp xếp; nhận `role` và `search`; tổng số qua header `X-Total-Count`                                                                           |
+| Xem                    | `GET /api/admin/users/{login}`              | Trả thông tin tài khoản theo login                                                                                                                                  |
+| Tạo                   | `POST /api/admin/users`                     | Tạo tài khoản đang kích hoạt với mật khẩu ban đầu `123456789Lg@`; gửi email đăng nhập, không dùng reset key cũ; Giảng viên có hồ sơ `ACTIVE` |
+| Đổi trạng thái     | `PATCH /api/admin/users/{login}/activation` | Nhận `{ "activated": true/false }`; từ chối tài khoản admin                                                                                                      |
+| Vai trò có thể tạo | `GET /api/admin/roles`                      | Trả `ROLE_INSTRUCTOR`, `ROLE_STUDENT`, `ROLE_PARENT`, `ROLE_REVIEWER`; không trả `ROLE_ADMIN`                                                              |
 
 Tất cả endpoint trên yêu cầu `ROLE_ADMIN`. FE gửi `ROLE_USER` cùng một vai trò nghiệp vụ khi tạo; BE chỉ cho tối đa một vai trò nghiệp vụ và tự gán vai trò học sinh nếu chỉ gửi `ROLE_USER`. BE từ chối tạo thêm admin. Tìm kiếm ở BE không phân biệt hoa thường, gồm tên, họ, họ tên ghép và email; danh sách FE tìm kiếm sau 300 ms và hiển thị 10 tài khoản mỗi trang. Danh sách cho sắp xếp các cột ID, login, email, ngôn ngữ và ngày tạo; bộ lọc vai trò nằm ở tiêu đề cột vai trò. Bộ lọc Reviewer chỉ trả tài khoản `ROLE_REVIEWER` không mang `ROLE_ADMIN`; các bộ lọc Instructor, Parent và Student loại Reviewer theo thứ tự ưu tiên hiển thị vai trò. Reviewer có liên kết đến `/admin/course-review` trong menu tài khoản và chỉ thấy liên kết duyệt khóa học ở sidebar admin.
 

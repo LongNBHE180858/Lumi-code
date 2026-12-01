@@ -10,7 +10,6 @@ import courseReview from 'app/entities/course-review/course-review.reducer';
 import refund from 'app/entities/refund/refund.reducer';
 import instructorWallet from 'app/entities/instructor-wallet/instructor-wallet.reducer';
 import teacherVerification from 'app/entities/teacher-verification/teacher-verification.reducer';
-import userProfile from 'app/entities/user-profile/user-profile.reducer';
 import walletTransaction from 'app/entities/wallet-transaction/wallet-transaction.reducer';
 import payoutRequest from 'app/entities/payout-request/payout-request.reducer';
 import pdfChunk from 'app/entities/pdf-chunk/pdf-chunk.reducer';
@@ -29,7 +28,6 @@ import questionKnowledgeLink from 'app/entities/question-knowledge-link/question
 /* jhipster-needle-add-reducer-import - JHipster will add reducer here */
 
 const entitiesReducers = {
-  userProfile,
   teacherVerification,
   subject,
   grade,

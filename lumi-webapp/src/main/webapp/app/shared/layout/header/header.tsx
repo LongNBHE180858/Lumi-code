@@ -6,7 +6,7 @@ import { Nav, Navbar } from 'react-bootstrap';
 import LoadingBar, { LoadingBarRef } from 'react-top-loading-bar';
 
 import { useAppSelector } from 'app/config/store';
-import { AccountMenu, AdminMenu, EntitiesMenu } from '../menus';
+import { AccountMenu, AdminMenu } from '../menus';
 
 import { Brand, Home, LumiNavItem } from './header-components';
 import NotificationDropdown from 'app/shared/notification/notification-dropdown';
@@ -16,7 +16,6 @@ export interface IHeaderProps {
   isAdmin: boolean;
   ribbonEnv: string;
   isInProduction: boolean;
-  isOpenAPIEnabled: boolean;
   currentLocale: string;
 }
 
@@ -66,8 +65,7 @@ const Header = (props: IHeaderProps) => {
                   data-cy="wishlistHeaderNav"
                 />
               )} */}
-              {props.isAuthenticated && props.isAdmin && <EntitiesMenu />}
-              {props.isAuthenticated && props.isAdmin && <AdminMenu showOpenAPI={props.isOpenAPIEnabled} />}
+              {props.isAuthenticated && props.isAdmin && <AdminMenu />}
             </Nav>
 
             {/* Right Action Buttons & Account */}

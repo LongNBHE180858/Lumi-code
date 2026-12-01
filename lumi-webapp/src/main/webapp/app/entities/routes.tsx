@@ -14,7 +14,6 @@ import Course from './course';
 import CourseEnrollment from './course-enrollment';
 import CourseReview from './course-review';
 import TeacherVerification from './teacher-verification';
-import UserProfile from './user-profile';
 import PdfChunk from './pdf-chunk';
 import Notification from './notification';
 import Lesson from './lesson';
@@ -32,7 +31,6 @@ export default () => {
     <div>
       <ErrorBoundaryRoutes>
         {/* prettier-ignore */}
-        <Route path="/user-profile/*" element={<UserProfile />} />
         <Route path="/teacher-verification/*" element={<TeacherVerification />} />
         <Route path="/course/*" element={<Course />} />
         <Route path="/chapter/*" element={<Chapter />} />
