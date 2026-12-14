@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!-- Thời điểm email biên nhận thanh toán được gửi thành công; null = chưa gửi. -->
+    <changeSet id="20261209000000-1" author="lumi">
+        <preConditions onFail="MARK_RAN">
+            <not><columnExists tableName="orders" columnName="receipt_sent_at"/></not>
+        </preConditions>
+        <addColumn tableName="orders">
+            <column name="receipt_sent_at" type="${datetimeType}">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

@@ -95,9 +95,13 @@ class ClassroomServiceTest {
 
     @Test
     void removesActiveStudentWithoutDeletingMembership() {
-        StudyClass studyClass = new StudyClass().id(1L).instructor(instructor).isDeleted(false);
+        StudyClass studyClass = new StudyClass()
+            .id(1L)
+            .instructor(instructor)
+            .isDeleted(false)
+            .status(com.lumi.domain.enumeration.RecordStatus.ACTIVE);
         ClassMember member = new ClassMember().id(2L).studyClass(studyClass).status(ClassMemberStatus.ACTIVE.name());
-        when(classes.findById(1L)).thenReturn(Optional.of(studyClass));
+        when(classes.findByIdForUpdate(1L)).thenReturn(Optional.of(studyClass));
         when(members.findById(2L)).thenReturn(Optional.of(member));
 
         service.removeMember(1L, 2L, false);
@@ -113,7 +117,7 @@ class ClassroomServiceTest {
         User otherInstructor = new User();
         otherInstructor.setId(11L);
         StudyClass studyClass = new StudyClass().id(1L).instructor(otherInstructor).isDeleted(false);
-        when(classes.findById(1L)).thenReturn(Optional.of(studyClass));
+        when(classes.findByIdForUpdate(1L)).thenReturn(Optional.of(studyClass));
 
         assertThatThrownBy(() -> service.removeMember(1L, 2L, false)).isInstanceOf(ResponseStatusException.class);
         verify(members, never()).save(any());
@@ -121,8 +125,12 @@ class ClassroomServiceTest {
 
     @Test
     void storesAssignmentPdfInClassroomNamespace() {
-        StudyClass studyClass = new StudyClass().id(1L).instructor(instructor).isDeleted(false);
-        when(classes.findById(1L)).thenReturn(Optional.of(studyClass));
+        StudyClass studyClass = new StudyClass()
+            .id(1L)
+            .instructor(instructor)
+            .isDeleted(false)
+            .status(com.lumi.domain.enumeration.RecordStatus.ACTIVE);
+        when(classes.findByIdForUpdate(1L)).thenReturn(Optional.of(studyClass));
         byte[] bytes = "%PDF-1.7\nwork\n%%EOF".getBytes(StandardCharsets.US_ASCII);
         var file = new MockMultipartFile("file", "work.pdf", "application/pdf", bytes);
         when(

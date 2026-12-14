@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { classroomError, getStudentClasses, joinStudentClass, type JoinedClass } from 'app/shared/util/classroom-api';
+import { acceptClassInvitation, leaveClass } from 'app/shared/util/class-activity-api';
 import '../classroom.scss';
 
 export const StudentClasses: React.FC = () => {
@@ -59,13 +60,34 @@ export const StudentClasses: React.FC = () => {
       setCode('');
       if (searchParams.has('code')) setSearchParams({}, { replace: true });
       setNotice(
-        joined.membershipStatus === 'ACTIVE' ? `Đã vào lớp ${joined.name}.` : `Đã gửi yêu cầu vào lớp ${joined.name}. Chờ giáo viên duyệt.`,
+        joined.membershipStatus === 'ACTIVE'
+          ? 'Đã vào lớp ' + joined.name + '.'
+          : joined.membershipStatus === 'INVITED'
+            ? 'Bạn đã có lời mời. Hãy chọn Chấp nhận trong danh sách lớp.'
+            : 'Đã gửi yêu cầu vào lớp ' + joined.name + '. Chờ giáo viên duyệt.',
       );
       await load(0);
     } catch (cause) {
       setError(classroomError(cause));
     } finally {
       setJoining(false);
+    }
+  };
+
+  const [changingMembership, setChangingMembership] = useState(false);
+
+  const changeMembership = async (item: JoinedClass, accept: boolean) => {
+    if (!accept && !window.confirm(item.membershipStatus === 'ACTIVE' ? 'Bạn muốn rời lớp này?' : 'Bạn muốn hủy tham gia lớp này?')) return;
+    setChangingMembership(true);
+    setError(null);
+    try {
+      if (accept) await acceptClassInvitation(item.id);
+      else await leaveClass(item.id);
+      await load(page);
+    } catch (cause) {
+      setError(classroomError(cause));
+    } finally {
+      setChangingMembership(false);
     }
   };
 
@@ -147,13 +169,27 @@ export const StudentClasses: React.FC = () => {
                 <strong>{item.name}</strong>
                 <small>{item.description || 'Chưa có mô tả.'}</small>
               </div>
-              {item.membershipStatus === 'ACTIVE' ? (
-                <button type="button" onClick={() => navigate(`/student/classes/${item.id}`)}>
-                  Vào lớp
+              <div className="classroom-member-actions">
+                {item.membershipStatus === 'ACTIVE' && (
+                  <button type="button" onClick={() => navigate('/student/classes/' + item.id)}>
+                    Vào lớp
+                  </button>
+                )}
+                {item.membershipStatus === 'INVITED' && (
+                  <button type="button" disabled={changingMembership} onClick={() => void changeMembership(item, true)}>
+                    Chấp nhận
+                  </button>
+                )}
+                {item.membershipStatus === 'PENDING' && <span className="classroom-status">Chờ duyệt</span>}
+                <button
+                  type="button"
+                  className="classroom-outline-button"
+                  disabled={changingMembership}
+                  onClick={() => void changeMembership(item, false)}
+                >
+                  {item.membershipStatus === 'ACTIVE' ? 'Rời lớp' : item.membershipStatus === 'INVITED' ? 'Từ chối lời mời' : 'Hủy yêu cầu'}
                 </button>
-              ) : (
-                <span className="classroom-status">Chờ duyệt</span>
-              )}
+              </div>
             </div>
           ))}
         </div>

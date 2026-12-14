@@ -1,6 +1,7 @@
 package com.lumi.service.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.lumi.domain.enumeration.AccessDurationUnit;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -19,8 +20,19 @@ public class CourseOverviewResponse {
 
     private Long id;
     private String title;
+    private String shortDescription;
     private String description;
+    private List<String> learningObjectives;
+    private String targetAudience;
+    private String prerequisites;
+    private String bookSeries;
+    private Integer semester;
+
+    @JsonProperty("isSystemCourse")
+    private boolean systemCourse;
+
     private String thumbnailUrl;
+    private boolean hasIntroVideo;
     private Long subjectId;
     private String subjectName;
     private Long gradeId;
@@ -43,6 +55,8 @@ public class CourseOverviewResponse {
         private String accessStatus;
         private String learningStatus;
         private Instant expiresAt;
+        // % bài học đang mở đã hoàn thành; null khi chưa ghi danh.
+        private BigDecimal progressPercent;
     }
 
     /** Public author information only; populate according to profile visibility rules. */
@@ -86,6 +100,9 @@ public class CourseOverviewResponse {
 
         /** Uses the existing Lesson.contentType values. */
         private String contentType;
+
+        private boolean hasVideo;
+        private boolean hasMaterials;
 
         /** Null when no duration is defined, for example for a PDF lesson. */
         private Integer durationMinutes;

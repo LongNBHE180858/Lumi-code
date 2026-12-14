@@ -59,7 +59,16 @@ export const MyCourseCard = ({ course }: { course: MyCourse }) => {
           <p className="my-course-category">
             {[course.subjectName, course.gradeLevel != null ? `Lớp ${course.gradeLevel}` : course.gradeName].filter(Boolean).join(' · ')}
           </p>
-          <h2>{course.title}</h2>
+          {/* Khóa đã ngừng công khai thì trang chi tiết trả 404, nên tên chỉ để chữ. */}
+          <h2>
+            {course.accessStatus === 'UNAVAILABLE' ? (
+              course.title
+            ) : (
+              <Link className="my-course-title-link" to={`/courses/${course.courseId}`}>
+                {course.title}
+              </Link>
+            )}
+          </h2>
           <p className="my-course-author">{course.authorDisplayName}</p>
         </div>
         <div className="my-course-badges">
@@ -67,6 +76,18 @@ export const MyCourseCard = ({ course }: { course: MyCourse }) => {
             {learningStatusLabels[course.learningStatus]}
           </span>
           {course.accessStatus !== 'ACTIVE' && <span className="my-course-badge is-unavailable">{accessLabels[course.accessStatus]}</span>}
+          {/* GB-45: chỉ mời đánh giá khi còn quyền học và đã học ít nhất 20% bài. */}
+          {course.canLearn && percent >= 20 && (
+            <Link className="my-course-review-link" to={`/courses/${course.courseId}#course-reviews`}>
+              <span className="my-course-review-star" aria-hidden="true">
+                ★
+              </span>
+              Đánh giá
+              <span className="my-course-review-arrow" aria-hidden="true">
+                ›
+              </span>
+            </Link>
+          )}
         </div>
         <div className="my-course-progress">
           <div>

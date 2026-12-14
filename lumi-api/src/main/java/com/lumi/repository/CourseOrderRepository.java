@@ -4,6 +4,7 @@ import com.lumi.domain.CourseOrder;
 import com.lumi.domain.enumeration.OrderStatus;
 import jakarta.persistence.LockModeType;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
@@ -11,12 +12,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Spring Data JPA repository for the CourseOrder entity.
  */
 @Repository
 public interface CourseOrderRepository extends JpaRepository<CourseOrder, Long>, JpaSpecificationExecutor<CourseOrder> {
+    Page<CourseOrder> findByOrderTypeAndStatusIn(String orderType, Collection<OrderStatus> statuses, Pageable pageable);
     List<CourseOrder> findByStudentIdAndCourseIdAndOrderType(Long studentId, Long courseId, String orderType);
     Optional<CourseOrder> findByIdempotencyKey(String idempotencyKey);
 
@@ -37,6 +40,31 @@ public interface CourseOrderRepository extends JpaRepository<CourseOrder, Long>,
 
     @EntityGraph(attributePaths = { "buyer", "student", "course" })
     Optional<CourseOrder> findByIdAndBuyerIdAndOrderType(Long id, Long buyerId, String orderType);
+
+    @EntityGraph(attributePaths = { "student", "course" })
+    Page<CourseOrder> findByBuyerIdAndOrderTypeAndStatusIn(
+        Long buyerId,
+        String orderType,
+        Collection<OrderStatus> statuses,
+        Pageable pageable
+    );
+
+    @EntityGraph(attributePaths = { "course" })
+    List<CourseOrder> findByBuyerIdAndOrderTypeAndStatusAndPaidAtAfterOrderByPaidAtDesc(
+        Long buyerId,
+        String orderType,
+        OrderStatus status,
+        Instant paidAfter
+    );
+
+    @EntityGraph(attributePaths = { "buyer", "student", "course" })
+    Optional<CourseOrder> findWithParticipantsByIdAndOrderType(Long id, String orderType);
+
+    // Chỉ đánh dấu một lần: lần gọi sau trả 0 nếu biên nhận đã được ghi nhận gửi.
+    @Transactional
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("update CourseOrder o set o.receiptSentAt = :sentAt where o.id = :id and o.receiptSentAt is null")
+    int markReceiptSent(@Param("id") Long id, @Param("sentAt") Instant sentAt);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query(

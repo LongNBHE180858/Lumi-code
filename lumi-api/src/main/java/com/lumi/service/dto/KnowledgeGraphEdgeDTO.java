@@ -16,6 +16,7 @@ public class KnowledgeGraphEdgeDTO implements Serializable {
     private static final long serialVersionUID = 1L;
 
     public static final String RELATION_TYPE_PREREQUISITE = "PREREQUISITE";
+    public static final String RELATION_TYPE_CONTAINS = "CONTAINS";
 
     private Long id;
 
@@ -74,10 +75,12 @@ public class KnowledgeGraphEdgeDTO implements Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         KnowledgeGraphEdgeDTO that = (KnowledgeGraphEdgeDTO) o;
-        return Objects.equals(id, that.id) &&
+        return (
+            Objects.equals(id, that.id) &&
             Objects.equals(fromNodeId, that.fromNodeId) &&
             Objects.equals(toNodeId, that.toNodeId) &&
-            Objects.equals(relationType, that.relationType);
+            Objects.equals(relationType, that.relationType)
+        );
     }
 
     @Override
@@ -87,11 +90,18 @@ public class KnowledgeGraphEdgeDTO implements Serializable {
 
     @Override
     public String toString() {
-        return "KnowledgeGraphEdgeDTO{" +
-            "id=" + id +
-            ", fromNodeId=" + fromNodeId +
-            ", toNodeId=" + toNodeId +
-            ", relationType='" + relationType + '\'' +
-            '}';
+        return (
+            "KnowledgeGraphEdgeDTO{" +
+            "id=" +
+            id +
+            ", fromNodeId=" +
+            fromNodeId +
+            ", toNodeId=" +
+            toNodeId +
+            ", relationType='" +
+            relationType +
+            '\'' +
+            '}'
+        );
     }
 }

@@ -328,6 +328,13 @@ export const CourseReviewSubmit = ({ onBack, onNavigateTab, onSubmitSuccess, isS
     );
 
   const alertError = getReviewErrorMessage(errorStatus, errorMessage);
+  const missingTaxCheck = Boolean(
+    !isSystem && !readOnly && review?.checks.some(item => item.code === 'tax-verification' && item.required && !item.complete),
+  );
+  const taxStatus = review?.taxVerificationStatus || 'UNVERIFIED';
+  const settingsUrl = courseId
+    ? `/account/settings?returnCourseId=${courseId}#tax-bank-verification`
+    : '/account/settings#tax-bank-verification';
 
   return (
     <div className="course-review d-flex flex-column gap-4">
@@ -340,6 +347,32 @@ export const CourseReviewSubmit = ({ onBack, onNavigateTab, onSubmitSuccess, isS
           Tải lại danh sách kiểm tra
         </Button>
       </Alert>
+      {missingTaxCheck && (
+        <Alert
+          variant={taxStatus === 'REJECTED' ? 'danger' : 'warning'}
+          className="mb-0 d-flex flex-wrap justify-content-between align-items-center gap-3"
+        >
+          <div style={{ flex: '1 1 360px' }}>
+            <strong>
+              {taxStatus === 'PENDING'
+                ? 'Hồ sơ CCCD, Mã số thuế & Ngân hàng đang chờ Quản trị viên xét duyệt'
+                : taxStatus === 'REJECTED'
+                  ? 'Hồ sơ CCCD, Mã số thuế & Ngân hàng bị từ chối — Cần cập nhật lại'
+                  : 'Cần cập nhật CCCD, Mã số thuế & Tài khoản ngân hàng trước khi gửi duyệt khóa học có thu phí'}
+            </strong>
+            <div className="small mt-1">
+              {taxStatus === 'PENDING'
+                ? 'Bạn đã gửi thông tin thuế & ngân hàng. Vui lòng chờ Quản trị viên phê duyệt, sau đó bấm "Tải lại danh sách kiểm tra" để gửi duyệt khóa học.'
+                : taxStatus === 'REJECTED'
+                  ? `Lý do từ chối: ${review?.taxRejectionReason || 'Thông tin chưa hợp lệ.'} Hãy mở Cài đặt tài khoản để cập nhật lại.`
+                  : 'Theo quy định thuế sàn TMĐT (GB-117), giảng viên bán khóa học có thu phí cần cung cấp CCCD/MST (12 số) và tài khoản ngân hàng chính chủ để được phê duyệt.'}
+            </div>
+          </div>
+          <a href={settingsUrl} className="btn btn-primary btn-sm fw-semibold">
+            {taxStatus === 'PENDING' ? 'Xem trạng thái tại Cài đặt tài khoản' : 'Cập nhật CCCD, MST & Ngân hàng'}
+          </a>
+        </Alert>
+      )}
       {alertError && <Alert variant="danger">{alertError}</Alert>}
       {review?.request && <ReviewRequestStatus request={review.request} />}
       {data.course.status === 'PENDING' && review?.request?.status === 'PENDING' && (
@@ -364,7 +397,7 @@ export const CourseReviewSubmit = ({ onBack, onNavigateTab, onSubmitSuccess, isS
         <Col lg={8}>
           <div className="d-flex flex-column gap-4">
             {review ? (
-              <ReviewChecklist review={review} edit={edit} disabled={saving || loading} />
+              <ReviewChecklist review={review} edit={edit} disabled={saving || loading} courseId={courseId} />
             ) : (
               <Alert variant="warning">Chưa tải được danh sách kiểm tra. Hãy tải lại trước khi gửi.</Alert>
             )}

@@ -53,4 +53,21 @@ public interface KnowledgeEdgeRepository extends JpaRepository<KnowledgeEdge, Lo
 
     @Query("select e from KnowledgeEdge e " + "where e.fromNode.subject.id = :subjectId or e.toNode.subject.id = :subjectId")
     List<KnowledgeEdge> findAllReferencingSubjectId(@Param("subjectId") Long subjectId);
+
+    @Query(
+        "select e from KnowledgeEdge e left join fetch e.fromNode fn left join fetch e.toNode tn " +
+            "where tn.id = :toNodeId and e.relationType = :relationType"
+    )
+    List<KnowledgeEdge> findAllByToNodeIdAndRelationType(@Param("toNodeId") Long toNodeId, @Param("relationType") String relationType);
+
+    @Query(
+        "select e from KnowledgeEdge e left join fetch e.fromNode fn left join fetch e.toNode tn " +
+            "where fn.id = :fromNodeId and e.relationType = :relationType"
+    )
+    List<KnowledgeEdge> findAllByFromNodeIdAndRelationType(
+        @Param("fromNodeId") Long fromNodeId,
+        @Param("relationType") String relationType
+    );
+
+    boolean existsByFromNodeIdAndToNodeIdAndRelationType(Long fromNodeId, Long toNodeId, String relationType);
 }

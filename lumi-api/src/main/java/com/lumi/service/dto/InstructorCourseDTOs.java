@@ -170,7 +170,20 @@ public final class InstructorCourseDTOs {
         }
     }
 
-    public record ChapterInput(@NotNull @Min(0) Long version, @NotBlank @Size(max = 255) String title) {}
+    public record ChapterInput(
+        @NotNull @Min(0) Long version,
+        @NotBlank @Size(max = 255) String title,
+        Long knowledgeNodeId,
+        List<Long> knowledgeNodeIds
+    ) {
+        public ChapterInput(Long version, String title) {
+            this(version, title, null, null);
+        }
+
+        public ChapterInput(Long version, String title, Long knowledgeNodeId) {
+            this(version, title, knowledgeNodeId, null);
+        }
+    }
 
     /** VND, one-time payment; zero means free. Duration uses calendar units. */
     public record Pricing(
@@ -184,8 +197,22 @@ public final class InstructorCourseDTOs {
         @NotNull @Min(0) Long version,
         @NotBlank @Size(max = 255) String title,
         String description,
-        @NotNull Boolean isPreview
-    ) {}
+        @NotNull Boolean isPreview,
+        Long knowledgeNodeId,
+        List<Long> knowledgeNodeIds
+    ) {
+        public LessonInput(Long version, String title, String description, Boolean isPreview) {
+            this(version, title, description, isPreview, null, null);
+        }
+
+        public LessonInput(Long version, String title, String description, Boolean isPreview, Long knowledgeNodeId) {
+            this(version, title, description, isPreview, knowledgeNodeId, null);
+        }
+    }
+
+    public record SgkLessonOption(Long knowledgeNodeId, String title, Integer orderIndex) {}
+
+    public record SgkChapterOption(Long knowledgeNodeId, String title, Integer semester, List<SgkLessonOption> lessons) {}
 
     public record ChapterOrder(@NotNull Long id, @NotNull List<@NotNull Long> lessonIds) {}
 
@@ -224,7 +251,18 @@ public final class InstructorCourseDTOs {
         String reviewerFeedback
     ) {}
 
-    public record ReviewState(Long version, boolean canSubmit, List<ReviewCheck> checks, ReviewSummary request) {}
+    public record ReviewState(
+        Long version,
+        boolean canSubmit,
+        List<ReviewCheck> checks,
+        ReviewSummary request,
+        String taxVerificationStatus,
+        String taxRejectionReason
+    ) {
+        public ReviewState(Long version, boolean canSubmit, List<ReviewCheck> checks, ReviewSummary request) {
+            this(version, canSubmit, checks, request, null, null);
+        }
+    }
 
     public record Builder(
         CourseDTO course,

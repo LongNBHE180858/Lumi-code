@@ -48,4 +48,13 @@ public interface StudentKnowledgeProgressRepository
         "select studentKnowledgeProgress from StudentKnowledgeProgress studentKnowledgeProgress left join fetch studentKnowledgeProgress.student where studentKnowledgeProgress.id =:id"
     )
     Optional<StudentKnowledgeProgress> findOneWithToOneRelationships(@Param("id") Long id);
+
+    Optional<StudentKnowledgeProgress> findFirstByStudentIdAndKnowledgeNodeId(Long studentId, Long knowledgeNodeId);
+
+    java.util.List<StudentKnowledgeProgress> findAllByStudentIdAndKnowledgeNodeIdIn(
+        Long studentId,
+        java.util.Collection<Long> knowledgeNodeIds
+    );
+
+    boolean existsByKnowledgeNodeIdIn(java.util.Collection<Long> knowledgeNodeIds);
 }

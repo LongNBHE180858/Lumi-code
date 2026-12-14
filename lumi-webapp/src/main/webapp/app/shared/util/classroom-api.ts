@@ -6,7 +6,7 @@ export interface ClassroomMember {
   studentId: number;
   name: string;
   email: string;
-  status: 'ACTIVE' | 'PENDING';
+  status: 'ACTIVE' | 'PENDING' | 'INVITED';
   joinedAt: string | null;
 }
 
@@ -17,6 +17,9 @@ export interface ClassroomMaterial {
   fileUrl: string;
   uploadedAt: string | null;
   orderIndex: number;
+  description?: string | null;
+  videoUrl?: string | null;
+  aiSummary?: string | null;
 }
 
 export interface ClassroomTask {
@@ -28,6 +31,11 @@ export interface ClassroomTask {
   fileName?: string | null;
   fileType?: 'PDF' | 'VIDEO' | null;
   fileSizeBytes?: number | null;
+  examId?: number | null;
+  assignedByParent?: boolean;
+  examStatus?: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED' | null;
+  examScore?: number | null;
+  latestAttemptId?: number | null;
 }
 
 export interface ClassAssignmentSubmission {
@@ -36,7 +44,7 @@ export interface ClassAssignmentSubmission {
   studentId: number;
   studentName: string;
   content: string;
-  status: 'SUBMITTED' | 'GRADED';
+  status: 'SUBMITTED' | 'GRADED' | 'RETURNED';
   score: number | null;
   feedback: string | null;
   submittedAt: string;
@@ -58,13 +66,15 @@ export interface Classroom {
   students: ClassroomMember[];
   lessons: ClassroomMaterial[];
   assignments: ClassroomTask[];
+  instructorRemark?: string | null;
+  remarkUpdatedAt?: string | null;
 }
 
 export interface JoinedClass {
   id: number;
   name: string;
   description: string | null;
-  membershipStatus: 'ACTIVE' | 'PENDING';
+  membershipStatus: 'ACTIVE' | 'PENDING' | 'INVITED';
 }
 
 export interface ClassroomPage<T> {
@@ -97,12 +107,66 @@ export const getInstructorClassroom = async (id: number): Promise<Classroom> =>
 export const getInstructorClassMembers = async (id: number, page: number): Promise<ClassroomMemberPage> =>
   unwrap((await axios.get<ApiResponse<ClassroomMemberPage>>(`api/instructor/classes/${id}/members`, { params: { page, size: 10 } })).data);
 
-export const uploadClassMaterial = async (classId: number, title: string, file: File): Promise<ClassroomMaterial> => {
+export const uploadClassMaterial = async (
+  classId: number,
+  title: string,
+  input: File | { pdfFile?: File | null; videoFile?: File | null; description?: string },
+): Promise<ClassroomMaterial> => {
   const form = new FormData();
-  form.append('file', file);
+  if (input instanceof File) {
+    form.append('file', input);
+  } else {
+    if (input.pdfFile) form.append('pdfFile', input.pdfFile);
+    if (input.videoFile) form.append('videoFile', input.videoFile);
+  }
+  const description = input instanceof File ? undefined : input.description;
   return unwrap(
-    (await axios.post<ApiResponse<ClassroomMaterial>>(`api/instructor/classes/${classId}/materials`, form, { params: { title } })).data,
+    (
+      await axios.post<ApiResponse<ClassroomMaterial>>(`api/instructor/classes/${classId}/materials`, form, {
+        params: { title, ...(description ? { description } : {}) },
+      })
+    ).data,
   );
+};
+
+export const updateClassMaterial = async (
+  classId: number,
+  materialId: number,
+  input: {
+    title: string;
+    description?: string;
+    pdfFile?: File | null;
+    videoFile?: File | null;
+    removePdf?: boolean;
+    removeVideo?: boolean;
+  },
+): Promise<ClassroomMaterial> => {
+  const form = new FormData();
+  if (input.pdfFile) form.append('pdfFile', input.pdfFile);
+  if (input.videoFile) form.append('videoFile', input.videoFile);
+  return unwrap(
+    (
+      await axios.put<ApiResponse<ClassroomMaterial>>(`api/instructor/classes/${classId}/materials/${materialId}`, form, {
+        params: {
+          title: input.title,
+          description: input.description ?? '',
+          removePdf: Boolean(input.removePdf),
+          removeVideo: Boolean(input.removeVideo),
+        },
+      })
+    ).data,
+  );
+};
+
+export const deleteClassMaterial = async (classId: number, materialId: number): Promise<void> => {
+  await axios.delete(`api/instructor/classes/${classId}/materials/${materialId}`);
+};
+
+export const summarizeClassMaterial = async (classId: number, materialId: number): Promise<string> => {
+  const data = unwrap(
+    (await axios.post<ApiResponse<{ summary: string }>>(`api/classes/${classId}/materials/${materialId}/summarize`)).data,
+  );
+  return data.summary;
 };
 
 export const reorderClassMaterials = async (classId: number, ids: number[]): Promise<ClassroomMaterial[]> =>
@@ -161,8 +225,14 @@ export interface ClassroomMediaAccess {
   expiresAt: string;
 }
 
-export const getClassMaterialAccess = async (classId: number, materialId: number): Promise<ClassroomMediaAccess> =>
-  unwrap((await axios.get<ApiResponse<ClassroomMediaAccess>>(`api/classes/${classId}/materials/${materialId}/access`)).data);
+export const getClassMaterialAccess = async (classId: number, materialId: number, media?: 'PDF' | 'VIDEO'): Promise<ClassroomMediaAccess> =>
+  unwrap(
+    (
+      await axios.get<ApiResponse<ClassroomMediaAccess>>(`api/classes/${classId}/materials/${materialId}/access`, {
+        ...(media ? { params: { media } } : {}),
+      })
+    ).data,
+  );
 
 export const getClassAssignmentFileAccess = async (classId: number, assignmentId: number): Promise<ClassroomMediaAccess> =>
   unwrap((await axios.get<ApiResponse<ClassroomMediaAccess>>(`api/classes/${classId}/assignments/${assignmentId}/file/access`)).data);

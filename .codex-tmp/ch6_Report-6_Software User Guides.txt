@@ -1,0 +1,675 @@
+0009 P CAPSTONE PROJECT REPORT
+0010 P Report 6 – Software User Guides
+0020 P – Hanoi, Aug 2026 –
+0021 P Table of Contents
+0022 SDT Change Log4I. Installation Guides51. System Requirements51.1 Hardware51.2 Software51.3 Network Ports61.4 Configurations and External Services62. Installation Instruction62.1 Get the Source Code62.2 Set Up the Database (PostgreSQL + pgvector)62.3 Set Up the Back-end (lumi-api)72.4 Set Up the Front-end (lumi-webapp)82.5 Troubleshooting8II. User Manua
+0024 P Change Log
+0025 TABLE
+   000 | Date | A*M, D | In charge | Change Description
+   001 |  |  |  | 
+   002 |  |  |  | 
+   003 |  |  |  | 
+   004 |  |  |  | 
+   005 |  |  |  | 
+   006 |  |  |  | 
+   007 |  |  |  | 
+   008 |  |  |  | 
+   009 |  |  |  | 
+   010 |  |  |  | 
+   011 |  |  |  | 
+   012 |  |  |  | 
+   013 |  |  |  | 
+0026 P *A - Added M - Modified D - Deleted
+0028 P I. Installation Guides
+0029 P 1. System Requirements
+0030 P LUMI is made of two parts: the back-end lumi-api (Spring Boot / JHipster) and the front-end lumi-webapp (React + Vite). The back-end stores data in PostgreSQL with the pgvector extension, which is required for the AI features of the system. The requirements below apply to installing and running LUMI on a development or demo machine.
+0031 P 1.1 Hardware
+0032 TABLE
+   000 | Component | Minimum | Recommended
+   001 | CPU | 4 cores / 8 threads (Intel Core i5 / AMD Ryzen 5 or equivalent) | 8 cores / 16 threads (tested on AMD Ryzen 7 6800H)
+   002 | RAM | 8 GB | 16 GB (LUMI services use about 3 GB; the rest is used by the IDE, browser and operating system)
+   003 | Storage | 10 GB free disk space (project footprint about 2.3 GB, plus JDK, Node.js and Docker Desktop) | 20 GB free on an SSD (room for the IDE, build outputs and database growth)
+   004 | Network | Stable Internet connection | 10 Mbps or faster (dependency download, AI provider, cloud storage, payment webhook)
+0033 P Figures were measured on the development machine (AMD Ryzen 7 6800H, 16 GB RAM, Windows 11) with the database, back-end and front-end running.
+0034 P 1.2 Software
+0035 TABLE
+   000 | Category | Software | Version | Purpose
+   001 | Operating system | Windows 10/11 (64-bit), macOS 12+ or Ubuntu 22.04+ | – | Host machine
+   002 | Back-end | JDK (Eclipse Temurin / Oracle JDK) | 21 | Run Spring Boot 4.1.1 (JHipster 9.4.0)
+   003 | Back-end | Apache Maven | 3.9.x (bundled as the mvnw wrapper, no separate install needed) | Build and run the back-end
+   004 | Front-end | Node.js and npm | Node.js 24.21 or later (npm bundled) | Install dependencies and run the Vite dev server
+   005 | Front-end | React, TypeScript, Vite, Tailwind CSS | React 19, TypeScript 6, Vite 8, Tailwind CSS 3 (installed by npm) | User interface
+   006 | Database | PostgreSQL with pgvector | PostgreSQL 18 + pgvector (Docker image pgvector/pgvector:pg18-trixie) | Application data and vector embeddings
+   007 | Container | Docker Desktop (Docker Engine + Docker Compose) | Latest stable | Run the PostgreSQL database
+   008 | IDE | IntelliJ IDEA and/or Visual Studio Code | Latest stable | Edit and run source code
+   009 | Version control | Git | 2.40 or later | Clone the repositories
+   010 | Database tool (optional) | DBeaver | Latest stable | Inspect the database
+   011 | Web browser | Google Chrome, Microsoft Edge | 120 or later | Use the application
+0036 P 1.3 Network Ports
+0037 TABLE
+   000 | Service | Default port | Note
+   001 | Front-end (Vite dev server) | 9000 | Forwards /api, /management and /v3/api-docs to the back-end
+   002 | Back-end (Spring Boot) | 8080 | Can be changed with the SERVER_PORT variable
+   003 | PostgreSQL (Docker) | 5436 (host) → 5432 (container) | Bound to 127.0.0.1 only
+0038 P 1.4 Configurations and External Services
+0039 P The core learning features (accounts, courses, lessons, exams) only need the database. The external services below are needed only for the related features. Their credentials are set as environment variables of the back-end (see section 2.3); they must never be committed to Git or placed in the front-end.
+0040 TABLE
+   000 | Service | Used for | What is needed
+   001 | PostgreSQL + pgvector | All application data | Database URL, username and password
+   002 | JWT secret | Signing-in and session tokens | A Base64 secret key
+   003 | SMTP email server (e.g. Gmail) | Account activation and OTP emails | SMTP host, port, username and app password
+   004 | Google Gemini API | AI features | A Gemini API key; textbook data ingested for grounded answers
+   005 | SePay (VietQR) | Course payment by QR code and payment confirmation | Receiving bank account, webhook secret and a public HTTPS URL for the webhook
+   006 | S3-compatible storage (e.g. Cloudflare R2) | Uploading and downloading course files | Endpoint, bucket, access key and secret key
+0041 P 2. Installation Instruction
+0042 P Follow the steps below in order: database → back-end → front-end. Commands are given for Windows PowerShell; on macOS/Linux use ./mvnw instead of .\mvnw.cmd.
+0043 P 2.1 Get the Source Code
+0044 P Open a terminal (PowerShell, Command Prompt or Terminal).
+0045 P Clone the two repositories into the same parent folder:
+0046 P git clone https://github.com/binhnt09/lumi-api.git
+0047 P git clone https://github.com/binhnt09/lumi-webapp.git
+0048 P The folder now contains lumi-api (back-end) and lumi-webapp (front-end).
+0049 P 2.2 Set Up the Database (PostgreSQL + pgvector)
+0050 P Install Docker Desktop from https://www.docker.com/products/docker-desktop and start it.
+0051 P From the lumi-api folder, start the PostgreSQL container:
+0052 P cd lumi-api
+0053 P docker compose -f src/main/docker/postgresql.yml up -d
+0054 P Check that the container status is healthy with docker ps. The development database lumig46 is available at localhost:5436 (user and password lumig46, development only).
+0055 P Note: tables do not need to be created manually. When the back-end starts, Liquibase creates the schema, enables the vector, hstore and uuid-ossp extensions and loads development sample data. To stop the database, run docker compose -f src/main/docker/postgresql.yml down (data is kept in the postgresql-data volume).
+0056 P 2.3 Set Up the Back-end (lumi-api)
+0057 P Install JDK 21
+0058 P Download and install JDK 21 (e.g. Eclipse Temurin from https://adoptium.net).
+0059 P Verify the installation; the output must show version 21:
+0060 P java -version
+0061 P Open the project
+0062 P Open IntelliJ IDEA → File → Open → select the lumi-api folder (or open it in Visual Studio Code with Extension Pack for Java, Spring Boot Extension Pack and Lombok support).
+0063 P Wait for Maven to download the dependencies declared in pom.xml. If it does not start automatically, run:
+0064 P .\mvnw.cmd clean install -DskipTests
+0065 P Configure environment variables
+0066 P In the lumi-api folder, create a file named .env (it is ignored by Git) and fill in all the values below to enable every feature of the system:
+0067 P SPRING_PROFILES_ACTIVE=dev
+0068 P SERVER_PORT=8080
+0069 P SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5436/lumig46
+0070 P JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=<YOUR_BASE64_JWT_SECRET>
+0072 P # Email / OTP
+0073 P SPRING_MAIL_HOST=smtp.gmail.com
+0074 P SPRING_MAIL_PORT=587
+0075 P SPRING_MAIL_USERNAME=<YOUR_EMAIL_ADDRESS>
+0076 P SPRING_MAIL_PASSWORD=<YOUR_EMAIL_APP_PASSWORD>
+0078 P # AI features
+0079 P GEMINI_API_KEY=<YOUR_GEMINI_API_KEY>
+0080 P LUMI_AI_CHAT_ENABLED=true
+0081 P SPRING_AI_MODEL_CHAT=openai
+0082 P SPRING_AI_MODEL_EMBEDDING_TEXT=google-genai
+0084 P # SePay payment
+0085 P SEPAY_QR_ENABLED=true
+0086 P SEPAY_BANK_CODE=<YOUR_BANK_CODE>
+0087 P SEPAY_BANK_NAME=<YOUR_BANK_NAME>
+0088 P SEPAY_ACCOUNT_NUMBER=<YOUR_ACCOUNT_NUMBER>
+0089 P SEPAY_ACCOUNT_NAME=<YOUR_ACCOUNT_NAME>
+0090 P SEPAY_WEBHOOK_ENABLED=true
+0091 P SEPAY_WEBHOOK_SECRET=<YOUR_SEPAY_WEBHOOK_SECRET>
+0093 P # Course file storage (S3-compatible)
+0094 P COURSE_STORAGE_ENABLED=true
+0095 P COURSE_STORAGE_ENDPOINT=<YOUR_STORAGE_ENDPOINT>
+0096 P COURSE_STORAGE_BUCKET=<YOUR_BUCKET_NAME>
+0097 P COURSE_STORAGE_ACCESS_KEY=<YOUR_ACCESS_KEY>
+0098 P COURSE_STORAGE_SECRET_KEY=<YOUR_SECRET_KEY>
+0099 P Replace every <...> value with your own.
+0100 P Load the variables into the back-end process. Spring Boot does not read .env by itself, so use one of the two ways below.
+0101 P IntelliJ IDEA: Run → Edit Configurations → LumiApp → Environment variables, then paste the KEY=VALUE lines (lines starting with # are comments and can be skipped).
+0102 P PowerShell: in the lumi-api folder, run the script below. It loads every KEY=VALUE line of .env into the current terminal; start the back-end in the same terminal afterwards.
+0103 P Get-Content -LiteralPath .env -Encoding UTF8 | ForEach-Object {
+0104 P if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$') {
+0105 P $name, $value = $matches[1], $matches[2].Trim()
+0106 P [Environment]::SetEnvironmentVariable($name, $value, 'Process')
+0107 P }
+0108 P }
+0109 P Run the back-end
+0110 P Make sure the database container (section 2.2) is running.
+0111 P In the lumi-api folder, run the command below (or click Run on the LumiApp configuration in IntelliJ IDEA):
+0112 P .\mvnw.cmd spring-boot:run
+0113 P When the log shows "Application 'lumi' is running! Access URLs: Local: http://localhost:8080/", the back-end is ready. Open http://localhost:8080/v3/api-docs in a browser to check that the API description is returned.
+0114 P 2.4 Set Up the Front-end (lumi-webapp)
+0115 P Install Node.js
+0116 P Download and install Node.js 24 LTS or later from https://nodejs.org (npm is included).
+0117 P Verify the installation:
+0118 P node -v
+0119 P npm -v
+0120 P Install dependencies and run
+0121 P Open the lumi-webapp folder in Visual Studio Code and open a terminal (Terminal → New Terminal).
+0122 P Install the dependencies:
+0123 P npm install
+0124 P Make sure the back-end (section 2.3) is running, then start the front-end:
+0125 P npm start
+0126 P Open http://localhost:9000 in Chrome or Edge; the LUMI home page is displayed. Keep the terminal open while using the application.
+0127 P Note: the front-end needs no environment variables. The Vite dev server forwards API calls to http://localhost:8080 (configured in vite.config.ts); update the proxy target there if the back-end runs on another port. API keys and secrets belong to the back-end only.
+0128 P 2.5 Troubleshooting
+0129 TABLE
+   000 | Problem / error message | Cause | Solution
+   001 | Connection to localhost:5436 refused | The database container is not running | Start Docker Desktop and run docker compose -f src/main/docker/postgresql.yml up -d
+   002 | type "vector" does not exist / extension error | A PostgreSQL server without pgvector is used | Use the provided pgvector/pgvector:pg18-trixie image or install pgvector on the server
+   003 | Port 8080 was already in use | Another program uses port 8080 | Stop that program, or set SERVER_PORT (e.g. 8081) and update the proxy target in vite.config.ts
+   004 | Back-end fails at startup mentioning AI / GEMINI_API_KEY | AI exam generation is enabled without an AI key | Set GEMINI_API_KEY, or set LUMI_AI_CHAT_ENABLED=false and LUMI_AI_EXAM_ENABLED=false
+   005 | Front-end shows network errors on /api | The back-end is not running or runs on another port | Start the back-end first and check the proxy target
+   006 | OTP / activation email not received | SMTP variables are missing or wrong | Check SPRING_MAIL_*; for Gmail use an App Password
+   007 | Payment QR not shown or payment not confirmed | SePay variables are missing or the webhook URL is not public | Check the SEPAY_* variables and that the webhook URL is reachable over HTTPS
+   008 | java: invalid source release: 21 | An older JDK is in use | Install JDK 21 and select it in the IDE (Project Structure → SDK)
+   009 | Environment changes have no effect | Variables are read only at startup | Restart the back-end; open a new terminal if an old variable is still loaded
+0130 P II. User Manual
+0131 P 1. Getting Started
+0132 P 1.1 Supported Browsers
+0133 P Supported browser names and minimum versions are not specified in the supplied LUMI project material. The deployment team should add its verified support list here.
+0134 P 1.2 Accessing [Application Name]
+0135 P Open the LUMI deployment address in your browser, then go to /login. The public deployment address has not been supplied for this manual.
+0136 P 1.3 Creating Your Account (Self-Registration)
+0137 P Guest. Students, Parents, and Instructors can self-register. A Student in Grades 1–5 needs a valid Parent link code; Students in Grades 6–9, Parents, and Instructors verify an email address.
+0138 P 1. On the sign-in page, click Register and choose Student, Parent, or Instructor.
+0139 P 2. Fill in your details:
+0140 TABLE
+   000 | Field | Required? | Notes
+   001 | First and last name | Yes | Use the name shown in your profile.
+   002 | Username | Yes | Must be unique.
+   003 | Date of birth | Yes | The system checks age for the selected role.
+   004 | Grade | Student only | Determines whether a Parent link code or email OTP is used.
+   005 | Parent link code | Student, Grades 1–5 | The Parent generates an unused, unexpired code first.
+   006 | Email | Student, Grades 6–9; Parent; Instructor | Receives the six-digit registration OTP.
+   007 | Password and confirmation | Yes | The two entries must match. Backend validation accepts 8–100 characters.
+0142 P 1. Click Register. The system checks required values and uniqueness.
+0143 P 2. If email verification is required, open /verify-email and enter the six-digit OTP. Request another code after the resend cooldown if necessary.
+0144 P Outcome: The account is activated after a valid OTP, or a Grades 1–5 Student account is linked through the Parent code. An Instructor can sign in after email verification but cannot use Instructor tools until an Administrator approves the Instructor profile.
+0145 P 1.4 Signing In
+0146 P 1. Enter your username or email and password.
+0147 P 2. Click Sign In. If two-factor authentication is enabled, enter the email OTP.
+0148 P 3. After authentication, use the area available to your role. A pending Instructor profile cannot enter /instructor/*.
+0149 TABLE
+   000 | Role | Relevant destination
+   001 | Student | My classes: /student/classes
+   002 | Parent | Parent area: /parent
+   003 | Approved Instructor | Instructor workspace: /instructor; class management: /instructor/classes
+   004 | System Administrator | Admin dashboard: /admin/dashboard
+0150 P The application may return to the page you originally requested after sign-in. The destinations above are the role-specific routes relevant to this manual.
+0151 P 1.5 If You Cannot Sign In
+0152 SDT SituationWhat to doIncorrect username, email, or passwordCheck the credentials and try again. The current flow does not enforce the template’s example of a five-failure temporary lock.Email account not activatedFinish registration OTP verification at /verify-email.Two-factor OTP invalid or expiredRequest or enter a valid OTP; no session is created 
+0153 P 1.6 Signing Out
+0154 P 1. Open the account menu and choose Sign out.
+0155 P 2. The client requests revocation of the current refresh session when a token is available, clears local sign-in state, and shows the signed-out view.
+0156 P Other devices are not automatically signed out by this action.
+0157 P 1.7 Changing Your Password
+0158 P 1. Open the account menu and choose Change Password.
+0159 P 2. Enter the current password and a new password that differs from it. The new password must be 8–100 characters.
+0160 P 3. Save the change, then sign in again with the new password.
+0161 P A successful change revokes active refresh sessions. For a forgotten password, use the email OTP recovery flow at /forgot-password and /reset-password.
+0162 P 2. Student Guide
+0163 P As a Student (ROLE_STUDENT), you can:
+0164 P Join virtual study classes via a class join code or instructor invitation, view class lessons (videos and PDFs), and submit homework assignments (/student/classes).
+0165 P Take class exams and practice quizzes under anti-cheating proctoring rules, and view your scores, answers (based on exam release settings), and instructor feedback.
+0166 P Access and study purchased or enrolled online courses, track lesson completion progress, and take course-level exams (/student/courses).
+0167 P Explore your Knowledge Tree, view AI Roadmap analyses, and complete practice quizzes assigned by your parent (/roadmap).
+0168 P Ask Math and History learning questions to the AI Learning Assistant with textbook citations (/ai-chat).
+0169 P Link your account with a Parent account using a parent-generated link code (/account/parent-link) and submit support tickets (/support-tickets).
+0170 P You cannot:
+0171 P Purchase courses, subscribe to Premium plans, or submit refund requests (course checkout /courses/:courseId/checkout, Premium checkout, and refunds /refund-requests are restricted to Parents).
+0172 P Create courses, create classes, manage question banks, or access the Instructor (/instructor/*), Parent (/parent), or Administration (/admin/*) workspaces.
+0173 P View other students' exam attempts, scores, roadmap progress, or private classroom submissions.
+0174 P Edit or re-submit a class exam once the attempt is submitted, force-submitted by the instructor, or after the maximum attempt limit / close time has passed.
+0175 P Account creation & verification: Students in Grades 6–12 can self-register on the registration page (/register) and must verify their email address (/account/verify-email) before signing in. Primary school students (Grades 1–5) register on /register using a link code generated by their Parent instead of email verification; their account is linked to the Parent and ready to sign in immediately. Older students can also link a Parent account later via Hồ sơ cá nhân → Liên kết phụ huynh (/account/parent-link).
+0176 P 2.1 Student Overview & Dashboard
+0177 P This class home lists your memberships and provides access to class work.
+0178 SDT Card / SectionWhat it showsJoin classEnter a class code, including one prefilled by a shared link.My classesOpen an active class and see its membership state.Class examsAt /student/classes/:id/exams, see assigned exams, schedule, remaining attempts, and results.
+0179 P 2.2 Join a Class
+0180 P A student with an existing account uses a code from their parent to link the two accounts.
+0181 P The parent opens Link Child on the Parent Dashboard, clicks Generate Link Code, and shares the code with the student. The student then opens Profile → Parent Link.
+0182 P Fill in the form:
+0183 TABLE
+   000 | Field | Required? | Notes
+   001 | Parent Code | Yes | Enter the code shared by the parent. It expires after 24 hours and can be used once.
+0184 P Click Link.
+0185 P Lumi displays a success message when the accounts are linked. The parent can then view the student’s classes, learning progress, published exam results, and exam alerts. If the code is invalid, expired, or already used, the parent must generate a new one.
+0186 P 2.3 Joining Classes & Taking Class Exams
+0187 P Students join a class using the code or link shared by the instructor. Once their membership is active, they can open the class and take exams assigned to it.
+0188 TABLE
+   000 | Action | When available | What happens
+   001 | Join with a class code | The student has a valid code for an available class | The student joins immediately or sends a request for instructor approval, depending on the class settings.
+   002 | Accept an invitation | An invitation appears in My Classes | The student becomes an active class member.
+   003 | Cancel a request or leave a class | A request is pending or membership is active | The student confirms the action in the dialog, and the request or membership is removed.
+   004 | Start or resume an exam | The student is an active member; the exam is open and attempts remain | The exam opens. If an attempt is already in progress, the student resumes it. An entry code may be required.
+   005 | Submit an exam | An attempt is in progress | The answers are submitted and the result page opens. If questions are unanswered, the student must confirm submission.
+0189 P Status meanings at a glance:
+0190 TABLE
+   000 | Status | Meaning
+   001 | Pending | The class join request is awaiting instructor approval. Class exams cannot be opened yet.
+   002 | Active | The student can enter the class and access its available exams.
+   003 | Upcoming | The exam’s opening time has not arrived.
+   004 | Available | The exam can be started, subject to its attempt limit and any entry code.
+   005 | Closed or Archived | New attempts cannot be started. Previously submitted results may still be viewed.
+   006 | Completed | The permitted number of exam attempts has been used. Submitted attempts remain available in the result history.
+0191 P Open My Classes and select an active class.
+0192 P Open the Exams tab.
+0193 P Select Take Exam to start a new attempt, or Continue to resume an attempt in progress.
+0194 P Enter the exam entry code if prompted.
+0195 P Answer the questions. You can move between questions while the timer is running.
+0196 P Select Submit when finished. If any questions are unanswered, confirm the dialog: “Bạn còn [number] câu chưa trả lời. Vẫn nộp bài?” (“You have [number] unanswered questions. Submit anyway?”).
+0197 P View the result after submission. If the timer reaches zero before you submit, Lumi submits the exam automatically.
+0198 P 2.4 Learning Purchased Courses & Course Exams
+0199 P Students and Parents use the course catalog Khóa học (/courses) to find Math and History courses. You must be signed in to see the catalog. Only courses that have been approved and published appear here.
+0200 P Searching the Course Catalog
+0201 P Click Khóa học on the top navigation bar to open /courses.
+0202 P Narrow the list with the filters in the left panel:
+0203 TABLE
+   000 | Filter | Options | Notes
+   001 | Môn học | All subjects, Toán, or Lịch sử | Select one subject at a time.
+   002 | Khối lớp | Grades 1–9 | You can select several grades. Click a selected grade again to remove it.
+   003 | Học phí | Tất cả học phí, Miễn phí, Có học phí | Shows all, only free, or only paid courses.
+0204 P Type part of the course title in the search box Tìm theo tên khóa học….
+0205 P Browse the results. Each course card shows the title, subject, grade, and price (Miễn phí or the amount in VND). Use Trang trước / Trang sau to move between pages.
+0206 P Expected outcome: The list shows the courses that match all selected filters. If nothing matches, Lumi displays “Chưa tìm thấy khóa học phù hợp”; change the keyword or the filters and try again.
+0207 P Viewing Course Details
+0208 P Click a course card to open the course detail page (/courses/:id).
+0209 P Click Xem video giới thiệu to watch the introduction video, if the course has one.
+0210 P Read the information in the three tabs:
+0211 TABLE
+   000 | Tab | What it shows
+   001 | Tổng quan | Course introduction (Giới thiệu khóa học), learning outcomes (Bạn sẽ học được gì?), target learners (Khóa học dành cho ai?), prerequisites (Yêu cầu trước khi học), and the instructor. Click Xem hồ sơ → to open the instructor’s public profile.
+   002 | Đề cương | Chapters and lessons, with the lesson type (video, document) and duration. Use Mở rộng tất cả / Thu gọn tất cả to expand or collapse all chapters.
+   003 | Đánh giá | Average rating, the number of reviews for each star level, and student comments. Sort comments by Mới nhất, Sao cao nhất, or Sao thấp nhất.
+0212 P Check the Thông tin học phí box: the price, the access period (for example, Truy cập trong 12 tháng), and the action button. The button depends on who you are and whether you already have access:
+0213 TABLE
+   000 | Your situation | Button or message | What to do next
+   001 | Not signed in | Đăng nhập để tiếp tục | Sign in. Lumi brings you back to this course.
+   002 | Student, free course | Đăng ký học miễn phí | Click it. Lumi enrolls you and opens the learning page (see 2.5).
+   003 | Student, paid course without access | “Nhờ phụ huynh mua khóa học này cho bạn.” | Ask your linked Parent to buy the course for you (see 4.2).
+   004 | Student with access | Bắt đầu học, Tiếp tục học, or Ôn lại khóa học | Click it to open the learning page (see 2.5).
+   005 | Student, access expired or revoked | “Quyền học đã hết hạn…” or “Quyền học đã bị thu hồi…” | Re-enrollment is not supported yet.
+   006 | Parent, paid course | Mua cho con | Click it to buy the course for a child (see 4.2).
+   007 | Parent, free course | “Con đăng nhập tài khoản học sinh để đăng ký miễn phí.” | The child signs in and enrolls for free.
+0214 P Note: The Lưu yêu thích (save to favorites) button is visible, but saving favorites is not available yet.
+0216 P 2.5 Learning Purchased Courses & Course Exams
+0217 P A course appears in Khóa học của tôi (/student/courses) after you enroll in a free course or after your Parent’s payment for a paid course is confirmed. Your progress is saved automatically on the server, so you can continue on any device.
+0218 P Opening Your Courses
+0219 P Click Khóa học của tôi on the top navigation bar (or in the account menu).
+0220 P Find a course with the search box Tìm khóa học and the filters Môn học, Lớp học, and Trạng thái.
+0221 P Each course card shows your progress, the last lesson you studied (Học gần nhất), and the access end date (Truy cập đến). Click Bắt đầu học, Tiếp tục học, or Ôn lại khóa học.
+0222 P If your access has ended, the card shows Hết quyền truy cập and you can no longer open the lessons. Your saved progress is kept.
+0223 P Studying a Lesson
+0224 P On the learning page, use the Nội dung khóa học panel to select a chapter and lesson. Each lesson shows Đã hoàn thành, Đang học, or Chưa bắt đầu, and Tiến độ khóa học shows your overall progress.
+0225 P Study the lesson using its tabs. Only the tabs that have content are shown:
+0226 SDT TabWhat you can doLý thuyếtRead the PDF document. Move between pages and zoom in or out. Lumi remembers the last page you read.VideoWatch the lesson video and change the playback speed. Lumi remembers where you stopped and resumes from there.Luyện tậpClick Bắt đầu luyện tập, answer each question, and click Nộp câu trả lời to see whether it is corre
+0227 P To ask a question about the lesson, click Hỏi AI về bài này, type your question, and click Gửi câu hỏi. The answer lists its sources under Nguồn tham khảo. AI answers can contain mistakes, so compare them with the sources.
+0228 P When you have finished the lesson, click Hoàn thành bài. The button changes to ✓ Đã hoàn thành bài.
+0229 P Click Bài tiếp theo → or ← Bài trước to move to another lesson.
+0230 P Expected outcome: The lesson is marked as completed and Tiến độ khóa học increases. Moving to another lesson does not mark the current lesson as completed; you must click Hoàn thành bài. Progress counts lessons only.
+0231 P Taking a Course Exam
+0232 P In the Kiểm tra tab, select an exam to open Thông tin bài kiểm tra. It shows the duration, the pass score (Điều kiện đạt), the number of attempts (Số lượt làm), your best score (Điểm cao nhất), and the opening and closing times.
+0233 P Click Bắt đầu làm bài (or Tiếp tục làm bài to resume an attempt in progress, or Làm lại bài kiểm tra to try again).
+0234 P Answer the questions while the timer (Thời gian còn lại) runs. Use Bản đồ câu hỏi to jump to any question. Each answer is saved automatically (Đã lưu đáp án.). If the connection drops, your answers are restored when you return, but the timer keeps running.
+0235 P Click Nộp bài kiểm tra. If some questions are unanswered, confirm the dialog: “Bạn còn [number] câu chưa trả lời. Vẫn nộp bài?”
+0236 P Review the result page Kết quả bài làm: your score, the required score, whether you passed (Đạt / Chưa đạt), and Đáp án & lời giải for each question.
+0237 P Expected outcome: The attempt is graded and your best score is updated. If the timer reaches zero, Lumi submits the attempt automatically (Tự động nộp khi hết giờ). If you have not passed, you can try again until you pass.
+0239 P 2.6 Rating a Course
+0240 P After studying, you can rate the course to help other learners. You can rate a course only while your access is active and after completing at least 20% of its lessons. Each student has one review per course, which you can update later.
+0241 P Open the course detail page (/courses/:id) from Khóa học and scroll to Đánh giá học viên.
+0242 P In the Đánh giá của bạn box, answer Bạn chấm khóa học này mấy sao? by selecting 1 to 5 stars (Rất tệ, Chưa tốt, Bình thường, Tốt, Rất tốt).
+0243 P (Optional) Write a comment in Nhận xét (không bắt buộc), up to 2,000 characters.
+0244 P Click Gửi đánh giá. To change an existing review, edit it and click Cập nhật đánh giá.
+0245 P Expected outcome: Your review appears in the course’s review list and the average rating is updated. If you have completed less than 20% of the lessons, Lumi displays “Hoàn thành ít nhất 20% bài học để đánh giá (hiện tại [n]%).”
+0246 P 2.7 Practicing on Roadmap & AI Learning Assistant
+0247 P Students use the Lộ trình kiến thức (/roadmap) to track subject mastery, receive AI learning recommendations, and complete practice quizzes assigned by their parents. For day-to-day study questions, students can use the Trợ lý học tập AI (/ai-chat).
+0248 P Exploring the Knowledge Roadmap & AI Competency Analysis
+0249 P Navigate to Lộ trình (/roadmap).
+0250 P Select a Subject (e.g., Math or History) and optionally choose a specific Grade level to inspect the interactive Knowledge Tree, which displays mastery percentages across curriculum units. Click any knowledge node to open the detail drawer for that topic.
+0251 P In the Trợ lý AI Phân tích Năng lực & Gợi ý Lộ trình panel:
+0252 P Click  Phân tích toàn diện lộ trình to analyze your overall progress across grades, or click Phân tích riêng Lớp [Grade] to focus on the selected grade.
+0253 P Review the AI report covering your strengths, weaknesses, and recommended next steps labeled as Bù lỗ hổng ưu tiên (REMEDIATE), Củng cố lên ≥ 80% (CONSOLIDATE), or Học mới tiếp theo (EXPLORE), along with suggested matching courses.
+0254 P Click  Lịch sử phân tích to browse previous analyses and filter by time period (Tất cả, Theo ngày, Theo tuần, Theo tháng, Theo năm).
+0255 P Completing Parent-Assigned Practice Quizzes
+0256 P When your parent assigns practice quizzes from the Roadmap, they appear in the Bài tập luyện tập Phụ huynh giao section on /roadmap. Each card displays its focus badge (Củng cố điểm yếu, Nâng cao điểm mạnh, or Tổng hợp kiến thức), question count, duration, linked knowledge tags, and current status (Chưa làm bài or your latest/best score).
+0257 P Locate a practice card and click Làm bài ngay → (or Làm lại to retake a completed quiz).
+0258 P Read each multiple-choice question (formatted with math notation) and select one option (A, B, C, or D).
+0259 P Monitor the bottom counter (Đã trả lời: X/Y câu). All questions must be answered before submitting—if any question is unanswered, the system warns: "Bạn mới chọn X/Y câu. Vui lòng chọn đầy đủ trước khi nộp bài."
+0260 P Click Nộp bài & Xem điểm (or click Để sau to close without submitting).
+0261 P Expected outcome: The system grades your attempt immediately, displays your score banner, marks every question as Đúng or Chưa đúng, highlights the correct answers with  Giải thích explanations, and automatically updates your mastery percentages on the Knowledge Roadmap. You can click Xem kết quả on the practice card at any time to revisit your latest attempt.
+0262 P Asking Questions with the AI Learning Assistant
+0263 P The Trợ lý học tập AI (/ai-chat) provides guided explanations for Math and History grounded in study documents you are authorized to access.
+0264 P Navigate to Trợ lý học tập AI (/ai-chat).
+0265 P Click one of the starter suggestion cards, or type your question into the input box (Nhập câu hỏi của bạn…):
+0266 TABLE
+   000 | Field / Control | Constraints & Behavior
+   001 | Câu hỏi của bạn | Up to 3,000 words (maximum 20,000 characters). Press Enter to send, or Shift + Enter to insert a new line.
+   002 | Cuộc trò chuyện mới | Starts a new conversation session and clears the active chat feed.
+0267 P Wait for LUMI AI to generate a response with formatted formulas and inspect the Nguồn tham khảo section at the bottom of the reply (showing document titles and printed/PDF page numbers).
+0268 P If the AI displays Cần làm rõ câu hỏi (CLARIFICATION) or "Chưa tìm thấy đủ thông tin trong tài liệu để trả lời. Bạn thử diễn đạt cụ thể hơn nhé." (INSUFFICIENT_CONTEXT), rephrase your question with more specific subject or lesson details.
+0269 P 3. Instructor Guide
+0270 P As an Instructor (ROLE_INSTRUCTOR), you can:
+0271 P Create, organize, price, preview, and submit online courses for publication review.
+0272 P Create and manage virtual study classes, approve or invite students, upload lesson materials (video and PDF), and assign homework.
+0273 P Build question banks, create exams from an exam matrix or generate multiple-choice exams using AI, and monitor live exam sessions with anti-cheating violation alerts.
+0274 P Manage your instructor tax/bank verification profile, track course revenue in your Instructor Wallet, and submit payout (withdrawal) requests.
+0275 P You cannot:
+0276 P Access the Instructor Workspace (/instructor/*) until your instructor application has been approved by a System Administrator.
+0277 P Publish courses directly to the public catalog without approval from a Reviewer or System Administrator.
+0278 P Edit a course while it is in Chờ duyệt (PENDING) status, or directly edit a published course without first withdrawing/requesting an edit back to Bản nháp (DRAFT).
+0279 P View or manage courses, classes, question banks, or wallets belonging to other instructors.
+0280 P Account creation & verification: You can self-register as an Instructor on the registration page and submit your instructor verification profile. Until a System Administrator approves your instructor application, accessing /instructor/* redirects you to your Profile page (/profile). Before receiving payouts or selling paid courses, you should also complete your Tax & Bank Verification profile under Hồ sơ cá nhân (/profile#tax-bank-verification).
+0281 P 3.1 The Instructor Workspace
+0282 P After signing in as an approved Instructor, you land on Khóa học của tôi (/instructor/courses), which serves as your primary workspace overview. From the navigation bar, you can also switch to Quản lý lớp học (/instructor/classes) and Ví giảng viên (/instructor/wallet).
+0283 TABLE
+   000 | Card / Section | What it shows
+   001 | Tổng khóa học | Total number of courses you have created across all statuses.
+   002 | Đã xuất bản | Number of courses currently live (ACTIVE) and visible to parents/students in the catalog.
+   003 | Đang chờ duyệt | Number of courses currently submitted (PENDING) and awaiting Reviewer approval.
+   004 | Bản nháp | Number of draft courses (DRAFT) that have not yet been submitted for review.
+   005 | Status Tabs & Filter Bar | Filter your course list by status (Tất cả, Bản nháp, Chờ duyệt, Đã xuất bản, Đã ẩn), search by title, filter by Subject/Grade, and sort by update date, title, or price.
+   006 | Course Table | Displays each course's thumbnail, title, subject/grade, chapter & video counts, pricing & access duration, status badge, and quick actions (Edit/View in Builder, Withdraw Review, Delete Draft). Click Tạo khóa học mới to launch the Course Builder.
+0284 P 3.2 Creating and Managing Courses
+0285 P Instructors use the 6-step Xây dựng khóa học (Course Builder) workspace to author course content, configure pricing, and submit courses for quality review.
+0286 P Creating a New Course Draft
+0287 P From Khóa học của tôi (/instructor/courses), click Tạo khóa học mới to open /instructor/courses/new.
+0288 P In the Thông tin khóa học tab, fill in the course metadata:
+0289 TABLE
+   000 | Field | Required? | Notes
+   001 | Tên khóa học | Yes | Course title displayed in the catalog.
+   002 | Môn học | Yes (before submit) | Select from system subjects (e.g., Toán, Lịch sử).
+   003 | Khối lớp | Yes (before submit) | Select target grade level (for History, only Grade 4 and above are available).
+   004 | Học kỳ | No | Optional semester tag.
+   005 | Bộ sách | No | Defaults to "Kết nối tri thức với cuộc sống".
+   006 | Mô tả ngắn / Mô tả chi tiết | Yes (before submit) | Overview and detailed syllabus description shown on the course detail page.
+   007 | Đối tượng học viên / Kiến thức cần có | No | Leave blank if not applicable.
+   008 | Mục tiêu học tập | No | Add bullet points describing expected learning outcomes.
+   009 | Ảnh bìa & Video giới thiệu | No | Upload a cover thumbnail and optional intro video.
+0290 P Click Lưu nháp (or Lưu & Tiếp tục) to save the draft. The course is saved as Bản nháp (DRAFT) and is not yet visible to students or parents.
+0291 P Continue through the remaining Course Builder tabs:
+0292 P Nội dung bài học: Add chapters, lessons, lesson videos/PDF materials, and lesson/chapter quizzes.
+0293 P Đề kiểm tra: Configure course-level exams.
+0294 P Học phí: Set the course fee (0 ₫ for free or a one-time fee in VND) and access duration (days, months, or years).
+0295 P Xem trước: Preview the course layout and media as learners will see it.
+0296 P Open the Gửi duyệt tab:
+0297 P Review the automated checklist and complete any missing required items.
+0298 P (Optional) Enter a note for the Reviewer in Ghi chú khi gửi duyệt (up to 5,000 characters).
+0299 P Check the copyright confirmation box: "Tôi xác nhận có quyền sử dụng video, hình ảnh và tài liệu trong khóa học, và đã kiểm tra nội dung trước khi gửi yêu cầu phê duyệt."
+0300 P Click Gửi duyệt.
+0301 P Confirm in the dialog (Xác nhận gửi duyệt): click Xác nhận gửi duyệt.
+0302 P Expected outcome: The course status changes to Chờ duyệt (PENDING) and becomes read-only while awaiting Reviewer approval. Submitting does not immediately publish the course.
+0303 P Managing Course Statuses
+0304 TABLE
+   000 | Action | When available | What happens
+   001 | Chỉnh sửa (Course Builder) | DRAFT only | Opens the Course Builder in editable mode to update info, lessons, exams, or pricing.
+   002 | Gửi duyệt | DRAFT (all checklist items passed) | Locks editing and submits a review request; status changes to PENDING.
+   003 | Rút lại yêu cầu duyệt | PENDING only | Confirm in dialog (Rút lại yêu cầu duyệt? -> Xác nhận rút duyệt). Returns the course to DRAFT for editing; the prior submission stays in review history.
+   004 | Yêu cầu chỉnh sửa khóa học | ACTIVE or HIDDEN | Enter an edit reason in the modal and confirm. Returns the course to DRAFT so you can modify content/pricing and re-submit for review.
+   005 | Xóa khóa học | DRAFT only | Permanently deletes the draft course after confirmation. (Not allowed for PENDING or ACTIVE courses.)
+0305 P Course status meanings at a glance:
+0306 TABLE
+   000 | Status | UI Label | Meaning
+   001 | DRAFT | Bản nháp | Editable by the Instructor; hidden from the public catalog. Can be edited, deleted, or submitted for review.
+   002 | PENDING | Chờ duyệt | Read-only; currently in the Reviewer queue. You may withdraw it back to DRAFT before a decision is made.
+   003 | ACTIVE | Đã xuất bản | Approved and live in the public catalog. Parents can purchase and students can enroll. Requires requesting an edit to modify.
+   004 | HIDDEN | Đã ẩn | Temporarily hidden from the public catalog. You can request an edit to update and re-submit.
+   005 | ARCHIVED | Đã lưu trữ | Retired from active catalog operations.
+   006 | BLOCKED | Đã khóa | Locked by an Administrator due to policy or content violations — no instructor edits allowed.
+0307 P 3.3 Tax/Bank Verification and Requesting Payouts
+0308 P Before withdrawing course earnings, Instructors should maintain a verified Tax & Bank profile and then submit payout requests from the Instructor Wallet.
+0309 P Submitting or Updating Tax & Bank Verification
+0310 P Go to Hồ sơ cá nhân (/profile#tax-bank-verification).
+0311 P Fill in the verification form:
+0312 TABLE
+   000 | Field | Required | Notes
+   001 | Số CCCD | Yes | Exactly 12 digits.
+   002 | Mã số thuế cá nhân (MST) | Yes | Exactly 12 digits, synced with CCCD (per Circular 86/2024/TT-BTC).
+   003 | Ngân hàng | Yes | Select from the supported bank list.
+   004 | Số tài khoản ngân hàng | Yes | 6 to 25 digits. You can click bank lookup to verify/autofill the account holder name via NAPAS.
+   005 | Tên chủ tài khoản | Yes | Must match your verified account holder name.
+   006 | Đồng ý bảo mật dữ liệu cá nhân | Yes | Check consent under Decree 13/2023/NĐ-CP.
+   007 | Mã OTP (6 chữ số) | Required when updating an existing profile | Click to send a 6-digit 2FA OTP to your email (60-second cooldown) and enter it before saving changes.
+0313 P Submit the profile. Its status transitions to Chờ Quản trị viên duyệt (PENDING) until an Administrator approves (Đã phê duyệt) or rejects (Bị từ chối - Cần cập nhật) it.
+0314 P Viewing Wallet Balances & Requesting a Payout
+0315 P Navigate to Ví giảng viên (/instructor/wallet).
+0316 P Review your two balance cards:
+0317 P Đang chờ: Earnings from recent course purchases still within the holding/refund window.
+0318 P Có thể rút: Cleared balance eligible for withdrawal.
+0319 P Under Yêu cầu rút tiền, fill in the form:
+0320 TABLE
+   000 | Field | Required? | Notes
+   001 | Số tiền | Yes | Between 50.000 ₫ and 10.000.000 ₫, not exceeding your Có thể rút balance. Maximum 1 request per day.
+   002 | Ngân hàng nhận tiền | Yes | Select your receiving bank from the dropdown list.
+   003 | Số tài khoản | Yes | Receiving bank account number (up to 100 characters).
+   004 | Tên chủ tài khoản | Yes | Account holder name (up to 255 characters).
+0321 P Click Gửi yêu cầu.
+0322 P Expected outcome: The message "Đã gửi yêu cầu rút tiền. Số tiền được giữ trong khi chờ admin xử lý." appears. The requested amount is held from your available balance while awaiting Administrator processing. You can track all requests in Lịch sử yêu cầu and ledger entries in Giao dịch ví.
+0323 P Payout request status meanings at a glance:
+0324 TABLE
+   000 | Status | UI Label | Meaning
+   001 | PENDING | Chờ duyệt | Submitted and awaiting Administrator review; funds are held.
+   002 | APPROVED | Đã duyệt, chờ chuyển khoản | Approved by Administrator; bank transfer is being processed.
+   003 | COMPLETED | Hoàn tất | Bank transfer completed; transfer reference is displayed in the Kết quả column. Final — no further changes possible.
+   004 | REJECTED | Từ chối | Rejected by Administrator; rejection reason is shown in Kết quả and held funds are returned to your available balance. Final — submit a new request if needed.
+0325 P 3.4 Managing Classes and Classroom Content
+0326 P Create a class to share lessons with students. The instructor can update class settings and organize its lesson materials.
+0327 P Open Classes and click Create New Class.
+0328 P Fill in the class form:
+0329 TABLE
+   000 | Field | Required? | Notes
+   001 | Class Name | Yes | Up to 255 characters.
+   002 | Description | No | Up to 5,000 characters.
+   003 | Maximum Students | No | Enter a number of at least 1, or leave blank.
+   004 | Join Method | Yes | Choose Join Immediately with Code, Request Approval with Code, or Invitation Only.
+   005 | Status | Yes | Choose Draft, Active, or Archived.
+0330 P Click Create Class. Lumi creates the class and generates a join code.
+0331 P To update the class, select Edit from the class list, change its details, and click Save Changes. The class list also provides controls to copy its join code or join link.
+0332 P Open the class and select the Lessons tab. Click Add New Lesson and fill in the lesson form:
+0333 TABLE
+   000 | Field | Required? | Notes
+   001 | Lesson Title | Yes | Up to 255 characters.
+   002 | Lesson Description | No | Up to 2,000 characters.
+   003 | PDF Material | At least one file is required | PDF, up to 25 MB.
+   004 | Lesson Video | At least one file is required | MP4, up to 500 MB. You may attach both a PDF and a video.
+0334 P Click Assign Lesson to Class. The lesson appears in the class lesson list.
+0335 P To update a lesson, select Edit, revise its title or description, add or replace its files, and click Save Changes. Use the lesson ordering controls to change its position in the list.
+0336 P To delete a lesson, select Delete and confirm the dialog: “Bạn có chắc chắn muốn xóa bài học ‘[lesson title]’ không?” (“Are you sure you want to delete ‘[lesson title]’?”).
+0337 P The updated lesson list is shown in the classroom.
+0338 P 3.5 Assigning and Monitoring Class Exams
+0339 P Create an exam from a question bank, assign it to the whole class or one student, and monitor attempts as students take it.
+0340 P Open the class, select Exams, and click Create Exam from Matrix.
+0341 P Enter the exam title. Choose whether it is a general class exam or linked to a lesson, and assign it to the whole class or an individual student.
+0342 P Set the duration, passing score, maximum number of attempts, opening and closing times, and when scores and answers will be released. If needed, enable the six-digit exam entry code.
+0343 P Click Continue and select one or more question banks.
+0344 P Build the exam matrix. For each row, choose a topic, difficulty level, and number of questions. The requested count must not exceed the questions available in the selected banks.
+0345 P Click Preview Questions. Review the selected questions and correct answers. You can generate another set or return to edit the matrix.
+0346 P Click Confirm Create Exam. The exam appears in the class exam list.
+0347 P Managing exam access and status
+0348 TABLE
+   000 | Action | When available | What happens
+   001 | Show or copy entry code | An exam requires an entry code | The instructor can share the code with eligible students.
+   002 | Generate a new entry code | A code-enabled exam exists | The previous code becomes invalid.
+   003 | Enable or disable entry code | An exam exists | Changes whether students must enter a code to start.
+   004 | Archive | An active exam | Prevents new attempts.
+   005 | Reopen | An archived exam | Restores active status; opening and closing times still apply.
+0349 P To monitor an exam:
+0350 P Find the exam in the class exam list and click Monitor.
+0351 P Review the total attempts, students online, flagged attempts, and locked attempts. The monitoring view refreshes automatically every five seconds; click Refresh to update it immediately.
+0352 P Open a student’s attempt to check whether it is In Progress or Submitted, and review connection status and recorded violation alerts.
+0353 P For each violation alert, click Confirm if it is valid or Dismiss if it should not count.
+0354 P Enter feedback for an attempt and click Save Feedback. Lumi saves it and notifies the student.
+0355 P If an in-progress attempt must end immediately, click Submit Immediately and confirm: “Xác nhận thu bài và nộp ngay lập tức cho học sinh [student name]?” (“Confirm collecting and submitting [student name]’s exam immediately?”).
+0356 P 3.6 Tracking Student Progress
+0357 P The Progress tab helps the instructor identify students who may need support and send individual learning feedback.
+0358 P Open the class and select Progress.
+0359 P Review the class summary and each student’s exam completion, assignment submissions, overall progress, and average score.
+0360 P Search for a student by name, or use the filters to show students who Need Support or students with or without feedback.
+0361 P Expand a student’s details to review topics they should practise further.
+0362 P Enter a comment in Learning Progress Feedback, or select a suggested comment and edit it.
+0363 P Click Save Feedback.
+0364 P Lumi saves the feedback and sends a notification to the student.
+0365 P 3.7 Managing the Class Question Bank
+0366 P Use question banks to organize multiple-choice questions for class exams or practice.
+0367 P Open the class and select Question Bank.
+0368 P Click Create New Bank. Enter a bank name, choose its usage scope, and decide whether it is used only by the current class. Click Create Bank.
+0369 P Select the bank and click Add Question Manually. Enter the question, choose a topic and difficulty level, add at least two answer options, and mark the correct answer. An explanation is optional. Click Save Question.
+0370 P To add questions from a spreadsheet, click Download Excel Template, fill in the template, then click Upload Questions (Excel) and follow the import steps.
+0371 P Use the topic and difficulty filters to find questions. Click Edit Question to update an existing question and save the changes.
+0372 P Choose Exam Only for questions intended for instructor-created exams, or Practice for questions available in practice activities.
+0374 P 4. Parent Guide
+0375 P As a Parent (ROLE_PARENT), you can:
+0376 P Generate parent link codes to connect with your children's student accounts and switch between linked children (/parent).
+0377 P Monitor your children's enrolled classes, class exam results, scores, and anti-cheating violation alerts with instructor review statuses (/parent).
+0378 P View each linked child's Knowledge Tree, run AI Roadmap analyses (and view analysis history), and assign targeted practice quizzes to strengthen weak topics (/roadmap).
+0379 P Browse the course catalog, purchase online courses for your children (/courses/:courseId/checkout, /course-orders/:orderId/payment), and purchase/manage Premium plans (/premium, /premium/my).
+0380 P Submit course refund requests for eligible orders (paid within 7 days, up to 80% refund) and track refund processing statuses (/refund-requests), as well as submit support tickets (/support-tickets).
+0381 P You cannot:
+0382 P Monitor a child's classes, exam results, or Roadmap progress, or assign practice quizzes until the child's student account is linked via a valid link code.
+0383 P Directly take class/course exams, complete course lessons on behalf of a student (/student/*), or use the Student AI Learning Assistant (/ai-chat).
+0384 P Request a refund for an order that was paid more than 7 days ago or submit duplicate refund requests for the same order.
+0385 P Create or publish courses, manage virtual classrooms, or access the Instructor (/instructor/*) or Administration (/admin/*) workspaces.
+0386 P Account creation & verification: You can self-register as a Parent on the registration page (/register) by providing your account details and your child's grade level, then verifying your email address (/account/verify-email). After signing in, open Bảng điều khiển phụ huynh (/parent) → Liên kết con to generate a link code and share it with your child to establish the parent–student link.
+0387 P 4.1 Parent Dashboard & Linking Child Accounts
+0388 P Generate a code when a child needs to link an existing Student account or register as a student in grades 1–5.
+0389 P Open Link Child on the Parent Dashboard.
+0390 P Click Generate Link Code.
+0391 P Copy the displayed code and share it with the child. Check the expiry time shown beside the code.
+0392 P The child enters the code at /account/parent-link. A student in grades 1–5 enters it during registration instead.
+0393 P Return to the Parent Dashboard after the child completes the link. Select the child from Student Being Monitored if more than one child is linked.
+0394 P The code expires after 24 hours and can be used once. Generating a new code invalidates the previous unused code.
+0395 P 4.2 Purchasing Courses & Premium Plans
+0396 P Students cannot pay for courses. A Parent buys a paid course for a linked child, and the access is granted to the child’s account. Link the child first (see 4.1). Payment is made by bank transfer using a VietQR code (SePay).
+0397 P Buying a Course for Your Child
+0398 P Find the course in Khóa học (see 2.4) and click Mua cho con on the course detail page. Lumi opens Xác nhận mua khóa học cho con (/courses/:courseId/checkout).
+0399 P Check the course information: Học phí khóa học and Thời hạn truy cập (counted from the time the payment succeeds).
+0400 P In Chọn con nhận quyền học, select the child who will study the course. Only children linked to your account are listed.
+0401 P Review Tóm tắt thanh toán (Người nhận quyền học, Học phí, Tổng thanh toán) and click Tiếp tục thanh toán →. Lumi creates the order and opens Thanh toán khóa học (/course-orders/:orderId/payment). Creating the order does not yet give the child access.
+0402 P Pay within the countdown shown in Hoàn tất thanh toán trong (15 minutes). Either:
+0403 P Open your banking app and scan the QR code (or click Tải mã QR and upload the image), or
+0404 P Transfer manually using Ngân hàng, Chủ tài khoản, Số tài khoản, Số tiền chuyển khoản, and Nội dung chuyển khoản. Use the copy buttons to avoid typing mistakes.
+0405 P Keep the exact amount and transfer content (Giữ nguyên số tiền và nội dung chuyển khoản), then confirm the transfer in your banking app.
+0406 P Stay on the page. It updates automatically when the payment is confirmed. You can also click Kiểm tra trạng thái.
+0407 P Expected outcome: The status changes to Thanh toán thành công and Lumi displays “Thanh toán đã được hệ thống xác nhận. Quyền học của đơn được cấp cho [child name].” The course now appears in the child’s Khóa học của tôi. From this page you can click Xem biên nhận or Yêu cầu hoàn tiền.
+0408 P Order Statuses
+0409 SDT StatusMeaningĐang chờ thanh toánThe order is waiting for your transfer. Pay before the countdown ends. Reloading the page does not extend the time.Thanh toán thành côngThe payment gateway confirmed the payment. The child has access to the course.Đơn hàng đã hết hạnThe 15-minute payment time ended. Do not transfer money using the old QR code. Start 
+0410 P Viewing Purchase History and Receipts
+0411 P Open the account menu and click Lịch sử mua hàng (/purchase-history). The table lists your paid orders, newest first, with Mã đơn, Khóa học, Học sinh, Trạng thái, and Ngày thanh toán.
+0412 P Click Xem biên nhận on an order to open the payment receipt (/course-orders/:orderId/receipt). It shows the payer, the student, the payment method (Chuyển khoản – SePay), the transaction code, Học phí, Thuế, and TỔNG CỘNG.
+0413 P Click In biên nhận to print the receipt or save it as PDF.
+0414 P Note: The receipt confirms that Lumi received the payment. It is not a VAT invoice.
+0415 P 4.3 Monitoring Child Progress & Assigning Practice
+0416 P Parents monitor their linked children's classroom activities and exam integrity on Theo dõi học tập của con (/parent), and analyze subject mastery to assign targeted practice quizzes on Lộ trình (/roadmap).
+0417 P Monitoring Enrolled Classes & Exam Results (/parent)
+0418 P Open Theo dõi học tập của con (/parent) and choose the linked child from the Học sinh đang theo dõi dropdown in the sidebar.
+0419 P Select a monitoring section from the sidebar:
+0420 TABLE
+   000 | Section / Tab | What it shows & what you can do
+   001 | Lớp học | Lists Lớp học của con with each class's instructor and membership status (Có lời mời, Chờ duyệt, or active). Click Xem lớp → on an active class to view Nhận xét của giáo viên, Bài được giao (assignment title, due date, instructor feedback, score /100, and status: Chưa nộp, Đã nộp, Đã chấm, or Cần nộp lại), or click Giao bài luyện cho con.
+   002 | Kết quả kiểm tra | Auto-refreshes every 10 seconds. Displays summary metrics (Lượt làm bài, Điểm trung bình, and—when monitoring consent is granted—Vi phạm and Bài bị khóa). Filter attempts by Lớp or check Chỉ xem bài có vi phạm. Expand Nhận xét / Nhật ký vi phạm on an attempt card to read instructor feedback and proctoring logs (Chuyển tab trình duyệt, Rời khỏi cửa sổ thi, Thoát toàn màn hình, Dùng phím tắt bị cấm, Mở menu chuột phải) with review statuses (Chờ giáo viên xem xét, Đã xác nhận, Đã bỏ qua).
+   003 | Đồng ý giám sát | View and toggle exam monitoring consent (Đồng ý giám sát / Thu hồi đồng ý) for a verified child. Children can still take exams when monitoring is disabled.
+0421 P Analyzing Child Mastery & Assigning Practice Quizzes (/roadmap)
+0422 P Open Lộ trình (/roadmap), select the child and target Subject, and review their Knowledge Tree.
+0423 P In Trợ lý AI Phân tích Năng lực & Gợi ý Lộ trình, click Phân tích toàn diện lộ trình or Phân tích riêng Lớp [Grade] (or open Lịch sử phân tích to inspect past reports).
+0424 P From the AI analysis recommendations (Weaknesses/Strengths) or Roadmap actions, open the Giao bài tập trắc nghiệm cho [Student Name] modal.
+0425 P Fill in the practice assignment form:
+0426 TABLE
+   000 | Field | Required | Notes
+   001 | Tên bài luyện tập | Yes | Maximum 255 characters. Auto-suggested based on selected focus and topics.
+   002 | Thời lượng (phút) | Yes | Integer between 5 and 180 minutes (default: 20).
+   003 | Đơn vị kiến thức gắn với bài tập | Yes | Select at least 1 knowledge unit from Điểm yếu cần củng cố, Điểm mạnh nâng cao, or the topic search box. Your child's score automatically updates mastery for these tags.
+   004 | Nguồn câu hỏi | Yes | Add at least 1 question using either tab (or both):- Ngân hàng câu hỏi: Filter by difficulty (Tất cả độ khó, Dễ, Trung bình, Khó), search by keyword, check desired questions, and optionally expand similar questions.- Tạo câu hỏi thủ công: Author custom 4-option MCQs with difficulty level, optional illustration image, correct option, optional explanation, and optional similar question variants.
+0427 P Submit the form to assign the quiz.
+0428 P Expected outcome: The confirmation toast "Đã giao bài [Title] cho [Student Name]!" appears, and the quiz is immediately listed under Bài tập luyện tập đã giao cho [Student Name] for both you and your child.
+0429 P Tracking & Editing Assigned Practices
+0430 TABLE
+   000 | Action | When available | What happens
+   001 | Sửa đề | Before child completes any attempt (Chờ con hoàn thành) | Reopens the practice modal so you can edit the title, duration, linked knowledge tags, or questions.
+   002 | Xem đề đã giao | Before child completes any attempt | Opens the quiz preview modal displaying all assigned questions, correct answers, and explanations.
+   003 | Xem kết quả của con | After child submits at least 1 attempt | Opens the graded result view showing your child's latest score, attempt count, chosen options, correctness per question, and explanations.
+0431 P 4.4 Requesting a Course Refund
+0432 P 4.5 Reviewing Exam Results and Alerts
+0433 P Use Exam Results to follow a linked child’s class exams and practice attempts. Scores and answers appear according to the instructor’s release settings.
+0434 P Open the Parent Dashboard and select the child from Student Being Monitored.
+0435 P Click Exam Results in the sidebar.
+0436 P Use the Class dropdown to select a class. Leave it on All Classes to see attempts across the child’s classes.
+0437 P Review the summary:
+0438 TABLE
+   000 | Status | Meaning
+   001 | In Progress | The child is still taking the exam.
+   002 | Submitted | The attempt has been handed in.
+   003 | Score Not Published | The instructor has not released the score yet.
+   004 | Locked | The attempt was locked during monitoring.
+0439 P Find an attempt by its exam title and class name. The card identifies it as an Exam or Practice attempt.
+0440 P Check the attempt status:
+0442 TABLE
+   000 | Metric | What it shows
+   001 | Attempts | Number of attempts in the selected class or classes.
+   002 | Average Score | Average of the scores currently available to the parent.
+   003 | Violations | Number of recorded violations. Shown when exam monitoring consent is active.
+   004 | Locked Attempts | Number of locked attempts. Shown when exam monitoring consent is active.
+0443 P Check the start or submission time shown on the card.
+0444 P If the card has Feedback and Violation Log, expand it to read the instructor’s comments and recorded alerts.
+0445 P For each alert, check its type, time, and review status: Pending Review, Confirmed, or Dismissed. Read the review note if one is provided.
+0446 P When monitoring consent is active, select Only Show Attempts with Violations to focus on flagged attempts. Clear the checkbox to show all attempts again.
+0447 P The results list refreshes automatically while this tab is open. If monitoring consent is inactive, open Monitoring Consent from the link on this page to check its status; the child can still take exams without that consent.
+0448 P 5. Reviewer Guide
+0449 P As a Reviewer (ROLE_REVIEWER), you can:
+0450 P Access the Course Review queue (/admin/course-review / /admin/course-reviews) with real-time status updates and filter requests by status (Chờ duyệt, Đã duyệt, Từ chối), subject, keyword, or submission date.
+0451 P Inspect the complete details of instructor-submitted courses—including basic information, curriculum chapters/lessons, media previews, exams, pricing, and instructor submission notes.
+0452 P Approve valid course review requests to publish courses to the public catalog, or reject requests with mandatory review feedback so instructors can revise and resubmit.
+0453 P You cannot:
+0454 P Create, edit, or directly modify an instructor's course content, curriculum, or pricing; you can only approve or reject submitted versions.
+0455 P Access other System Administrator modules such as User Management, Instructor Applications, System Courses, Knowledge Graph, Catalog, Premium Packages, Finance (Payouts/Refunds), Support Tickets, or Audit Logs (the sidebar restricts Reviewer-only accounts to Khóa học).
+0456 P Approve or reject a course review request that has already been processed or withdrawn by the instructor back to Bản nháp (DRAFT).
+0457 P Access the Student (/student/*), Parent (/parent), or Instructor (/instructor/*) workspaces.
+0458 P Account creation & verification: You cannot self-register as a Reviewer. Reviewer accounts are created and assigned the ROLE_REVIEWER role directly by a System Administrator via Quản lý người dùng (/admin/user-management).
+0459 P 5.1 Course Review Dashboard
+0460 P After signing in as a Reviewer (ROLE_REVIEWER), navigate to Duyệt khóa học (/admin/course-review or /admin/course-reviews). The dashboard synchronizes with instructor submissions in real time and provides a Làm mới button for manual refresh.
+0461 TABLE
+   000 | Card / Section | What it shows
+   001 | Tổng yêu cầu | Total number of course review requests across all statuses.
+   002 | Đang chờ duyệt | Number of PENDING requests currently waiting for Reviewer evaluation.
+   003 | Đã phê duyệt | Number of APPROVED requests whose courses have been opened for publication.
+   004 | Cần bổ sung / Từ chối | Number of REJECTED requests returned to instructors with revision feedback.
+   005 | Status Filter Tabs | Filter the request queue by status (Tất cả, Chờ duyệt, Đã duyệt, Đã từ chối, etc.), with live count badges on each tab.
+   006 | Search & Filter Controls | Search in the top bar ("Tìm theo tên khóa học hoặc giảng viên..." or by request ID), filter by Subject, and sort by submission time.
+   007 | Review Request Table | Displays each submission's request ID, course thumbnail and title, instructor name, subject/grade tags, price and access duration, submission timestamp, status badge, and actions (View Detail, plus Quick Approve / Quick Reject for PENDING items). Click a course row to open /admin/course-reviews/:id.
+0462 P 5.2 Reviewing & Approving/Rejecting Courses
+0463 P Reviewers evaluate every submitted course for academic quality, content completeness, media playback, copyright compliance, and pricing before making an approval decision.
+0464 P Inspecting a Submitted Course & Making a Decision
+0465 P From Duyệt khóa học (/admin/course-reviews), click a Chờ duyệt (PENDING) request to open its detail page (/admin/course-reviews/:id).
+0466 P Inspect the course details before deciding:
+0467 P Course Summary Card (Right Column): Verify cover thumbnail, price, access duration, subject, grade, book series, and current course status.
+0468 P Course Overview & Submission Note (Left Column): Review course description, target audience, prerequisites, learning objectives, and the instructor's submission note and copyright confirmation timestamp.
+0469 P Curriculum, Media & Exams: Expand chapters and lessons to play videos in the Video Inspection Modal, open attachments in the Material Inspection Modal, and open lesson/chapter/course quizzes or video cue-point exams in the Exam Inspection Modal to verify questions, options, and correct answers.
+0470 P In the Xét duyệt yêu cầu panel (Right Column), record your decision:
+0471 P To Approve:
+0472 P (Optional) Enter review comments in the feedback box (up to 5,000 characters; if left blank, the system defaults to "Đã kiểm tra và phê duyệt khóa học.").
+0473 P Click Phê duyệt and confirm in the approval dialog.
+0474 P To Reject (Request Revision):
+0475 P Enter a clear, specific explanation of required fixes in the feedback box (Required, up to 5,000 characters—if empty, the system blocks submission with "Vui lòng nhập lý do từ chối / yêu cầu chỉnh sửa để giảng viên biết cần hoàn thiện mục nào.").
+0476 P Click Từ chối and confirm in the rejection dialog.
+0477 P Note on real-time sync: If the instructor withdraws the request while you are viewing the page, a warning banner appears ("Tác giả vừa rút lại yêu cầu duyệt khóa học này để chỉnh sửa thêm.") and the review actions are automatically locked.
+0478 P Review & Post-Publication Moderation Actions
+0479 TABLE
+   000 | Action | When available | What happens
+   001 | Phê duyệt | Request is PENDING | Marks the review request APPROVED, publishes the course to ACTIVE (Đã xuất bản), and notifies the instructor.
+   002 | Từ chối | Request is PENDING | Requires mandatory feedback. Marks the review request REJECTED, returns the course to DRAFT (Bản nháp) so the instructor can revise and resubmit.
+   003 | Tạm ẩn khóa học | Course is ACTIVE | Requires a reason ("Vui lòng nhập lý do tạm ẩn khóa học."). Changes course status to HIDDEN (Đã tạm ẩn), temporarily removing it from public catalog visibility.
+   004 | Mở lại khóa học | Course is HIDDEN | Restores course status back to ACTIVE (Đã xuất bản).
+   005 | Yêu cầu chỉnh sửa nội dung | Course is ACTIVE (or HIDDEN) | Requires a reason ("Vui lòng nhập lý do yêu cầu chỉnh sửa."). Moves the course back to DRAFT so the instructor must edit and resubmit it for review.
+0480 P Review request status meanings at a glance:
+0481 TABLE
+   000 | Status | UI Label | Meaning
+   001 | PENDING | Chờ duyệt | Submitted by the instructor and awaiting Reviewer decision. Can be approved, rejected, or withdrawn by the instructor.
+   002 | APPROVED | Đã duyệt | Approved by the Reviewer; the course has been published (ACTIVE). Final for this review request — post-publication moderation (Tạm ẩn khóa học / Yêu cầu chỉnh sửa nội dung) remains available on the course.
+   003 | REJECTED | Đã từ chối | Rejected with mandatory feedback; the course returned to DRAFT. Final for this review request — the instructor must submit a new request after revisions.
+   004 | WITHDRAWN | Đã rút lại | Withdrawn by the instructor before a review decision was made; the course returned to DRAFT and review controls are locked. Final — no further changes possible.
+0482 P 6. Administrator Guide
+0483 P As a System Administrator (ROLE_ADMIN), you can:
+0484 P View platform-wide metrics and operational summaries on Tổng quan (/admin/dashboard) and inspect system activity history in Nhật ký hoạt động (/admin/audit-logs).
+0485 P Manage all user accounts and role assignments (/admin/user-management), and review, approve, or reject Instructor applications and Instructor Tax & Bank verification profiles (/admin/instructor-applications).
+0486 P Review submitted instructor courses (/admin/course-review), author and publish official System Courses (SGK) (/admin/system-courses), and manage Subjects/Grades (/admin/catalog) and the Knowledge Graph (/admin/knowledge-graph).
+0487 P Configure and manage Premium packages and orders (/admin/premium-packages), and process financial requests by approving, rejecting, and completing Instructor payout requests and Parent refund requests with transfer references (/admin/finance).
+0488 P Respond to and resolve user Support Tickets (/admin/support-tickets) and review submitted Feedback (/admin/feedback).
+0489 P You cannot:
+0490 P Approve or complete a payout or refund request that has already reached a terminal state (COMPLETED or REJECTED), or process a payout without verifying the instructor's bank transfer details.
+0491 P Access student-only learning routes (/student/*, /ai-chat) or parent-only checkout/dashboard routes (/parent, /refund-requests) using an Administrator-only account.
+0492 P Delete or alter immutable system audit logs recorded for administrative and financial actions.
+0493 P Account creation & verification: Administrator accounts cannot be self-registered. Initial administrator credentials are provisioned during system deployment, and additional accounts with ROLE_ADMIN can only be created or promoted by an existing System Administrator in Quản lý người dùng (/admin/user-management).
+0494 P 6.1 Admin Dashboard
+0495 P 6.2 User Management & Instructor Applications
+0496 P 6.2 Finance Management (Payouts & Refunds)
+0497 P 6.2 Platform Catalog, Premium Packages & Support

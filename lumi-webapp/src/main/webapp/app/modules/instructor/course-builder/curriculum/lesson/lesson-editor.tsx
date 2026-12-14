@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Card, Button, Form, Badge, Modal, Row, Col } from 'react-bootstrap';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,9 +12,15 @@ import {
   faWandMagicSparkles,
   faList,
   faChevronUp,
+  faChevronDown,
   faFileExcel,
   faBuildingColumns,
+  faBookOpen,
+  faMagnifyingGlass,
+  faXmark,
+  faCheck,
 } from '@fortawesome/free-solid-svg-icons';
+import type { IKnowledgeLinkRef } from 'app/shared/model/chapter.model';
 import { toast } from 'react-toastify';
 import {
   getLessonExams,
@@ -26,6 +32,7 @@ import {
   deleteExamQuestion,
   getExamDetail,
   deleteExam,
+  getCourseSgkOptions,
   IExamDetailDTO,
   ICreateQuestionInput,
   IQuestionDetailDTO,
@@ -45,6 +52,9 @@ export interface ILessonData {
   videoSize: string;
   videoStatus: string;
   isPreview: boolean;
+  knowledgeNodeId?: number | null;
+  knowledgeNodeTitle?: string | null;
+  knowledgeNodes?: IKnowledgeLinkRef[];
   attachments: {
     id: number;
     name: string;
@@ -57,6 +67,7 @@ export interface ILessonData {
 interface LessonEditorProps {
   lesson: ILessonData;
   chapterTitle: string;
+  chapterKnowledgeNodes?: IKnowledgeLinkRef[];
   lessonIndex: number;
   totalLessonsInChapter: number;
   saving: boolean;
@@ -70,6 +81,7 @@ interface LessonEditorProps {
 export const LessonEditor = ({
   lesson,
   chapterTitle,
+  chapterKnowledgeNodes = [],
   lessonIndex,
   totalLessonsInChapter,
   saving,
@@ -83,6 +95,80 @@ export const LessonEditor = ({
 
   const dispatch = useAppDispatch();
   const courseId = useAppSelector(state => state.courseBuilder.data?.course.id);
+  const subjectId = useAppSelector(state => state.courseBuilder.data?.course.subject?.id);
+  const sgkOptions = useAppSelector(state => state.courseBuilder.sgkOptions) || [];
+
+  // Searchable grouped SGK lesson selector state
+  const [sgkDropdownOpen, setSgkDropdownOpen] = useState(false);
+  const [sgkSearchTerm, setSgkSearchTerm] = useState('');
+  const sgkDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (courseId && subjectId && sgkOptions.length === 0) {
+      void dispatch(getCourseSgkOptions(courseId));
+    }
+  }, [courseId, subjectId, sgkOptions.length, dispatch]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (sgkDropdownRef.current && !sgkDropdownRef.current.contains(e.target as Node)) {
+        setSgkDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const normalizeSearch = (str: string) =>
+    str
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .toLowerCase();
+
+  const selectedSgkNodes: IKnowledgeLinkRef[] = useMemo(() => {
+    if (lesson.knowledgeNodes && lesson.knowledgeNodes.length > 0) return lesson.knowledgeNodes;
+    if (lesson.knowledgeNodeId != null && lesson.knowledgeNodeId > 0) {
+      return [{ id: lesson.knowledgeNodeId, title: lesson.knowledgeNodeTitle || `Kiến thức #${lesson.knowledgeNodeId}` }];
+    }
+    return [];
+  }, [lesson.knowledgeNodes, lesson.knowledgeNodeId, lesson.knowledgeNodeTitle]);
+
+  const chapterSgkIdSet = useMemo(() => new Set(chapterKnowledgeNodes.map(n => n.id)), [chapterKnowledgeNodes]);
+
+  const filteredSgkOptions = useMemo(() => {
+    const q = normalizeSearch(sgkSearchTerm.trim());
+    const prioritized = [...sgkOptions].sort((a, b) => {
+      const aMatch = a.knowledgeNodeId != null && chapterSgkIdSet.has(a.knowledgeNodeId) ? 0 : 1;
+      const bMatch = b.knowledgeNodeId != null && chapterSgkIdSet.has(b.knowledgeNodeId) ? 0 : 1;
+      return aMatch - bMatch;
+    });
+    if (!q) return prioritized;
+    return prioritized
+      .map(ch => {
+        const chMatches = normalizeSearch(ch.title).includes(q);
+        const matchingLessons = chMatches ? ch.lessons : ch.lessons.filter(ls => normalizeSearch(ls.title).includes(q));
+        return { ...ch, lessons: matchingLessons };
+      })
+      .filter(ch => ch.lessons.length > 0);
+  }, [sgkOptions, sgkSearchTerm, chapterSgkIdSet]);
+
+  const updateLessonSgkNodes = (nextNodes: IKnowledgeLinkRef[]) => {
+    onUpdateLesson({
+      ...lesson,
+      knowledgeNodes: nextNodes,
+      knowledgeNodeId: nextNodes[0]?.id ?? null,
+      knowledgeNodeTitle: nextNodes[0]?.title ?? null,
+    });
+  };
+
+  const toggleLessonSgkNode = (nodeId: number | null, nodeTitle: string) => {
+    if (nodeId == null) return;
+    const exists = selectedSgkNodes.some(n => n.id === nodeId);
+    const nextNodes = exists ? selectedSgkNodes.filter(n => n.id !== nodeId) : [...selectedSgkNodes, { id: nodeId, title: nodeTitle }];
+    updateLessonSgkNodes(nextNodes);
+  };
 
   // 1) Câu hỏi luyện tập (Bắt buộc)
   const [practiceExam, setPracticeExam] = useState<IExamDetailDTO | null>(null);
@@ -462,7 +548,7 @@ export const LessonEditor = ({
           <Form.Control.Feedback type="invalid">{titleError}</Form.Control.Feedback>
         </Form.Group>
 
-        <Form.Group>
+        <Form.Group className="mb-3">
           <Form.Label className="fw-semibold small">Mô tả bài học</Form.Label>
           <Form.Control
             as="textarea"
@@ -472,6 +558,188 @@ export const LessonEditor = ({
             onChange={event => onUpdateLesson({ ...lesson, description: event.target.value })}
             className="rounded-3"
           />
+        </Form.Group>
+
+        {/* Thuộc bài học chuẩn trong SGK (Dropdown chọn nhiều có phân nhóm và tìm kiếm) */}
+        <Form.Group className="position-relative" ref={sgkDropdownRef}>
+          <div className="d-flex justify-content-between align-items-center mb-1">
+            <Form.Label className="fw-semibold small mb-0 d-flex align-items-center gap-1">
+              <FontAwesomeIcon icon={faBookOpen} className="text-primary" />
+              Thuộc bài học chuẩn trong SGK (chọn 1 hoặc nhiều)
+            </Form.Label>
+            {selectedSgkNodes.length > 0 ? (
+              <Badge bg="info-subtle" className="text-info-emphasis border border-info-subtle px-2 py-1">
+                ✓ Đã liên kết {selectedSgkNodes.length} bài SGK
+              </Badge>
+            ) : (
+              <span className="text-muted" style={{ fontSize: '11.5px' }}>
+                Giúp lọc tag câu hỏi &amp; theo dõi tiến độ SGK
+              </span>
+            )}
+          </div>
+
+          {selectedSgkNodes.length > 0 && (
+            <div className="d-flex flex-wrap gap-1 mb-2">
+              {selectedSgkNodes.map(node => (
+                <Badge
+                  key={node.id}
+                  bg="primary-subtle"
+                  className="text-primary-emphasis border border-primary-subtle px-2 py-1 d-inline-flex align-items-center gap-1 fw-medium"
+                  style={{ fontSize: '12px' }}
+                >
+                  <span>📘 {node.title}</span>
+                  {!saving && !disabled && (
+                    <button
+                      type="button"
+                      className="btn btn-link p-0 text-primary-emphasis lh-1 ms-1"
+                      style={{ fontSize: '12px' }}
+                      title="Bỏ liên kết bài này"
+                      onClick={() => updateLessonSgkNodes(selectedSgkNodes.filter(n => n.id !== node.id))}
+                    >
+                      <FontAwesomeIcon icon={faXmark} />
+                    </button>
+                  )}
+                </Badge>
+              ))}
+            </div>
+          )}
+
+          <div className="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              disabled={saving || disabled}
+              onClick={() => setSgkDropdownOpen(prev => !prev)}
+              className="form-control rounded-3 py-2 text-start d-flex justify-content-between align-items-center bg-white"
+              style={{ cursor: saving || disabled ? 'not-allowed' : 'pointer' }}
+            >
+              <span className={`text-truncate ${selectedSgkNodes.length > 0 ? 'text-dark fw-medium' : 'text-muted'}`}>
+                {selectedSgkNodes.length > 0
+                  ? `Đã chọn ${selectedSgkNodes.length} bài học SGK (bấm để thêm/bớt)`
+                  : '-- Chọn các bài học chuẩn trong SGK (có phân nhóm & tìm kiếm) --'}
+              </span>
+              <FontAwesomeIcon icon={sgkDropdownOpen ? faChevronUp : faChevronDown} className="text-muted ms-2 flex-shrink-0" />
+            </button>
+
+            {selectedSgkNodes.length > 0 && (
+              <Button
+                type="button"
+                variant="outline-secondary"
+                size="sm"
+                className="rounded-3 py-2 px-3 flex-shrink-0"
+                disabled={saving || disabled}
+                title="Xóa tất cả liên kết bài học SGK"
+                onClick={() => {
+                  updateLessonSgkNodes([]);
+                  setSgkDropdownOpen(false);
+                }}
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </Button>
+            )}
+          </div>
+
+          {sgkDropdownOpen && (
+            <div
+              className="position-absolute start-0 end-0 mt-1 bg-white border rounded-3 shadow-lg p-2"
+              style={{ zIndex: 1060, maxHeight: '340px', display: 'flex', flexDirection: 'column' }}
+            >
+              <div className="d-flex align-items-center gap-2 mb-2 flex-shrink-0">
+                <div className="input-group input-group-sm flex-grow-1">
+                  <span className="input-group-text bg-light border-end-0">
+                    <FontAwesomeIcon icon={faMagnifyingGlass} className="text-muted" />
+                  </span>
+                  <input
+                    type="search"
+                    className="form-control border-start-0"
+                    placeholder="Tìm kiếm chương hoặc tên bài học trong SGK..."
+                    value={sgkSearchTerm}
+                    onChange={e => setSgkSearchTerm(e.target.value)}
+                    autoFocus
+                  />
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="primary"
+                  className="text-nowrap"
+                  onClick={() => {
+                    setSgkDropdownOpen(false);
+                    setSgkSearchTerm('');
+                  }}
+                >
+                  <FontAwesomeIcon icon={faCheck} className="me-1" />
+                  Xong
+                </Button>
+              </div>
+
+              <div style={{ overflowY: 'auto', flex: 1 }}>
+                {sgkOptions.length === 0 ? (
+                  <div className="text-muted small text-center py-3">
+                    Chưa có danh mục SGK cho môn học / khối lớp này. Hãy kiểm tra lại Môn học và Khối lớp ở bước Thông tin cơ bản.
+                  </div>
+                ) : filteredSgkOptions.length === 0 ? (
+                  <div className="text-muted small text-center py-3">
+                    Không tìm thấy bài học SGK khớp từ khóa &ldquo;{sgkSearchTerm}&rdquo;.
+                  </div>
+                ) : (
+                  filteredSgkOptions.map((ch, cIdx) => {
+                    const isChapterSuggested = ch.knowledgeNodeId != null && chapterSgkIdSet.has(ch.knowledgeNodeId);
+                    return (
+                      <div key={ch.knowledgeNodeId ?? cIdx} className="mb-2">
+                        <div
+                          className={`px-2 py-1 rounded-2 fw-bold d-flex justify-content-between align-items-center ${
+                            isChapterSuggested ? 'bg-primary-subtle text-primary-emphasis' : 'bg-light text-primary'
+                          }`}
+                          style={{ fontSize: '11.5px' }}
+                        >
+                          <span className="text-truncate">{ch.title}</span>
+                          <div className="d-flex align-items-center gap-1 flex-shrink-0 ms-2">
+                            {isChapterSuggested && (
+                              <span className="badge bg-primary text-white" style={{ fontSize: '10px' }}>
+                                Theo chương
+                              </span>
+                            )}
+                            {ch.semester && (
+                              <span className="badge bg-white text-secondary border" style={{ fontSize: '10px' }}>
+                                HK{ch.semester}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="d-flex flex-column gap-1 mt-1 ps-2">
+                          {ch.lessons.map((ls, lIdx) => {
+                            const isCurrent = ls.knowledgeNodeId != null && selectedSgkNodes.some(n => n.id === ls.knowledgeNodeId);
+                            return (
+                              <button
+                                key={ls.knowledgeNodeId ?? `${cIdx}-${lIdx}`}
+                                type="button"
+                                className={`btn btn-sm text-start border-0 rounded-2 px-2 py-1 d-flex justify-content-between align-items-center ${
+                                  isCurrent ? 'bg-primary-subtle text-primary-emphasis fw-semibold' : 'btn-light text-dark'
+                                }`}
+                                style={{ fontSize: '12.5px' }}
+                                onClick={() => toggleLessonSgkNode(ls.knowledgeNodeId, ls.title)}
+                              >
+                                <span className="d-flex align-items-center gap-2 text-truncate">
+                                  <input
+                                    type="checkbox"
+                                    className="form-check-input mt-0 flex-shrink-0"
+                                    checked={isCurrent}
+                                    onChange={() => {}}
+                                  />
+                                  <span className="text-truncate">{ls.title}</span>
+                                </span>
+                                {isCurrent && <span className="ms-2 small">✓</span>}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          )}
         </Form.Group>
       </Card>
 
@@ -531,12 +799,34 @@ export const LessonEditor = ({
                   const diffBg =
                     diffStr === '1' || diffStr === 'EASY' ? 'success' : diffStr === '5' || diffStr === 'HARD' ? 'danger' : 'warning';
                   const simCount = q.similarQuestions?.length || 0;
+                  const qKnList =
+                    q.knowledgeNodes && q.knowledgeNodes.length > 0
+                      ? q.knowledgeNodes
+                      : q.knowledgeNodeTitle
+                        ? [{ id: q.knowledgeNodeId || 0, title: q.knowledgeNodeTitle }]
+                        : [];
 
                   return (
-                    <div key={q.id} className="p-2 px-3 border rounded-3 bg-white d-flex justify-content-between align-items-center">
-                      <span className="text-truncate me-2" style={{ maxWidth: '70%' }} title={q.content}>
-                        <strong>Câu {idx + 1}:</strong> {q.content}
-                      </span>
+                    <div key={q.id} className="p-2 px-3 border rounded-3 bg-white d-flex justify-content-between align-items-center gap-2">
+                      <div className="d-flex flex-column text-truncate" style={{ maxWidth: '68%' }}>
+                        <span className="text-truncate" title={q.content}>
+                          <strong>Câu {idx + 1}:</strong> {q.content}
+                        </span>
+                        {qKnList.length > 0 && (
+                          <div className="d-flex flex-wrap gap-1 mt-1">
+                            {qKnList.map(kn => (
+                              <Badge
+                                key={kn.id || kn.title}
+                                bg="info-subtle"
+                                className="text-info-emphasis border border-info-subtle fw-normal"
+                                style={{ fontSize: '0.7rem' }}
+                              >
+                                📌 {kn.title}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                       <div className="d-flex align-items-center gap-2">
                         <Badge bg={diffBg} className="px-2 py-1">
                           {diffLabel}
@@ -803,6 +1093,10 @@ export const LessonEditor = ({
           show={questionModalConfig.show}
           title={questionModalConfig.title}
           question={questionModalConfig.question}
+          courseId={courseId}
+          lessonKnowledgeNodeId={lesson.knowledgeNodeId}
+          lessonKnowledgeNodeTitle={lesson.knowledgeNodeTitle}
+          lessonKnowledgeNodes={selectedSgkNodes}
           hideDifficulty={questionModalConfig.hideDifficulty}
           hideScore={questionModalConfig.hideScore}
           hideExplanation={questionModalConfig.hideExplanation}
@@ -815,7 +1109,15 @@ export const LessonEditor = ({
       <QuestionDetailModal show={Boolean(viewQuestion)} question={viewQuestion} onClose={() => setViewQuestion(null)} />
 
       {/* Modal import câu hỏi từ file */}
-      <ImportQuestionModal show={showImportModal} onClose={() => setShowImportModal(false)} onImport={handleImportQuestions} />
+      <ImportQuestionModal
+        show={showImportModal}
+        courseId={courseId}
+        lessonKnowledgeNodeId={lesson.knowledgeNodeId}
+        lessonKnowledgeNodeTitle={lesson.knowledgeNodeTitle}
+        lessonKnowledgeNodes={selectedSgkNodes}
+        onClose={() => setShowImportModal(false)}
+        onImport={handleImportQuestions}
+      />
 
       {/* Modal Wizard nhập câu hỏi tuần tự (Multi-step) */}
       {wizardConfig && (

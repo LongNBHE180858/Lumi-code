@@ -20,6 +20,10 @@ public class StudentKnowledgeProgressDTO implements Serializable {
     @DecimalMax(value = "100")
     private BigDecimal masteryScore;
 
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    private BigDecimal bayesianMasteryScore;
+
     @NotNull
     @Min(value = 0)
     private Integer evidenceCount;
@@ -50,6 +54,14 @@ public class StudentKnowledgeProgressDTO implements Serializable {
 
     public void setMasteryScore(BigDecimal masteryScore) {
         this.masteryScore = masteryScore;
+    }
+
+    public BigDecimal getBayesianMasteryScore() {
+        return bayesianMasteryScore;
+    }
+
+    public void setBayesianMasteryScore(BigDecimal bayesianMasteryScore) {
+        this.bayesianMasteryScore = bayesianMasteryScore;
     }
 
     public Integer getEvidenceCount() {
@@ -119,6 +131,7 @@ public class StudentKnowledgeProgressDTO implements Serializable {
         return "StudentKnowledgeProgressDTO{" +
             "id=" + getId() +
             ", masteryScore=" + getMasteryScore() +
+            ", bayesianMasteryScore=" + getBayesianMasteryScore() +
             ", evidenceCount=" + getEvidenceCount() +
             ", calculationVersion='" + getCalculationVersion() + "'" +
             ", updatedAt='" + getUpdatedAt() + "'" +

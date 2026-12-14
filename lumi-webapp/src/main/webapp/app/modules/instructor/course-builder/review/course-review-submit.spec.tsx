@@ -72,7 +72,7 @@ const setup = async (data = ready()) => {
 };
 const accept = () => fireEvent.click(screen.getByRole('checkbox'));
 const openConfirmation = async () => {
-  fireEvent.click(screen.getByRole('button', { name: 'Gửi duyệt', exact: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Gửi duyệt' }));
   return within(await screen.findByRole('dialog'));
 };
 beforeEach(() => {
@@ -87,9 +87,9 @@ it('uses real data, starts with an empty note and unchecked rights, and allows m
   expect(screen.getByText('Nguyễn Lan')).toBeTruthy();
   expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe('');
   expect((screen.getByRole('checkbox') as HTMLInputElement).checked).toBe(false);
-  expect((screen.getByRole('button', { name: 'Gửi duyệt', exact: true }) as HTMLButtonElement).disabled).toBe(true);
+  expect((screen.getByRole('button', { name: 'Gửi duyệt' }) as HTMLButtonElement).disabled).toBe(true);
   accept();
-  expect((screen.getByRole('button', { name: 'Gửi duyệt', exact: true }) as HTMLButtonElement).disabled).toBe(false);
+  expect((screen.getByRole('button', { name: 'Gửi duyệt' }) as HTMLButtonElement).disabled).toBe(false);
   expect(screen.queryByRole('button', { name: 'Lưu nháp' })).toBeNull();
 });
 
@@ -128,7 +128,7 @@ it('blocks missing required items using backend readiness and routes to the corr
   data.review!.checks[1].complete = false;
   const { onNavigateTab } = await setup(data);
   accept();
-  expect((screen.getByRole('button', { name: 'Gửi duyệt', exact: true }) as HTMLButtonElement).disabled).toBe(true);
+  expect((screen.getByRole('button', { name: 'Gửi duyệt' }) as HTMLButtonElement).disabled).toBe(true);
   fireEvent.click(screen.getByRole('button', { name: 'Bổ sung: Học phí và thời hạn truy cập' }));
   expect(onNavigateTab).toHaveBeenCalledWith('pricing');
   expect(axios.post).not.toHaveBeenCalled();
@@ -219,4 +219,32 @@ it('keeps the builder locked when withdrawal fails and allows reloading', async 
   await screen.findByText(/Không thể rút duyệt/);
   expect(store.getState().courseBuilder.data?.course.status).toBe('PENDING');
   expect(screen.queryByRole('textbox')).toBeNull();
+});
+
+it('blocks paid course submission when tax/bank verification is unverified and links to /account/settings', async () => {
+  const data = ready();
+  data.course.price = 299000;
+  data.review = {
+    ...data.review!,
+    canSubmit: false,
+    taxVerificationStatus: 'UNVERIFIED',
+    checks: [
+      ...data.review!.checks,
+      {
+        code: 'tax-verification',
+        label: 'Hồ sơ thuế & ngân hàng (CCCD/MST, STK) đã được duyệt',
+        required: true,
+        complete: false,
+        tab: 'account-settings',
+      },
+    ],
+  };
+  await setup(data);
+  accept();
+
+  expect((screen.getByRole('button', { name: 'Gửi duyệt' }) as HTMLButtonElement).disabled).toBe(true);
+  const bannerLink = screen.getByRole('link', { name: 'Cập nhật CCCD, MST & Ngân hàng' });
+  expect(bannerLink.getAttribute('href')).toBe('/account/settings?returnCourseId=7#tax-bank-verification');
+  const checklistLink = screen.getByRole('link', { name: 'Cập nhật tại Cài đặt tài khoản' });
+  expect(checklistLink.getAttribute('href')).toBe('/account/settings?returnCourseId=7#tax-bank-verification');
 });

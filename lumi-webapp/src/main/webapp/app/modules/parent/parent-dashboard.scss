@@ -1,0 +1,621 @@
+$parent-ink: #102b59;
+$parent-muted: #4e6581;
+$parent-border: #d9e6f1;
+$parent-blue: #086da8;
+$parent-tint: #edf7fd;
+
+.parent-dashboard {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px) clamp(12px, 3vw, 28px) 56px;
+  color: $parent-ink;
+
+  h1,
+  h2,
+  h3,
+  p,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    font-weight: 800;
+    line-height: 1.16;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 750;
+  }
+
+  p,
+  small {
+    color: $parent-muted;
+    overflow-wrap: anywhere;
+  }
+
+  select,
+  .parent-code input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid $parent-border;
+    border-radius: 8px;
+    color: $parent-ink;
+    font: inherit;
+  }
+
+  :is(a, button, select, input, summary):focus-visible {
+    outline: 2px solid $parent-blue;
+    outline-offset: 3px;
+  }
+}
+
+.parent-dashboard button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.parent-heading {
+  margin-bottom: 22px;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 18px;
+  border: 1px solid $parent-border;
+  background: linear-gradient(120deg, #f6fbff, #e7f4fc);
+
+  p {
+    margin-top: 7px;
+  }
+}
+
+.parent-layout {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.parent-sidebar,
+.parent-panel {
+  min-width: 0;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 1px solid $parent-border;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.parent-sidebar {
+  padding: 12px;
+
+  nav {
+    display: grid;
+    gap: 4px;
+  }
+
+  a {
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: $parent-ink;
+    text-decoration: none;
+    font-weight: 700;
+
+    &:hover,
+    &[aria-current='page'] {
+      background: $parent-tint;
+      color: $parent-blue;
+    }
+  }
+}
+
+.parent-child-label {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+  color: $parent-muted;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.parent-panel {
+  display: grid;
+  justify-items: stretch;
+  gap: 16px;
+
+  > .parent-primary,
+  > .parent-back {
+    justify-self: start;
+  }
+}
+
+.parent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+
+  > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.parent-primary,
+.parent-secondary,
+.parent-back {
+  width: fit-content;
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 13px;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.parent-primary {
+  color: #fff;
+  background: $parent-blue;
+  border: 1px solid $parent-blue;
+
+  &:hover {
+    color: #fff;
+    background: #075c8d;
+  }
+}
+
+.parent-secondary,
+.parent-back {
+  color: $parent-blue;
+  background: #fff;
+  border: 1px solid $parent-border;
+
+  &:hover {
+    background: $parent-tint;
+    color: $parent-blue;
+  }
+}
+
+.parent-attempt-time {
+  font-size: 0.875rem;
+}
+
+.parent-empty,
+.parent-error,
+.parent-remark {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: $parent-tint;
+}
+
+.parent-dashboard .parent-error {
+  color: #a22032;
+  background: #fff0f2;
+  margin-bottom: 12px;
+}
+
+.parent-list {
+  display: grid;
+  gap: 10px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.parent-class-row,
+.parent-attempt {
+  border: 1px solid $parent-border;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.parent-class-panel {
+  background: #f6fbff;
+  border-color: #c8e2f3;
+
+  > header h2,
+  .parent-class-detail h3,
+  .parent-class-detail strong {
+    color: $parent-blue;
+  }
+
+  .parent-class-detail .parent-class-row {
+    background: #fff;
+    border-color: #c8e2f3;
+  }
+
+  .parent-class-detail .parent-tag {
+    color: $parent-blue;
+    background: #e4f3fc;
+  }
+}
+
+.parent-class-detail {
+  display: grid;
+  gap: 20px;
+
+  section {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+}
+
+.parent-tags,
+.parent-check,
+.parent-inline-field {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.parent-inline-field select {
+  width: min(205px, 100%);
+}
+
+.parent-tag {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: $parent-tint;
+  color: $parent-ink;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.parent-tag-alert {
+  color: #a22032;
+  background: #fff0f2;
+}
+
+.parent-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
+  gap: 8px;
+
+  div {
+    background: #f4f8fc;
+    border-radius: 8px;
+    padding: clamp(8px, 2vw, 14px);
+  }
+
+  dt {
+    color: $parent-muted;
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  dd {
+    color: $parent-ink;
+    font-size: clamp(1.125rem, 3vw, 1.625rem);
+    font-weight: 800;
+  }
+}
+
+.parent-attempt {
+  display: grid;
+  gap: 7px;
+}
+
+.parent-attempt-time:empty {
+  display: none;
+}
+
+.parent-attempt-details {
+  border-top: 1px solid $parent-border;
+  padding-top: 9px;
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    color: $parent-blue;
+    font-weight: 700;
+  }
+
+  p,
+  .parent-event {
+    margin-top: 8px;
+  }
+
+  small {
+    display: block;
+  }
+}
+
+.parent-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 10px;
+  background: $parent-tint;
+
+  > div {
+    flex: 1 1 240px;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  input {
+    font-family: monospace;
+  }
+}
+
+@media (max-width: 740px) {
+  .parent-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .parent-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================================
+   Parent Practice Assignment (Matched to $parent-ink / $parent-blue / $parent-tint)
+   ============================================================ */
+
+.parent-practice-section {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid $parent-border;
+  display: grid;
+  gap: 16px;
+}
+
+.parent-practice-header p {
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.parent-practice-notice {
+  padding: 10px 14px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #166534 !important;
+  font-weight: 600;
+}
+
+.parent-knowledge-box {
+  padding: 14px 16px;
+  border: 1px solid $parent-border;
+  border-radius: 12px;
+  background: #f8fbff;
+  display: grid;
+  gap: 10px;
+
+  h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: $parent-ink;
+  }
+}
+
+.parent-knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+}
+
+.parent-knowledge-card {
+  padding: 10px 12px;
+  border: 1px solid $parent-border;
+  border-radius: 10px;
+  background: #fff;
+  display: grid;
+  gap: 6px;
+
+  &.is-weak {
+    border-left: 3px solid #d97706;
+    background: #fffbeb;
+  }
+
+  &.is-strong {
+    border-left: 3px solid #16a34a;
+  }
+
+  strong {
+    font-size: 0.88rem;
+    color: $parent-ink;
+  }
+}
+
+.parent-knowledge-counts {
+  display: flex;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  .is-correct {
+    color: #15803d;
+  }
+
+  .is-wrong {
+    color: #b91c1c;
+  }
+}
+
+.parent-practice-form {
+  display: grid;
+  gap: 14px;
+}
+
+.parent-practice-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.3fr;
+  gap: 12px;
+
+  label {
+    display: grid;
+    gap: 5px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $parent-ink;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid $parent-border;
+    border-radius: 8px;
+    background: #fff;
+    color: $parent-ink;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  select {
+    min-width: 0;
+  }
+}
+
+.parent-question-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.parent-question-picker-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  select {
+    width: auto;
+    min-width: 210px;
+  }
+}
+
+.parent-question-list {
+  display: grid;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.parent-question-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid $parent-border;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  input[type='checkbox'] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: $parent-blue;
+    flex-shrink: 0;
+  }
+
+  &.is-recommended {
+    border-left: 3px solid $parent-blue;
+  }
+
+  &.is-selected {
+    border-color: $parent-blue;
+    background: $parent-tint;
+  }
+}
+
+.parent-question-body {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.parent-question-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.parent-question-content {
+  color: $parent-ink !important;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.is-recommended-badge {
+  background: $parent-tint !important;
+  color: $parent-blue !important;
+  border: 1px solid #bae6fd;
+}
+
+.is-completed-badge {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+
+.parent-practice-submit {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.parent-primary-btn {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: $parent-blue;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #065787;
+  }
+}
+
+.parent-assigned-list {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid $parent-border;
+
+  h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: $parent-ink;
+  }
+}
+
+@media (max-width: 720px) {
+  .parent-practice-fields {
+    grid-template-columns: 1fr;
+  }
+}

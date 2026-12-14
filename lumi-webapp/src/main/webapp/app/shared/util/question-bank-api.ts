@@ -1,11 +1,14 @@
 import axios from 'axios';
 import type { ApiResponse } from 'app/shared/model/api-response.model';
 
+export type BankUsageScope = 'PRACTICE' | 'EXAM_ONLY';
+
 export interface BankSummary {
   id: number;
   name: string;
   classId: number | null;
   className: string | null;
+  usageScope?: BankUsageScope;
   questionCount: number;
   updatedAt: string;
 }
@@ -13,6 +16,18 @@ export interface BankSummary {
 export interface CreateBank {
   name: string;
   classId?: number | null;
+  usageScope?: BankUsageScope;
+}
+
+export interface UpdateBank {
+  name?: string;
+  usageScope?: BankUsageScope;
+}
+
+export interface ClassTopicItem {
+  id: number;
+  title: string;
+  questionCount: number;
 }
 
 export interface OptionItem {
@@ -78,6 +93,11 @@ export const createQuestionBank = async (values: CreateBank): Promise<BankSummar
   return unwrap(res.data);
 };
 
+export const updateQuestionBank = async (bankId: number, values: UpdateBank): Promise<BankSummary> => {
+  const res = await axios.patch<ApiResponse<BankSummary>>(`api/instructor/question-banks/${bankId}`, values);
+  return unwrap(res.data);
+};
+
 export const getBankQuestions = async (bankId: number, topic?: string, difficulty?: number): Promise<QuestionItem[]> => {
   const params: Record<string, any> = {};
   if (topic && topic !== 'ALL') params.topic = topic;
@@ -108,9 +128,12 @@ export const downloadBankTemplate = async (): Promise<void> => {
   window.URL.revokeObjectURL(url);
 };
 
-export const importBankExcel = async (bankId: number, file: File): Promise<ImportResult> => {
+export const importBankExcel = async (bankId: number, file: File, defaultTopic?: string): Promise<ImportResult> => {
   const formData = new FormData();
   formData.append('file', file);
+  if (defaultTopic && defaultTopic.trim()) {
+    formData.append('defaultTopic', defaultTopic.trim());
+  }
   try {
     const res = await axios.post<ApiResponse<ImportResult>>(`api/instructor/question-banks/${bankId}/import-excel`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
@@ -126,5 +149,26 @@ export const importBankExcel = async (bankId: number, file: File): Promise<Impor
 
 export const getBankTopics = async (bankId: number): Promise<TopicSummary[]> => {
   const res = await axios.get<ApiResponse<TopicSummary[]>>(`api/instructor/question-banks/${bankId}/topics`);
+  return unwrap(res.data);
+};
+
+export const getMultiBankTopics = async (bankIds: number[]): Promise<TopicSummary[]> => {
+  const res = await axios.get<ApiResponse<TopicSummary[]>>('api/instructor/question-banks/topics', {
+    params: { bankIds },
+    paramsSerializer: { indexes: null },
+  });
+  return unwrap(res.data);
+};
+
+export const getClassTopics = async (classId: number): Promise<ClassTopicItem[]> => {
+  const res = await axios.get<ApiResponse<ClassTopicItem[]>>(`api/instructor/question-banks/classes/${classId}/topics`);
+  return unwrap(res.data);
+};
+
+export const manageClassTopic = async (classId: number, sourceTopic: string, targetTopic: string): Promise<ClassTopicItem[]> => {
+  const res = await axios.post<ApiResponse<ClassTopicItem[]>>(`api/instructor/question-banks/classes/${classId}/topics/manage`, {
+    sourceTopic,
+    targetTopic,
+  });
   return unwrap(res.data);
 };

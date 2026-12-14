@@ -1,0 +1,404 @@
+// Các kiểu của kiểm tra course độc lập với màn class.
+$course-exam-primary: #24a8e8;
+$course-exam-text: #102b59;
+$course-exam-secondary: #52617d;
+$course-exam-border: #d3e8f6;
+$course-exam-background: #f3faff;
+
+.lumi-course-exams,
+.course-lesson-exams {
+  color: $course-exam-text;
+  font-family: 'Nunito', sans-serif;
+  line-height: 1.6;
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button,
+  a,
+  select,
+  input {
+    &:focus-visible {
+      outline: 3px solid $course-exam-primary;
+      outline-offset: 3px;
+    }
+  }
+  button,
+  a:not(.course-exam-primary) {
+    color: $course-exam-text;
+  }
+  button,
+  .course-exam-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $course-exam-border;
+    border-radius: 12px;
+    padding: 10px 18px;
+    background: #fff;
+    text-decoration: none;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  button {
+    cursor: pointer;
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+  .course-exam-primary,
+  .course-exam-actions a.course-exam-primary {
+    background: $course-exam-primary;
+    border-color: $course-exam-primary;
+    color: $course-exam-text;
+    &:hover {
+      background: #6bc5f1;
+      border-color: #6bc5f1;
+      color: $course-exam-text;
+    }
+  }
+  .course-exam-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+  .course-exam-hero {
+    background: $course-exam-background;
+    border: 1px solid $course-exam-border;
+    color: $course-exam-text;
+    padding: 32px 36px;
+    border-radius: 26px;
+    margin-bottom: 24px;
+    h1,
+    h2 {
+      color: $course-exam-text;
+      margin: 12px 0;
+      font-size: clamp(26px, 3vw, 38px);
+    }
+    p {
+      color: $course-exam-secondary;
+      margin: 8px 0;
+    }
+    .course-exam-kicker {
+      color: $course-exam-secondary;
+    }
+  }
+  .course-exam-kicker {
+    color: $course-exam-secondary;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+  }
+  .course-exam-badge {
+    display: inline-block;
+    border-radius: 20px;
+    background: #e9f7ef;
+    color: #276749;
+    padding: 5px 14px;
+    margin-top: 12px;
+  }
+  .course-exam-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+    > div {
+      padding: 16px;
+      border: 1px solid $course-exam-border;
+      border-radius: 16px;
+      background: $course-exam-background;
+    }
+    dt {
+      font-size: 13px;
+      color: $course-exam-secondary;
+    }
+    dd {
+      margin: 8px 0 0;
+      font-weight: 800;
+    }
+  }
+  .course-exam-note {
+    color: $course-exam-secondary;
+    margin: 12px 0;
+  }
+  .course-exam-alert {
+    background: #fff5e5;
+    border: 1px solid #f0d29f;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #78501c;
+    p {
+      margin-bottom: 8px;
+    }
+    a {
+      display: inline-block;
+      margin-left: 12px;
+    }
+  }
+  .course-exam-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .course-exam-panel {
+    border: 1px solid $course-exam-border;
+    border-radius: 22px;
+    background: #fff;
+    padding: 28px;
+    box-shadow: 0 12px 30px #1939580a;
+  }
+  .course-exam-timer-bar {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 12px;
+    z-index: 5;
+    background: #fff;
+    padding: 14px 20px;
+    border: 1px solid $course-exam-border;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    strong {
+      font-size: 24px;
+      font-variant-numeric: tabular-nums;
+    }
+    .is-urgent {
+      color: #bf3c3c;
+    }
+  }
+  .course-exam-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .course-exam-question-map {
+    h2 {
+      font-size: 18px;
+      margin: 14px 0;
+    }
+    > div {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    button {
+      padding: 6px;
+      &[aria-current] {
+        outline: 2px solid $course-exam-primary;
+        outline-offset: 1px;
+      }
+      &.is-answered {
+        background: #e6f5ff;
+        color: $course-exam-text;
+      }
+    }
+    p {
+      margin: 16px 0 0;
+      font-size: 13px;
+      color: #61758a;
+    }
+  }
+  .course-exam-question {
+    h2 {
+      margin: 18px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 24px 0;
+    }
+    legend {
+      font-size: 14px;
+      color: #61758a;
+    }
+    label {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #dce8ef;
+      border-radius: 14px;
+      margin: 12px 0;
+      align-items: baseline;
+      cursor: pointer;
+      &.is-selected {
+        background: #eaf7fc;
+        border-color: $course-exam-primary;
+      }
+      span {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    }
+    input {
+      accent-color: $course-exam-primary;
+    }
+  }
+  .course-exam-submit {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    margin-top: 24px;
+    border-top: 1px solid #e1edf4;
+  }
+  .course-exam-result-hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: center;
+  }
+  .course-exam-score {
+    text-align: center;
+    flex-shrink: 0;
+    strong,
+    span {
+      display: block;
+    }
+    strong {
+      font-size: 44px;
+    }
+  }
+  .course-exam-feedback {
+    margin-top: 32px;
+    > h2 {
+      margin-bottom: 12px;
+    }
+    > p {
+      margin-bottom: 20px;
+    }
+    article {
+      margin: 16px 0;
+      h3 {
+        margin: 20px 0;
+        white-space: pre-wrap;
+        font-size: 20px;
+      }
+      &.is-correct {
+        border-left: 4px solid #25957b;
+      }
+      &.is-incorrect {
+        border-left: 4px solid #ce7770;
+      }
+    }
+  }
+  .course-exam-feedback-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .course-exam-answer-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    > div {
+      padding: 16px;
+      border-radius: 14px;
+      background: #f1f7fa;
+    }
+    small {
+      color: #61758a;
+    }
+    p {
+      margin: 8px 0 0;
+      white-space: pre-wrap;
+    }
+  }
+  .course-exam-explanation {
+    padding: 18px;
+    background: #edf8f5;
+    border-radius: 14px;
+    margin-top: 20px;
+    white-space: pre-wrap;
+  }
+}
+.lumi-course-exams {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  min-height: 70vh;
+}
+.course-lesson-exams {
+  padding: 24px;
+  .course-exam-picker {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    select {
+      max-width: 100%;
+      border: 1px solid #d3e5ef;
+      border-radius: 12px;
+      padding: 10px;
+      color: $course-exam-text;
+      background: #fff;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .lumi-course-exams,
+  .course-lesson-exams {
+    .course-exam-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .course-exam-layout {
+      grid-template-columns: 1fr;
+    }
+    .course-exam-question-map > div {
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    }
+    .course-exam-result-hero {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
+@media (max-width: 540px) {
+  .lumi-course-exams,
+  .course-lesson-exams {
+    padding: 16px;
+    .course-exam-hero,
+    .course-exam-panel {
+      padding: 20px;
+    }
+    .course-exam-answer-comparison {
+      grid-template-columns: 1fr;
+    }
+    .course-exam-timer-bar {
+      flex-wrap: wrap;
+      gap: 8px;
+      > span[role='status'] {
+        width: 100%;
+        font-size: 12px;
+      }
+    }
+    .course-exam-submit {
+      flex-wrap: wrap;
+    }
+  }
+}

@@ -109,6 +109,13 @@ public class CourseOrder implements Serializable {
     @Column(name = "pricing_snapshot", columnDefinition = "text")
     private String pricingSnapshot;
 
+    @JsonIgnore
+    @Column(name = "tax_remittance_data", columnDefinition = "text")
+    private String taxRemittanceData;
+
+    @Column(name = "receipt_sent_at")
+    private Instant receiptSentAt;
+
     @ManyToOne
     private User student;
 
@@ -333,6 +340,14 @@ public class CourseOrder implements Serializable {
         this.paidAt = paidAt;
     }
 
+    public Instant getReceiptSentAt() {
+        return this.receiptSentAt;
+    }
+
+    public void setReceiptSentAt(Instant receiptSentAt) {
+        this.receiptSentAt = receiptSentAt;
+    }
+
     public Integer getAccessDurationValue() {
         return this.accessDurationValue;
     }
@@ -435,6 +450,14 @@ public class CourseOrder implements Serializable {
 
     public void setPricingSnapshot(String pricingSnapshot) {
         this.pricingSnapshot = pricingSnapshot;
+    }
+
+    public String getTaxRemittanceData() {
+        return taxRemittanceData;
+    }
+
+    public void setTaxRemittanceData(String taxRemittanceData) {
+        this.taxRemittanceData = taxRemittanceData;
     }
 
     public User getStudent() {

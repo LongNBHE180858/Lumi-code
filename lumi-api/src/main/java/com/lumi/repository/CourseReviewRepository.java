@@ -22,6 +22,8 @@ public interface CourseReviewRepository extends JpaRepository<CourseReview, Long
     )
     Page<CourseReview> findPageByCourseId(@Param("courseId") Long courseId, Pageable pageable);
 
+    Optional<CourseReview> findByCourseIdAndStudentId(Long courseId, Long studentId);
+
     //coalesce = CASE
     //    WHEN sum(r.rating) IS NOT NULL THEN sum(r.rating)
     //    ELSE 0

@@ -19,6 +19,12 @@ public interface LearningDocumentRepository extends JpaRepository<LearningDocume
     )
     List<LearningDocument> findByUploadedByIsCurrentUser();
 
+    List<LearningDocument> findByFileObjectKeyInAndIndexStatusAndSourceTypeOrderByIdAsc(
+        java.util.Collection<String> fileObjectKeys,
+        String indexStatus,
+        String sourceType
+    );
+
     default Optional<LearningDocument> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }
@@ -44,6 +50,8 @@ public interface LearningDocumentRepository extends JpaRepository<LearningDocume
         "select learningDocument from LearningDocument learningDocument left join fetch learningDocument.uploadedBy where learningDocument.id =:id"
     )
     Optional<LearningDocument> findOneWithToOneRelationships(@Param("id") Long id);
+
+    Optional<LearningDocument> findFirstByFileObjectKeyAndUploadedBy_Login(String fileObjectKey, String login);
 
     Optional<LearningDocument> findFirstByFileObjectKeyAndSourceTypeAndUploadedBy_Login(
         String fileObjectKey,

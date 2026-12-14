@@ -110,27 +110,9 @@ public class ParentStudentRegistrationService {
         if (age < 5 || age > 13 || Math.abs(age - (request.gradeLevel() + 5L)) > 2) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tuổi và khối lớp tiểu học không phù hợp.");
         }
-        String parentCode = request.parentCode().trim().toLowerCase(Locale.ROOT);
-        if (!parentCode.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã phụ huynh không hợp lệ hoặc đã hết hạn.");
-        }
-        String codeHash = digest.hash(parentCode);
-        EmailOtp token = codes
-            .findChallengeForUpdate(codeHash.substring(0, 36), OtpPurpose.PARENT_LINK)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã phụ huynh không hợp lệ hoặc đã hết hạn."));
+        EmailOtp token = requireParentCode(request.parentCode());
+        User parent = requireParent(token);
         Instant now = Instant.now();
-        if (
-            Boolean.TRUE.equals(token.getIsUsed()) || !token.getExpiresAt().isAfter(now) || !digest.matches(parentCode, token.getOtpCode())
-        ) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã phụ huynh không hợp lệ hoặc đã hết hạn.");
-        }
-
-        User parent = users
-            .findOneByEmailIgnoreCase(token.getEmail())
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tài khoản phụ huynh không hợp lệ."));
-        if (!parent.isActivated() || !hasRole(parent, AuthoritiesConstants.PARENT)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tài khoản phụ huynh không hợp lệ.");
-        }
 
         String login = request.username().trim().toLowerCase(Locale.ROOT);
         if (users.findOneByLogin(login).isPresent()) {
@@ -158,6 +140,59 @@ public class ParentStudentRegistrationService {
         profile.setUpdatedAt(now);
         profiles.saveAndFlush(profile);
 
+        saveLink(parent, student, token, now);
+        return new RegisteredStudent(student.getId(), student.getLogin());
+    }
+
+    public void linkExistingStudent(String code) {
+        String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        User student = users
+            .findOneByLogin(login)
+            .filter(User::isActivated)
+            .filter(user -> hasRole(user, AuthoritiesConstants.STUDENT))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "Chỉ học sinh đang hoạt động mới được liên kết."));
+        EmailOtp token = requireParentCode(code);
+        User parent = requireParent(token);
+        if (
+            parent.getId().equals(student.getId()) ||
+            links.existsByParentIdAndStudentIdAndStatusAndRevokedAtIsNull(parent.getId(), student.getId(), "LINKED")
+        ) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Không thể tạo liên kết trùng hoặc liên kết chính mình.");
+        }
+        saveLink(parent, student, token, Instant.now());
+    }
+
+    private EmailOtp requireParentCode(String rawCode) {
+        String parentCode = rawCode.trim().toLowerCase(Locale.ROOT);
+        if (!parentCode.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã phụ huynh không hợp lệ hoặc đã hết hạn.");
+        }
+        String codeHash = digest.hash(parentCode);
+        EmailOtp token = codes
+            .findChallengeForUpdate(codeHash.substring(0, 36), OtpPurpose.PARENT_LINK)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã phụ huynh không hợp lệ hoặc đã hết hạn."));
+        Instant now = Instant.now();
+        if (
+            Boolean.TRUE.equals(token.getIsUsed()) || !token.getExpiresAt().isAfter(now) || !digest.matches(parentCode, token.getOtpCode())
+        ) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã phụ huynh không hợp lệ hoặc đã hết hạn.");
+        }
+
+        return token;
+    }
+
+    private User requireParent(EmailOtp token) {
+        User parent = users
+            .findOneByEmailIgnoreCase(token.getEmail())
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tài khoản phụ huynh không hợp lệ."));
+        if (!parent.isActivated() || !hasRole(parent, AuthoritiesConstants.PARENT)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tài khoản phụ huynh không hợp lệ.");
+        }
+
+        return parent;
+    }
+
+    private void saveLink(User parent, User student, EmailOtp token, Instant now) {
         ParentStudentLink link = new ParentStudentLink();
         link.setParent(parent);
         link.setStudent(student);
@@ -175,7 +210,6 @@ public class ParentStudentRegistrationService {
         token.setIsUsed(true);
         token.setVerifiedAt(now);
         codes.saveAndFlush(token);
-        return new RegisteredStudent(student.getId(), student.getLogin());
     }
 
     private String newStoredLinkCode() {

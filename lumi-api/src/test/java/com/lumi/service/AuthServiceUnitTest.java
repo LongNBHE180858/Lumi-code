@@ -18,7 +18,9 @@ import com.lumi.service.dto.auth.RegisterRequestDTO;
 import com.lumi.web.rest.errors.BadRequestAlertException;
 import com.lumi.web.rest.vm.Login2faVM;
 import com.lumi.web.rest.vm.LoginVM;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -32,6 +34,7 @@ import org.springframework.cache.CacheManager;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Unit Test for {@link AuthService} technical helper logic.
@@ -192,10 +195,86 @@ class AuthServiceUnitTest {
     }
 
     @Test
+    void loginOnAnotherBrowserRequiresConfirmationBeforeRevokingOldSession() {
+        User user = activeUser();
+        String browserId = "9b89bd35-8d12-4ec1-92b2-94d780d53cf1";
+        AuthSession oldSession = new AuthSession()
+            .id(3L)
+            .user(user)
+            .deviceInfo("browser:other-browser|Chrome")
+            .expiresAt(Instant.now().plusSeconds(3600))
+            .isRevoked(false);
+        when(userRepository.findOneWithAuthoritiesByLogin("student")).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("secret", "encoded")).thenReturn(true);
+        when(authSessionRepository.findAllByUserAndIsRevokedFalse(user)).thenReturn(List.of(oldSession));
+
+        LoginVM request = new LoginVM();
+        request.setUsername("student");
+        request.setPassword("secret");
+        request.setBrowserId(browserId);
+
+        assertThatThrownBy(() -> authService.login(request, "Chrome", "192.0.2.1"))
+            .isInstanceOf(ResponseStatusException.class)
+            .hasMessageContaining("OTHER_DEVICE_ACTIVE");
+        verify(tokenProvider, never()).createSession(any(), any());
+        assertThat(oldSession.getIsRevoked()).isFalse();
+
+        request.setTerminateOtherSessions(true);
+        when(tokenProvider.createSession(user, "browser:" + browserId + "|Chrome")).thenReturn(
+            new AuthSession().id(7L).refreshToken("refresh")
+        );
+        when(tokenProvider.createAccessToken(user, 7L)).thenReturn("access");
+        authService.login(request, "Chrome", "192.0.2.1");
+        assertThat(oldSession.getIsRevoked()).isTrue();
+        verify(authSessionRepository).saveAll(List.of(oldSession));
+    }
+
+    @Test
+    void anotherAccountInSameBrowserMustBeExplicitlySignedOut() {
+        User user = activeUser();
+        String browserId = "9b89bd35-8d12-4ec1-92b2-94d780d53cf1";
+        User other = new User();
+        other.setId(77L);
+        AuthSession oldSession = new AuthSession()
+            .id(4L)
+            .user(other)
+            .deviceInfo("browser:" + browserId + "|Chrome")
+            .expiresAt(Instant.now().plusSeconds(3600))
+            .isRevoked(false);
+        when(userRepository.findOneWithAuthoritiesByLogin("student")).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("secret", "encoded")).thenReturn(true);
+        when(authSessionRepository.findActiveOtherAccountsInBrowser(any(), any(), any())).thenReturn(List.of(oldSession));
+        LoginVM request = new LoginVM();
+        request.setUsername("student");
+        request.setPassword("secret");
+        request.setBrowserId(browserId);
+
+        assertThatThrownBy(() -> authService.login(request, "Chrome", "192.0.2.1"))
+            .isInstanceOf(ResponseStatusException.class)
+            .hasMessageContaining("BROWSER_ACCOUNT_ACTIVE");
+        assertThat(oldSession.getIsRevoked()).isFalse();
+
+        request.setSwitchBrowserAccount(true);
+        when(tokenProvider.createSession(user, "browser:" + browserId + "|Chrome")).thenReturn(
+            new AuthSession().id(8L).refreshToken("refresh")
+        );
+        when(tokenProvider.createAccessToken(user, 8L)).thenReturn("access");
+        authService.login(request, "Chrome", "192.0.2.1");
+        assertThat(oldSession.getIsRevoked()).isTrue();
+        verify(authSessionRepository).saveAll(List.of(oldSession));
+    }
+
+    @Test
     void twoFactorChallengeDoesNotRecordLoginBeforeVerification() {
         User user = activeUser();
         UserProfile profile = new UserProfile();
         profile.setIs2faEnabled(true);
+        AuthSession oldSession = new AuthSession()
+            .id(3L)
+            .user(user)
+            .deviceInfo("Firefox")
+            .expiresAt(Instant.now().plusSeconds(3600))
+            .isRevoked(false);
         when(userRepository.findOneWithAuthoritiesByLogin("student")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("secret", "encoded")).thenReturn(true);
         when(userProfileRepository.findOneByUserId(42L)).thenReturn(Optional.of(profile));
@@ -204,11 +283,14 @@ class AuthServiceUnitTest {
         LoginVM request = new LoginVM();
         request.setUsername("student");
         request.setPassword("secret");
+        request.setTerminateOtherSessions(true);
         AuthResponseDTO response = authService.login(request, "browser", "192.0.2.1");
 
         assertThat(response.getIs2faRequired()).isTrue();
         verifyNoInteractions(eventPublisher);
         verify(tokenProvider, never()).createSession(any(), any());
+        verify(authSessionRepository, never()).saveAll(any());
+        assertThat(oldSession.getIsRevoked()).isFalse();
     }
 
     @Test
@@ -234,6 +316,37 @@ class AuthServiceUnitTest {
         assertThat(event.getValue()).isEqualTo(new LoginSucceededEvent(42L, "192.0.2.1", "browser"));
     }
 
+    @Test
+    void nonStudentRoleCanLoginFromAnotherDeviceWithoutConflict() {
+        User instructor = activeUser();
+        com.lumi.domain.Authority instructorAuthority = new com.lumi.domain.Authority();
+        instructorAuthority.setName(com.lumi.security.AuthoritiesConstants.INSTRUCTOR);
+        instructor.setAuthorities(java.util.Set.of(instructorAuthority));
+
+        String browserId = "9b89bd35-8d12-4ec1-92b2-94d780d53cf1";
+        AuthSession oldSession = new AuthSession()
+            .id(3L)
+            .user(instructor)
+            .deviceInfo("browser:other-browser|Chrome")
+            .expiresAt(Instant.now().plusSeconds(3600))
+            .isRevoked(false);
+        when(userRepository.findOneWithAuthoritiesByLogin("student")).thenReturn(Optional.of(instructor));
+        when(passwordEncoder.matches("secret", "encoded")).thenReturn(true);
+        when(tokenProvider.createSession(instructor, "browser:" + browserId + "|Chrome")).thenReturn(
+            new AuthSession().id(9L).refreshToken("refresh")
+        );
+        when(tokenProvider.createAccessToken(instructor, 9L)).thenReturn("access");
+
+        LoginVM request = new LoginVM();
+        request.setUsername("student");
+        request.setPassword("secret");
+        request.setBrowserId(browserId);
+
+        AuthResponseDTO response = authService.login(request, "Chrome", "192.0.2.1");
+        assertThat(response.getAccessToken()).isEqualTo("access");
+        assertThat(oldSession.getIsRevoked()).isFalse();
+    }
+
     private User activeUser() {
         User user = new User();
         user.setId(42L);
@@ -241,6 +354,9 @@ class AuthServiceUnitTest {
         user.setEmail("student@example.com");
         user.setPassword("encoded");
         user.setActivated(true);
+        com.lumi.domain.Authority studentAuthority = new com.lumi.domain.Authority();
+        studentAuthority.setName(com.lumi.security.AuthoritiesConstants.STUDENT);
+        user.setAuthorities(java.util.Set.of(studentAuthority));
         return user;
     }
 }

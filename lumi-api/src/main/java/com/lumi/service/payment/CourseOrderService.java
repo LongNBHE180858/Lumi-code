@@ -4,6 +4,7 @@ import com.lumi.service.dto.CreateCourseOrderRequestDTO;
 import com.lumi.service.dto.CreateCourseOrderResponseDTO;
 import com.lumi.service.dto.CourseOrderDetailDTO;
 import com.lumi.service.dto.CourseOrderPaymentInfoDTO;
+import com.lumi.service.dto.CourseOrderHistoryDTO;
 import java.util.UUID;
 
 public interface CourseOrderService {
@@ -13,4 +14,6 @@ public interface CourseOrderService {
     CourseOrderDetailDTO getOrderDetail(Long orderId);
 
     CourseOrderPaymentInfoDTO getPaymentInfo(Long orderId);
+
+    CourseOrderHistoryDTO getMyOrders(int page);
 }

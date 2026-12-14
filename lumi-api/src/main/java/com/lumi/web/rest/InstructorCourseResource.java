@@ -95,6 +95,11 @@ public class InstructorCourseResource {
         return service.get(courseId);
     }
 
+    @GetMapping("/{courseId}/sgk-options")
+    public List<SgkChapterOption> sgkOptions(@PathVariable Long courseId) {
+        return service.getSgkOptions(courseId);
+    }
+
     @PutMapping("/{courseId}/basic-info")
     public Builder basicInfo(@PathVariable Long courseId, @Valid @RequestBody BasicInfo input) {
         return service.basicInfo(courseId, input);

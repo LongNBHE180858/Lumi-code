@@ -1,0 +1,33 @@
+{
+  "book": "SGK Toán 9, tập hai - Kết nối tri thức với cuộc sống",
+  "pdfPages": [
+    1,
+    132
+  ],
+  "printedPageRule": "printedPage = pdfPage - 1 (phần nội dung)",
+  "sources": [
+    {
+      "pdfPages": [
+        1,
+        67
+      ],
+      "pdf": "SGK Toán 9, tập hai-mau (1).pdf",
+      "sha256": "13e4d28eac575369c29806d2a1197f90ad926b4b5d9567385ee930a9c25b7469",
+      "run": "full_book_20261126_203249",
+      "note": "Bản PDF mẫu 68 trang; bỏ trang 68 (bìa sau)."
+    },
+    {
+      "pdfPages": [
+        68,
+        132
+      ],
+      "pdf": "sach-giao-khoa-toan-9-tap-2-ket-noi-tri-thuc-voi-cuoc-song.pdf",
+      "sha256": "ad99c0a7e2df40ce022819c32b400d1fb0bf2cce8d83734ad12c5a857fba2158",
+      "run": "bosung_full_book_20261127_060747",
+      "note": "Bản PDF đầy đủ 134 trang; trang 133-134 là thông tin xuất bản/bìa."
+    }
+  ],
+  "marker": "2.0.0",
+  "use_llm": false,
+  "extract_images": true
+}

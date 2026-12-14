@@ -16,6 +16,8 @@ import java.time.Instant;
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class ExamAttempt implements Serializable {
 
+    public static final String MONITORING_DISABLED = "DISABLED";
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -65,6 +67,9 @@ public class ExamAttempt implements Serializable {
     @Size(max = 20)
     @Column(name = "monitoring_status", length = 20, nullable = false)
     private String monitoringStatus;
+
+    @Column(name = "instructor_feedback", columnDefinition = "text")
+    private String instructorFeedback;
 
     @ManyToOne(optional = false)
     @NotNull
@@ -248,6 +253,19 @@ public class ExamAttempt implements Serializable {
 
     public void setMonitoringStatus(String monitoringStatus) {
         this.monitoringStatus = monitoringStatus;
+    }
+
+    public String getInstructorFeedback() {
+        return this.instructorFeedback;
+    }
+
+    public ExamAttempt instructorFeedback(String instructorFeedback) {
+        this.setInstructorFeedback(instructorFeedback);
+        return this;
+    }
+
+    public void setInstructorFeedback(String instructorFeedback) {
+        this.instructorFeedback = instructorFeedback;
     }
 
     public Exam getExam() {

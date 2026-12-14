@@ -5,10 +5,15 @@ import {
   downloadBankTemplate,
   getBankQuestions,
   getBankTopics,
+  getClassTopics,
   getQuestionBanks,
   importBankExcel,
+  manageClassTopic,
   updateBankQuestion,
+  updateQuestionBank,
   type BankSummary,
+  type BankUsageScope,
+  type ClassTopicItem,
   type ImportError,
   type QuestionItem,
   type TopicSummary,
@@ -41,6 +46,15 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
   const [showCreateBankModal, setShowCreateBankModal] = useState<boolean>(false);
   const [newBankName, setNewBankName] = useState<string>('');
   const [newBankForClassOnly, setNewBankForClassOnly] = useState<boolean>(true);
+  const [newBankUsageScope, setNewBankUsageScope] = useState<BankUsageScope>('EXAM_ONLY');
+  const [updatingScope, setUpdatingScope] = useState<boolean>(false);
+
+  // Chủ đề riêng của lớp (dùng gợi ý + đổi tên/gộp)
+  const [classTopics, setClassTopics] = useState<ClassTopicItem[]>([]);
+  const [showManageTopics, setShowManageTopics] = useState<boolean>(false);
+  const [sourceTopic, setSourceTopic] = useState<string>('');
+  const [targetTopic, setTargetTopic] = useState<string>('');
+  const [managingTopic, setManagingTopic] = useState<boolean>(false);
 
   // Modal thêm câu hỏi thủ công
   const [showAddQuestionModal, setShowAddQuestionModal] = useState<boolean>(false);
@@ -58,8 +72,22 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
   // Import Excel state
   const [showImportModal, setShowImportModal] = useState<boolean>(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [importDefaultTopic, setImportDefaultTopic] = useState<string>('');
   const [importing, setImporting] = useState<boolean>(false);
   const [importErrors, setImportErrors] = useState<ImportError[]>([]);
+
+  const loadClassTopics = async () => {
+    if (!classId || typeof getClassTopics !== 'function') {
+      setClassTopics([]);
+      return;
+    }
+    try {
+      const list = await getClassTopics(classId);
+      setClassTopics(Array.isArray(list) ? list : []);
+    } catch {
+      setClassTopics([]);
+    }
+  };
 
   // Tải danh sách ngân hàng
   const loadBanks = async (targetSelectId?: number) => {
@@ -85,6 +113,7 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
 
   useEffect(() => {
     void loadBanks();
+    void loadClassTopics();
   }, [classId]);
 
   // Tải câu hỏi và chủ đề khi chọn ngân hàng
@@ -114,15 +143,67 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
       const created = await createQuestionBank({
         name: newBankName.trim(),
         classId: classId && newBankForClassOnly ? classId : null,
+        usageScope: newBankUsageScope,
       });
       setShowCreateBankModal(false);
       setNewBankName('');
+      setNewBankUsageScope('EXAM_ONLY');
       setNotice(`Đã tạo ngân hàng "${created.name}".`);
       await loadBanks(created.id);
     } catch (err: any) {
       setError(err?.message || 'Không thể tạo ngân hàng câu hỏi.');
     }
   };
+
+  const selectedBank = banks.find(b => b.id === selectedBankId) ?? null;
+
+  const handleToggleBankScope = async () => {
+    if (!selectedBank || typeof updateQuestionBank !== 'function') return;
+    const nextScope: BankUsageScope = selectedBank.usageScope === 'PRACTICE' ? 'EXAM_ONLY' : 'PRACTICE';
+    try {
+      setUpdatingScope(true);
+      setError(null);
+      const updated = await updateQuestionBank(selectedBank.id, { usageScope: nextScope });
+      setBanks(prev => prev.map(item => (item.id === updated.id ? updated : item)));
+      setNotice(
+        nextScope === 'PRACTICE'
+          ? `Đã mở kho "${updated.name}" cho Luyện tập (phụ huynh và học sinh có thể dùng để giao luyện).`
+          : `Đã chuyển kho "${updated.name}" sang Kiểm tra mật (chỉ giáo viên sử dụng).`,
+      );
+    } catch (err: any) {
+      setError(err?.response?.data?.message || err?.message || 'Không thể cập nhật phạm vi kho.');
+    } finally {
+      setUpdatingScope(false);
+    }
+  };
+
+  const handleManageClassTopic = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!classId || !sourceTopic || !targetTopic.trim() || typeof manageClassTopic !== 'function') return;
+    try {
+      setManagingTopic(true);
+      setError(null);
+      const updated = await manageClassTopic(classId, sourceTopic, targetTopic.trim());
+      setClassTopics(updated);
+      setSourceTopic('');
+      setTargetTopic('');
+      setNotice('Đã cập nhật chủ đề của lớp.');
+      if (selectedBankId) {
+        await loadBankContent(selectedBankId);
+      }
+    } catch (err: any) {
+      setError(err?.response?.data?.message || err?.message || 'Không thể đổi tên/gộp chủ đề.');
+    } finally {
+      setManagingTopic(false);
+    }
+  };
+
+  const availableTopicNames = Array.from(
+    new Set([
+      ...classTopics.map(item => item.title),
+      ...topics.map(item => item.topic).filter(name => name !== 'Mặc định' && name !== 'Chưa phân chủ đề'),
+    ]),
+  );
 
   const openNewQuestion = () => {
     setEditingQuestion(null);
@@ -196,6 +277,7 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
       setNotice(editingQuestion ? 'Đã lưu phiên bản mới của câu hỏi. Đề kiểm tra cũ vẫn giữ nguyên.' : 'Đã thêm câu hỏi vào ngân hàng.');
       await loadBankContent(selectedBankId);
       await loadBanks(selectedBankId);
+      await loadClassTopics();
     } catch (err: any) {
       setFormError(err?.response?.data?.message || err?.message || 'Không thể lưu câu hỏi.');
     } finally {
@@ -210,15 +292,17 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
       setImporting(true);
       setError(null);
       setImportErrors([]);
-      const res = await importBankExcel(selectedBankId, selectedFile);
+      const res = await importBankExcel(selectedBankId, selectedFile, importDefaultTopic.trim() || undefined);
       if (res.errors && res.errors.length > 0) {
         setImportErrors(res.errors);
       } else {
         setShowImportModal(false);
         setSelectedFile(null);
+        setImportDefaultTopic('');
         setNotice(`Đã nhập thành công ${res.importedCount} câu hỏi vào ngân hàng!`);
         await loadBankContent(selectedBankId);
         await loadBanks(selectedBankId);
+        await loadClassTopics();
       }
     } catch (err: any) {
       setError(err?.response?.data?.message || err?.message || 'Lỗi khi nhập file Excel.');
@@ -299,13 +383,30 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
               {banks.length === 0 && <option value="">Chưa có ngân hàng nào</option>}
               {banks.map(b => (
                 <option key={b.id} value={b.id}>
-                  {b.name} ({b.questionCount} câu) — {b.classId ? `Lớp: ${b.className}` : 'Dùng chung'}
+                  {b.name} ({b.questionCount} câu) — {b.usageScope === 'PRACTICE' ? 'Luyện tập' : 'Kiểm tra mật'} —{' '}
+                  {b.classId ? `Lớp: ${b.className}` : 'Dùng chung'}
                 </option>
               ))}
             </select>
           </div>
           {selectedBankId != null && (
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', flexShrink: 0 }}>
+              {selectedBank && (
+                <button
+                  type="button"
+                  className="classroom-secondary-action"
+                  disabled={updatingScope}
+                  onClick={() => void handleToggleBankScope()}
+                  title="Chuyển phạm vi giữa Luyện tập (mở cho phụ huynh) và Kiểm tra mật (chỉ giáo viên)"
+                >
+                  {selectedBank.usageScope === 'PRACTICE' ? 'Phạm vi: Luyện tập' : 'Phạm vi: Kiểm tra mật'}
+                </button>
+              )}
+              {classId != null && classTopics.length > 0 && (
+                <button type="button" className="classroom-secondary-action" onClick={() => setShowManageTopics(current => !current)}>
+                  Quản lý chủ đề ({classTopics.length})
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-excel-upload"
@@ -313,6 +414,7 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
                 onClick={() => {
                   setImportErrors([]);
                   setSelectedFile(null);
+                  setImportDefaultTopic('');
                   setShowImportModal(true);
                 }}
               >
@@ -324,6 +426,56 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
             </div>
           )}
         </div>
+        {showManageTopics && classId != null && classTopics.length > 0 && (
+          <form
+            onSubmit={e => void handleManageClassTopic(e)}
+            style={{
+              marginTop: '0.85rem',
+              paddingTop: '0.85rem',
+              borderTop: '1px solid #e2e8f0',
+              display: 'flex',
+              gap: '0.6rem',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+            }}
+          >
+            <strong style={{ fontSize: '0.85rem', color: '#334155' }}>Đổi tên / Gộp chủ đề:</strong>
+            <select
+              value={sourceTopic}
+              onChange={e => setSourceTopic(e.target.value)}
+              style={{ padding: '0.4rem 0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+            >
+              <option value="">Chọn chủ đề cũ...</option>
+              {classTopics.map(item => (
+                <option key={item.id} value={item.title}>
+                  {item.title} ({item.questionCount} câu)
+                </option>
+              ))}
+            </select>
+            <span style={{ color: '#64748b' }}>→</span>
+            <input
+              type="text"
+              list="class-topics-datalist"
+              placeholder="Tên mới hoặc tên chủ đề để gộp"
+              value={targetTopic}
+              onChange={e => setTargetTopic(e.target.value)}
+              style={{ padding: '0.4rem 0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem', minWidth: '220px' }}
+            />
+            <button
+              type="submit"
+              className="btn-pill-primary"
+              disabled={managingTopic || !sourceTopic || !targetTopic.trim()}
+              style={{ fontSize: '0.85rem', padding: '0.4rem 0.9rem' }}
+            >
+              {managingTopic ? 'Đang xử lý...' : 'Áp dụng'}
+            </button>
+          </form>
+        )}
+        <datalist id="class-topics-datalist">
+          {availableTopicNames.map(name => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
       </div>
 
       {selectedBankId ? (
@@ -509,6 +661,17 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
                   onChange={e => setNewBankName(e.target.value)}
                 />
               </div>
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.35rem' }}>Phạm vi sử dụng:</label>
+                <select
+                  value={newBankUsageScope}
+                  onChange={e => setNewBankUsageScope(e.target.value as BankUsageScope)}
+                  style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                >
+                  <option value="EXAM_ONLY">Kiểm tra mật (chỉ giáo viên dùng ra đề kiểm tra)</option>
+                  <option value="PRACTICE">Luyện tập (mở cho phụ huynh &amp; bài luyện tập)</option>
+                </select>
+              </div>
               {classId != null && (
                 <div style={{ marginBottom: '1rem' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
@@ -588,13 +751,11 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
                     style={{ width: '100%', padding: '0.45rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
                   >
                     <option value="default">Mặc định</option>
-                    {topics
-                      .filter(item => item.topic !== 'Mặc định')
-                      .map(item => (
-                        <option key={item.topic} value={item.topic}>
-                          {item.topic}
-                        </option>
-                      ))}
+                    {availableTopicNames.map(topicName => (
+                      <option key={topicName} value={topicName}>
+                        {topicName}
+                      </option>
+                    ))}
                     <option value="custom">Khác (tự nhập)</option>
                   </select>
                   {topicChoice === 'custom' && (
@@ -760,6 +921,20 @@ export const QuestionBankView: React.FC<Props> = ({ classId }) => {
                 </select>
               </div>
             )}
+
+            <div style={{ marginBottom: '1rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.35rem' }}>
+                Chủ đề mặc định cho các dòng để trống (tùy chọn):
+              </label>
+              <input
+                type="text"
+                list="class-topics-datalist"
+                placeholder="VD: Căn thức (nếu để trống sẽ nhóm theo tên kho)"
+                value={importDefaultTopic}
+                onChange={e => setImportDefaultTopic(e.target.value)}
+                style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+              />
+            </div>
 
             <div
               style={{

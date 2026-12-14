@@ -12,6 +12,9 @@ import {
 } from 'app/shared/util/class-exam-api';
 import { getBankTopics, getQuestionBanks } from 'app/shared/util/question-bank-api';
 
+vi.mock('react-router', () => ({
+  useNavigate: () => vi.fn(),
+}));
 vi.mock('app/shared/util/classroom-api', () => ({
   classroomError: (error: Error) => error.message,
   getInstructorClassMembers: vi.fn(),
@@ -24,6 +27,7 @@ vi.mock('app/shared/util/class-exam-api', () => ({
 }));
 vi.mock('app/shared/util/question-bank-api', () => ({
   getBankTopics: vi.fn(),
+  getMultiBankTopics: vi.fn(),
   getQuestionBanks: vi.fn(),
 }));
 

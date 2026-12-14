@@ -413,4 +413,12 @@ describe('Notification Middleware', () => {
       expect(toast.error).toHaveBeenCalledWith('Unknown error!');
     });
   });
+
+  it('should not trigger any toast for serialized 401 errors', () => {
+    store.dispatch({
+      type: ERROR_TYPE,
+      error: { message: 'Request failed with status code 401', status: 401 },
+    });
+    expect(toast.error).not.toHaveBeenCalled();
+  });
 });

@@ -31,8 +31,9 @@ public class RagChatResource {
     private final ChatConversationService conversationService;
     private final ChatMessageService messageService;
 
+    // Chỉ dùng để kiểm thử nhanh pipeline RAG, không lưu lịch sử.
     @PostMapping("/chat")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public RagChatService.ChatResult chat(
         @Valid @RequestBody ChatRequest request
     ) {
@@ -49,7 +50,7 @@ public class RagChatResource {
     }
 
     @PostMapping("/conversations")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAuthority('ROLE_STUDENT')")
     public ResponseEntity<ChatConversationService.CreatedConversation> createConversation(
         @Valid @RequestBody(required = false) CreateConversationRequest request
     ) {
@@ -58,8 +59,16 @@ public class RagChatResource {
             .body(request == null || request.lessonId() == null ? conversationService.create() : conversationService.create(request.lessonId()));
     }
 
+    @GetMapping("/conversations/latest")
+    @PreAuthorize("hasAuthority('ROLE_STUDENT')")
+    public ResponseEntity<ChatConversationService.CreatedConversation> latestConversation(@RequestParam("lessonId") Long lessonId) {
+        return conversationService.latestForLesson(lessonId)
+            .map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
     @PostMapping("/conversations/{conversationId}/messages")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAuthority('ROLE_STUDENT')")
     public ResponseEntity<ChatMessageService.SentMessage> sendMessage(
         @PathVariable("conversationId") Long conversationId,
         @Valid @RequestBody ChatRequest request
@@ -73,7 +82,7 @@ public class RagChatResource {
     }
 
     @GetMapping("/conversations/{conversationId}/messages")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAuthority('ROLE_STUDENT')")
     public List<ChatMessageService.HistoryMessage> getMessages(
         @PathVariable("conversationId") Long conversationId
     ) {

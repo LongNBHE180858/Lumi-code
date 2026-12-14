@@ -43,6 +43,8 @@ public interface QuestionBankRepository extends JpaRepository<QuestionBank, Long
 
     List<QuestionBank> findByInstructorIdOrderByUpdatedAtDesc(Long instructorId);
 
+    List<QuestionBank> findByStudyClassId(Long studyClassId);
+
     @Query(
         """
             select qb from QuestionBank qb

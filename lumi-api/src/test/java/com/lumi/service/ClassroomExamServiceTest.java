@@ -62,6 +62,9 @@ class ClassroomExamServiceTest {
     @Mock
     QuestionKnowledgeLinkRepository questionKnowledgeLinks;
 
+    @Mock
+    MonitoringConsentService monitoringConsent;
+
     ClassroomExamService service;
     User teacher;
     User student;
@@ -79,7 +82,7 @@ class ClassroomExamServiceTest {
         student.setId(11L);
         student.setLogin("student");
         student.setActivated(true);
-        studyClass = new StudyClass().id(20L).instructor(teacher).isDeleted(false);
+        studyClass = new StudyClass().id(20L).instructor(teacher).isDeleted(false).status(com.lumi.domain.enumeration.RecordStatus.ACTIVE);
         lesson = new ClassMaterial().id(30L).studyClass(studyClass).status("PUBLISHED");
         exam = new Exam()
             .id(40L)
@@ -105,11 +108,14 @@ class ClassroomExamServiceTest {
             attempts,
             answers,
             questionBanks,
-            questionKnowledgeLinks
+            questionKnowledgeLinks,
+            new ExamAccessCodeService("test-access-code-key"),
+            monitoringConsent
         );
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("teacher", "unused"));
         lenient().when(users.findOneByLogin("teacher")).thenReturn(Optional.of(teacher));
         lenient().when(users.findOneByLogin("student")).thenReturn(Optional.of(student));
+        lenient().when(users.findForPurchaseAccess(11L)).thenReturn(Optional.of(student));
         lenient().when(classes.findById(20L)).thenReturn(Optional.of(studyClass));
     }
 
@@ -144,8 +150,41 @@ class ClassroomExamServiceTest {
     }
 
     @Test
+    void startsAndResumesWithoutMonitoringWhenConsentIsMissing() {
+        actAsStudent();
+        exam.setAssessmentType("EXAM");
+        when(exams.findByIdForUpdate(40L)).thenReturn(Optional.of(exam));
+        when(attempts.save(any(ExamAttempt.class))).thenAnswer(invocation -> invocation.<ExamAttempt>getArgument(0).id(50L));
+
+        var started = service.startAttempt(20L, 40L);
+        assertThat(started.attemptId()).isEqualTo(50L);
+        assertThat(started.monitoringEnabled()).isFalse();
+
+        var saved = org.mockito.ArgumentCaptor.forClass(ExamAttempt.class);
+        verify(attempts).save(saved.capture());
+        assertThat(saved.getValue().getMonitoringStatus()).isEqualTo(ExamAttempt.MONITORING_DISABLED);
+        when(attempts.findByExamIdAndStudentIdOrderByStartTimeDesc(40L, 11L)).thenReturn(List.of(saved.getValue()));
+        when(monitoringConsent.mayMonitor(11L)).thenReturn(true);
+
+        assertThat(service.startAttempt(20L, 40L).monitoringEnabled()).isFalse();
+    }
+
+    void refusesStartingClassExamWhileCourseExamIsActive() {
+        actAsStudent();
+        when(exams.findByIdForUpdate(40L)).thenReturn(Optional.of(exam));
+        when(attempts.existsOtherActiveExamAttempt(eq(11L), eq(40L), any())).thenReturn(true);
+        assertThatThrownBy(() -> service.startAttempt(20L, 40L))
+            .isInstanceOf(ResponseStatusException.class)
+            .hasMessageContaining("bài kiểm tra khác");
+        verify(users).findForPurchaseAccess(11L);
+        verify(attempts, never()).save(any());
+    }
+
+    @Test
     void studentAttemptDoesNotExposeCorrectOption() {
         actAsStudent();
+        exam.setAssessmentType("EXAM");
+        when(monitoringConsent.mayMonitor(11L)).thenReturn(true);
         when(exams.findByIdForUpdate(40L)).thenReturn(Optional.of(exam));
         when(attempts.findByExamIdAndStudentIdOrderByStartTimeDesc(40L, 11L)).thenReturn(List.of());
         when(attempts.save(any(ExamAttempt.class))).thenAnswer(invocation -> {
@@ -164,6 +203,7 @@ class ClassroomExamServiceTest {
         var attempt = service.startAttempt(20L, 40L);
 
         assertThat(attempt.attemptId()).isEqualTo(50L);
+        assertThat(attempt.monitoringEnabled()).isTrue();
         assertThat(attempt.questions()).hasSize(1);
         assertThat(attempt.questions().getFirst().options()).extracting(ClassExamDTO.Option::content).containsExactly("4", "5");
         assertThat(attempt.questions().getFirst().options().getFirst().toString()).doesNotContain("correct");
@@ -328,7 +368,7 @@ class ClassroomExamServiceTest {
         Instant opensAt = Instant.now().plusSeconds(60);
         Instant closesAt = opensAt.plusSeconds(3600);
         when(questionBanks.findById(5L)).thenReturn(Optional.of(new QuestionBank().id(5L).instructor(teacher)));
-        when(questions.findById(60L)).thenReturn(Optional.of(new Question().id(60L).isDeleted(false)));
+        when(questions.findById(60L)).thenReturn(Optional.of(new Question().id(60L).isDeleted(false).bank(new QuestionBank().id(5L))));
         when(exams.saveAndFlush(any(Exam.class))).thenAnswer(invocation -> {
             Exam saved = invocation.getArgument(0);
             saved.setId(40L);
@@ -364,7 +404,7 @@ class ClassroomExamServiceTest {
         Instant opensAt = Instant.now().plusSeconds(60);
         Instant closesAt = opensAt.plusSeconds(3600);
         when(questionBanks.findById(5L)).thenReturn(Optional.of(new QuestionBank().id(5L).instructor(teacher)));
-        when(questions.findById(60L)).thenReturn(Optional.of(new Question().id(60L).isDeleted(false)));
+        when(questions.findById(60L)).thenReturn(Optional.of(new Question().id(60L).isDeleted(false).bank(new QuestionBank().id(5L))));
         when(exams.saveAndFlush(any(Exam.class))).thenAnswer(invocation -> {
             Exam saved = invocation.getArgument(0);
             saved.setId(40L);
@@ -411,6 +451,44 @@ class ClassroomExamServiceTest {
         assertThat(result.status()).isEqualTo("AVAILABLE");
         assertThat(result.inProgressAttemptId()).isEqualTo(50L);
         assertThat(result.remainingAttempts()).isZero();
+    }
+
+    @Test
+    void draftExamCannotBypassApprovalThroughStatusOrUpdate() {
+        exam.setStatus(RecordStatus.DRAFT);
+        when(exams.findById(40L)).thenReturn(Optional.of(exam));
+        assertThatThrownBy(() -> service.updateStatus(20L, 40L, new ClassExamDTO.UpdateStatus("ACTIVE"))).hasMessageContaining("nháp");
+        var update = new ClassExamDTO.UpdateExam(
+            "Đề",
+            15,
+            BigDecimal.valueOf(50),
+            null,
+            "ACTIVE",
+            null,
+            "EXAM",
+            1,
+            "IMMEDIATE",
+            "AFTER_SUBMIT",
+            false,
+            Instant.now(),
+            Instant.now().plusSeconds(600)
+        );
+        assertThatThrownBy(() -> service.updateExam(20L, 40L, update)).hasMessageContaining("nháp");
+        assertThat(exam.getStatus()).isEqualTo(RecordStatus.DRAFT);
+        verify(exams, never()).save(any());
+    }
+
+    @Test
+    void draftExamIsHiddenFromStudentsAndProgress() {
+        exam.setStatus(RecordStatus.DRAFT);
+        lenient().when(exams.findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(20L)).thenReturn(List.of(exam));
+        assertThat(service.progress(20L).totalExams()).isZero();
+
+        actAsStudent();
+        when(exams.findByIdForUpdate(40L)).thenReturn(Optional.of(exam));
+        assertThat(service.studentExams(20L)).isEmpty();
+        assertThatThrownBy(() -> service.startAttempt(20L, 40L)).isInstanceOf(ResponseStatusException.class);
+        verify(attempts, never()).save(any());
     }
 
     private void actAsStudent() {

@@ -61,3 +61,44 @@ export interface CourseOrderPaymentInfo {
   serverTime: string;
   paymentInfo: BankTransferInfo | null;
 }
+
+/** Biên nhận thanh toán (không phải hóa đơn GTGT). */
+export interface PaymentReceipt {
+  orderId: number;
+  orderCode: string;
+  courseTitle: string;
+  studentName: string;
+  parentName: string;
+  originalPrice: number;
+  taxAmount: number;
+  finalPrice: number;
+  finalPriceInWords: string;
+  paidAt: string;
+  gateway: string | null;
+  paymentReference: string | null;
+  transactionNo: string | null;
+  accessStartsAt: string | null;
+  accessExpiresAt: string | null;
+}
+
+export interface CourseOrderHistoryItem {
+  orderId: number;
+  orderCode: string;
+  courseId: number;
+  courseTitle: string;
+  studentName: string;
+  finalPrice: number;
+  // Lịch sử chỉ gồm đơn đã có tiền đi qua.
+  status: Extract<CourseOrderStatus, 'PAID' | 'REFUNDED'>;
+  paidAt: string | null;
+  refundable: boolean;
+}
+
+// Một trang lịch sử mua hàng (GB-32: 20 đơn/trang).
+export interface CourseOrderHistoryPage {
+  content: CourseOrderHistoryItem[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}

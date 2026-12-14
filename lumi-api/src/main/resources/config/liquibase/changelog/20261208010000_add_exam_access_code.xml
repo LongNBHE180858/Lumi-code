@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261208010000-1" author="lumi">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="exams" columnName="access_code_encrypted"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="exams">
+            <column name="access_code_encrypted" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

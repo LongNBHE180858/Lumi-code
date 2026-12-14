@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { useAppSelector } from 'app/config/store';
 
 // Bảng ánh xạ Route -> Tên Tab (hỗ trợ cả Tiếng Việt và Tiếng Anh)
@@ -13,8 +13,6 @@ const TITLE_MAP: Record<string, { vi: string; en: string }> = {
   '/courses': { vi: 'Khóa học - LUMI', en: 'Courses - LUMI' },
   '/instructors': { vi: 'Giảng viên - LUMI', en: 'Instructors - LUMI' },
   '/roadmap': { vi: 'Lộ trình học tập - LUMI', en: 'Learning Roadmap - LUMI' },
-  '/news': { vi: 'Tin tức - LUMI', en: 'News - LUMI' },
-  '/contact': { vi: 'Liên hệ - LUMI', en: 'Contact - LUMI' },
   '/admin/user-management': { vi: 'Quản lý người dùng - LUMI', en: 'User Management - LUMI' },
   '/admin/instructor-applications': { vi: 'Quản lý giảng viên - LUMI', en: 'Instructor Applications - LUMI' },
   '/admin/catalog': { vi: 'Quản lý danh mục - LUMI', en: 'Catalog Management - LUMI' },
@@ -22,7 +20,21 @@ const TITLE_MAP: Record<string, { vi: string; en: string }> = {
 
 export const PageTitleUpdater = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const currentLocale = useAppSelector(state => state.locale.currentLocale);
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      if (location.pathname !== '/login') {
+        void navigate('/login', {
+          replace: true,
+          state: { from: location, authRequiredMessage: 'Vui lòng đăng nhập để tiếp tục.' },
+        });
+      }
+    };
+    window.addEventListener('lumi:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('lumi:unauthorized', handleUnauthorized);
+  }, [location, navigate]);
 
   useEffect(() => {
     const path = location.pathname;

@@ -21,6 +21,7 @@ export default function LessonVideo({
   const playerRef = useRef<HTMLVideoElement>(null);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const [restoreError, setRestoreError] = useState(false);
+
   useEffect(() => {
     if (!media.data) return;
     const timer = setTimeout(() => {
@@ -28,7 +29,9 @@ export default function LessonVideo({
     }, 5000);
     return () => clearTimeout(timer);
   }, [media.data?.url]);
+
   const changed = media.data && media.data.contentRevision !== lesson.video?.contentRevision;
+
   const save = (video: HTMLVideoElement) => {
     if (!lesson.video || video.readyState < 1 || changed || restoringRef.current) return;
     currentTimeRef.current = video.currentTime;
@@ -160,7 +163,6 @@ export default function LessonVideo({
               ))}
             </select>
           </label>
-          <p className="lesson-media-caption">Vị trí xem được lưu tự động. Xem hết video không tự hoàn thành bài.</p>
         </>
       ) : (
         <p className="learning-feedback" role="status">

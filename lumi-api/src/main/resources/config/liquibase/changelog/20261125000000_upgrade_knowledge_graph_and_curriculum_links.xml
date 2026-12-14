@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261125000000-1" author="lumi">
+        <addColumn tableName="knowledge_nodes">
+            <column name="grade_id" type="bigint">
+                <constraints nullable="true"/>
+            </column>
+            <column name="semester" type="integer">
+                <constraints nullable="true"/>
+            </column>
+            <column name="code" type="varchar(100)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="description" type="text">
+                <constraints nullable="true"/>
+            </column>
+            <column name="order_index" type="integer">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint
+            baseColumnNames="grade_id"
+            baseTableName="knowledge_nodes"
+            constraintName="fk_knowledge_nodes__grade_id"
+            referencedColumnNames="id"
+            referencedTableName="grades"
+        />
+    </changeSet>
+
+    <changeSet id="20261125000000-2" author="lumi">
+        <addColumn tableName="chapters">
+            <column name="knowledge_node_id" type="bigint">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint
+            baseColumnNames="knowledge_node_id"
+            baseTableName="chapters"
+            constraintName="fk_chapters__knowledge_node_id"
+            referencedColumnNames="id"
+            referencedTableName="knowledge_nodes"
+        />
+
+        <addColumn tableName="lessons">
+            <column name="knowledge_node_id" type="bigint">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint
+            baseColumnNames="knowledge_node_id"
+            baseTableName="lessons"
+            constraintName="fk_lessons__knowledge_node_id"
+            referencedColumnNames="id"
+            referencedTableName="knowledge_nodes"
+        />
+    </changeSet>
+</databaseChangeLog>

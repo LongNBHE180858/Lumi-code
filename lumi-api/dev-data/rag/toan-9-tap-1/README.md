@@ -4,7 +4,18 @@ Nguồn: PDF **SGK Toán 9, tập một — Kết nối tri thức với cuộc 
 
 ## File dùng cho bước tiếp theo
 
-- **`chunks/book.chunks.json`**: danh sách chung gồm **376 chunk**, `chunkIndex` liên tục **0–375**. Dùng file này để nhập toàn bộ quyển vào **một** tài liệu nguồn.
+- **`chunks/book.chunks.json`**: danh sách chung gồm **355 chunk**, `chunkIndex` liên tục **0–354**. Dùng file này để nhập toàn bộ quyển vào **một** tài liệu nguồn.
+
+### Thay đổi so với bản 376 chunk ban đầu
+
+Bản đầu có 376 chunk và chỉ embedding `chunkText`. Bản hiện tại thêm:
+
+- **`embeddingText`** cho mỗi chunk: đường dẫn ngữ cảnh `Toán 9, tập một > Chương … > Bài N. … > mục > tiêu đề` cộng nội dung đã bỏ liên kết ảnh, HTML và kẻ bảng. `chunkText` giữ nguyên để hiển thị, trích dẫn và truy ngược `sourceRanges`. Runner cần embedding `embeddingText` thay cho `chunkText`.
+- **Tách định nghĩa/định lí/tính chất** (`contentType: definition`, 9 chunk) khỏi hoạt động HĐ dẫn dắt đứng trước, ví dụ định nghĩa căn bậc ba không còn nằm sau bảng thể tích hình lập phương.
+- **Bảng giải thích thuật ngữ** tách thành **26 chunk**, mỗi thuật ngữ một chunk (`glossary`), thay vì một chunk 2.430 kí tự.
+- **Gộp câu bài tập ngắn** (< 200 kí tự) liên tiếp thành nhóm tối đa 800 kí tự, ví dụ `Bài tập 2.1–2.3`: số chunk `exercise` từ 169 xuống 114.
+
+Các quy tắc nằm trong `book_config.py` (`EMBEDDING_LABEL`, `DEFINITION_PATTERN`, `GLOSSARY_UNITS`, `SHORT_EXERCISE_CHARS`). Hiệu đính OCR (`full_book.corrected.md`, `corrections.json`) không đổi. Vì ranh giới chunk đã đổi, dữ liệu trong DB nạp từ bản 376 chunk phải được nạp lại với `index_version` mới.
 - **`chunks/bai-01.chunks.json` … `chunks/bai-17.chunks.json`**: nội dung từng bài để đọc/kiểm tra. Bài 1 nay có cả phần cuối bài trên trang in 9–10, vượt phạm vi mẫu cũ.
 - Các file `chuong-*.chunks.json`: mở đầu chương, luyện tập chung, bài tập cuối chương, đọc thêm.
 - `trai-nghiem-01.chunks.json`, `trai-nghiem-02.chunks.json`, `bang-giai-thich-thuat-ngu.chunks.json`: nội dung bổ sung của sách.
@@ -54,22 +65,19 @@ Các sửa công thức đáng chú ý: phạm vi dấu căn ở Bài 7–9, h�
 
 Để embedding có ngữ cảnh, có thể ghép `bookName`, `headingPath`, `title` với `chunkText` làm đầu vào model. Khi truy hồi, lấy thêm các `contextChunkIndexes` cần thiết. Đây là gợi ý cho bước tích hợp; **chưa thay đổi cách embedding của backend**.
 
-**Runner hiện tại chưa tự đọc bộ sách này:**
-
-- `BookChunksPreviewRunner` đang cố định đường dẫn `dev-data/rag/sach-mau/bai-01.chunks.json`.
-- `BookDocumentSaveService` cũng đang cố định `SOURCE_KEY` của mẫu và dùng key đó để tìm lại tài liệu đã lưu.
-
-Khi tích hợp cả quyển, cần cho runner đọc đường dẫn file tổng **và dùng định danh tài liệu riêng**, thay vì chỉ đổi file đọc nhưng tái dùng key mẫu. Không ghi đè file mẫu để nạp cả quyển. Bước chuẩn bị dữ liệu này **không gọi model, không sinh vector và không ghi DB**.
+**Nạp vào DB:** bật `lumi.ai.preview-chunks=true` khi chạy backend. `BookChunksPreviewRunner` đọc `dev-data/rag/<sách>/chunks/book.chunks.json` cho từng sách trong `lumi.ai.ingestion.books` (mặc định `toan-9-tap-1,toan-9-tap-2,lich-su-8,lich-su-9`); đường dẫn file là `file_object_key`, nên mỗi sách là một tài liệu riêng. Runner embedding `embeddingText` (bắt buộc có) và lưu `chunkText` để hiển thị. Chunk ghi với `index_version = PdfChunkRepository.INDEX_VERSION` (hiện là **2**); chatbot chỉ truy hồi đúng phiên bản này, nên chunk phiên bản 1 (bản 376 chunk, embedding `chunkText`) còn trong DB nhưng không được dùng. Tài liệu chỉ mở lại cho chatbot khi đủ embedding phiên bản 2. Bước chuẩn bị dữ liệu (`prepare_book.py`) **không gọi model, không sinh vector và không ghi DB**.
 
 ## Tái tạo và kiểm tra offline
 
 Chạy từ thư mục `lumi-api`, dùng Python **3.10+**, chỉ cần thư viện chuẩn:
 
 ```powershell
-python dev-data/rag/toan-9-tap-1/prepare_chunks.py
-python dev-data/rag/toan-9-tap-1/validate_chunks.py
+python dev-data/rag/prepare_book.py toan-9-tap-1
+python dev-data/rag/prepare_book.py toan-9-tap-1 --validate
 ```
 
-Script chuẩn bị kiểm tra checksum PDF và Markdown trước khi áp dụng các vị trí hiệu đính. Nếu thay bản OCR/PDF, phải rà lại các anchor thay vì bỏ qua kiểm tra checksum. Muốn bổ sung hiệu đính, sửa danh mục trong `prepare_chunks.py` rồi tái tạo; không sửa tay các file chunk vì lần tái tạo tiếp theo sẽ ghi lại chúng.
+`prepare_book.py` là bộ xử lý dùng chung cho mọi cuốn; mọi thứ riêng của Tập một (danh mục hiệu đính, mốc dòng `UNITS`, độ lệch trang in, nhãn phục hồi, hồi quy) nằm trong `book_config.py`. Bộ dùng chung tái tạo **đúng từng byte** `full_book.corrected.md`, `corrections.json` và cả 40 file chunk so với `prepare_chunks.py` cũ. `prepare_chunks.py` và `validate_chunks.py` cũ được giữ lại để tham khảo nhưng không còn chạy được: chúng cần thư mục `sach-mau` và PDF không còn trong repo, và so checksum theo byte nên hỏng khi git đổi xuống dòng sang CRLF. Bộ dùng chung tính checksum trên nội dung đã quy về LF, và bỏ qua checksum PDF (ghi rõ trong báo cáo) khi PDF không có trong thư mục.
 
-Kiểm tra đã chạy thành công: checksum, 123 mốc trang liên tục, đủ 17 bài, độ phủ toàn bộ dòng nội dung đã chọn, chỉ số toàn sách, khớp file tổng/file con, truy ngược đúng văn bản từ `sourceRanges`, 209 tệp ảnh được dẫn tới đều tồn tại, cân bằng dấu toán/cặp môi trường LaTeX, phát lại nhật ký hiệu đính và so sánh bảy chunk mẫu. Đây là kiểm tra dữ liệu offline, chưa phải kiểm thử gọi embedding hoặc nạp DB.
+Nếu thay bản OCR/PDF, phải rà lại các anchor thay vì bỏ qua kiểm tra checksum. Muốn bổ sung hiệu đính, sửa danh mục trong `book_config.py` rồi tái tạo; không sửa tay các file chunk vì lần tái tạo tiếp theo sẽ ghi lại chúng.
+
+Kiểm tra đã chạy thành công (trước khi thêm embeddingText và các quy tắc tách/gộp mới): checksum, 123 mốc trang liên tục, đủ 17 bài, độ phủ toàn bộ dòng nội dung đã chọn, chỉ số toàn sách, khớp file tổng/file con, truy ngược đúng văn bản từ `sourceRanges`, 209 tệp ảnh được dẫn tới đều tồn tại, cân bằng dấu toán/cặp môi trường LaTeX, phát lại nhật ký hiệu đính và so sánh bảy chunk mẫu. Đây là kiểm tra dữ liệu offline, chưa phải kiểm thử gọi embedding hoặc nạp DB.

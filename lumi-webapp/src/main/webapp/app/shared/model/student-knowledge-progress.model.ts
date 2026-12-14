@@ -6,6 +6,7 @@ import { IUser } from 'app/shared/model/user.model';
 export interface IStudentKnowledgeProgress {
   id?: number;
   masteryScore?: number | null;
+  bayesianMasteryScore?: number | null;
   evidenceCount?: number;
   calculationVersion?: string | null;
   updatedAt?: dayjs.Dayjs;

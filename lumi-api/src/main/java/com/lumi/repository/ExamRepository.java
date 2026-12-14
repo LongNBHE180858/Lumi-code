@@ -39,6 +39,19 @@ public interface ExamRepository extends JpaRepository<Exam, Long>, JpaSpecificat
     @Query("select exam from Exam exam where exam.assignedStudent.login = ?#{authentication.name}")
     List<Exam> findByAssignedStudentIsCurrentUser();
 
+    @Query(
+        """
+        select e from Exam e
+        left join fetch e.createdBy
+        left join fetch e.assignedStudent
+        where e.assignedStudent.id = :studentId
+          and e.assessmentType = 'PARENT_PRACTICE'
+          and (e.isDeleted = false or e.isDeleted is null)
+        order by e.createdAt desc, e.id desc
+        """
+    )
+    List<Exam> findParentPracticesByStudentId(@Param("studentId") Long studentId);
+
     List<Exam> findByCourseIdAndChapterIsNullAndLessonIsNullAndIsDeletedFalseOrderByCreatedAtDesc(Long courseId);
 
     List<Exam> findByChapterIdAndLessonIsNullAndIsDeletedFalseOrderByCreatedAtDesc(Long chapterId);

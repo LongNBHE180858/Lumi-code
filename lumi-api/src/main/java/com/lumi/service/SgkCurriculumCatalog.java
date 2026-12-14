@@ -17,6 +17,8 @@ public class SgkCurriculumCatalog {
 
     public record SgkChapterTemplate(String title, List<String> lessonTitles) {}
 
+    public record SgkSemesterChapter(Integer semester, String title, List<String> lessonTitles) {}
+
     private final Map<String, List<SgkChapterTemplate>> catalog = new HashMap<>();
 
     public SgkCurriculumCatalog() {
@@ -95,6 +97,42 @@ public class SgkCurriculumCatalog {
             return stripTags(result);
         }
         return result;
+    }
+
+    public List<SgkSemesterChapter> getCurriculumWithSemesters(Subject subject, int gradeLevel) {
+        if (subject == null || gradeLevel <= 0) return Collections.emptyList();
+        String subjectKey = normalizeSubject(subject);
+        String hk1Key = subjectKey + "_" + gradeLevel + "_hk1";
+        String hk2Key = subjectKey + "_" + gradeLevel + "_hk2";
+        List<SgkSemesterChapter> out = new ArrayList<>();
+        if (catalog.containsKey(hk1Key) || catalog.containsKey(hk2Key)) {
+            if (catalog.containsKey(hk1Key)) {
+                for (SgkChapterTemplate ch : catalog.get(hk1Key)) {
+                    out.add(new SgkSemesterChapter(1, ch.title(), ch.lessonTitles()));
+                }
+            }
+            if (catalog.containsKey(hk2Key)) {
+                for (SgkChapterTemplate ch : catalog.get(hk2Key)) {
+                    out.add(new SgkSemesterChapter(2, ch.title(), ch.lessonTitles()));
+                }
+            }
+            return out;
+        }
+        String generalKey = subjectKey + "_" + gradeLevel;
+        if (catalog.containsKey(generalKey)) {
+            List<SgkChapterTemplate> full = catalog.get(generalKey);
+            int splitIdx = full.size() > 3 ? (full.size() + 1) / 2 : full.size();
+            for (int i = 0; i < full.size(); i++) {
+                SgkChapterTemplate ch = full.get(i);
+                Integer sem = full.size() > 3 ? (i < splitIdx ? 1 : 2) : null;
+                out.add(new SgkSemesterChapter(sem, ch.title(), ch.lessonTitles()));
+            }
+        }
+        return out;
+    }
+
+    public String resolveSubjectKey(Subject subject) {
+        return normalizeSubject(subject);
     }
 
     private List<SgkChapterTemplate> stripTags(List<SgkChapterTemplate> list) {

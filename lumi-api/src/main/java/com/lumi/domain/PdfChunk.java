@@ -29,6 +29,10 @@ public class PdfChunk implements Serializable {
     @Column(name = "page_number")
     private Integer pageNumber;
 
+    // Số trang in trên sách; page_number là số trang của file PDF.
+    @Column(name = "printed_page_number")
+    private Integer printedPageNumber;
+
     @Column(name = "chunk_text", nullable = false, columnDefinition = "text")
     private String chunkText;
 
@@ -79,6 +83,19 @@ public class PdfChunk implements Serializable {
 
     public void setPageNumber(Integer pageNumber) {
         this.pageNumber = pageNumber;
+    }
+
+    public Integer getPrintedPageNumber() {
+        return this.printedPageNumber;
+    }
+
+    public PdfChunk printedPageNumber(Integer printedPageNumber) {
+        this.setPrintedPageNumber(printedPageNumber);
+        return this;
+    }
+
+    public void setPrintedPageNumber(Integer printedPageNumber) {
+        this.printedPageNumber = printedPageNumber;
     }
 
     public String getChunkText() {

@@ -50,14 +50,18 @@ const Header = (props: IHeaderProps) => {
                 <LumiNavItem to="/student/courses" label="Khóa học của tôi" />
               )}
               {props.isAuthenticated && account?.authorities?.includes('ROLE_STUDENT') && <LumiNavItem to="/ai-chat" label="Trợ lý AI" />}
-              <LumiNavItem
-                to={account?.authorities?.includes('ROLE_STUDENT') ? '/student/classes' : '/instructor/classes'}
-                label="Lớp học"
-              />
-              <LumiNavItem to="/instructors" label="Giảng viên" />
-              <LumiNavItem to="/roadmap" label="Lộ trình" />
-              <LumiNavItem to="/news" label="Tin tức" />
-              <LumiNavItem to="/contact" label="Liên hệ" />
+              {props.isAuthenticated && account?.authorities?.includes('ROLE_PARENT') ? (
+                <LumiNavItem to="/parent" label="Theo dõi con" />
+              ) : (
+                <LumiNavItem
+                  to={account?.authorities?.includes('ROLE_STUDENT') ? '/student/classes' : '/instructor/classes'}
+                  label="Lớp học"
+                />
+              )}
+              {/* <LumiNavItem to="/instructors" label="Giảng viên" /> */}
+              {(!props.isAuthenticated ||
+                account?.authorities?.includes('ROLE_STUDENT') ||
+                account?.authorities?.includes('ROLE_PARENT')) && <LumiNavItem to="/roadmap" label="Lộ trình" />}
               {/* {props.isAuthenticated && (
                 <LumiNavItem
                   to="/wishlist"

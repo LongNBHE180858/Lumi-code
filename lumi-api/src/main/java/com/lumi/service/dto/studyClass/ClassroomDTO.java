@@ -2,6 +2,7 @@ package com.lumi.service.dto.studyClass;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
@@ -12,11 +13,52 @@ public record ClassroomDTO(
     String joinCode,
     List<Member> students,
     List<Material> lessons,
-    List<Task> assignments
+    List<Task> assignments,
+    String instructorRemark,
+    Instant remarkUpdatedAt
 ) {
+    public ClassroomDTO(
+        Long id,
+        String name,
+        String description,
+        String joinCode,
+        List<Member> students,
+        List<Material> lessons,
+        List<Task> assignments
+    ) {
+        this(id, name, description, joinCode, students, lessons, assignments, null, null);
+    }
+
     public record Member(Long id, Long studentId, String name, String email, String status, Instant joinedAt) {}
 
-    public record Material(Long id, String title, String fileType, String fileUrl, Instant uploadedAt, Integer orderIndex) {}
+    public record Material(
+        Long id,
+        String title,
+        String fileType,
+        String fileUrl,
+        Instant uploadedAt,
+        Integer orderIndex,
+        String description,
+        String videoUrl,
+        String aiSummary
+    ) {
+        public Material(Long id, String title, String fileType, String fileUrl, Instant uploadedAt, Integer orderIndex) {
+            this(id, title, fileType, fileUrl, uploadedAt, orderIndex, null, null, null);
+        }
+
+        public Material(
+            Long id,
+            String title,
+            String fileType,
+            String fileUrl,
+            Instant uploadedAt,
+            Integer orderIndex,
+            String description,
+            String videoUrl
+        ) {
+            this(id, title, fileType, fileUrl, uploadedAt, orderIndex, description, videoUrl, null);
+        }
+    }
 
     public record Task(
         Long id,
@@ -26,8 +68,26 @@ public record ClassroomDTO(
         String status,
         String fileName,
         String fileType,
-        Long fileSizeBytes
-    ) {}
+        Long fileSizeBytes,
+        Long examId,
+        boolean assignedByParent,
+        String examStatus,
+        BigDecimal examScore,
+        Long latestAttemptId
+    ) {
+        public Task(
+            Long id,
+            String title,
+            String instructions,
+            Instant dueAt,
+            String status,
+            String fileName,
+            String fileType,
+            Long fileSizeBytes
+        ) {
+            this(id, title, instructions, dueAt, status, fileName, fileType, fileSizeBytes, null, false, null, null, null);
+        }
+    }
 
     public record JoinedClass(Long id, String name, String description, String membershipStatus) {}
 

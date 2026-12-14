@@ -68,7 +68,7 @@ public class ClassLearningProgressService {
         List<Assignment> classAssignments = assignments
             .findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(classId)
             .stream()
-            .filter(a -> "PUBLISHED".equals(a.getStatus()))
+            .filter(a -> "PUBLISHED".equals(a.getStatus()) && !ClassroomService.isParentAssignedAssignment(a))
             .toList();
         List<AssignmentStudent> assignedRows = recipients.findByAssignmentStudyClassId(classId);
         List<AssignmentSubmission> submitted = submissions.findByAssignmentStudyClassId(classId);
@@ -97,7 +97,10 @@ public class ClassLearningProgressService {
                     .toList();
                 return new StudentProgress(
                     studentId,
-                    own.size(),
+                    (int) own
+                        .stream()
+                        .filter(item -> !"RETURNED".equals(item.getStatus()))
+                        .count(),
                     (int) own
                         .stream()
                         .filter(s -> "GRADED".equals(s.getStatus()))

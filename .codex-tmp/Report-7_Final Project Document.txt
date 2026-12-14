@@ -1,0 +1,338 @@
+00005: [TABLE] Capstone Project Document An AI-Powered Online Learning Platform (Lumi)
+00007: [TABLE] SEP490-G46Group MembersNgo Thanh Binh - Leader - HE181882<Member name><RollNo>< Student code >Dang Nguyen Hieu - Backend Leader - HE181465Nguyen Bao Long - Frontend Leader - HE180858<Member name><RollNo>< Student code >SupervisorBui Trung HieuExt SupervisorN/ACapstone Project code LUMI
+00012: – Hanoi, November 2026 –
+00014: Table of Contents
+00017: Acknowledgements
+00018: First and foremost, we would like to express our sincere gratitude to our supervisor, Dr. Bui Trung Hieu, for his dedicated guidance, constructive feedback, and continuous support throughout this capstone project. His weekly advice helped our team shape the system architecture of LUMI, focus on practical user needs for K–9 education, and ensure that our AI features—such as source-grounded AI tutoring and exam verification—are reliable and well-justified.
+00019: Whenever we faced technical or design challenges during development, he patiently guided us to analyze the root cause and find practical solutions. His feedback not only improved the quality of our product but also taught us valuable lessons in software engineering, teamwork, and problem-solving.
+00020: We would also like to thank FPT University and all lecturers who provided us with the foundational knowledge and learning environment needed to carry out this project. In addition, we appreciate the students, teachers, and parents who participated in our surveys and testing sessions, giving us honest feedback to refine the platform.
+00021: We extend our thanks to every member of group SEP490-G46 for their hard work, responsibility, and cooperation throughout the semester. Finally, we are deeply grateful to our families and friends for their constant encouragement and support during our studies and the completion of this project.
+00023: Definition and Acronyms
+00024: [TABLE] AcronymDefinitionPWMPsychology website AWSAmazon Web ServicesBABusiness AnalysisBRBusiness RuleERDEntity Relationship DiagramGUIGraphical User InterfacePMProject ManagerSDDSoftware Design DescriptionSPMPSoftware Project Management PlanSRSSoftware Requirement SpecificationUATUser Acceptance TestUCUse CaseAPIApplication Program InterfaceMOETMinistry of Education and Training
+00026: Chapter 1 - Introduction
+00027: 1. Project Overview
+00028: LUMI is an AI-powered online self-learning and assessment platform for Vietnamese Primary and Lower-Secondary students (Grades 1–9) studying Mathematics and History. Built as a Progressive Web App (PWA) with a "PDF-First" approach, LUMI connects standard MOET textbooks, AI tutoring, automated testing, and parent–instructor tracking in one unified system.
+00029: 1.1 Project Information
+00030: English name: LUMI: An AI-Powered Online Learning Platform
+00031: Vietnamese name: LUMI: Nền Tảng Học Tập Trực Tuyến Tích Hợp Trí Tuệ Nhân Tạo
+00032: Project code: LUMI
+00033: Group name: SEP490-G46
+00034: Software type: Progressive Web App (PWA)
+00035: 1.2. Project Stakeholders
+00036: [TABLE] Full NameRoleEmail  MobileBui Trung HieuSupervisor hieubt18@fe.edu.vn0987121284Ngo Thanh BinhLeaderbinhnthe181882@fpt.edu.vn0328633494Dang Nguyen HieuMemberhieudnhe181465@fpt.edu.vn0964200962Nguyen Hai VietMembervietnhhe186343@fpt.edu.vn0364956103Dam Van HungMemberhungdvhe186632@fpt.edu.vn0862500431Nguyen Bao LongMemberlongnbhe180858@fpt.edu.vn0963734412
+00037: 2. Rationale/Background
+00038: Online learning has become an established part of school education after COVID-19. However, students, teachers, and parents continue to face challenges in maintaining student engagement, providing personalized guidance, and supporting effective learning. Research highlights the importance of active learning, scaffolded instruction, and integrated support systems in developing students' understanding and problem-solving skills [1].
+00039: To verify real market needs, our team conducted a survey of 32 questions and collected 63 responses from 35 students (55.6%), 22 parents (34.9%), and 6 instructors (9.5%). The results showed four clear pain points: 71.4% of students struggle to solve hard problems or find their own mistakes, 48.6% lose focus with text-heavy lessons, 83.3% of instructors need better online exam monitoring, and 59.1% of parents lack time while 50.0% cannot identify their children's knowledge gaps.
+00040: Existing platforms only solve parts of this problem. VietJack offers broad MOET materials but lacks personalized learning paths, parent tracking, and paid course tools for independent teachers. VioEdu provides adaptive learning for Math and Vietnamese but does not cover social science subjects like History for Grades 6–9. General AI tools such as ChatGPT and NotebookLM do not follow the MOET grade-by-grade curriculum, while HocMai limits AI question lookup to selected courses. Therefore, LUMI was proposed as a unified, "PDF-First" AI learning platform that connects MOET textbooks, guided AI tutoring, verified exam generation, anti-cheat testing, parent monitoring, and compliant course sales in one ecosystem.
+00041: 3. Business Process Improvement
+00042: 3.1 Current (As-Is) Process Analysis
+00043: Before LUMI, students, instructors, and parents face several challenges in online self-learning, assessment, and learning progress monitoring. Students struggle to solve difficult problems, identify their mistakes, and understand text-heavy learning materials. Instructors need more effective tools for online exam monitoring and personalized question generation, while parents have limited time to monitor their children's learning and identify specific knowledge gaps.
+00044: [Figure 1.1 — As-Is BPMN Diagram of the Online Learning, Assessment, and Monitoring Process (to be inserted)]
+00045: [TABLE] Pain PointObserved ImpactDifficulty solving problems and identifying mistakes71.4% of students (25/35) struggle to solve difficult problems or identify their mistakes.Text-heavy learning materials48.6% of students (17/35) have difficulty visualizing and understanding text-heavy content.Difficulty in online exam monitoring83.3% of instructors (5/6) expect automatic exam monitoring and abnormal behavior detection.Difficulty monitoring children's learning progress59.1% of parents (13/22) lack time to monitor learning, while 50% (11/22) struggle to identify knowledge gaps.
+00046: 3.2 Feasibility Study
+00047: Technical Feasibility: All core services—PDF text chunking, 768-dimensional vector search, WebSocket exam monitoring, and SePay QR webhooks—are supported by mature libraries in Spring Boot and React without training foundation models from scratch.
+00048: Economic Feasibility: Daily AI quotas (10 free / 100 Premium questions per student; 50 instructor tool uses/day) control API costs, while automated 7% tax withholding (5% VAT + 2% PIT) avoids manual accounting errors.
+00049: Operational Feasibility: Clear role separation (Student, Parent, Instructor, Content Reviewer, Admin) and Vietnamese UI aligned with MOET terms reduce learning curves for non-technical teachers and parents.
+00050: [TABLE] DimensionFindingTechnicalThe system can be built by a 5-member team in 14 weeks using proven web frameworks (React PWA, Java Spring Boot), PostgreSQL with pgvector, external AI APIs (OpenAI/Gemini), and a fine-tuned Qwen3-8B model, deployed via Docker on a single cloud server for up to 100 concurrent users. EconomicCloud hosting, Cloudflare R2 storage, and token-capped AI APIs fit within a student capstone budget. In return, LUMI reduces manual exam drafting and grading effort for teachers while creating a sustainable 80/20 revenue-share model (after 7% e-commerce tax) for paid courses and Premium plans. OperationalStudents (62.9%) and parents (68.2%) showed strong demand for AI practice and progress alerts. To overcome change resistance—such as teachers worrying about AI errors, parents worrying about child privacy, and extra tax/identity steps—LUMI enforces mandatory teacher review before publishing AI exams, requires parental consent under Decree 13/2023/ND-CP, and supports QR-based bank/tax verification.
+00051: 3.3 Proposed (To-Be) Process Design
+00052: With LUMI, all learning, assessment, monitoring, and course commerce activities run in one closed-loop workflow. Students study MOET PDFs with AI summaries, ask a source-grounded AI Tutor, practice with similar questions, take browser-monitored exams with local auto-save, and receive automated Skill Gap roadmaps. Instructors generate AI exams verified by an independent check before publishing, while parents view real-time weak-skill alerts and manage consent and course purchases.
+00053: [Figure 1.2 — To-Be BPMN Diagram of the LUMI Learning, Assessment, and Monitoring Process (to be inserted)]
+00054: [TABLE] As-Is StepTo-Be Change in LUMIWhy ChangedStudents search external tools without textbook contextPDF-First workspace with RAG AI Tutor citing exact textbook page numbers (≤5s\le 5\text{s}≤5s)Prevents off-curriculum answers and solves the 71.4% problem-solving bottleneck.Static reading of long text lessons5-point AI summaries, interactive History timelines, cause-effect graphs, and AI roleplayImproves engagement and solves the 48.6% text-heavy content difficulty.Fixed quizzes with no follow-up on wrong answersSimilar practice questions (80% credit) + Bayesian Skill Gap roadmap (up to 5 steps)Helps students fix weak skills right away instead of skipping mistakes.Manual exam creation without accuracy checksAI Exam Studio generates questions by blueprint, runs independent verification, and saves as draft for teacher approvalSaves teacher preparation time while keeping 100% human control over exam quality.Unmonitored online tests with risk of lost answersTab-switch/fullscreen lock (warn at 2, auto-submit at 3) + IndexedDB auto-save (<100ms< 100\text{ms}<100ms)Enforces exam fairness and protects answers during network drops.Parents wait for end-of-term scoresParent Portal shows daily streak, Skill Gaps, and violation alerts within 5 secondsEnables timely home support (requested by 68.2% of parents) under Decree 13/2023/ND-CP.
+00055: 4. Related / Comparable Products
+00056: The team reviewed four products that Vietnamese students, parents, and teachers already use (Report 1, Section III):
+00057: VietJack: MOET textbook solutions, materials, online courses, and exam tools for Grades 1–12.
+00058: VioEdu: AI-based adaptive learning for Grades 1–9 and 12 in Math, Vietnamese, English, English Math, and Financial Education.
+00059: NotebookLM / ChatGPT: general AI assistants that answer, summarize, and create quizzes from user-provided content.
+00060: HOCMAI: recorded and live courses for Grades 1–12 with a practice hub, iChat AI/TA support, and learning records (Học bạ).
+00063: Table 4.1. Feature comparison (— = not found in the team’s review)
+00064: Identified gap: VietJack gives little personalized guidance and limited support for teachers to sell courses (GAP-01); HOCMAI limits AI question help to specific courses (GAP-04); VioEdu does not cover History for Grades 6–9 (GAP-02); general AI tools ignore the student’s curriculum and class (GAP-03). LUMI combines textbook-grounded AI, mastery-based learning paths, checked AI exams with integrity monitoring, parent monitoring, and teacher course sales for Math and History, Grades 1–9, in one platform.
+00065: 5. Technologies and Tools
+00066: All technologies were selected to meet LUMI's performance, security, AI-grounding, and 14-week delivery constraints.
+00067: [TABLE] LayerTechnologyRole & Why ChosenAlternative ConsideredFrontend (Client)React 19, TypeScript, Vite (PWA), Redux Toolkit, pdfjs-dist, KaTeX, IndexedDBBuilds a responsive Progressive Web App that installs on mobile without app stores, renders MOET PDFs and LaTeX math fast, and auto-saves exam answers locally in < 100ms.Angular / Native Mobile (iOS/Android) — rejected to avoid maintaining separate native codebases within 14 weeks.Backend (API)Java 21, Spring Boot (JHipster), Spring Security, Spring AI, STOMP/WebSocketProvides strong type safety, role-based access control (@PreAuthorize), stateless JWT auth, WebSocket proctoring events, and unified AI client orchestration.Node.js (Express/NestJS) — rejected because Spring Boot offers stronger built-in enterprise security and JPA transaction safety for financial ledgers.Data & CachingPostgreSQL (pgvector), Liquibase, Caffeine / RedisStores 63 relational tables, Knowledge Graph structures, and 768-dimensional PDF embeddings in one ACID-compliant database; Liquibase tracks schema versions; caching keeps page loads <= 2s.MongoDB / Separate Neo4j DB — rejected to avoid cross-database sync complexity between orders, exams, and vector chunks.AI & Document ProcessingOpenAI / Gemini API, Fine-tuned Qwen3-8B (Multi-LoRA), Apache PDFBox, Independent Math CheckCombines reliable commercial LLMs/embeddings with lightweight fine-tuned Qwen3-8B models for 5-point summaries and study roadmaps without training models from scratch.Full LLM Pre-training — excluded due to university GPU and budget limits.External Services & InfraCloudflare R2, SePay (VietQR), VietQR Lookup, Gmail SMTP, Docker & NginxStores large PDFs/videos reliably via S3 API, verifies QR payments via signed webhooks, checks teacher bank owner names, sends OTPs/alerts, and ensures consistent deployment.Local disk storage / Stripe — local disk lacks scalability; Stripe does not fit domestic VND bank QR transfers.
+00068: 6. Theoretical Foundations
+00069: [TABLE] Foundation / PatternHow LUMI Applies ItReferenceRetrieval-Augmented Generation (RAG) & Cosine SimilaritySplits approved MOET PDFs into ~500-word chunks with 768-d vectors in pgvector; retrieves top matching chunks to ground AI answers and cite exact pages.Lewis et al. (2020) [2]Weighted Mastery & Bayesian SmoothingScores skills (0–100%) using difficulty weights (50% Easy, 35% Medium, 15% Hard) and Bayesian smoothing (m=5,C=0.50m=5, C=0.50m=5,C=0.50) to avoid distorted scores from few attempts; flags < 80% as weak.Bayesian Average ModelDirected Acyclic Graph (DAG)Models curriculum concepts and prerequisites (knowledge_nodes, knowledge_edges) as a DAG with cycle detection before saving, ensuring study steps go from basic to advanced without loops.Graph Theory (DAG)Layered Architecture, Stateless RBAC & Idempotent LedgerSeparates Controller–Service–Repository; uses stateless JWT + HttpOnly refresh cookies, AES-256-GCM/HMAC-SHA256 data protection, and idempotency keys for 7% tax and 80/20 split.Spring Security & Ledger Design
+00070: Chapter 2 - Project Management Plan
+00071: 1. Project Objectives
+00072: The Lumi project develops an AI-powered online self-learning and assessment platform for Primary and Lower-Secondary students (Grades 1–9).
+00073: General Objective: Building an online learning platform using AI (Lumi), to transform passive learning into an interactive, tested and personalized self-learning process. Smooth connection between standard textbook content of the Ministry of Education and Training, practice, automatic assessment and root cause feedback, and at the same time act as a bridge between students, instructors and parents in the same unified ecosystem.
+00074: Specific Objectives:
+00075: Solve 4/4 user pain points.
+00076: Meet 6/7 requirements requested by students, instructors, and parents.
+00077: AI Chatbot Accuracy: Give correct answers to at least 80% of test questions in each subject, checked by instructors.
+00078: AI Response Speed: Give complete answers to short questions in 5 seconds or less on average.
+00079: Lesson Summaries: Get an average instructor score of at least 4/5 for each point: correct facts, main ideas covered, clear order, and words suitable for the student’s grade.
+00080: Questions and Tests: Get an average instructor score of at least 4/5 for each point: matches the lesson, tests the target knowledge, and gives clear questions with enough information to answer. Check that the answers are correct.
+00081: Similar Questions: At least 80% of new questions need no content changes: same target skill, requested difficulty, new numbers or details, enough information, and correct answers.
+00082: Personal Learning Paths: At least 80% of AI learning plans are rated suitable by instructors. Plans must use the student’s latest results, focus on weak skills, and place basic knowledge before harder topics.
+00083: Practice Based on Student Level: At least 80% of AI practice questions are rated suitable by instructors. Questions must match the student’s current level and target skill, be clear, and have correct answers.
+00084: Tab-Switch Lock: Automatically lock and submit the test (100% auto-submit) when a student reaches 3 recorded exam violations, including tab switching or leaving the exam screen.
+00085: Student Progress Analytics: Track daily study time, completed exercises, and monthly progress graphs to highlight student improvements and weak areas.
+00086: 2. Project Scope
+00087: 2.1 In-Scope Functions and Features
+00088: The system uses a "PDF-First" design where standard Ministry of Education and Training (MOET) textbook PDFs serve as the main learning material, supported by optional video lessons. The functional scope includes three main subsystems:
+00089: A. Student Experience Subsystem
+00090: PDF Reader & AI Summary: Shows textbook PDFs and creates summaries with correct facts, key ideas, a clear order, and words suitable for the student’s grade. Shows the source pages.
+00091: AI Quick Tests: Creates short lesson tests and entry tests with clear questions and correct answers to check the student’s knowledge.
+00092: AI Tutor: Answers questions based on textbook content, gives step-by-step math hints, and shows sources. Tells students when there is not enough information to answer.
+00093: Similar Practice Questions: Creates new questions that test the same skill as the original question, with new numbers or details and correct answers.
+00094: Personal Learning Paths: Uses test results and learning history to find weak skills and suggest what to study next, starting with basic knowledge.
+00095: Practice Based on Student Level: Creates questions for the student’s current skills and level. Changes the difficulty based on recent results.
+00096: Review Notebook: Saves notes and wrong answers for later review.
+00097: Interactive Learning Tools: Features an Interactive History Timeline, AI Chat with Historical Figures, and Cause-and-Effect History Charts.
+00098: Progress & Rewards: Student Dashboard, daily study streak, AI Skill Gap Reports, and Knowledge Graph view.
+00099: Web & App Access: Course browsing, search, wishlist, free and paid course enrollment (via SePay), and Progressive Web App (PWA) installation to phone home screens.
+00100: B. Instructor AI Copilot Subsystem
+00101: Course & Class Management: Builds course structures, sets prices, and creates classes with custom join rules.
+00102: AI Exam Generator: Creates test drafts and answer keys from selected lessons, with Easy, Medium, or Hard levels. Questions must match the lesson and have enough information to answer.
+00103: AI Content Review: Lets teachers check and edit AI-generated questions, answers, and teaching materials before use.
+00104: Extra Teaching Tools: Creates worksheets for different student levels, extra practice for weak skills, and lesson outlines based on textbook content.
+00105: Chat & Reports: Q&A forums, class news, student score reports, and payout tracking.
+00106: Course Sales & Tax Check: Instructors must verify their 12-digit ID/Tax ID and bank account before selling paid courses. Saved numbers are encrypted (AES-256), checked with VietQR Lookup, and any edit requires an email 2FA OTP and new Admin approval.
+00107: C. Parent & Anti-Cheat Subsystem
+00108: Parent Progress Tracker: Easy child account link with code, study reports, root-cause weak area analysis, and direct messages with teachers.
+00109: Exam Rules & Safety: Blocks right-click and copy-paste, monitors tab switching and other exam violations, shows a red warning at 2 violations, and automatically locks and submits the test at 3 violations.
+00110: Violation Logs & Parent Alerts: Helps teachers and parents check test warnings, sending automatic scores and warning alerts to parents via Email.
+00111: D. Content Reviewer & Admin Control
+00112: Content Reviewer: Publishes official system courses and reviews instructor courses and AI-generated learning content before students can see them.
+00113: Admin Finance & Control: Approves teacher ID, tax code, and bank profiles; manages user accounts; checks payout/refund requests manually; and exports monthly tax records.
+00114: E. Target Data & Curriculum Scope
+00115: Subjects: Mathematics and History.
+00116: Grade Levels: Primary (Grades 1–5) and Lower Secondary (Grades 6–9).
+00117: Curriculum: Standard MOET PDF textbooks.
+00118: 2.2 Out-of-Scope and Exclusions
+00119: To finish the project within the 14-week schedule, product limits are clearly set below:
+00120: Live 1-on-1 Tutoring Marketplace: No live video call tutoring or private tutor hiring market.
+00121: School Management (ERP / LMS): No physical student attendance, teacher salary, tuition collection, or school timetable tools.
+00122: Paper Handwriting OCR: No grading for handwritten paper photos due to accuracy risks.
+00123: Open C2C Marketplace & Automatic Bank Payouts: Only admin-approved teachers can sell courses. Automatic bank payout APIs and direct links to the government tax website are excluded; admins process payouts and refunds manually.
+00124: ID Photo / Face Check (eKYC): Uploading ID photos or doing live face checks (eKYC) is excluded in this version.
+00125: Native Mobile Apps: Only PWA is supported; native iOS (.ipa) and Android (.apk) apps are excluded.
+00126: 3. Process / Methodology
+00127: 3.1 Software Development Process
+00128: The LUMI team followed the Iterative Incremental Model over 14 weeks (6 stages, including 3 two-week implementation iterations). This model fit LUMI for three practical reasons:
+00129: Multi-Subsystem Structure: Student, Instructor, Parent, and Admin modules could be built and tested in clean increments without waiting for the entire system to finish.
+00130: Early Risk Reduction: High-risk features—such as RAG retrieval on PostgreSQL pgvector and AI math verification—were validated early via a Week 4 Vertical Prototype (POC).
+00131: Frequent Stakeholder Feedback: End-of-iteration demos with the Supervisor and Council allowed the team to refine requirements (such as compliance and tax rules) safely between cycles.
+00133: Figure C2.3.1 Iterative Incremental Model
+00134: 3.2 Management, Version Control, and Communication Tools
+00135: [TABLE] AreaTools & PracticesProject TrackingGoogle Sheets (WBS, sprint tasks, effort tracking) and Google Docs/Drive with standard naming ([ProjectCode]_[DocumentName]_v[Version]).Version ControlGitHub using Git Flow (main, develop, feature/*, bugfix/*, hotfix/*) and Conventional Commits (feat:, fix:, test:, docs:). Every Pull Request requires at least one peer review and passing CI build/unit tests before merge.CommunicationGoogle Meet for Daily Team Sync (1h), Weekly Status Sync, End-of-Iteration Planning & Demo with the Supervisor, and ad-hoc requirement clarification calls.Quality AssuranceCode reviews, document cross-reviews, automated Unit/Integration/System testing, and mandatory AI output checks (textbook grounding + instructor approval).
+00136: 4. Assumptions & Constraints
+00138: 5. Project Plan Summary
+00139: 5.1 Project Schedule
+00140: [TABLE] Stage / MilestonePlanned WeekActual WeekOwner(s)Stage 1: Project Initiating (Survey & Report 1)Week 1Week 1All membersStage 2: Planning & Initial Requirements (SRS v0.9, Demo, Report 2)Week 3Week 3BinhNT, HungDVStage 3: Software Design (AI/RAG POC, High-Level SDS, Test Plan, SRS v1.0)Week 5Week 5BinhNT, HieuDN, VietNH, LongNBStage 4: Implementation (Iterations 1–3: SDS v1.1–v1.3, Code, UT & IT)Week 11Week 12All membersStage 5: Verification & Validation (System Test, UAT, User Guides, Final Package)Week 13Week 13HungDV, LongNBStage 6: Project Closing (Report 7 & Final Presentation)Week 14Week 14All members
+00141: Schedule Variance Explanation: Core implementation slipped by 1 week (from Week 11 to Week 12) due to Council review feedback received during late October and November 2026. The feedback required adding the Content Reviewer role, tightening Decree 13/2023/ND-CP child/teacher data protection (parental consent, AES-256-GCM encryption, VietQR bank verification, 2FA OTP), and implementing 7% per-order tax withholding and monthly tax exports. Rather than delaying Stage 6, the team absorbed this slip by using part of the planned 20% capacity buffer (63 person-days) and running System Testing and UAT in parallel during Week 13.
+00142: 5.2 Risk and Mitigations
+00144: 5.3 Responsibility Assignments
+00145: The LUMI project team consists of five members under the supervision of Dr. Bui Trung Hieu (Supervisor). Roles and responsibilities are assigned as follows:
+00146: Ngo Thanh Binh (HE181882) - Group Leader: Manages overall LUMI project progress, system architecture, and team coordination.
+00147: Dang Nguyen Hieu (HE181465) - Backend Leader: Leads core backend development, database management, and API logic for LUMI.
+00148: Nguyen Hai Viet (HE186343) - AI Leader: Leads AI integration, RAG workflows, and SymPy math verification for LUMI.
+00149: Nguyen Bao Long (HE180858) - Frontend Leader: Leads UI/UX design, frontend architecture, and interactive components for LUMI.
+00150: Dam Van Hung (HE186632) - DOC / Tester Leader: Leads requirement analysis, project documentation, test planning, and quality assurance for LUMI.
+00152: Figure C2.5.3 Team Structure Chart
+00153: RACI Chart: R~Responsible, A~Accountable, C~Consulted, I~Informed
+00156: Chapter 3 - Requirements Analysis
+00157: 1. Overall Requirements
+00158: 1.1. Context Diagram
+00159: Figure C3.1.1. Context Diagram
+00160: 1.2. Main Business Flows
+00161: 1.2.1 Student Learning Flow
+00163: Figure C.3.1.2 - Student Learning Flow
+00164: 1.2.2 Instructor Teaching Flow
+00166: Figure C.3.1.2 - Instructor Teaching Flow
+00167: 1.3. Entity Relationship Diagram
+00168: [Provide the ERD using the Crow-Foot notation and the entity descriptions as below. Relationship labels are business verb-ing]
+00170: Entity Purposes
+00171: [TABLE] EntityPurposeUser{{Purpose of the User Entity}}Job Posting…
+00172: 1.4. User Requirements
+00173: 1.4.1 Actors
+00175: 1.4.2 Use Case Diagrams
+00176: a. UCs for Guest
+00178: Figure C.3.1.4.2.a - Use Case Diagram for Guest
+00179: b. UCs for Authenticated User
+00181: Figure C.3.1.4.2.b - Use Case Diagram for Content Authenticated User
+00183: c. UCs for Student
+00185: Figure C.3.1.4.2.c - Use Case Diagram for Student
+00187: d. UCs for Instructor
+00189: Figure C.3.1.4.2.d - Use Case Diagram for Instructor
+00190: e. UCs for Parent
+00192: Figure C.3.1.4.2.e - Use Case Diagram for Parent
+00193: f. UCs for Administrator
+00195: Figure C.3.1.4.2.f - Use Case Diagram for Administrator
+00196: g. UCs for Content Reviewer
+00198: Figure C.3.1.4.2.g - Use Case Diagram for Content Reviewer
+00199: 1.4.3 Use Case Inventory
+00201: 1.5. System Functionalities
+00202: 1.5.1 Screen Inventory
+00203: a. Screen Flow
+00205: Figure C3.5.1. Screen Flow
+00206: b. Screen List
+00208: 1.5.2 External API Inventory
+00210: 1.5.3 Background Job Inventory
+00212: 2. Use Case Specifications
+00213: 2.1 Chat with AI
+00215: 2.2 Lesson Practice
+00217: 2.3 View AI Skill Gap Report
+00219: 2.4 Take Exam
+00221: 2.5 Generate AI Exam
+00223: 2.6 Create Assignment/Exam
+00225: 2.7 Assign Remedial Work
+00227: 2.8 Build Course
+00229: 2.9 Set Price & Submit
+00231: 2.10 Approve Course
+00233: 2.11 View Child Report
+00235: 2.12 Assign Learning Tasks
+00237: 3. Functional Specifications
+00238: 3.1 Lesson Learning Workspace
+00240: Description:
+00241: This screen allows the Student to:
+00242: -    View course and lesson information.
+00243: -    Access theory materials, videos, practice exercises, lesson exams, and supplementary materials.
+00244: -    Read PDF materials, navigate pages, adjust zoom, and enter full-screen mode.
+00245: -    Resume reading from the previously saved PDF page.
+00246: -    Ask the AI Assistant about the current lesson.
+00247: -    View course structure, lesson completion status, and learning progress.
+00248: -    Navigate between lessons and manually mark a lesson as completed.
+00249: Field Description:
+00253: 3.2 AI Learning Workspace
+00255: Description:
+00256: This screen allows the Student to:
+00257: -    Ask questions about Mathematics and History.
+00258: -    View AI-generated answers and reference sources.
+00259: -    Start a new conversation.
+00260: -    Access the navigation menu, notifications, and user account menu.
+00261: Field Description:
+00263: 4. Non-Functional Requirements
+00264: 4.1 External Interfaces
+00265: [This section provides information to ensure that the system will communicate properly with users and with external hardware or software elements.]
+00266: 4.2 Quality Attributes
+00267: Learnability: A first-time student shall be able to start a learning session within 5 minutes without additional training or assistance.
+00268: Error Prevention and Feedback: The system shall provide clear input validation and error messages for invalid or incomplete user input.
+00269: Confirmation: The system shall request confirmation before irreversible user actions, such as submitting an examination or deleting data.
+00270: Accessibility: The main learning interfaces shall provide readable text, sufficient color contrast, and consistent navigation.
+00271: 4.2.1 Performance
+00273: 4.2.2 Security
+00275: 4.2.3 Personal & Child Data Protection Compliance
+00277: 5. Requirement Appendix
+00278: 5.1 Business Rules
+00279: [TABLE] GBR-IDRule StatementApplies ToRationaleEnforced ByGB-09A Parent-assigned practice task (PARENT_PRACTICE) must link to at least 1 valid knowledge unit of the selected Subject, include at least 1 valid MCQ question (from Question Bank and/or manual questions with 2–6 options and at least 1 correct answer), have a title up to 255 characters, duration of 5–180 minutes (default max(15, questionCount × 2) minutes), optional image up to 5 MB (no inline base64), and 80% default pass score with immediate result release.Assign Learning Tasks (PARENT_PRACTICE)Ensures every parent-created practice task is valid, safe to store, and gradable automatically.Backend DTO & ParentPracticeServiceImpl validate fields, images, and questions before saving.GB-12A course is shown in the public list only when it is officially published and not removed.Course list, Approve CourseAvoids showing draft or hidden courses to the public.System filters and shows only published courses.GB-13Each course must link to at least 1 Subject and 1 Grade (Grade 1 to Grade 9, Mathematics or History).Build CourseEnsures correct curriculum and search data structure.System checks subject and grade links before saving/publishing.GB-18A PARENT_PRACTICE task is assigned exclusively to one actively linked Student (GB-125). Only the creating Parent can edit the task, and editing is locked once the Student starts or submits an attempt.Assign Learning Tasks (Parent Practice Management)Prevents unauthorized edits and protects grading integrity after a Student starts practicing.Backend checks created_by_id, active link status, and exam_attempts existence before allowing updates.GB-35Students must have valid access rights to view lesson content or use lesson AI/practice features; otherwise, access is denied.Chat with AI, Lesson PracticeStops unauthorized viewing of unregistered content.System checks active course enrollment before loading lesson content.GB-37Each uploaded document must link correctly to a specific lesson i
+00280: 5.2 System Messages
+00281: [TABLE] #Message CodeMessage TypeContextContent1MSG01InlineRequired field is empty[field] không được để trống.2MSG02InlineInput has invalid format[field] không đúng định dạng.3MSG03InlineInput exceeds maximum length[field] không được vượt quá 255 ký tự.4MSG48InlineNo learning accessBạn không có quyền truy cập bài học này.5MSG52InlineFile too largeDung lượng tệp không được vượt quá 50 MB.6MSG58InlineUnsupported PDF formatHệ thống chỉ hỗ trợ tệp PDF.7MSG59InlinePDF too largeDung lượng PDF không được vượt quá 50 MB.8MSG60InlinePDF page limit exceededTệp PDF không được chứa quá 500 trang.9MSG61InlineMissing PDF metadataThông tin môn học, khối lớp và bộ sách là bắt buộc.10MSG62ToastPDF processed successfullyXử lý tài liệu học tập thành công.11MSG63InlinePDF processing failedKhông thể xử lý tài liệu học tập. Vui lòng tải tệp lên lại.12MSG64ContentMaterial not available for AITài liệu này chưa sẵn sàng để AI xử lý.13MSG65ContentNo relevant sourceKhông tìm thấy thông tin phù hợp trong tài liệu học tập đã được phê duyệt.14MSG66WarningAI answer not source-groundedCâu trả lời này không thể được xác minh dựa trên tài liệu học tập đã được phê duyệt.15MSG67WarningOut-of-curriculum requestCâu hỏi này nằm ngoài phạm vi chương trình học được cấu hình.16MSG68WarningUnsupported AI claimThông tin do AI tạo ra không được hỗ trợ bởi các nguồn học tập hiện có.17MSG69InlineInvalid generated questionCâu hỏi được tạo không đáp ứng định dạng câu hỏi yêu cầu.18MSG70InlineInvalid MCQCâu hỏi trắc nghiệm phải có đúng 4 lựa chọn và 1 đáp án đúng.19MSG72InlineAI quota exceededBạn đã đạt giới hạn sử dụng AI trong ngày.20MSG74WarningAI service unavailableDịch vụ AI hiện tạm thời không khả dụng. Vui lòng thử lại sau.21MSG75WarningAI response timeoutDịch vụ AI không phản hồi trong thời gian cho phép. Vui lòng thử lại.22MSG78ContentMath verification successfulĐáp án toán học đã được xác minh thành công.23MSG79WarningMath verification failedKhông thể xác minh đáp án toán học.24MSG80WarningAI and calculator misma
+00282: Chapter 4 - System Design
+00283: 1. System Design
+00284: 1.1 System Architecture
+00286: Figure C4.1.1. Software Architecture
+00287: 1.2 Package Diagram
+00288: [Provide the overall package diagram for each sub-system]
+00290: 2. Database Design
+00291: Figure C4.2.1. Database Diagram
+00292: [TABLE] Table(s)Key Design Decisionjhi_user, jhi_authority, jhi_user_authority, user_profilesUnified JHipster authentication table covering all user roles via many-to-many jhi_user_authority; extended 1-to-1 by user_profiles (UNIQUE(user_id), UNIQUE(phone_number)) to store grade, 2FA, and instructor status separately from login credentials.teacher_verificationsSensitive tax/bank PII (national_id_encrypted, tax_id_encrypted, bank_account_encrypted) is encrypted at rest with AES-256-GCM; uniqueness is enforced at DB level via UNIQUE(national_id_hash) (HMAC-SHA256) without storing plaintext. Also logs Decree 13/2023 consent timestamp, IP, and policy version.parent_student_linksUNIQUE(link_code) with code_expires_at enforces single-use 24-hour pairing codes; stores guardian verification (guardian_verification_status) separately from revocable exam-monitoring consent (monitoring_consented_at, monitoring_consent_revoked_at).auth_sessions, email_otpTracks active login sessions with UNIQUE(refresh_token_hash) and is_revoked for instant device logout; email_otp tracks failed_attempts, expires_at, and is_used to block OTP replay and brute-force attempts.courses, chapters, lessons, course_materialsUses soft deletion (is_deleted) and concurrency version on courses to protect enrolled students' history; course_materials enforces CHECK(material_purpose IN ('THEORY', 'SUPPLEMENT')) and CHECK(page_count IS NULL OR page_count > 0).course_review_requestsPartial unique index UNIQUE(course_id) WHERE status = 'PENDING' prevents duplicate review submissions for the same course; course_version and rights_confirmed_at tie every approval to the exact version submitted.course_enrollments, lesson_progressComposite UNIQUE(course_id, student_id) prevents duplicate enrollments, with CHECK(access_source IN ('LEGACY', 'FREE', 'PURCHASE')); lesson_progress enforces UNIQUE(enrollment_id, lesson_id), row_version, and compound CHECK rules to keep saved PDF page positions consistent.classes, class_membersUNIQU
+00293: 3. Functional Design
+00294: 1. Course Management
+00295: 1.1 Class Diagram
+00297: Figure C4.3.1.1: Course Management Class Diagram
+00298: 1.2 Sequence Diagram(s)
+00299: 1.2.1 Create Course
+00301: Figure C4.3.2.1: Create Course Sequence Diagram
+00302: 1.2.2 Upload Lesson Material & Video
+00306: Figure C4.3.2.2: Upload Lesson Material & Video Sequence Diagram
+00307: 1.2.3 Submit Course for Review
+00309: Figure C4.3.2.3: Submit Course for Review Sequence Diagram
+00310: 2. AI Tutor
+00311: 2.1 Class Diagram
+00313: Figure C4.3.2.1: AI Tutor Class Diagram
+00314: 2.2 Sequence Diagram(s)
+00315: 2.2.1 Chat with AI Tutor
+00317: Figure C4.2.2: Chat with AI Tutor Sequence Diagram
+00318: 2.2.2 Summarize Stored Material with Vision OCR & GDPT 2018 Classification
+00320: Figure II.2.4: Rate AI Response Sequence Diagram
+00321: 4. NFR Design Specifications
+00322: 4.1 Security Design
+00323: 4.1.1  Authentication Flow
+00324: LUMI uses JWT-based authentication with Spring Security. After a user successfully logs in, the backend generates an access token used to authenticate protected API requests. A refresh token is used to maintain the user session without requiring frequent re-login.
+00325: The React client sends the access token in the Authorization: Bearer <token> header. Each protected request is validated by the Spring Security JWT filter before reaching the Controller layer.
+00326: To reduce the risk of token theft through Cross-Site Scripting (XSS), the access token is kept in application memory while the refresh token is stored in a Secure, HttpOnly cookie. User sessions may remain active for a maximum of seven days according to the account security rules defined in the SRS.
+00327: a. Token Design
+00329: b. CORS Configuration
+00330: CORS is configured through Spring Security to control which frontend origins are allowed to read LUMI API responses in web browsers. Origins are configured through environment variables instead of being hard-coded.
+00332: 4.1.2  Authorization & RBAC Implementation
+00334: 4.1.3  Data Protection
+00336: 4.2. Performance & Scalability Design
+00337: 4.2.1  Caching Strategy
+00338: Redis is used to cache frequently accessed data and reduce repeated database queries. The system applies a cache-aside strategy: the backend checks Redis first and queries PostgreSQL when the requested data is not cached.
+00340: 4.2.2  Database Query Optimization
+00341: LUMI uses PostgreSQL with Spring Data JPA to manage structured application data. The following techniques are applied to optimize database queries and reduce server workload.
+00343: IV. Other Design Specifications
+00344: 4.1. Data & Database Design The system utilizes a Polyglot Persistence architecture to optimize performance for specific data types:
+00345: PostgreSQL: The primary relational database (managing Users, Courses, Orders, and Progress).
+00346: Redis: Serves as an in-memory data store for caching to optimize read speeds and manage user sessions (JWT Token Blacklist).
+00347: Cloud Storage: Stores and distributes physical resources (lecture videos, PDFs, images).
+00348: 4.2. System Integrations
+00349: AI Engine (Google Gemini): Integrates the LLM via API to handle content generation tasks (Quizzes), Chatbots.
+00350: Payment Gateway: Integrates an online payment gateway to process transactions for course purchases and Premium subscriptions.
+00351: Security & Auth: Manages system authorization using Spring Security; handles user authentication via JWT.
+00352: 4.3. Algorithms & Advanced Mechanisms
+00353: RAG (Retrieval-Augmented Generation): Combines PostgreSQL with pgvector and the Gemini API to enable the AI to retrieve and answer questions based on actual course materials, strictly minimizing AI hallucination.
+00354: Exam Anti-cheat: Browser security (preventing copy/paste, warning on tab switching).
+00355: Per-Order Tax Withholding & Monthly Reconciliation: Upon PAID confirmation, the system calculates and locks a 7% tax withholding snapshot (5% VAT + 2% PIT) per order inside pricing_snapshot and wallet ledger entries. Incoming SePay callbacks are deduplicated using idempotency_key and provider_event_id (sepay_webhook_events) to prevent double-crediting. Approved refunds create reversal ledger entries instead of overwriting historical paid orders. At month-end (YYYY-MM), Administrators reconcile net paid orders, refunds, and wallet_transactions, grouped by each instructor's verified 12-digit Personal/Tax ID for tax declaration export.
+00356: 4.4. Deployment & Infrastructure
+00357: Containerization: Utilizes Docker to containerize all services (Spring Boot Backend, ReactJS Frontend, and Databases), ensuring consistency and easy scalability during server deployment.
+00359: Chapter 5 – Delivery Package
+00360: This chapter presents the delivery package for LUMI (SEP490-G46), including test results and defect statistics from Report-5.0_Test Documentation.docx, source and build artefacts, database artefacts, project documentation, and known issues and limitations.
+00361: 1. Test & Quality Summary
+00362: The tables below summarize final test results and defect statistics across Reports 5.1–5.5 (1,593 recorded test items: 1,522 Passed = 95.54%, 67 Failed/Blocked, 4 Pending/N/A; 43 supplementary SecurityTest checks in Report 5.2 and 1,751 automated unit tests in Report 5.1 are tracked separately).
+00363: 1.1 Test Results
+00364: [TABLE] DocumentTotalUTITSTATNotesRound #11,16447235026082Initial testing conducted covering Sprints 1–2.Passed1,1094643252437795.27% passed.Failed51525165Issues related to product defects and environment limitations.Pending430101 pending unit lockout check, 2 out-of-scope Google login checks (N/A), 1 pending live AI speed test.Round #21,0325023501800Retesting following defect fixes.Passed987494325168095.64% passed.Failed42525120Unresolved issues from Sprints 1–2.Pending330001 pending unit lockout check and 2 out-of-scope Google login checks (N/A).Round #31,3176074702400Reviewed and re-tested Sprint 1–2 plus added Sprint 3 across Reports 5.1–5.3.Passed1,265594445226096.05% passed.Failed49102514010 Unit, 25 API (includes 1 SMTP-blocked), and 14 browser tests failed.Pending330001 pending unit lockout check and 2 out-of-scope Google login checks (N/A).Final Total1,593607470410106Summary of results across Reports 5.1–5.5 (excluding 43 supplementary SecurityTest checks).Passed1,5225944453859895.54% pass rate (ST: 226 functional + 159 NFR; AT: 64 UAT scripts + 34 exploratory sessions without recorded defects).Failed671025248Includes environment-blocked cases; traced to 24 open items (19 product, 2 test code, 3 environment).Pending430101 pending lockout UT (confirmed FAIL in API/Security), 2 Google login N/A, 1 pending live AI speed test.
+00365: 1.2 Test Levels’ Defects
+00366: [TABLE] MetricReviewUTITSTATTotalNoteTotal Defects059145078Each unique issue is counted once, at the first test level where it was found in Reports 5.1–5.5.Open Defects (Critical)000000No recorded open Critical defects.Open Defects (Major)059201610 authentication/role-permission defects, 2 AI draft exam defects, and 4 UI/admin defects (Wishlist, Feedback, API docs, Learning Document view).Open Defects (Minor)0021032 unresolved API error-response defects (HTTP 500 instead of 400/404) and 1 missing fallback thumbnail when local R2 is off.Open Defects (Test Code)0200022 issues inside automated test files (outdated retake test fixture & missing MemoryRouter wrapper); not classified as product defects.Open Defects (Environment)0012033 local environment/configuration issues (live Gmail SMTP and live Gemini AI chat key disabled locally).Resolved Defects0522005452 resolved defects recorded in Report 5.1 + 2 API fixes (DEF-SEC-AI-04 confirmed; DEF-MERGE-KG-01 fixed locally, pending commit).
+00367: 1.3 Work Product’s Defects
+00368: [TABLE] ProductReviewUTITSTATTotalNoteSoftware Package05713307353 resolved; 1 locally verified fix pending baseline confirmation; 19 open product defects (16 Major, 3 Minor).Report 1 (Intro)000000Document revisions are tracked in each report's Change Log Report 2 (Plan)000000Document revisions are tracked in each report's Change Log.Report 3 (SRS)000000Document revisions are tracked in each report's Change Log.Report 4 (SDS)000000Document revisions are tracked in each report's Change Log.Report 5 (Test Documentation)000000Document revisions are tracked in each report's Change Log.Automated Test Code0200022 open test implementation defects (DEF-S3-UT-03, DEF-S3-UT-04).Test Environment / Config0012033 open environment issues requiring staging verification (ENV-S3-OTP-MAIL-01, ENV-AI-FLAG-01/02).Total05914507853 resolved; 1 locally verified fix pending baseline confirmation; 24 open items.
+00369: 1.4 User Acceptance Tests (UAT)
+00370: [TABLE] Script IDTitleBusiness FlowStatusSC-01[UAT script title — plain language]BF-[NN]PassedSC-02[UAT script title]BF-[NN]FailedSC-03[UAT script title]BF-[NN]Pending
+00371: Full UAT scripts are in: Report-5.5_Acceptance Test Scripts.xlsx.
+00372: 2. Source & Build Artefacts
+00373: [TABLE] ItemLocation / FormatNotesApplication source codeGit repository: [repository URL]Branch: main · Tag: v[X.X.0]Production build artefact[artifact-name-X.X.jar / binary]Built by: [build command]Build tool wrapper[mvnw / gradlew] in repository root[No separate installation needed]
+00375: 3. Database Artefacts
+00376: [TABLE] ItemFileDescriptionProduction schema[V1__init_schema.sql][N tables, indexes, triggers. Applied by Flyway on first startup.][Seed / reference data][V2__seed_data.sql][Description — dev/staging profile only]
+00378: 4. Project Documentation
+00379: 4.1 SDLC Documentation
+00380: [TABLE] DocumentFileDescriptionProject Introduction[Report-1_Project Introduction.docx]Project  Planning[Report-2_Project Management Plan]Project Tracking[Report-2_Project Tracking.xlsx]Software Requirement Specifications[Report-3_Software Requirement Specification.docx]Software Design Specifications[Report-4_Software Design Specification.docx]Test Documentation[Report-5.0_Test Documentation.docx]User Guides[Report-6_Software User Guides.docx]Final Project Report[Report-7_Final Project Report.docx]This document
+00382: 4.2 Test Artefacts
+00383: [TABLE] ItemFileDescriptionUnit Test[ProjectName_UnitTests.xlsx][N] service class sheets with test casesIntegration Test[ProjectName_IntegrationTests.xlsx][N] feature sheets + security testsSystem Test[ProjectName_SystemTests.xlsx]Multi-step flow tests + scheduler tests
+00385: 5. Known Issues & Limitations
+00386: 5.1 Open Defects Accepted for Release
+00387: If none: write 'None — all Critical and Major defects found during testing have been fixed and verified.'
+00388: [TABLE] Defect IDTitleSeverityDescriptionWorkaround[DEF-xxx][Short descriptive title]Major[Clear reproduction steps + expected vs actual][Workaround if any]
+00390: 5.2 Known Limitations
+00391: [TABLE] LimitationDetailMitigation[Limitation 1 — e.g. 'No email notifications'][e.g. 'All communication is in-system only. Users must sign in to check their status.'][e.g. 'Communicate this to users in onboarding materials.'][Limitation 2 — e.g. 'Session storage in-memory'][e.g. 'If the application restarts, all active sessions are lost — users must sign in again.'][e.g. 'Schedule maintenance restarts outside business hours. Inform users before planned restarts.'][Limitation 3 — e.g. 'Single-server deployment'][e.g. 'Designed for a single server, no horizontal scaling.'][e.g. 'Sized for ≤N users. Scale vertically if needed before v2.'][Limitation 4 — e.g. 'Migration rollback'][e.g. 'Rolling back a deployment with a schema migration requires a full DB restore.'][e.g. 'Test schema changes in staging. Maintain daily DB backups (Deployment Guide §11).'][Limitation 5 — e.g. 'Files not encrypted at rest'][e.g. 'Files stored on server filesystem without application-level encryption.'][e.g. 'Enable full-disk encryption at OS/volume level if required by data protection policy.'][…]
+00394: Chapter 6 - Conclusion and Future Work
+00395: 1. Business/Organizational Evaluation
+00396: Assess whether the system actually improves the business process, not just whether the code works.
+00397: What to include
+00398: Comparison of key process metrics: as-is (Section 3.1) vs. with the new system (measured or estimated during a pilot).
+00399: Staff/stakeholder feedback on adoption (e.g., a short survey or interview).
+00400: [TABLE] HOW TO WRITE THIS SECTION•  This section show the pilot's real impact on the organization's operations, even if only measured over a short pilot period rather than months of production use.•  Group project: name who coordinated pilot logistics with the organization — this is often a distinct responsibility from who wrote the code, and worth crediting explicitly.
+00402: EXAMPLE — MedRecord: Business Evaluation — As-Is vs. Pilot Result
+00403: [TABLE] MetricAs-Is (Section 3.1)Pilot resultRecord retrieval time6–8 minutes (peak hours)Under 30 secondsObserved queue backlog (mid-morning)4–6 waiting patientsNoticeably shorter, per staff reportCross-doctor interaction catchesNone possible (paper process)1 real case caught during the pilot week
+00404: "During a one-week pilot with one doctor and both front-desk staff, coordinated by [Member 3], front-desk staff reported the queue backlog during peak hours was noticeably shorter; the pilot doctor reported the interaction alert caught one real near-duplicate prescription during the pilot week."
+00405: 2. Project Conclusion
+00406: 2.1 Achievements
+00407: Assess results against the project objectives as mentioned in the Chapter 2, covering both organizational/operational and system outcomes.
+00408: What to include
+00409: Checklist mapping each objective to achieved/partially achieved/not achieved.
+00410: [TABLE] HOW TO WRITE THIS SECTION•  Report on the operational objectives with the same rigor as system-capability objectives.•  Mirror the exact wording of your project objectives here so the comparison is unambiguous.
+00412: EXAMPLE — MedRecord: Achievements
+00413: [TABLE] Project ObjectivesStatusEvidence1. Reduce retrieval time to under 30 secondsAchieved in pilotSection 1 (chapter 6)  pilot measurement; full 3-doctor rollout not yet measured.2. Cross-doctor interaction alertAchievedTC-04; 1 real case caught during the pilot.4. Staff ease-of-use rating ≥ 4/5Achieved for piloted group4.3/5 average from 3 pilot participants.
+00415: 2.2 Limitations
+00416: State honestly what remains unresolved, both technical and organizational.
+00417: What to include
+00418: Technical limitations.
+00419: Organizational/process limitations (e.g., partial rollout only, remaining staff training needed).
+00420: [TABLE] HOW TO WRITE THIS SECTION•  Include at least one organizational limitation alongside technical ones
+00422: [TABLE] EXAMPLE — MedRecord: Limitations"The pilot covered only 1 of 3 doctors; the remaining two doctors' historical charts have not yet completed the migration-and-review step described and full rollout will require each doctor to complete that review before their patients' interaction checks can be enabled."
+00424: 3. Future Work
+00425: Suggest concrete next steps, technical and organizational.
+00426: What to include
+00427: 3–5 specific enhancements, including any process/organizational follow-ups.
+00428: [TABLE] HOW TO WRITE THIS SECTION•  Tie items back to Section 2 (Chapter 2)'s out-of-scope list where relevant.
+00430: [TABLE] EXAMPLE — MedRecord: Future WorkComplete historical-record migration and review for the remaining two doctors.Add insurance-claims processing integration (explicitly out-of-scope in Section 2, Chapter 2).Extend the interaction-check reference table with periodic updates from a maintained drug-interaction database.

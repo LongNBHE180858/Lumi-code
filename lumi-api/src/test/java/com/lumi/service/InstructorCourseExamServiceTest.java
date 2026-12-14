@@ -51,6 +51,12 @@ class InstructorCourseExamServiceTest {
     QuestionOptionRepository questionOptions;
 
     @Mock
+    QuestionKnowledgeLinkRepository questionKnowledgeLinks;
+
+    @Mock
+    KnowledgeNodeRepository knowledgeNodes;
+
+    @Mock
     UserRepository users;
 
     @Mock
@@ -95,6 +101,25 @@ class InstructorCourseExamServiceTest {
     @AfterEach
     void tearDown() {
         SecurityContextHolder.clearContext();
+    }
+
+    @Test
+    void updateCourseExamCannotRestoreFiniteLimitOrDelayedPublication() {
+        Exam exam = new Exam()
+            .id(100L)
+            .course(course)
+            .assessmentType("EXAM")
+            .version(0L)
+            .maxAttempts(1)
+            .resultReleaseMode("AFTER_CLOSE")
+            .answerReleaseMode("NEVER");
+        doReturn(exam).when(service).ownedExam(1L, 100L);
+        service.updateExam(1L, 100L, new UpdateExamInput("Đề sau sửa", 15, BigDecimal.valueOf(70), 5, false, null));
+        assertThat(exam.getMaxAttempts()).isNull();
+        assertThat(exam.getResultReleaseMode()).isEqualTo("ON_SUBMIT");
+        assertThat(exam.getAnswerReleaseMode()).isEqualTo("ON_SUBMIT");
+        assertThat(exam.getPassScore()).isEqualByComparingTo("70");
+        verify(exams).saveAndFlush(exam);
     }
 
     @Test
@@ -156,6 +181,9 @@ class InstructorCourseExamServiceTest {
         assertThat(saved.getAssessmentType()).isEqualTo("EXAM");
         assertThat(saved.getCourse()).isSameAs(course);
         assertThat(saved.getDurationMinutes()).isEqualTo(90);
+        assertThat(saved.getMaxAttempts()).isNull();
+        assertThat(saved.getResultReleaseMode()).isEqualTo("ON_SUBMIT");
+        assertThat(saved.getAnswerReleaseMode()).isEqualTo("ON_SUBMIT");
     }
 
     @Test
@@ -419,5 +447,39 @@ class InstructorCourseExamServiceTest {
         service.deleteQuestionFromExam(1L, 50L, 201L);
 
         verify(examQuestions).deleteByExamIdAndQuestionId(50L, 201L);
+    }
+
+    @Test
+    void addQuestionToExam_MultipleKnowledgeNodeIds_SavesAllLinks() {
+        Exam exam = new Exam().id(50L);
+        doReturn(exam).when(service).ownedExam(1L, 50L);
+
+        KnowledgeNode kn1 = new KnowledgeNode().id(11L).title("Kiến thức A");
+        KnowledgeNode kn2 = new KnowledgeNode().id(12L).title("Kiến thức B");
+        when(knowledgeNodes.findAllById(anyIterable())).thenReturn(List.of(kn2, kn1));
+
+        List<OptionInput> options = List.of(new OptionInput(null, "A", true, 0), new OptionInput(null, "B", false, 1));
+        QuestionInput input = new QuestionInput(
+            null,
+            "Câu tổng hợp?",
+            "MCQ",
+            "MEDIUM",
+            "Giải thích",
+            BigDecimal.ONE,
+            0,
+            options,
+            null,
+            null,
+            List.of(11L, 12L)
+        );
+
+        when(examMapper.toDetailDto(exam)).thenReturn(
+            new ExamDetailDTO(50L, "Exam", "EXAM", 30, null, 1, false, null, 1L, null, null, List.of(), null)
+        );
+
+        service.addQuestionToExam(1L, 50L, input);
+
+        verify(questionKnowledgeLinks).deleteByQuestionId(any());
+        verify(questionKnowledgeLinks, times(2)).save(any(QuestionKnowledgeLink.class));
     }
 }

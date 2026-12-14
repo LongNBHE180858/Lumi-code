@@ -21,7 +21,8 @@ public class InstructorCourseHelper {
         exam.setAssessmentType(assessmentType);
         exam.setDurationMinutes(input.durationMinutes() != null ? input.durationMinutes() : 0);
         exam.setPassScore(input.passScore() != null ? input.passScore() : BigDecimal.valueOf(60.00));
-        exam.setMaxAttempts(input.maxAttempts() != null ? input.maxAttempts() : 1);
+        if (CourseExamPolicy.isExamType(assessmentType)) exam.setMaxAttempts(null);
+        else exam.setMaxAttempts(input.maxAttempts() != null ? input.maxAttempts() : 1);
         exam.setShuffleQuestions(Boolean.TRUE.equals(input.shuffleQuestions()));
         exam.setResultReleaseMode("ON_SUBMIT");
         exam.setAnswerReleaseMode("ON_SUBMIT");

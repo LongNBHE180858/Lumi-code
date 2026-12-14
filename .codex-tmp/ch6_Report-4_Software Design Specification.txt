@@ -1,0 +1,1117 @@
+0009 P CAPSTONE PROJECT REPORT
+0010 P Report 4 – Software Design Specification
+0018 P – Hanoi, October 2026 –
+0020 P Table of Contents
+0021 SDT Change Log5I. High Level Design61. Software Architecture62. Package Diagram73. Database Design103.1 jhi_user103.2 jhi_user_authority113.3 jhi_authority113.4 user_profiles113.5 teacher_verifications123.6 parent_student_links123.7 auth_sessions133.8 subjects143.9 grades143.10 courses143.11 chapters153.12 lessons153.13 course_materials163.14 course_en
+0023 P Change Log
+0024 TABLE
+   000 | Date | A*M, D | In charge | Change Description
+   001 | 11/11/2026 | M | Ngo Thanh Binh | Update database design
+   002 |  |  |  | 
+   003 |  |  |  | 
+   004 |  |  |  | 
+   005 |  |  |  | 
+   006 |  |  |  | 
+   007 |  |  |  | 
+   008 |  |  |  | 
+   009 |  |  |  | 
+   010 |  |  |  | 
+   011 |  |  |  | 
+   012 |  |  |  | 
+   013 |  |  |  | 
+0025 P *A - Added M - Modified D - Deleted
+0027 P I. High Level Design
+0028 P 1. Software Architecture
+0030 P Figure I 1.1. Software Architecture
+0031 P Architecture component descriptions
+0032 TABLE
+   000 | No | Component | Description
+   001 | Client Tier
+   002 | 01 | Web Application | Provides the user interface for students, instructors, parents, reviewers, and administrators. It is built with React and TypeScript and communicates with the backend through REST APIs.
+   003 | 02 | Pages and UI Components | Display learning materials, forms, assessments, reports, and management screens. They collect user input and display results returned by the backend.
+   004 | Application Tier
+   005 | 01 | JWT Security Filter | Validates JWT access tokens and establishes the authenticated user before protected requests reach the controllers. Spring Security applies access rules based on user roles and permissions.
+   006 | 02 | Controllers | Receive REST API requests, validate input, call the appropriate services, and return HTTP responses to the client.
+   007 | 03 | Services | Implement business rules for courses, classes, assessments, learning progress, content review, order payments, 7% tax withholding & monthly reconciliation, wallet payouts, and subscriptions. They coordinate database access and service integrations.
+   008 | 04 | Repositories | Provide data access operations for application entities through Spring Data JPA. They support saving, updating, deleting, and querying records.
+   009 | 05 | JPA / Hibernate | Map application entities to PostgreSQL tables and execute database operations used by the repositories.
+   010 | 06 | Integration Service | Manages communication between the backend, the fine-tuned AI service, and external providers. It handles outgoing requests, incoming callbacks, responses, and integration errors.
+   011 | Data Tier
+   012 | 01 | PostgreSQL | Stores persistent system data including tables.
+   013 | 02 | Redis | Caches frequently accessed or temporary data to reduce repeated database queries and improve response times.
+   014 | AI Service Tier
+   015 | 01 | Fine-tuned Model | Runs a pre-trained model adapted using selected training data. It receives requests from the backend and generates responses for the AI functions assigned to this model.
+   016 | External Services
+   017 | 01 | SePay | Provides payment transaction notifications through webhooks. The backend verifies these notifications and updates the corresponding payment records.
+   018 | 02 | Cloudflare R2 | Stores uploaded documents, images, and video files (PDF, docx). The backend manages file metadata and controls access to these resources.
+   019 | 03 | External AI API | Provides access to externally hosted AI models for functions such as lesson summaries, learning assistance, and question generation. The backend supplies relevant learning content when required.
+   020 | 04 | Gmail Service | Sends system emails, such as account activation messages, password reset instructions, and notifications, through a configured Gmail account.
+   021 | 05 | Zalo Service | Provides an external communication channel for users who communicate through Zalo.
+   022 | Infrastructure Components
+   023 | 01 | Frontend Nginx | Serves the static HTML, CSS, and JavaScript files produced by the frontend production build.
+   024 | 02 | Nginx Reverse Proxy | Receives incoming web requests and forwards API requests to the Spring Boot backend. It can also handle HTTPS connections.
+   025 | 03 | Hostinger DNS | Resolves the application domain name to the configured server address, allowing users to locate the application.
+   026 | 04 | Docker | Packages and runs the backend and database in containers, providing a consistent runtime environment across deployments.
+0033 P 2. Package Diagram
+0034 P 2.1 Front-end
+0036 P Figure IV.1.2.1: Front End Package Diagram
+0037 P Package descriptions
+0038 TABLE
+   000 | No | Package | Description
+   001 | 01 | node_modules | Third-party npm libraries used by the frontend, such as React, Redux, and Axios.
+   002 | 02 | content | Static assets, including images and CSS files.
+   003 | 03 | src | The main frontend application code.
+   004 | 04 | module | Screens organized by feature, such as student, instructor, and account features.
+   005 | 05 | entities | Screens and code organized around data types, such as courses, lessons, and feedback.
+   006 | 06 | config | Application setup, including the store, Axios, and middleware.
+   007 | 07 | shared | Reusable code for API calls, authentication, models, layouts, and utilities.
+0039 P 2.1 Back-end
+0041 P Figure IV.1.2.1: Front End Package Diagram
+0042 P Package descriptions
+0043 TABLE
+   000 | No | Package | Description
+   001 | 01 | web.rest | Handles HTTP requests and responses between the client and the application.
+   002 | 02 | Implement | Provides concrete implementations of service interfaces.
+   003 | 03 | Service | Contains and executes the application's business logic.
+   004 | 04 | service .mapper | Converts data between entities, models, and DTOs.
+   005 | 05 | Repository | Provides data access operations between the application and database.
+   006 | 06 | Model | Represents the application's domain entities and their data.
+   007 | 07 | service .dto | Defines objects used to transfer data between application layers.
+   008 | 08 | Config | Contains application configuration and system settings.
+   009 | 09 | domain.enumeration | Defines predefined constants and enumerated values used by the application.
+   010 | 10 | web.rest.errors | Defines and handles application-specific exceptions and errors.
+   011 | 11 | aop.logging | Provides logging information about exceptions and calling api.
+0044 P 3. Database Design
+0046 P Figure I 3.1. Database Diagram
+0047 P 3.1 jhi_user
+0048 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL, PRIMARY KEY | User identifier, the supplied DDL declares no identity or auto-increment default.
+   002 | login | VARCHAR(50) | NOT NULL; UNIQUE | Login identifier; the supplied DDL does not declare a character-pattern CHECK.
+   003 | password_hash | VARCHAR(60) | NOT NULL | Password hash; store the hash rather than plaintext.
+   004 | first_name | VARCHAR(50) | NULL | User given name.
+   005 | last_name | VARCHAR(50) | NULL | User family name.
+   006 | email | VARCHAR(191) | NULL, UNIQUE | Email address.
+   007 | image_url | VARCHAR(256) | NULL | Profile image URL.
+   008 | activated | BOOLEAN | NOT NULL | Whether the account is activated; no default is declared.
+   009 | lang_key | VARCHAR(10) | NULL | Preferred language key.
+   010 | activation_key | VARCHAR(20) | NULL | Account-activation key.
+   011 | reset_key | VARCHAR(20) | NULL | Password-reset key.
+   012 | created_by | VARCHAR(50) | NOT NULL | Creator login or audit identifier.
+   013 | created_date | TIMESTAMP | NULL | Created date timestamp.
+   014 | reset_date | TIMESTAMP | NULL | Password-reset request timestamp.
+   015 | last_modified_by | VARCHAR(50) | NULL | Last modifier login or audit identifier.
+   016 | last_modified_date | TIMESTAMP | NULL | Last modified date timestamp.
+0049 P 3.2 jhi_user_authority
+0050 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | user_id | BIGINT | NOT NULL, Part of PRIMARY KEY (user_id, authority_name), FOREIGN KEY (user_id) REFERENCES public.jhi_user(id) | User identifier.
+   002 | authority_name | VARCHAR(50) | NOT NULL; Part of PRIMARY KEY (user_id, authority_name), FOREIGN KEY (authority_name) REFERENCES public.jhi_authority("name") | Authority assigned to the user.
+0051 P 3.3 jhi_authority
+0052 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | name | VARCHAR(50) | NOT NULL; PRIMARY KEY | Authority/role name, primary key.
+0053 P 3.4 user_profiles
+0054 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for user_profiles.
+   002 | phone_number | VARCHAR(20) | UNIQUE | Phone number.
+   003 | bio | TEXT | NULL | User biography.
+   004 | school_name | VARCHAR(255) | NULL | School name.
+   005 | grade_level | INTEGER | NULL | School grade level; the database permits grades 1–12.
+   006 | is_2_fa_enabled | BOOLEAN | NULL | Is 2 fa enabled.
+   007 | instructor_status | VARCHAR(255) | NULL | Instructor profile status.
+   008 | updated_at | TIMESTAMP | NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   009 | birth_date | DATE | NULL | Birth date.
+   010 | user_id | BIGINT | NOT NULL; UNIQUE; FOREIGN KEY REFERENCES jhi_user(id) | User identifier.
+   011 | instructor_rejection_reason | VARCHAR(2000) | NULL | Instructor rejection reason.
+   012 | instructor_reviewed_at | TIMESTAMP | NULL | Instructor reviewed at.
+0055 P 3.5 teacher_verifications
+0056 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | identity_document_url | VARCHAR(1000) | NULL | URL of the document submitted for identity verification.
+   003 | verification_status | VARCHAR(20) | NULL | Verification outcome, documented values: PENDING, APPROVED, REJECTED (no CHECK declared).
+   004 | notes | TEXT | NULL | Notes.
+   005 | submitted_at | TIMESTAMP | NULL | Submitted at timestamp.
+   006 | approved_at | TIMESTAMP | NULL | Approved at timestamp.
+   007 | reviewed_at | TIMESTAMP | NULL | Reviewed at timestamp.
+   008 | user_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | User identifier.
+   009 | reviewed_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Reviewed by identifier.
+   010 | national_id_encrypted | TEXT | NULL | National id encrypted.
+   011 | national_id_hash | VARCHAR(64) | UNIQUE | National id hash.
+   012 | tax_id_encrypted | TEXT | NULL | Tax id encrypted.
+   013 | bank_code | VARCHAR(50) | NULL | Bank code.
+   014 | bank_name | VARCHAR(255) | NULL | Bank name.
+   015 | bank_account_encrypted | TEXT | NULL | Bank account encrypted.
+   016 | account_holder_name | VARCHAR(255) | NULL | Account holder name.
+   017 | consent_accepted_at | TIMESTAMP | NULL | Consent accepted at.
+   018 | consent_ip_address | VARCHAR(64) | NULL | Consent ip address.
+   019 | consent_policy_version | VARCHAR(50) | NULL | Consent policy version.
+   020 | rejection_reason | TEXT | NULL | Rejection reason.
+0058 P 3.6 parent_student_links
+0059 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | link_code | VARCHAR(10) | NOT NULL; UNIQUE | Code used to establish the parent–student link.
+   003 | status | VARCHAR(20) | NULL | Status.
+   004 | linked_at | TIMESTAMP | NULL | Linked at timestamp.
+   005 | created_at | TIMESTAMP | NOT NULL | Created at timestamp.
+   006 | code_expires_at | TIMESTAMP | NOT NULL | Code expires at timestamp.
+   007 | confirmed_at | TIMESTAMP | NULL | Confirmed at timestamp.
+   008 | revoked_at | TIMESTAMP | NULL | Revoked at timestamp.
+   009 | relationship_type | VARCHAR(30) | NULL | Self-declared relationship; does not itself verify guardianship.
+   010 | guardian_verification_status | VARCHAR(20) | NOT NULL | Guardian verification status.
+   011 | guardian_verified_at | TIMESTAMP | NULL | Guardian verified at timestamp.
+   012 | guardian_verification_note | TEXT | NULL | Evidence or notes supporting guardian verification.
+   013 | parent_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Linked parent account identifier.
+   014 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Student identifier.
+   015 | confirmed_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Confirmed by identifier.
+   016 | guardian_verified_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Guardian-verification reviewer; may be NULL for automated verification.
+   017 | monitoring_consented_at | TIMESTAMP | NULL | Monitoring consented at.
+   018 | monitoring_consent_revoked_at | TIMESTAMP | NULL | Monitoring consent revoked at.
+   019 | monitoring_consent_version | VARCHAR(30) | NULL | Monitoring consent version.
+0060 P 3.7 auth_sessions
+0061 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | device_info | VARCHAR(255) | NULL | Client device description.
+   003 | refresh_token | VARCHAR(255) | UNIQUE | Refresh-token field retained in the supplied schema.
+   004 | expires_at | TIMESTAMP | NOT NULL | Expires at timestamp.
+   005 | is_revoked | BOOLEAN | NULL | Whether the session has been revoked.
+   006 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   007 | refresh_token_hash | VARCHAR(255) | UNIQUE | Hash of the refresh token.
+   008 | user_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | User identifier.
+0062 P 3.8 subjects
+0063 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | name | VARCHAR(100) | NOT NULL; UNIQUE | Name.
+   003 | description | TEXT | NULL | Description.
+0064 P 3.9 grades
+0065 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | level | INTEGER | NOT NULL; UNIQUE | School grade number, the database permits grades 1–12.
+   003 | name | VARCHAR(50) | NOT NULL | Name.
+0066 P 3.10 courses
+0067 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | description | TEXT | NULL | Description.
+   004 | thumbnail_url | VARCHAR(1000) | NULL | Thumbnail url.
+   005 | price | DECIMAL(21, 2) | NULL | Price.
+   006 | short_description | VARCHAR(1000) | NULL | Short description.
+   007 | book_series | VARCHAR(100) | NULL | Textbook/book-series label.
+   008 | target_audience | VARCHAR(1000) | NULL | Target audience.
+   009 | prerequisites | VARCHAR(1000) | NULL | Prerequisites.
+   010 | learning_objectives | JSONB | NULL | Ordered JSON array of learning-objective strings, as documented, no JSON-shape CHECK declared.
+   011 | intro_video_url | VARCHAR(1000) | NULL | Persistent cloud URL for the introductory video.
+   012 | valid_duration_days | INTEGER | NULL | Legacy access duration in days, newer flows use access_duration_value and access_duration_unit.
+   013 | access_duration_value | INTEGER | NULL | Numeric access-duration value, interpreted using access_duration_unit.
+   014 | access_duration_unit | VARCHAR(10) | NULL | Access-duration unit: DAY, MONTH, YEAR, only enforced where a CHECK is declared.
+   015 | version | BIGINT | NOT NULL | Version value for application concurrency/version handling, no automatic increment is declared.
+   016 | status | VARCHAR(255) | NULL | Status.
+   017 | is_deleted | BOOLEAN | NULL | Soft-deletion flag.
+   018 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   019 | updated_at | TIMESTAMP | NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   020 | storage_limit_bytes | BIGINT | NULL | Course storage allowance in bytes.
+   021 | author_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Author identifier.
+   022 | subject_id | BIGINT | FOREIGN KEY REFERENCES subjects(id) | Subject identifier.
+   023 | grade_id | BIGINT | FOREIGN KEY REFERENCES grades(id) | Grade identifier.
+   024 | is_system_course | BOOLEAN | DEFAULT FALSE | Is system course.
+   025 | semester | INTEGER | NULL | Semester.
+0068 P 3.11 chapters
+0069 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | order_index | INTEGER | NOT NULL | Display or processing order, only constrained to be nonnegative where a CHECK is declared.
+   004 | course_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES courses(id) | Course identifier.
+   005 | knowledge_node_id | BIGINT | FOREIGN KEY REFERENCES knowledge_nodes(id) | Foreign key reference (knowledge_nodes(id)).
+0070 P 3.12 lessons
+0071 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | description | TEXT | NULL | Description.
+   004 | content_type | VARCHAR(20) | NOT NULL | Lesson format, documented values: VIDEO, TEXT, SCORM, DOCUMENT (no CHECK declared).
+   005 | video_url | VARCHAR(1000) | NULL | Persistent video URL, may be absent for document lessons.
+   006 | video_file_name | VARCHAR(255) | NULL | Video file name.
+   007 | video_size_bytes | BIGINT | NULL | Video file size in bytes.
+   008 | order_index | INTEGER | NOT NULL | Display or processing order, only constrained to be nonnegative where a CHECK is declared.
+   009 | is_preview | BOOLEAN | NULL | Whether the lesson is available as a preview.
+   010 | duration_minutes | INTEGER | NULL | Duration in minutes.
+   011 | status | VARCHAR(255) | NULL | Status.
+   012 | duration_seconds | INTEGER | NULL | Duration in seconds.
+   013 | video_object_key | VARCHAR(1000) | NULL | Cloud-storage key for the lesson video.
+   014 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   015 | chapter_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES chapters(id) | Chapter identifier.
+   016 | knowledge_node_id | BIGINT | FOREIGN KEY REFERENCES knowledge_nodes(id) | Foreign key reference (knowledge_nodes(id)).
+0072 P 3.13 course_materials
+0073 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | file_name | VARCHAR(255) | NULL | File name.
+   003 | display_name | VARCHAR(255) | NULL | Display name.
+   004 | mime_type | VARCHAR(100) | NULL | Mime type.
+   005 | order_index | INTEGER | NULL | Display or processing order, only constrained to be nonnegative where a CHECK is declared.
+   006 | file_type | VARCHAR(20) | NOT NULL | Course Builder formats are documented as PDF and DOCX, no CHECK limits values.
+   007 | file_url | VARCHAR(1000) | NOT NULL | File url.
+   008 | file_size_bytes | BIGINT | NULL | File size in bytes.
+   009 | file_object_key | VARCHAR(1000) | NULL | Cloud-storage object key.
+   010 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   011 | lesson_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES lessons(id) | Lesson identifier.
+   012 | summary | TEXT | NULL | Summary.
+   013 | material_purpose | VARCHAR(20) | NOT NULL; DEFAULT 'THEORY'; CHECK (material_purpose IN ('THEORY','SUPPLEMENT')) | Material purpose.
+   014 | page_count | INTEGER | CHECK (page_count IS NULL OR page_count > 0) | Page count.
+0074 P 3.14 course_enrollments
+0075 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | progress_percent | DECIMAL(21, 2) | NULL | Aggregate course progress percentage, no range CHECK is declared.
+   003 | status | VARCHAR(20) | NULL | Status.
+   004 | enrolled_at | TIMESTAMP | NULL | Enrolled at timestamp.
+   005 | expires_at | TIMESTAMP | NOT NULL | Expires at timestamp.
+   006 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   007 | course_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES courses(id); UNIQUE (course_id, student_id) | Course identifier.
+   008 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id); UNIQUE (course_id, student_id) | Student identifier.
+   009 | last_accessed_lesson_id | BIGINT | FOREIGN KEY REFERENCES lessons(id) | Last accessed lesson identifier.
+   010 | access_source | VARCHAR(10) | NOT NULL; DEFAULT 'LEGACY'; CHECK (access_source IN ('LEGACY','FREE','PURCHASE')) | Access source.
+0076 P 3.15 wishlists
+0077 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for wishlists.
+   002 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   003 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Student identifier.
+   004 | course_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES courses(id) | Course identifier.
+0078 P 3.16 course_reviews
+0079 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | rating | INTEGER | NULL | Student course rating on a 1–5 scale.
+   003 | content | TEXT | NULL | Content.
+   004 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   005 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   006 | course_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES courses(id); UNIQUE (course_id, student_id) | Course identifier.
+   007 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id); UNIQUE (course_id, student_id) | Student identifier.
+0080 P 3.17 classes
+0081 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | name | VARCHAR(255) | NOT NULL | Name.
+   003 | description | TEXT | NULL | Description.
+   004 | join_code | VARCHAR(10) | UNIQUE | Unique class-joining code.
+   005 | join_mode | VARCHAR(255) | NULL | Class membership admission mode.
+   006 | max_students | INTEGER | NULL | Max students.
+   007 | current_students | INTEGER | NOT NULL; DEFAULT 0 | Stored class member count.
+   008 | status | VARCHAR(255) | NULL | Status.
+   009 | is_deleted | BOOLEAN | NULL | Soft-deletion flag.
+   010 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   011 | join_code_expires_at | TIMESTAMP | NULL | Join code expires at timestamp.
+   012 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   013 | instructor_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Instructor identifier.
+   014 | subject_id | BIGINT | FOREIGN KEY REFERENCES subjects(id) | Subject identifier.
+   015 | grade_id | BIGINT | FOREIGN KEY REFERENCES grades(id) | Grade identifier.
+   016 | curriculum_version | INTEGER | NOT NULL; DEFAULT 0 | Curriculum version.
+   017 | announcements | JSONB | NOT NULL; DEFAULT '[]'::jsonb | Announcements.
+0082 P 3.18 class_members
+0083 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | status | VARCHAR(20) | NULL | Membership outcome, documented values: PENDING, APPROVED, REJECTED (no CHECK declared).
+   003 | joined_at | TIMESTAMP | NULL | Joined at timestamp.
+   004 | requested_at | TIMESTAMP | NOT NULL | Requested at timestamp.
+   005 | left_at | TIMESTAMP | NULL | Left at timestamp.
+   006 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   007 | study_class_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES classes(id); UNIQUE (study_class_id, student_id) | Foreign key reference (classes(id)).
+   008 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id); UNIQUE (study_class_id, student_id) | Student identifier.
+   009 | applied_at | TIMESTAMP | NULL | Applied at.
+   010 | approved_at | TIMESTAMP | NULL | Approved at.
+   011 | decision_reason | VARCHAR(500) | NULL | Decision reason.
+   012 | instructor_remark | VARCHAR(2000) | NULL | Instructor remark.
+   013 | remark_updated_at | TIMESTAMP | NULL | Remark updated at.
+   014 | lesson_activity | JSONB | NOT NULL; DEFAULT '{}'::jsonb | Lesson activity.
+0084 P 3.19 class_materials
+0085 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | file_type | VARCHAR(20) | NOT NULL | File format/type label.
+   004 | file_url | VARCHAR(1000) | NOT NULL | File url.
+   005 | file_size_bytes | BIGINT | NOT NULL | File size in bytes.
+   006 | uploaded_at | TIMESTAMP | NULL | Uploaded at timestamp.
+   007 | file_object_key | VARCHAR(1000) | NULL | Cloud-storage object key.
+   008 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   009 | study_class_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES classes(id) | Foreign key reference (classes(id)).
+   010 | order_index | INTEGER | NOT NULL; DEFAULT 0 | Order index.
+   011 | status | VARCHAR(20) | NOT NULL; DEFAULT 'PUBLISHED' | Status.
+   012 | description | TEXT | NULL | Description.
+   013 | video_url | VARCHAR(1000) | NULL | Video url.
+   014 | video_object_key | VARCHAR(1000) | NULL | Video object key.
+   015 | video_size_bytes | BIGINT | NULL | Video size bytes.
+   016 | ai_summary | TEXT | NULL | Ai summary.
+0086 P 3.20 system_plans
+0087 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | name | VARCHAR(100) | NOT NULL | Name.
+   003 | price | DECIMAL(21, 2) | NOT NULL | Price.
+   004 | duration_days | INTEGER | NOT NULL | Duration days.
+   005 | storage_quota_mb | BIGINT | NOT NULL | Plan storage allowance in megabytes.
+   006 | ai_generation_limit | INTEGER | NOT NULL | AI-generation allowance for the configured limit period.
+   007 | package_key | VARCHAR(36) | NULL | Package key.
+   008 | max_classes | INTEGER | NOT NULL | Max classes.
+   009 | plan_type | VARCHAR(30) | NOT NULL | Plan type.
+   010 | target_role | VARCHAR(20) | NOT NULL | Target role.
+   011 | status | VARCHAR(20) | NOT NULL | Status.
+   012 | ai_limit_period | VARCHAR(20) | NOT NULL | Period used to calculate the AI-generation allowance.
+   013 | features | TEXT | NOT NULL | JSON plan-feature configuration.
+   014 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+0088 P 3.21 student_roadmap_analyses
+0089 SDT ColumnTypeConstraintsNotesidBIGINTNOT NULL; PRIMARY KEYPrimary key identifier for student_roadmap_analyses.student_idBIGINTNOT NULL; FOREIGN KEY REFERENCES jhi_user(id)Foreign key reference (jhi_user(id)).requested_by_idBIGINTNOT NULL; FOREIGN KEY REFERENCES jhi_user(id)Foreign key reference (jhi_user(id)).subject_idBIGINTNOT NULL; FOREIGN KEY REFE
+0090 P 3.22 orders
+0091 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | original_price | DECIMAL(21, 2) | NOT NULL | Price before discounts.
+   003 | discount_amount | DECIMAL(21, 2) | NULL | Discount applied to the order.
+   004 | final_price | DECIMAL(21, 2) | NOT NULL | Amount payable after discounts.
+   005 | revenue_split_rate | VARCHAR(10) | NULL | Legacy revenue-split label.
+   006 | status | VARCHAR(255) | NULL | Status.
+   007 | idempotency_key | VARCHAR(200) | UNIQUE | Unique operation key used by the application to prevent duplicate processing.
+   008 | row_version | BIGINT | NULL | Version value for application concurrency handling; no automatic increment is declared.
+   009 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   010 | instructor_share_percent | DECIMAL(21, 2) | NULL | Instructor revenue percentage captured for the purchase.
+   011 | instructor_amount | DECIMAL(21, 2) | NULL | Instructor revenue amount.
+   012 | platform_amount | DECIMAL(21, 2) | NULL | Platform revenue amount.
+   013 | order_type | VARCHAR(20) | NOT NULL; CHECK (order_type = 'PREMIUM' OR student_id IS NOT NULL) | Order type.
+   014 | expires_at | TIMESTAMP | NOT NULL | Deadline for completing payment for the pending order.
+   015 | paid_at | TIMESTAMP | NULL | Paid at timestamp.
+   016 | access_duration_value | INTEGER | NULL | Numeric access-duration value, interpreted using access_duration_unit.
+   017 | access_duration_unit | VARCHAR(10) | NULL | Access-duration unit: DAY, MONTH, YEAR; only enforced where a CHECK is declared.
+   018 | entitlement_starts_at | TIMESTAMP | NULL | Start of the purchased access entitlement.
+   019 | entitlement_expires_at | TIMESTAMP | NULL | Expiry of the purchased access entitlement.
+   020 | entitlement_status | VARCHAR(20) | NULL | Entitlement status.
+   021 | plan_snapshot | TEXT | NULL | Plan entitlements captured at purchase.
+   022 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   023 | pricing_snapshot | TEXT | NULL | Price, and revenue-sharing policy captured at purchase; backend validation must keep it consistent with monetary columns.
+   024 | student_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id); CHECK (order_type = 'PREMIUM' OR student_id IS NOT NULL) | Student identifier.
+   025 | course_id | BIGINT | FOREIGN KEY REFERENCES courses(id) | Course identifier.
+   026 | plan_id | BIGINT | FOREIGN KEY REFERENCES system_plans(id) | Plan identifier.
+   027 | buyer_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Foreign key reference (jhi_user(id)).
+   028 | receipt_sent_at | TIMESTAMP | NULL | Receipt sent at.
+0092 P 3.23 payments
+0093 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | gateway | VARCHAR(50) | NOT NULL; UNIQUE (gateway, provider_event_id) | Payment-provider identifier. Payment gateway name (currently SEPAY); no CHECK restricts the provider name.
+   003 | transaction_no | VARCHAR(255) | UNIQUE | Unique payment transaction identifier.
+   004 | amount | DECIMAL(21, 2) | NOT NULL | Amount.
+   005 | status | VARCHAR(20) | NULL | Status.
+   006 | paid_at | TIMESTAMP | NULL | Paid at timestamp.
+   007 | payment_reference | VARCHAR(255) | NULL | Payment reconciliation reference.
+   008 | provider_event_id | VARCHAR(255) | UNIQUE (gateway, provider_event_id) | Provider event identifier; unique together with gateway.
+   009 | received_at | TIMESTAMP | NULL | Received at timestamp.
+   010 | order_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES orders(id) | Order identifier.
+0094 P 3.24 refunds
+0095 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | amount | DECIMAL(21, 2) | NOT NULL | Amount.
+   003 | reason | TEXT | NULL | Reason.
+   004 | status | VARCHAR(20) | NULL | Status.
+   005 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   006 | processed_at | TIMESTAMP | NULL | Processed at timestamp.
+   007 | review_note | TEXT | NULL | Review note.
+   008 | refund_reference | VARCHAR(255) | NULL | Refund reconciliation reference.
+   009 | access_revoked_at | TIMESTAMP | NULL | Access revoked at timestamp.
+   010 | order_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES orders(id) | Order identifier.
+   011 | payment_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES payments(id) | Payment identifier.
+   012 | processed_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Processed by identifier.
+0096 P 3.25 instructor_wallets
+0097 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | pending_amount | DECIMAL(21, 2) | NULL | Wallet balance awaiting release.
+   003 | available_amount | DECIMAL(21, 2) | NULL | Wallet balance available for withdrawal.
+   004 | row_version | BIGINT | NULL | Version value for application concurrency handling; no automatic increment is declared.
+   005 | instructor_id | BIGINT | NOT NULL; UNIQUE; FOREIGN KEY REFERENCES jhi_user(id) | Instructor identifier.
+0098 P 3.26 wallet_transactions
+0099 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | type | VARCHAR(255) | NOT NULL | Type.
+   003 | amount | DECIMAL(21, 2) | NOT NULL | Amount.
+   004 | status | VARCHAR(20) | NOT NULL | Ledger release status; documented values: PENDING_HOLD, RELEASED (no CHECK declared).
+   005 | idempotency_key | VARCHAR(200) | UNIQUE | Unique operation key used by the application to prevent duplicate processing.
+   006 | occurred_at | TIMESTAMP | NULL | Occurred at timestamp.
+   007 | balance_bucket | VARCHAR(20) | NOT NULL | Wallet bucket affected by the ledger entry.
+   008 | wallet_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES instructor_wallets(id) | Wallet identifier.
+   009 | order_id | BIGINT | FOREIGN KEY REFERENCES orders(id) | Order identifier.
+   010 | payout_request_id | BIGINT | FOREIGN KEY REFERENCES payout_requests(id) | Payout request identifier.
+   011 | refund_id | BIGINT | FOREIGN KEY REFERENCES refunds(id) | Refund identifier.
+0100 P 3.27 payout_requests
+0101 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | amount | DECIMAL(21, 2) | NOT NULL | Amount.
+   003 | bank_code | VARCHAR(50) | NOT NULL | Bank identifier.
+   004 | bank_account | VARCHAR(100) | NOT NULL | Bank account number.
+   005 | status | VARCHAR(20) | NULL | Status.
+   006 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   007 | account_holder_name | VARCHAR(255) | NOT NULL | Bank account holder name.
+   008 | processed_at | TIMESTAMP | NULL | Processed at timestamp.
+   009 | rejection_reason | TEXT | NULL | Rejection reason.
+   010 | transfer_reference | VARCHAR(255) | NULL | Bank-transfer reconciliation reference.
+   011 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   012 | wallet_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES instructor_wallets(id) | Wallet identifier.
+   013 | processed_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Processed by identifier.
+0102 P 3.28 question_banks
+0103 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | name | VARCHAR(255) | NOT NULL | Name.
+   003 | visibility | VARCHAR(20) | NOT NULL | Sharing scope of the record.
+   004 | created_at | TIMESTAMP | NOT NULL | Created at timestamp.
+   005 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert, updates require application logic.
+   006 | instructor_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Instructor identifier.
+   007 | subject_id | BIGINT | FOREIGN KEY REFERENCES subjects(id) | Subject identifier.
+   008 | grade_id | BIGINT | FOREIGN KEY REFERENCES grades(id) | Grade identifier.
+   009 | class_id | BIGINT | FOREIGN KEY REFERENCES classes(id) | Foreign key reference (classes(id)).
+   010 | usage_scope | VARCHAR(16) | NOT NULL; DEFAULT 'EXAM_ONLY' | Usage scope.
+0104 P 3.29 questions
+0105 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | content | TEXT | NOT NULL | Content.
+   003 | type | VARCHAR(20) | NOT NULL | Question format; documented values: MCQ, ESSAY, (no CHECK declared).
+   004 | difficulty | INTEGER | NULL | Question difficulty on a 1–5 scale.
+   005 | explanation | TEXT | NULL | Explanation.
+   006 | is_deleted | BOOLEAN | NULL | Soft-deletion flag.
+   007 | source_type | VARCHAR(20) | NOT NULL | Provenance or source classification.
+   008 | content_hash | VARCHAR(64) | NULL | Hash of content; no uniqueness constraint is declared.
+   009 | visibility | VARCHAR(20) | NOT NULL | Sharing scope of the record.
+   010 | version | BIGINT | NOT NULL | Version value for application concurrency/version handling; no automatic increment is declared.
+   011 | created_at | TIMESTAMP | NOT NULL | Created at timestamp.
+   012 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   013 | bank_id | BIGINT | FOREIGN KEY REFERENCES question_banks(id) | Bank identifier.
+   014 | created_by_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Created by identifier.
+   015 | ai_content_id | BIGINT | FOREIGN KEY REFERENCES ai_generated_contents(id) | Ai content identifier.
+   016 | subject_id | BIGINT | FOREIGN KEY REFERENCES subjects(id) | Subject identifier.
+   017 | grade_id | BIGINT | FOREIGN KEY REFERENCES grades(id) | Grade identifier.
+   018 | previous_question_id | BIGINT | FOREIGN KEY REFERENCES questions(id) | Previous question version; use a new ID to revise an already-used question. The backend prevents self-reference/cycles and preserves the old question.
+0106 P 3.30 question_options
+0107 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | content | TEXT | NOT NULL | Content.
+   003 | is_correct | BOOLEAN | NULL | Whether the answer or option is correct.
+   004 | order_index | INTEGER | NOT NULL | Display or processing order; only constrained to be nonnegative where a CHECK is declared.
+   005 | question_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES questions(id) | Question identifier.
+0108 P 3.31 exams
+0109 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | duration_minutes | INTEGER | NOT NULL | Duration in minutes.
+   004 | pass_score | DECIMAL(21, 2) | NOT NULL | Minimum score required to pass.
+   005 | max_attempts | INTEGER | NULL | Maximum permitted assessment attempts.
+   006 | shuffle_questions | BOOLEAN | NULL | Whether question ordering should be shuffled.
+   007 | status | VARCHAR(255) | NULL | Status.
+   008 | is_deleted | BOOLEAN | NULL | Soft-deletion flag.
+   009 | opens_at | TIMESTAMP | NULL | Opens at timestamp.
+   010 | closes_at | TIMESTAMP | NULL | Closes at timestamp.
+   011 | result_release_mode | VARCHAR(20) | NOT NULL | Controls when scores/results become visible.
+   012 | answer_release_mode | VARCHAR(20) | NOT NULL | Controls when answers become visible.
+   013 | version | BIGINT | NOT NULL | Version value for application concurrency/version handling; no automatic increment is declared.
+   014 | created_at | TIMESTAMP | NOT NULL | Created at timestamp.
+   015 | assessment_type | VARCHAR(30) | NOT NULL | Assessment purpose and delivery mode.
+   016 | video_trigger_seconds | DECIMAL(21, 2) | NULL | Position in the lesson video at which a checkpoint is triggered; separate from calendar opening/closing times.
+   017 | assessment_config | TEXT | NOT NULL | JSON assessment configuration; the backend validates schema_version and the structure for each assessment type.
+   018 | security_config | TEXT | NOT NULL | Browser-monitoring configuration only.
+   019 | study_class_id | BIGINT | FOREIGN KEY REFERENCES classes(id) | Foreign key reference (classes(id)).
+   020 | created_by_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Created by identifier.
+   021 | lesson_id | BIGINT | FOREIGN KEY REFERENCES lessons(id) | Lesson identifier.
+   022 | assigned_student_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Assigned student identifier.
+   023 | course_id | BIGINT | FOREIGN KEY REFERENCES courses(id) ON DELETE CASCADE | Foreign key reference (courses(id) ON DELETE CASCADE).
+   024 | chapter_id | BIGINT | FOREIGN KEY REFERENCES chapters(id) ON DELETE SET NULL | Foreign key reference (chapters(id) ON DELETE SET NULL).
+   025 | class_material_id | BIGINT | FOREIGN KEY REFERENCES class_materials(id) | Foreign key reference (class_materials(id)).
+   026 | access_code_encrypted | VARCHAR(255) | NULL | Access code encrypted.
+0110 P 3.32 exam_questions
+0111 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for exam_questions.
+   002 | order_index | INTEGER | NOT NULL | Display or processing order; only constrained to be nonnegative where a CHECK is declared.
+   003 | score | DECIMAL(21, 2) | NOT NULL | Maximum score allocated to this question in the assessment.
+   004 | exam_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES exams(id) | Exam identifier.
+   005 | question_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES questions(id) | Question identifier.
+0112 P 3.33 assignments
+0113 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | instructions | TEXT | NULL | Instructions.
+   004 | due_at | TIMESTAMP | NULL | Due at timestamp.
+   005 | max_score | DECIMAL(21, 2) | NULL | Max score.
+   006 | allow_late | BOOLEAN | NULL | Whether submissions after the deadline are allowed.
+   007 | is_deleted | BOOLEAN | NULL | Soft-deletion flag.
+   008 | status | VARCHAR(20) | NOT NULL | Status.
+   009 | created_at | TIMESTAMP | NOT NULL | Created at timestamp.
+   010 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   011 | study_class_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES classes(id) | Foreign key reference (classes(id)).
+   012 | assigned_by_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Assigned by identifier.
+   013 | exam_id | BIGINT | FOREIGN KEY REFERENCES exams(id) | Exam identifier.
+   014 | file_url | VARCHAR(1024) | NULL | File url.
+   015 | file_name | VARCHAR(255) | NULL | File name.
+   016 | file_type | VARCHAR(20) | NULL | File type.
+   017 | file_size_bytes | BIGINT | NULL | File size bytes.
+0114 P 3.34 assignment_submissions
+0115 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | content | TEXT | NULL | Content.
+   003 | score | DECIMAL(21, 2) | NULL | Score.
+   004 | teacher_feedback | TEXT | NULL | Teacher feedback.
+   005 | status | VARCHAR(20) | NULL | Submission state; documented values: SUBMITTED, GRADED, RETURNED (no CHECK declared).
+   006 | submitted_at | TIMESTAMP | NULL | Submitted at timestamp.
+   007 | attachments | TEXT | NOT NULL | JSON array of submission attachments, as documented; no JSON-array CHECK declared.
+   008 | graded_at | TIMESTAMP | NULL | Graded at timestamp.
+   009 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   010 | row_version | BIGINT | NOT NULL | Version value for application concurrency handling; no automatic increment is declared.
+   011 | assignment_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES assignments(id) | Assignment identifier.
+   012 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Student identifier.
+   013 | graded_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Graded by identifier.
+0116 P 3.35 exam_attempts
+0117 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | start_time | TIMESTAMP | NOT NULL | Start time timestamp.
+   003 | end_time | TIMESTAMP | NULL | End time timestamp.
+   004 | score | DECIMAL(21, 2) | NULL | Total score for the attempt.
+   005 | status | VARCHAR(20) | NULL | Status.
+   006 | row_version | BIGINT | NULL | Version value for application concurrency handling; no automatic increment is declared.
+   007 | deadline_at | TIMESTAMP | NOT NULL | Deadline applied to this individual attempt.
+   008 | last_saved_at | TIMESTAMP | NULL | Timestamp of the most recent attempt save.
+   009 | submitted_at | TIMESTAMP | NULL | Submitted at timestamp.
+   010 | presentation_snapshot | TEXT | NULL | JSON presentation state captured for the attempt; contents are application-defined.
+   011 | security_config_snapshot | TEXT | NULL | Browser-monitoring configuration captured for the attempt; excludes camera and face recognition.
+   012 | adaptive_state | TEXT | NULL | Attempt-specific adaptive state, including presented questions and selection configuration; the backend must update it consistently.
+   013 | monitoring_status | VARCHAR(20) | NOT NULL | Browser-monitoring lifecycle for the attempt.
+   014 | exam_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES exams(id) | Exam identifier.
+   015 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Student identifier.
+   016 | assignment_id | BIGINT | FOREIGN KEY REFERENCES assignments(id) | Assignment identifier.
+   017 | instructor_feedback | TEXT | NULL | Instructor feedback.
+0118 P 3.36 exam_answers
+0119 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | text_answer | TEXT | NULL | Text answer.
+   003 | is_correct | BOOLEAN | NULL | Whether the answer or option is correct.
+   004 | score | DECIMAL(21, 2) | NULL | Score awarded to this answer.
+   005 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   006 | row_version | BIGINT | NOT NULL | Version value for application concurrency handling; no automatic increment is declared.
+   007 | attempt_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES exam_attempts(id); UNIQUE (attempt_id, question_id) | Attempt identifier.
+   008 | question_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES questions(id); UNIQUE (attempt_id, question_id) | Question identifier.
+   009 | option_id | BIGINT | FOREIGN KEY REFERENCES question_options(id) | Option identifier.
+0120 P 3.37 proctor_events
+0121 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | violation_type | VARCHAR(50) | NOT NULL | Browser events such as TAB_SWITCH or FULLSCREEN_EXIT; the backend validates permitted event types.
+   003 | occurred_at | TIMESTAMP | NULL | Occurred at timestamp.
+   004 | review_status | VARCHAR(20) | NOT NULL | Review the state of the content or event.
+   005 | reviewed_at | TIMESTAMP | NULL | Reviewed at timestamp.
+   006 | review_note | TEXT | NULL | Review note.
+   007 | attempt_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES exam_attempts(id) | Attempt identifier.
+   008 | reviewed_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Reviewed by identifier.
+0122 P 3.38 student_notes
+0123 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | video_timestamp | INTEGER | NULL | Video position associated with the note; no unit CHECK is declared.
+   003 | content | TEXT | NOT NULL | Content.
+   004 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   005 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Student identifier.
+   006 | lesson_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES lessons(id) | Lesson identifier.
+0124 P 3.39 student_streaks
+0125 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for student_streaks.
+   002 | current_streak | INTEGER | NULL | Current streak.
+   003 | longest_streak | INTEGER | NULL | Longest streak.
+   004 | gems_balance | INTEGER | NULL | Gems balance.
+   005 | last_active_date | DATE | NULL | Last active date.
+   006 | student_id | BIGINT | NOT NULL; UNIQUE; FOREIGN KEY REFERENCES jhi_user(id) | Foreign key reference (jhi_user(id)).
+0126 P 3.40 knowledge_nodes
+0127 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | type | VARCHAR(50) | NULL | Type.
+   004 | subject_id | BIGINT | FOREIGN KEY REFERENCES subjects(id) | Subject identifier.
+   005 | grade_id | BIGINT | FOREIGN KEY REFERENCES grades(id) | Foreign key reference (grades(id)).
+   006 | semester | INTEGER | NULL | Semester.
+   007 | code | VARCHAR(100) | NULL | Code.
+   008 | description | TEXT | NULL | Description.
+   009 | order_index | INTEGER | NULL | Order index.
+   010 | class_id | BIGINT | FOREIGN KEY REFERENCES classes(id); UNIQUE INDEX (class_id, lower(btrim(title) )) WHERE class_id IS NOT NULL | Foreign key reference (classes(id)).
+0128 P 3.41 knowledge_edges
+0129 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for knowledge_edges.
+   002 | relation_type | VARCHAR(50) | NOT NULL | Type of relationship between the knowledge nodes.
+   003 | from_node_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES knowledge_nodes(id) | Foreign key reference (knowledge_nodes(id)).
+   004 | to_node_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES knowledge_nodes(id) | Foreign key reference (knowledge_nodes(id)).
+0130 P 3.42 pdf_chunks
+0131 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | page_number | INTEGER | NULL | Page number.
+   003 | chunk_text | TEXT | NOT NULL | Extracted text in the document chunk.
+   004 | embedding | VECTOR(768) | NULL | 768-dimensional vector; requires the vector extension.
+   005 | chunk_index | INTEGER | NOT NULL | Chunk position within the indexed document.
+   006 | index_version | INTEGER | NOT NULL | Version of the document index.
+   007 | material_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES learning_documents(id) | Source learning document identifier; references learning_documents rather than course_materials.
+   008 | printed_page_number | INTEGER | NULL | Printed page number.
+0132 P 3.43 ai_conversations
+0133 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | type | VARCHAR(50) | NOT NULL | Type.
+   003 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   004 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   005 | user_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | User identifier.
+   006 | lesson_id | BIGINT | FOREIGN KEY REFERENCES lessons(id) | Lesson identifier.
+   007 | document_id | BIGINT | FOREIGN KEY REFERENCES learning_documents(id) | Document identifier.
+0134 P 3.44 ai_messages
+0135 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | sender_role | VARCHAR(20) | NOT NULL | Role of the message sender; no CHECK declares an allowed-value list.
+   003 | content | TEXT | NOT NULL | Content.
+   004 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   005 | citations | JSONB | NOT NULL; DEFAULT '[]'::jsonb; CHECK (jsonb_typeof(citations) = 'array' AND NOT jsonb_path_exists(citations, '$[*] ? (@.type() != "object")')) | JSON citations associated with the message; defaults to an empty array without an array-shape CHECK.
+   006 | generation_status | VARCHAR(20) | NOT NULL | AI-generation lifecycle state.
+   007 | model_name | VARCHAR(100) | NULL | AI model identifier.
+   008 | feedback_rating | INTEGER | NULL | 1 = not helpful; 2 = helpful. The source requires only the conversation owner to rate AI answers; authorization is enforced by the backend.
+   009 | feedback_note | TEXT | NULL | Feedback note.
+   010 | feedback_at | TIMESTAMP | NULL | Feedback at timestamp.
+   011 | conversation_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES ai_conversations(id) | Conversation identifier.
+0136 P 3.45 discussions
+0137 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | content | TEXT | NOT NULL | Content.
+   004 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   005 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   006 | post_type | VARCHAR(20) | NOT NULL | Discussion or announcement type; the backend controls announcement permissions.
+   007 | lesson_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES lessons(id) | Lesson identifier.
+   008 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Post author; legacy column name retained for both questions and announcements.
+   009 | study_class_id | BIGINT | FOREIGN KEY REFERENCES classes(id) | Foreign key reference (classes(id)).
+0138 P 3.46 discussion_replies
+0139 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity, explicit values are allowed.
+   002 | content | TEXT | NOT NULL | Content.
+   003 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   004 | discussion_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES discussions(id) | Discussion identifier.
+   005 | user_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | User identifier.
+   006 | parent_id | BIGINT | FOREIGN KEY REFERENCES discussion_replies(id) | Parent reply identifier for threaded responses.
+0140 P 3.47 support_tickets
+0141 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | type | VARCHAR(50) | NOT NULL | Type.
+   003 | subject | VARCHAR(255) | NOT NULL | Subject.
+   004 | status | VARCHAR(20) | NULL | Status.
+   005 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   006 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   007 | closed_at | TIMESTAMP | NULL | Closed at timestamp.
+   008 | user_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | User identifier.
+   009 | assigned_to_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Assigned to identifier.
+0142 P 3.48 ticket_messages
+0143 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | content | TEXT | NOT NULL | Content.
+   003 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   004 | ticket_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES support_tickets(id) | Ticket identifier.
+   005 | sender_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Sender identifier.
+0144 P 3.49 content_reports
+0145 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | target_type | VARCHAR(50) | NOT NULL | Entity/content type used to interpret target_id.
+   003 | target_id | BIGINT | NOT NULL | Target identifier interpreted using the target type; no direct foreign key is declared.
+   004 | reason | TEXT | NOT NULL | Reason.
+   005 | status | VARCHAR(20) | NULL | Status.
+   006 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   007 | resolved_at | TIMESTAMP | NULL | Resolved at timestamp.
+   008 | resolution_note | TEXT | NULL | Resolution note.
+   009 | target_version | VARCHAR(100) | NULL | Target version.
+   010 | reporter_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Reporter identifier.
+   011 | assigned_to_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Assigned to identifier.
+   012 | resolved_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Resolved by identifier.
+0146 P 3.50 notifications
+0147 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | title | VARCHAR(255) | NOT NULL | Title.
+   003 | content | TEXT | NOT NULL | Content.
+   004 | is_read | BOOLEAN | NULL | Is read.
+   005 | type | VARCHAR(50) | NOT NULL | Type.
+   006 | created_at | TIMESTAMP | NULL | Created at timestamp.
+   007 | target_type | VARCHAR(50) | NULL | Entity/content type used to interpret target_id.
+   008 | target_id | BIGINT | NULL | Target identifier interpreted using the target type; no direct foreign key is declared.
+   009 | read_at | TIMESTAMP | NULL | Read at timestamp.
+   010 | user_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | User identifier.
+   011 | category | VARCHAR(50) | NOT NULL; DEFAULT 'COURSE' | Category.
+   012 | action_url | VARCHAR(500) | NULL | Action url.
+0148 P 3.51 audit_logs
+0149 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | action | VARCHAR(100) | NOT NULL | Action.
+   003 | target_entity | VARCHAR(50) | NOT NULL | Target entity.
+   004 | target_id | VARCHAR(100) | NOT NULL | Target identifier interpreted using the target type; no direct foreign key is declared.
+   005 | ip_address | VARCHAR(50) | NULL | Ip address.
+   006 | details | TEXT | NULL | Audit details stored as TEXT; the source describes serialized old/new JSON values.
+   007 | occurred_at | TIMESTAMP | NULL | Occurred at timestamp.
+   008 | actor_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Actor identifier.
+0150 P 3.52 assignment_students
+0151 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for assignment_students.
+   002 | assignment_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES assignments(id) | Assignment identifier.
+   003 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Student identifier.
+0152 P 3.53 course_review_requests
+0153 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | course_version | BIGINT | NOT NULL | Course version submitted for review.
+   003 | status | VARCHAR(20) | NOT NULL | Course-review outcome; documented values: PENDING, APPROVED, REJECTED (no CHECK declared).
+   004 | submission_note | VARCHAR(5000) | NULL | Submission note.
+   005 | rights_confirmed_at | TIMESTAMP | NOT NULL | Timestamp when the submitter confirmed content rights.
+   006 | submitted_at | TIMESTAMP | NOT NULL | Submitted at timestamp.
+   007 | reviewed_at | TIMESTAMP | NULL | Reviewed at timestamp.
+   008 | reviewer_feedback | VARCHAR(5000) | NULL | Reviewer feedback.
+   009 | course_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES courses(id); UNIQUE INDEX (course_id) WHERE status = 'PENDING' | Course identifier.
+   010 | submitted_by_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Submitted by identifier.
+   011 | reviewed_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Reviewed by identifier.
+0154 P 3.54 lesson_progress
+0155 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | status | VARCHAR(20) | NOT NULL | Status.
+   003 | last_position_seconds | DECIMAL(21, 2) | NOT NULL | Most recently saved video playback position in seconds.
+   004 | last_accessed_at | TIMESTAMP | NULL | Last accessed at timestamp.
+   005 | completed_at | TIMESTAMP | NULL | Completed at timestamp.
+   006 | row_version | BIGINT | NOT NULL | Version value for application concurrency handling; no automatic increment is declared.
+   007 | enrollment_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES course_enrollments(id); UNIQUE (enrollment_id, lesson_id) | Enrollment identifier.
+   008 | lesson_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES lessons(id); UNIQUE (enrollment_id, lesson_id) | Lesson identifier.
+   009 | last_content_type | VARCHAR(10) | CHECK (last_content_type IS NULL OR last_content_type IN ('PDF','VIDEO')) | Last content type.
+   010 | last_pdf_material_id | BIGINT | FOREIGN KEY REFERENCES course_materials(id) ON DELETE SET NULL; CHECK ((last_pdf_material_id IS NULL AND last_pdf_page_number IS NULL AND last_pdf_revision IS NULL) OR (last_pdf_material_id IS NOT NULL AND last_pdf_page_number IS NOT NULL AND last_pdf_page_number >= 1 AND last_pdf_revision IS NOT NULL)); CHECK (last_pdf_material_id IS NULL OR (last_pdf_page_number IS NOT NULL AND last_pdf_page_number >= 1 AND last_pdf_revision IS NOT NULL)) | Foreign key reference (course_materials(id) ON DELETE SET NULL).
+   011 | last_pdf_page_number | INTEGER | CHECK ((last_pdf_material_id IS NULL AND last_pdf_page_number IS NULL AND last_pdf_revision IS NULL) OR (last_pdf_material_id IS NOT NULL AND last_pdf_page_number IS NOT NULL AND last_pdf_page_number >= 1 AND last_pdf_revision IS NOT NULL)); CHECK (last_pdf_material_id IS NULL OR (last_pdf_page_number IS NOT NULL AND last_pdf_page_number >= 1 AND last_pdf_revision IS NOT NULL)) | Last pdf page number.
+   012 | last_pdf_revision | VARCHAR(64) | CHECK ((last_pdf_material_id IS NULL AND last_pdf_page_number IS NULL AND last_pdf_revision IS NULL) OR (last_pdf_material_id IS NOT NULL AND last_pdf_page_number IS NOT NULL AND last_pdf_page_number >= 1 AND last_pdf_revision IS NOT NULL)); CHECK (last_pdf_material_id IS NULL OR (last_pdf_page_number IS NOT NULL AND last_pdf_page_number >= 1 AND last_pdf_revision IS NOT NULL)) | Last pdf revision.
+   013 | last_video_revision | VARCHAR(64) | NULL | Last video revision.
+0156 P 3.55 student_knowledge_progress
+0157 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for student_knowledge_progress.
+   002 | mastery_score | DECIMAL(21, 2) | NULL | Aggregated mastery percentage for the knowledge unit.
+   003 | evidence_count | INTEGER | NOT NULL | Number of supporting learning observations.
+   004 | calculation_version | VARCHAR(50) | NULL | Version of the mastery calculation method.
+   005 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   006 | student_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Student identifier.
+   007 | knowledge_node_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES knowledge_nodes(id) | Knowledge node identifier.
+   008 | bayesian_mastery_score | DECIMAL(21, 2) | NULL | Bayesian smoothing proficiency score (50/35/15, m=5, C=0.5) for AI analysis
+0158 P 3.56 learning_documents
+0159 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | source_type | VARCHAR(20) | NOT NULL | Provenance or source classification.
+   003 | title | VARCHAR(255) | NOT NULL | Title.
+   004 | file_object_key | VARCHAR(1000) | NOT NULL | Cloud-storage object key.
+   005 | content_hash | VARCHAR(64) | NULL | Hash of content; no uniqueness constraint is declared.
+   006 | source_version | INTEGER | NOT NULL | Source version used for processing or generation.
+   007 | processing_status | VARCHAR(20) | NOT NULL | Document extraction/processing status.
+   008 | index_status | VARCHAR(20) | NOT NULL | Document retrieval-index status.
+   009 | extracted_text_object_key | VARCHAR(1000) | NULL | Cloud-storage key for extracted document text.
+   010 | embedding_model | VARCHAR(100) | NULL | Embedding model identifier.
+   011 | error_message | TEXT | NULL | Error message.
+   012 | created_at | TIMESTAMP | NOT NULL | Created at timestamp.
+   013 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   014 | book_series | VARCHAR(100) | NULL | Textbook/book-series label.
+   015 | source_metadata | JSONB | NOT NULL; DEFAULT '{}'::jsonb; CHECK (jsonb_typeof(source_metadata) = 'object') | JSON object containing source metadata.
+   016 | course_material_id | BIGINT | UNIQUE; FOREIGN KEY REFERENCES course_materials(id) | Course material identifier.
+   017 | class_material_id | BIGINT | UNIQUE; FOREIGN KEY REFERENCES class_materials(id) | Class material identifier.
+   018 | uploaded_by_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Uploaded by identifier.
+   019 | subject_id | BIGINT | FOREIGN KEY REFERENCES subjects(id) | Subject identifier.
+   020 | grade_id | BIGINT | FOREIGN KEY REFERENCES grades(id) | Grade identifier.
+0160 P 3.57 ai_generated_contents
+0161 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Auto-generated identity; explicit values are allowed.
+   002 | content_type | VARCHAR(30) | NOT NULL | Content type.
+   003 | request_hash | VARCHAR(64) | NULL | Hash of the AI-generation request; distinct from the output content hash.
+   004 | generation_config | TEXT | NOT NULL | JSON settings used for AI generation.
+   005 | source_version | VARCHAR(100) | NULL | Source version used for processing or generation.
+   006 | model_name | VARCHAR(100) | NULL | AI model identifier.
+   007 | prompt_version | VARCHAR(50) | NULL | Prompt/template version.
+   008 | content | TEXT | NOT NULL | Content.
+   009 | generation_status | VARCHAR(20) | NOT NULL | AI-generation lifecycle state.
+   010 | visibility | VARCHAR(20) | NOT NULL | Sharing scope of the record.
+   011 | version | BIGINT | NOT NULL | Version value for application concurrency/version handling; no automatic increment is declared.
+   012 | review_status | VARCHAR(20) | NOT NULL | Review state of the content or event.
+   013 | reviewed_at | TIMESTAMP | NULL | Reviewed at timestamp.
+   014 | reviewer_feedback | TEXT | NULL | Reviewer feedback.
+   015 | created_at | TIMESTAMP | NOT NULL | Created at timestamp.
+   016 | updated_at | TIMESTAMP | NOT NULL | Updated at timestamp. DEFAULT CURRENT_TIMESTAMP applies on insert; updates require application logic.
+   017 | source_question_id | BIGINT | NULL | Source question identifier; deliberately has no foreign key because of circular dependencies. The backend validates source identity, access, and version.
+   018 | content_hash | VARCHAR(64) | NULL | Hash of content; no uniqueness constraint is declared.
+   019 | created_by_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES jhi_user(id) | Created by identifier.
+   020 | document_id | BIGINT | FOREIGN KEY REFERENCES learning_documents(id) | Document identifier.
+   021 | lesson_id | BIGINT | FOREIGN KEY REFERENCES lessons(id) | Lesson identifier.
+   022 | reviewed_by_id | BIGINT | FOREIGN KEY REFERENCES jhi_user(id) | Reviewed by identifier.
+   023 | course_id | BIGINT | FOREIGN KEY REFERENCES courses(id) | Course identifier.
+0162 P 3.58 question_knowledge_links
+0163 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for question_knowledge_links.
+   002 | weight | DECIMAL(21, 2) | NOT NULL | Knowledge-unit contribution weight, greater than 0 and at most 1.
+   003 | question_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES questions(id) | Question identifier.
+   004 | knowledge_node_id | BIGINT | NOT NULL; FOREIGN KEY REFERENCES knowledge_nodes(id) | Knowledge node identifier.
+0164 P 3.59 email_otp
+0165 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for email_otp.
+   002 | email | VARCHAR(255) | NOT NULL | Email.
+   003 | otp_code | VARCHAR(64) | NOT NULL | Otp code.
+   004 | purpose | VARCHAR(50) | NOT NULL | Purpose.
+   005 | expires_at | TIMESTAMP | NOT NULL | Expires at.
+   006 | is_used | BOOLEAN | NOT NULL; DEFAULT FALSE | Is used.
+   007 | verified_at | TIMESTAMP | NULL | Verified at.
+   008 | created_at | TIMESTAMP | NOT NULL | Timestamp when the record was created.
+   009 | ip_address | VARCHAR(45) | NULL | Ip address.
+   010 | failed_attempts | INTEGER | NOT NULL; DEFAULT 0 | Failed attempts.
+   011 | login_challenge_id | VARCHAR(36) | UNIQUE | Login challenge id.
+   012 | remember_me | BOOLEAN | NOT NULL; DEFAULT FALSE | Remember me.
+0166 P 3.60 sepay_webhook_events
+0167 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | id | BIGINT | NOT NULL; PRIMARY KEY | Primary key identifier for sepay_webhook_events.
+   002 | provider_event_id | VARCHAR(255) | NOT NULL; UNIQUE | Provider event id.
+   003 | order_id | BIGINT | FOREIGN KEY REFERENCES orders(id) | Foreign key reference (orders(id)).
+   004 | payment_id | BIGINT | FOREIGN KEY REFERENCES payments(id) | Foreign key reference (payments(id)).
+   005 | bank_reference | VARCHAR(255) | NULL | Bank reference.
+   006 | receiving_account | VARCHAR(255) | NOT NULL | Receiving account.
+   007 | transfer_type | VARCHAR(10) | NOT NULL | Transfer type.
+   008 | amount | DECIMAL(21, 2) | NOT NULL | Amount.
+   009 | transaction_at | TIMESTAMP | NOT NULL | Transaction at.
+   010 | received_at | TIMESTAMP | NOT NULL | Received at.
+   011 | processing_status | VARCHAR(30) | NOT NULL | Processing status.
+   012 | processing_reason | VARCHAR(255) | NULL | Processing reason.
+0168 P 3.61 chapter_knowledge_links
+0169 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | chapter_id | BIGINT | NOT NULL; PRIMARY KEY; FOREIGN KEY REFERENCES chapters(id) ON DELETE CASCADE; Part of PRIMARY KEY (chapter_id, knowledge_node_id) | Foreign key reference (chapters(id) ON DELETE CASCADE).
+   002 | knowledge_node_id | BIGINT | NOT NULL; PRIMARY KEY; FOREIGN KEY REFERENCES knowledge_nodes(id) ON DELETE CASCADE; Part of PRIMARY KEY (chapter_id, knowledge_node_id) | Foreign key reference (knowledge_nodes(id) ON DELETE CASCADE).
+0170 P 3.62 lesson_knowledge_links
+0171 TABLE
+   000 | Column | Type | Constraints | Notes
+   001 | lesson_id | BIGINT | NOT NULL; PRIMARY KEY; FOREIGN KEY REFERENCES lessons(id) ON DELETE CASCADE; Part of PRIMARY KEY (lesson_id, knowledge_node_id) | Foreign key reference (lessons(id) ON DELETE CASCADE).
+   002 | knowledge_node_id | BIGINT | NOT NULL; PRIMARY KEY; FOREIGN KEY REFERENCES knowledge_nodes(id) ON DELETE CASCADE; Part of PRIMARY KEY (lesson_id, knowledge_node_id) | Foreign key reference (knowledge_nodes(id) ON DELETE CASCADE).
+0172 P II. Detailed Code Design
+0173 P 1. Course Management
+0174 P 1.1 Class Diagram
+0176 P Figure II.1.1: Course Management Class Diagram
+0180 P 1.2 Sequence : Create Course
+0182 P Figure II.1.2: Create Course Sequence Diagram
+0183 P 1.3 Sequence: Create a course from a curriculum
+0186 P Figure II.1.3: Create a course from a curriculum Sequence Diagram
+0187 P 1.4 Sequence: Add Chapter and Lesson
+0189 P Figure II.1.4:  Add Chapter and Lesson Sequence Diagram
+0190 P 1.5 Sequence: Upload Lesson Material & Video.
+0192 P Figure II.1.5: Upload Lesson Material & Video Sequence Diagram
+0193 P 1.6 Sequence: Submit Course for Review
+0195 P Figure II.1.6: Submit Course for Review Sequence Diagram
+0196 P 2. AI Tutor
+0197 P 2.1 Class Diagram
+0199 P Figure II.2.1: AI Tutor Class Diagram
+0200 P 2.2 Sequence: Chat with AI Tutor
+0202 P Figure II.2.2: Chat with AI Tutor Sequence Diagram
+0204 P 2.3 Sequence: View Conversation History
+0207 P Figure II.2.3: View Conversation History Sequence Diagram
+0208 P 2.4 Sequence: Summarize Stored Material with Vision OCR & GDPT 2018 Classification
+0211 P Figure II.2.4: Rate AI Response Sequence Diagram
+0212 P 2.5 Sequence: Summarize Lesson Text with AI
+0214 P Figure II.2.5: Summarize Lesson Text with AI Sequence Diagram
+0215 P 2.6 Sequence: Summarize Material with AI
+0216 P Figure II.2.6: Summarize Material with AI Sequence Diagram
+0217 P 3. Adaptive Learning
+0218 P 3.1 Class Diagram
+0220 P Figure II.3.1: Adaptive Learning Class Diagram
+0221 P 3.2. Sequence: View Subject Knowledge Graph
+0223 P Figure II.3.2: View Subject Knowledge Graph Sequence Diagram
+0224 P 3.3 Sequence: Save and Update Knowledge Graph.
+0226 P Figure II.3.3: Save and Update Knowledge Graph Sequence Diagram
+0227 P 3.4 Sequence: Generate AI Roadmap Analysis
+0229 P Figure II.3.4: Generate AI Roadmap Analysis Sequence Diagram
+0230 P 3.5 Sequence: Link the question to a knowledge node
+0233 P Figure II.3.5: Link the question to a knowledge node Sequence Diagram
+0234 P 3.6 Sequence: View Class Learning Progress
+0236 P Figure II.3.6: View Class Learning Progress Sequence Diagram
+0237 P 3.7 Sequence: Summary of class assignments and progress
+0239 P Figure II.3.7: Summary of class assignments and progress Sequence Diagram
+0241 P 4. AI Exam Authoring
+0242 P 4.1 Class Diagram
+0244 P Figure II.4.1: AI Exam Authoring Class Diagram
+0245 P 4.2. Sequence: Generate and Verify AI Exam Draft
+0247 P Figure II.4.2: Generate and Verify AI Exam Draft Sequence Diagram
+0248 P 4.3. Sequence: Confirm Questions and Approve AI Exam
+0250 P Figure II.4.3: Confirm Questions and Approve AI Exam Sequence Diagram
+0251 P 4.4. Sequence: Import Questions from Excel to Bank
+0253 P Figure II.4.4: Import Questions from Excel to Bank Sequence Diagram
+0254 P 4.5 Sequence: Preview Exam Questions from Matrix
+0256 P Figure II.4.5: Preview exam questions from Matrix Sequence Diagram
+0258 P 4.6 Sequence: Load Banks and Select Questions by Matrix
+0260 P Figure II.4.6: Select Questions by Matrix Sequence Diagram
+0261 P 4.7 Sequence: Create Exam from Matrix
+0263 P Figure II.4.7: Create Exam from Matrix Sequence Diagram
+0264 P 4.8 Sequence: Edit Exam
+0266 P Figure II.4.8: Edit Exam Sequence Diagram
+0267 P 4.9 Sequence: Replace Exam Questions
+0269 P Figure II.4.9: Replace Exam Questions Sequence Diagram
+0270 P 4.10 Sequence: Update Exam Status
+0272 P Figure II.4.10: Update Exam Status Sequence Diagram
+0273 P 5. Online Examination
+0274 P 5.1 Class Diagram
+0276 P Figure II.5.1: Online Examination Class Diagram
+0277 P 5.2. Sequence: Start Exam Attempt
+0279 P Figure II.5.2: Start Exam Attempt Sequence Diagram
+0281 P 5.3. Sequence: Load Exam Questions and Draft Answers
+0283 P Figure II.5.2: Load Exam Questions and Draft Answers Sequence Diagram
+0284 P 5.4 Sequence: Save Draft Exam Answers
+0286 P Figure II.5.4: Save Exam Answer Sequence Diagram
+0287 P 5.5 Sequence: Validate Options and Sync Draft Answers
+0289 P Figure II.5.5: Validate Options and Sync Draft Answers Sequence Diagram
+0290 P 5.6 Sequence: Submit and Grade Exam
+0292 P Figure II.5.6: Submit and Grade Exam Sequence Diagram
+0293 P 5.7. Sequence: Complete and Grade Attempt
+0295 P Figure II.5.7: Complete and Grade Attempt Sequence Diagram
+0296 P 5.8 Sequence: View Student Exam Result
+0297 P Figure II.5.8: View Student Exam Result Sequence Diagram
+0298 P 5.9. Sequence: View Class Exam Progress
+0300 P Figure II.5.9: View Class Exam Progress Sequence Diagram
+0302 P 5.10 Sequence: Summary of exam progress and the class's weaker subject areas
+0304 P Figure II.5.10: Summary of exam progress and the class's weaker subject areas Sequence Diagram
+0305 P 5.11 Sequence: Record Proctor Violation and 3-Strike Auto-Submit
+0306 P Figure II.5.11: Record Proctor Violation and 3-Strike Auto-Submit Sequence Diagram
+0307 P 5.12 Sequence: Lecturer mandates submission of exam papers
+0309 P Figure II.5.12: Lecturer mandates submission of exam papers Sequence Diagram
+0310 P 5.13 Sequence: Review lesson practice exercises and retrieve similar questions
+0312 P Figure II.5.13: Review lesson practice exercises and retrieve similar questions Sequence Diagram
+0313 P 6. Course Sales & Financial Management
+0314 P 6.1 Class Diagram
+0316 P Figure II.6.1: Course Sales & Financial Management Class Diagram
+0317 P 6.2 Sequence: Create Course Order & Freeze 7% Tax Split
+0319 P Figure II.6.2: Create Course Order & Freeze 7% Tax Split Sequence Diagram
+0320 P 6.3 Sequence: Process SePay Webhook Payment
+0321 P Figure II.6.3: Process SePay Webhook Payment Sequence Diagram
+0322 P 6.4 Sequence: Process SePay Webhook Payment
+0323 P Figure II.6.4: Process SePay Webhook Payment Sequence Diagram
+0324 P 6.5 Sequence: Decide Refund (Approve / Reject)
+0325 P Figure II.6.5: Decide Refund (Approve / Reject) Sequence Diagram
+0327 P 6.6 Sequence: Reverse Instructor Wallet on Refund
+0329 P Figure II.6.6: Reverse Instructor Wallet on Refund Sequence Diagram
+0330 P 6.7 Sequence: Complete Refund
+0332 P Figure II.6.7. Complete Refund  Sequence Diagram
+0333 P 6.8 Sequence: Request Instructor Payout
+0335 P Figure II.6.8. Request Instructor Payout  Sequence Diagram
+0336 P 6.9 Sequence: Decide Payout (Approve / Reject)
+0339 P Figure II.6.9. Decide Payout (Approve / Reject)  Sequence Diagram
+0340 P 6.10 Sequence: Complete Payout
+0342 P Figure II.6.10. Complete Payout  Sequence Diagram
+0343 P 6.11 Sequence: Submit / Update Instructor Tax & Bank Profile
+0345 P Figure II.6.11. Submit / Update Instructor Tax & Bank Profile  Sequence Diagram
+0346 P 6.12 Sequence: Admin Reveal Decrypted Tax PII
+0348 P Figure II.6.12. Admin Reveal Decrypted Tax PII  Sequence Diagram
+0349 P 6.13 Sequence:  Admin Approve Tax Verification Profile
+0350 P Figure II.6.. Admin Approve Tax Verification Profile  Sequence Diagram
+0351 P III. Design for Non-Functional Requirements
+0352 P 1. Security Design
+0353 P 1.1  Authentication Flow
+0354 P LUMI uses JWT-based authentication with Spring Security. After a user successfully logs in, the backend generates an access token used to authenticate protected API requests. A refresh token is used to maintain the user session without requiring frequent re-login.
+0355 P The React client sends the access token in the Authorization: Bearer <token> header. Each protected request is validated by the Spring Security JWT filter before reaching the Controller layer.
+0356 P To reduce the risk of token theft through Cross-Site Scripting (XSS), the access token is kept in application memory while the refresh token is stored in a Secure, HttpOnly cookie. User sessions may remain active for a maximum of seven days according to the account security rules defined in the SRS.
+0357 P a. Token Design
+0358 TABLE
+   000 | Aspect | Design Decision
+   001 | Authentication mechanism | JWT-based authentication using Spring Security
+   002 | Access token | Short-lived JWT used for protected API requests
+   003 | Access token expiry | 15 minutes
+   004 | Refresh token expiry | Maximum 7 days
+   005 | Access token storage | React application memory
+   006 | Refresh token storage | Secure, HttpOnly cookie
+   007 | Token transmission | Authorization: Bearer <token> over HTTPS
+   008 | Logout / token revocation | Refresh session is revoked; revoked access tokens may be temporarily stored in Redis until expiration
+   009 | Password authentication | User passwords are securely hashed using BCrypt. Spring Security verifies the provided password against the stored hash during login.
+0359 P b. CORS Configuration
+0360 P CORS is configured through Spring Security to control which frontend origins are allowed to read LUMI API responses in web browsers. Origins are configured through environment variables instead of being hard-coded.
+0361 TABLE
+   000 | Environment | Allowed Origins | Allowed Methods | Allow Credentials | Max Age
+   001 | Development | http://localhost:5173 | GET, POST, PUT, PATCH, DELETE, OPTIONS | true (needed for HttpOnly cookie) | 3600s
+   002 | Staging | https://staging.lumii.vn | GET, POST, PUT, PATCH, DELETE, OPTIONS | TRUE | 3600s
+   003 | Production | https://app.lumii.vn | GET, POST, PUT, PATCH, DELETE, OPTIONS | TRUE | 86400s
+0362 P 1.2  Authorization & RBAC Implementation
+0363 TABLE
+   000 | Aspect | Decision
+   001 | RBAC implementation | Spring Security @PreAuthorize('hasRole(...)') on @RestController methods; SecurityConfig configures /api/v1/auth/**  and some public api such as browse course, view course,… as public; all /api/v1/** requires authenticated
+   002 | Protected Endpoints | Require valid JWT authentication and appropriate role permissions.
+   003 | Role Management | Five roles: STUDENT, INSTRUCTOR, PARENT, ADMIN, REVIEWER.
+   004 | Role hierarchy | No implicit hierarchy; permissions are explicitly assigned to each role
+   005 | Resource Authorization | Service-layer checks ensure users can only access resources they own or are authorized to access.
+0364 P 1.3  Data Protection
+0365 TABLE
+   000 | Data Category | At Rest | In Transit | Notes
+   001 | Passwords | Bcrypt cost 12 | TLS (HTTPS) | Never stored in plaintext, logged, or returned in API responses.
+   002 | Payment data | Transaction metadata stored in PostgreSQL | TLS (HTTPS) | Sensitive payment details are handled by the payment gateway; LUMI stores order and transaction status only.
+   003 | API keys (external) | Environment variables | TLS (HTTPS) | Never hard-coded in source code or logged.
+   004 | Instructor Tax & Bank Data | AES-256-GCM | TLS (HTTPS) | Complies with Decree 13/2023/ND-CP; requires explicit consent, UI/log masking, and 2FA for updates
+   005 | Student / Child Personal Data | PostgreSQL with RBAC & ownership checks | TLS (HTTPS) | Complies with Decree 13/2023/ND-CP (Article 20) & Children Law 2016; requires parental consent for ages 6–15.
+   006 | Order & Tax Ledger Snapshots | PostgreSQL (immutable after PAID) | TLS (HTTPS) | Once an order reaches PAID, its pricing_snapshot (including 5% VAT and 2% PIT amounts) and tax ledger records are immutable. Refunds create reversal entries instead of overwriting historical records.
+0366 P 2. Performance & Scalability Design
+0367 P 2.1  Caching Strategy
+0368 P Redis is used to cache frequently accessed data and reduce repeated database queries. The system applies a cache-aside strategy: the backend checks Redis first and queries PostgreSQL when the requested data is not cached.
+0369 TABLE
+   000 | What is Cached | Redis Key | TTL | Invalidation Trigger | NFR
+   001 | Public Course List | cache:course:list:{hash} | 5 min | Course publication, update, or archive | Page load ≤ 2s
+   002 | Course Details | cache:course:{id} | 10 min | Course information update | Page load ≤ 2s
+   003 | Subject & Grade Data | cache:catalog:metadata | 30 min | Admin updates categories or academic data | Page load ≤ 2s
+   004 | Student Dashboard Summary | cache:student:dashboard:{id} | 1 min | Learning progress or assessment result update | Page load ≤ 2s
+0370 P 2.2  Database Query Optimization
+0371 P LUMI uses PostgreSQL with Spring Data JPA to manage structured application data. The following techniques are applied to optimize database queries and reduce server workload.
+0372 TABLE
+   000 | Technique | Design Decision | Purpose
+   001 | Database Indexing | Create indexes on frequently searched or filtered columns, such as user email, course attributes, student IDs, exam attempt IDs, and financial/tax reconciliation fields such as orders(status, paid_at), sepay_webhook_events(provider_event_id), and wallet_transactions(wallet_id, order_id, type) | Improve query performance.
+   002 | Pagination | Use Spring Data Pageable for course lists, student lists, transactions, and audit logs. Course search results are limited to 50 records per page. | Reduce data transfer and memory usage.
+   003 | Query Optimization | Use DTO projections and appropriate JPA fetching strategies to avoid unnecessary data retrieval and N+1 queries. | Reduce database queries.
+   004 | Background Processing | Process tasks such as PDF processing, AI knowledge indexing, notifications, and scheduled cleanup outside normal user requests where applicable. | Reduce blocking operations and improve responsiveness.
+0373 P IV. Other Design Specifications
+0374 P 4.1. Data & Database Design The system utilizes a Polyglot Persistence architecture to optimize performance for specific data types:
+0375 P PostgreSQL: The primary relational database (managing Users, Courses, Orders, and Progress).
+0376 P Redis: Serves as an in-memory data store for caching to optimize read speeds and manage user sessions (JWT Token Blacklist).
+0377 P Cloud Storage: Stores and distributes physical resources (lecture videos, PDFs, images).
+0378 P 4.2. System Integrations
+0379 P AI Engine (Google Gemini): Integrates the LLM via API to handle content generation tasks (Quizzes), Chatbots.
+0380 P Payment Gateway: Integrates an online payment gateway to process transactions for course purchases and Premium subscriptions.
+0381 P Security & Auth: Manages system authorization using Spring Security; handles user authentication via JWT.
+0382 P 4.3. Algorithms & Advanced Mechanisms
+0383 P RAG (Retrieval-Augmented Generation): Combines PostgreSQL with pgvector and the Gemini API to enable the AI to retrieve and answer questions based on actual course materials, strictly minimizing AI hallucination.
+0384 P Exam Anti-cheat: Browser security (preventing copy/paste, warning on tab switching).
+0385 P Per-Order Tax Withholding & Monthly Reconciliation: Upon PAID confirmation, the system calculates and locks a 7% tax withholding snapshot (5% VAT + 2% PIT) per order inside pricing_snapshot and wallet ledger entries. Incoming SePay callbacks are deduplicated using idempotency_key and provider_event_id (sepay_webhook_events) to prevent double-crediting. Approved refunds create reversal ledger entries instead of overwriting historical paid orders. At month-end (YYYY-MM), Administrators reconcile net paid orders, refunds, and wallet_transactions, grouped by each instructor's verified 12-digit Personal/Tax ID for tax declaration export.
+0386 P 4.4. Deployment & Infrastructure
+0387 P Containerization: Utilizes Docker to containerize all services (Spring Boot Backend, ReactJS Frontend, and Databases), ensuring consistency and easy scalability during server deployment.

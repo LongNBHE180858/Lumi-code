@@ -32,6 +32,20 @@ public class ChatConversationService {
         Instant updatedAt
     ) {}
 
+    @Transactional(readOnly = true)
+    @PreAuthorize("isAuthenticated()")
+    public java.util.Optional<CreatedConversation> latestForLesson(Long lessonId) {
+        String login = SecurityUtils.getCurrentUserLogin()
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Bạn cần đăng nhập."));
+        if (lessonId == null || lessonId <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bài học không hợp lệ.");
+        }
+        contexts.requireLesson(lessonId, login);
+        return conversationRepository
+            .findFirstByUser_LoginAndLesson_IdAndTypeOrderByCreatedAtDescIdDesc(login, lessonId, AiConversationType.RAG_TUTOR.name())
+            .map(value -> new CreatedConversation(value.getId(), value.getCreatedAt(), value.getUpdatedAt()));
+    }
+
     @Transactional
     @PreAuthorize("isAuthenticated()")
     public CreatedConversation create() { return create(null); }

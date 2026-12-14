@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Storage } from 'react-jhipster';
 
-import { configureStore, createReducer } from '@reduxjs/toolkit';
+import { configureStore } from '@reduxjs/toolkit';
 import axios from 'axios';
 
 import { AUTHENTICATION_TOKEN_KEY } from 'app/shared/jhipster/constants';
+import { clearTokens, getRefreshToken, saveTokens } from 'app/shared/api/auth.api';
 import authentication, {
   authError,
   authenticate,
@@ -13,12 +14,33 @@ import authentication, {
   clearAuthentication,
   getAccount,
   initialState,
-  login,
   logout,
   logoutSession,
 } from 'app/shared/reducers/authentication';
 
 describe('Authentication reducer tests', () => {
+  it('restores the current account in a new store when the shared access token has expired', async () => {
+    const store = configureStore({ reducer: { authentication } });
+    const account = { activated: true, login: 'student', authorities: ['ROLE_STUDENT'] };
+    const unauthorized = Object.assign(new Error('Unauthorized'), { isAxiosError: true, response: { status: 401 } });
+    const get = vi.spyOn(axios, 'get').mockRejectedValueOnce(unauthorized).mockResolvedValueOnce({ data: account });
+    const post = vi
+      .spyOn(axios, 'post')
+      .mockResolvedValue({ data: { data: { access_token: 'new-access', refresh_token: 'new-refresh' } } });
+    saveTokens('expired-access', 'shared-refresh');
+
+    try {
+      await store.dispatch(getAccount());
+      expect(post).toHaveBeenCalledWith('api/auth/refresh', { refreshToken: 'shared-refresh', deviceInfo: undefined });
+      expect(getRefreshToken()).toBe('new-refresh');
+      expect(store.getState().authentication).toMatchObject({ isAuthenticated: true, sessionHasBeenFetched: true, account });
+    } finally {
+      get.mockRestore();
+      post.mockRestore();
+      clearTokens();
+    }
+  });
+
   function isAccountEmpty(state): boolean {
     return Object.keys(state.account).length === 0;
   }
@@ -201,31 +223,16 @@ describe('Authentication reducer tests', () => {
     });
   });
   describe('clearAuthToken', () => {
-    let store;
-    const reducer = createReducer({ authentication: { account: { langKey: 'en' } } }, builder => {
-      builder.addDefaultCase(() => {});
-    });
-    beforeEach(() => {
-      store = configureStore({
-        reducer,
-      });
-    });
-    it('clears the session token on clearAuthToken', async () => {
-      const loginResponse = { headers: { authorization: 'Bearer TestToken' } };
-      axios.post = vi.fn().mockResolvedValue(loginResponse);
-
-      await store.dispatch(login('test', 'test'));
-      expect(Storage.session.get(AUTHENTICATION_TOKEN_KEY)).toBe('TestToken');
-      expect(Storage.local.get(AUTHENTICATION_TOKEN_KEY)).toBeUndefined();
+    it('clears the local token when rememberMe is false on clearAuthToken', () => {
+      saveTokens('TestToken', 'refresh', false);
+      expect(Storage.session.get(AUTHENTICATION_TOKEN_KEY)).toBeUndefined();
+      expect(Storage.local.get(AUTHENTICATION_TOKEN_KEY)).toBe('TestToken');
       clearAuthToken();
       expect(Storage.session.get(AUTHENTICATION_TOKEN_KEY)).toBeUndefined();
       expect(Storage.local.get(AUTHENTICATION_TOKEN_KEY)).toBeUndefined();
     });
-    it('clears the local storage token on clearAuthToken', async () => {
-      const loginResponse = { headers: { authorization: 'Bearer TestToken' } };
-      axios.post = vi.fn().mockResolvedValue(loginResponse);
-
-      await store.dispatch(login('user', 'user', true));
+    it('clears the local storage token on clearAuthToken', () => {
+      saveTokens('TestToken', 'refresh', true);
       expect(Storage.session.get(AUTHENTICATION_TOKEN_KEY)).toBeUndefined();
       expect(Storage.local.get(AUTHENTICATION_TOKEN_KEY)).toBe('TestToken');
       clearAuthToken();

@@ -7,6 +7,7 @@ import com.lumi.domain.Assignment;
 import com.lumi.domain.AssignmentSubmission;
 import com.lumi.domain.ClassMember;
 import com.lumi.domain.User;
+import com.lumi.domain.enumeration.RecordStatus;
 import com.lumi.repository.AssignmentRepository;
 import com.lumi.repository.AssignmentStudentRepository;
 import com.lumi.repository.AssignmentSubmissionRepository;
@@ -16,6 +17,7 @@ import com.lumi.repository.UserRepository;
 import com.lumi.security.AuthoritiesConstants;
 import com.lumi.security.SecurityUtils;
 import com.lumi.service.dto.studyClass.ClassAssignmentDTO;
+import com.lumi.service.dto.studyClass.ClassroomDTO;
 import com.lumi.service.storage.ClassroomObjectStorage;
 import com.lumi.service.storage.ClassroomStorageCleanup;
 import com.lumi.service.storage.CourseFileValidator;
@@ -176,7 +178,30 @@ public class ClassAssignmentService {
         boolean owner = Objects.equals(assignment.getStudyClass().getInstructor().getId(), user.getId());
         if (!owner) assignedTo(assignment, user);
         if (assignment.getFileUrl() == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Bài tập không có tệp đính kèm");
+        if (fileStorage.isLocalUrl(assignment.getFileUrl())) {
+            fileStorage.resolveLocalFile(classId, assignment.getFileUrl());
+            return new ClassroomObjectStorage.Access(
+                "/api/classes/" + classId + "/assignments/" + assignmentId + "/file",
+                Instant.now().plusSeconds(300)
+            );
+        }
         return fileStorage.access(classId, assignment.getFileUrl(), assignment.getFileName());
+    }
+
+    @Transactional(readOnly = true)
+    public LocalFile streamAssignmentFile(Long classId, Long assignmentId) {
+        User user = currentUserForAssignment();
+        Assignment assignment = assignment(classId, assignmentId, false);
+        boolean owner = Objects.equals(assignment.getStudyClass().getInstructor().getId(), user.getId());
+        if (!owner) assignedTo(assignment, user);
+        if (assignment.getFileUrl() == null || !fileStorage.isLocalUrl(assignment.getFileUrl())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tệp cục bộ của bài tập");
+        }
+        return toLocalFile(
+            fileStorage.resolveLocalFile(classId, assignment.getFileUrl()),
+            assignment.getFileType(),
+            assignment.getFileName()
+        );
     }
 
     private User currentUserForAssignment() {
@@ -215,7 +240,15 @@ public class ClassAssignmentService {
         if (assignment.getDueAt() != null && now.isAfter(assignment.getDueAt()) && !Boolean.TRUE.equals(assignment.getAllowLate())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Đã hết hạn nộp bài");
         }
-        if (!submissions.findByAssignmentIdAndStudentIdOrderByIdDesc(assignmentId, student.getId()).isEmpty()) {
+        if (assignment.getStudyClass().getStatus() != RecordStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Lớp không còn mở nộp bài");
+        }
+        AssignmentSubmission previous = submissions
+            .findByAssignmentIdAndStudentIdOrderByIdDesc(assignmentId, student.getId())
+            .stream()
+            .findFirst()
+            .orElse(null);
+        if (previous != null && !"RETURNED".equals(previous.getStatus())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Bài tập đã được nộp");
         }
         String answer = content == null ? "" : content.trim();
@@ -246,18 +279,18 @@ public class ClassAssignmentService {
                 throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Không xử lý được tệp bài làm");
             }
         }
-        AssignmentSubmission saved = submissions.save(
-            new AssignmentSubmission()
-                .assignment(assignment)
-                .student(student)
-                .content(answer)
-                .status("SUBMITTED")
-                .submittedAt(now)
-                .updatedAt(now)
-                .attachments(attachmentsJson)
-                .rowVersion(0L)
-        );
-        return dto(saved);
+        AssignmentSubmission item = previous == null ? new AssignmentSubmission().assignment(assignment).student(student) : previous;
+        item.setContent(answer);
+        item.setStatus("SUBMITTED");
+        item.setSubmittedAt(now);
+        item.setUpdatedAt(now);
+        item.setAttachments(attachmentsJson);
+        item.setTeacherFeedback(null);
+        item.setScore(null);
+        item.setGradedAt(null);
+        item.setGradedBy(null);
+        item.setRowVersion(previous == null ? 0L : previous.getRowVersion() + 1);
+        return dto(submissions.save(item));
     }
 
     @Transactional(readOnly = true)
@@ -277,8 +310,56 @@ public class ClassAssignmentService {
             .stream()
             .findFirst()
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (fileStorage.isLocalUrl(file.url())) {
+            fileStorage.resolveLocalFile(classId, file.url());
+            return new ClassroomObjectStorage.Access(
+                "/api/classes/" + classId + "/assignments/" + assignmentId + "/submissions/" + submissionId + "/file",
+                Instant.now().plusSeconds(300)
+            );
+        }
         return fileStorage.access(classId, file.url(), file.fileName());
     }
+
+    @Transactional(readOnly = true)
+    public LocalFile streamSubmissionFile(Long classId, Long assignmentId, Long submissionId) {
+        User user = currentUserForAssignment();
+        Assignment assignment = assignment(classId, assignmentId, false);
+        AssignmentSubmission submission = submissions
+            .findById(submissionId)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!Objects.equals(submission.getAssignment().getId(), assignmentId)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        boolean owner = Objects.equals(assignment.getStudyClass().getInstructor().getId(), user.getId());
+        boolean author = Objects.equals(submission.getStudent().getId(), user.getId());
+        if (!owner) {
+            if (!author) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+            activeStudent(classId, user.getId());
+        }
+        StoredAttachment file = storedAttachments(submission)
+            .stream()
+            .findFirst()
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!fileStorage.isLocalUrl(file.url())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tệp cục bộ của bài nộp");
+        }
+        return toLocalFile(fileStorage.resolveLocalFile(classId, file.url()), file.fileType(), file.fileName());
+    }
+
+    private LocalFile toLocalFile(java.nio.file.Path path, String fileType, String fileName) {
+        try {
+            org.springframework.core.io.Resource resource = new org.springframework.core.io.UrlResource(path.toUri());
+            String mimeType = switch (fileType == null ? "" : fileType.toUpperCase(java.util.Locale.ROOT)) {
+                case "VIDEO" -> "video/mp4";
+                case "DOCX" -> "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+                case "IMAGE" -> path.toString().endsWith(".png") ? "image/png" : "image/jpeg";
+                default -> "application/pdf";
+            };
+            return new LocalFile(resource, mimeType, fileName == null ? "file" : fileName);
+        } catch (java.net.MalformedURLException error) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Không đọc được tệp");
+        }
+    }
+
+    public record LocalFile(org.springframework.core.io.Resource resource, String mimeType, String fileName) {}
 
     @Transactional(readOnly = true)
     public ClassAssignmentDTO.SubmissionList instructorSubmissions(Long classId, Long assignmentId) {
@@ -306,18 +387,71 @@ public class ClassAssignmentService {
         return new ClassAssignmentDTO.SubmissionList(items, assignedCount);
     }
 
+    public void updateTask(Long classId, Long assignmentId, ClassroomDTO.CreateTaskRequest input) {
+        ownedClass(classId, currentUser(AuthoritiesConstants.INSTRUCTOR));
+        Assignment item = assignment(classId, assignmentId, true);
+        if (!"PUBLISHED".equals(item.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Bài tập đã được thu hồi");
+        }
+        item.setTitle(input.title().trim());
+        item.setInstructions(input.instructions());
+        item.setDueAt(input.dueAt());
+        item.setUpdatedAt(Instant.now());
+        assignments.save(item);
+    }
+
+    public void withdrawTask(Long classId, Long assignmentId) {
+        ownedClass(classId, currentUser(AuthoritiesConstants.INSTRUCTOR));
+        Assignment item = assignment(classId, assignmentId, true);
+        item.setStatus("WITHDRAWN");
+        item.setUpdatedAt(Instant.now());
+        assignments.save(item);
+    }
+
+    public ClassAssignmentDTO.Submission returnForRevision(
+        Long classId,
+        Long assignmentId,
+        Long submissionId,
+        ClassAssignmentDTO.ReturnRequest input
+    ) {
+        ownedClass(classId, currentUser(AuthoritiesConstants.INSTRUCTOR));
+        Assignment assignment = assignment(classId, assignmentId, true);
+        AssignmentSubmission item = assignmentSubmission(assignmentId, submissionId);
+        if (
+            !"PUBLISHED".equals(assignment.getStatus()) ||
+            "RETURNED".equals(item.getStatus()) ||
+            !Objects.equals(item.getRowVersion(), input.version())
+        ) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Bài nộp đã thay đổi; hãy tải lại");
+        }
+        Instant now = Instant.now();
+        if (assignment.getDueAt() != null && !assignment.getDueAt().isAfter(now) && !Boolean.TRUE.equals(assignment.getAllowLate())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Hãy gia hạn bài trước khi yêu cầu nộp lại");
+        }
+        item.setStatus("RETURNED");
+        item.setScore(null);
+        item.setGradedAt(null);
+        item.setGradedBy(null);
+        item.setTeacherFeedback(input.feedback().trim());
+        item.setUpdatedAt(now);
+        item.setRowVersion(item.getRowVersion() + 1);
+        return dto(submissions.save(item));
+    }
+
+    private AssignmentSubmission assignmentSubmission(Long assignmentId, Long submissionId) {
+        return submissions
+            .findById(submissionId)
+            .filter(item -> Objects.equals(item.getAssignment().getId(), assignmentId))
+            .filter(item -> recipients.existsByAssignmentIdAndStudentId(assignmentId, item.getStudent().getId()))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
     public ClassAssignmentDTO.Submission grade(Long classId, Long assignmentId, Long submissionId, ClassAssignmentDTO.Grade input) {
         User instructor = currentUser(AuthoritiesConstants.INSTRUCTOR);
         ownedClass(classId, instructor);
         assignment(classId, assignmentId, true);
-        AssignmentSubmission item = submissions.findById(submissionId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        if (
-            !Objects.equals(item.getAssignment().getId(), assignmentId) ||
-            !recipients.existsByAssignmentIdAndStudentId(assignmentId, item.getStudent().getId())
-        ) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        }
-        if (!Objects.equals(item.getRowVersion(), input.version())) {
+        AssignmentSubmission item = assignmentSubmission(assignmentId, submissionId);
+        if ("RETURNED".equals(item.getStatus()) || !Objects.equals(item.getRowVersion(), input.version())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Bài nộp đã thay đổi; hãy tải lại");
         }
         item.setScore(input.score());

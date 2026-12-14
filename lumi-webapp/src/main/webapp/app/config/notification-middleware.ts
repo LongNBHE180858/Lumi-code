@@ -142,7 +142,10 @@ export default () => next => action => {
       addErrorAlert({ message: error.message ?? 'Unknown error!' });
     }
   } else if (error) {
-    addErrorAlert({ message: error.message ?? 'Unknown error!' });
+    const is401Error = error?.status === 401 || error?.response?.status === 401 || String(error?.message || '').includes('status code 401');
+    if (!is401Error) {
+      addErrorAlert({ message: error.message ?? 'Unknown error!' });
+    }
   }
 
   return next(action);

@@ -861,3 +861,354 @@
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+.weakness-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.weakness-summary-card {
+  padding: 14px 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #f8fbff;
+  display: grid;
+  gap: 4px;
+
+  span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #52617d;
+  }
+
+  strong {
+    font-size: 22px;
+    font-weight: 900;
+    color: #102b59;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  &.is-danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    strong {
+      color: #b91c1c;
+    }
+  }
+
+  &.is-warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    strong {
+      color: #b45309;
+    }
+  }
+
+  &.is-focus {
+    background: #f5f3ff;
+    border-color: #ddd6fe;
+    strong {
+      font-size: 16px;
+      color: #5b21b6;
+    }
+  }
+}
+
+.weakness-topics-box {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #e2edf7;
+  border-radius: 16px;
+  background: #fbfdff;
+  display: grid;
+  gap: 12px;
+}
+
+.weakness-topics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #102b59;
+
+    small {
+      font-weight: 600;
+      font-size: 13px;
+      color: #64748b;
+    }
+  }
+}
+
+.weakness-topics-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weakness-topic-search {
+  flex: 1 1 200px;
+  max-width: 280px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  font-size: 13px;
+  color: #102b59;
+
+  &:focus {
+    outline: none;
+    border-color: #24a8e8;
+    box-shadow: 0 0 0 3px rgba(36, 168, 232, 0.14);
+  }
+}
+
+.weakness-topics-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.weakness-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weakness-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+
+.weakness-topic-card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  display: grid;
+  grid-template-rows: minmax(38px, auto) 7px auto;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  &.is-selected {
+    border-color: #24a8e8;
+    background: #f0f9ff;
+    box-shadow: 0 0 0 3px rgba(36, 168, 232, 0.16);
+  }
+}
+
+.weakness-topic-top {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+
+  strong {
+    min-width: 0;
+    flex: 1;
+    font-size: 14px;
+    color: #102b59;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+}
+
+.weakness-level-pill {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+
+  &.is-critical {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  &.is-medium {
+    background: #fef3c7;
+    color: #b45309;
+  }
+
+  &.is-good {
+    background: #dcfce7;
+    color: #15803d;
+  }
+}
+
+.weakness-topic-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #24a8e8;
+  }
+}
+
+.weakness-topic-card.is-critical .weakness-topic-bar span {
+  background: #ef4444;
+}
+
+.weakness-topic-card.is-medium .weakness-topic-bar span {
+  background: #f59e0b;
+}
+
+.weakness-topic-card.is-good .weakness-topic-bar span {
+  background: #22c55e;
+}
+
+.weakness-topic-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  span:last-child {
+    text-align: right;
+  }
+}
+
+.weakness-difficulty-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #52617d;
+}
+
+.weakness-difficulty-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.weakness-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+
+  .review-list-intro {
+    margin: 0;
+  }
+}
+
+.weakness-filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  button {
+    padding: 7px 14px;
+    border: 1px solid #d3e8f6;
+    border-radius: 999px;
+    background: #fff;
+    color: #52617d;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &.is-active {
+      background: #24a8e8;
+      border-color: #24a8e8;
+      color: #fff;
+    }
+  }
+}
+
+.weakness-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.weakness-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+
+  &.is-topic {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  &.is-difficulty {
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+
+  &.is-wrong {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  &.is-skipped {
+    background: #fef3c7;
+    color: #b45309;
+  }
+}
+
+@media (max-width: 800px) {
+  .weakness-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

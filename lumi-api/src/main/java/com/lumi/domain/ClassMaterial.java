@@ -62,6 +62,20 @@ public class ClassMaterial implements Serializable {
     @Column(name = "file_object_key", length = 1000)
     private String fileObjectKey;
 
+    @Size(max = 1000)
+    @Column(name = "video_url", length = 1000)
+    private String videoUrl;
+
+    @Size(max = 1000)
+    @Column(name = "video_object_key", length = 1000)
+    private String videoObjectKey;
+
+    @Column(name = "video_size_bytes")
+    private Long videoSizeBytes;
+
+    @Column(name = "ai_summary", columnDefinition = "text")
+    private String aiSummary;
+
     @NotNull
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
@@ -205,6 +219,58 @@ public class ClassMaterial implements Serializable {
 
     public void setFileObjectKey(String fileObjectKey) {
         this.fileObjectKey = fileObjectKey;
+    }
+
+    public String getVideoUrl() {
+        return this.videoUrl;
+    }
+
+    public ClassMaterial videoUrl(String videoUrl) {
+        this.setVideoUrl(videoUrl);
+        return this;
+    }
+
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
+    }
+
+    public String getVideoObjectKey() {
+        return this.videoObjectKey;
+    }
+
+    public ClassMaterial videoObjectKey(String videoObjectKey) {
+        this.setVideoObjectKey(videoObjectKey);
+        return this;
+    }
+
+    public void setVideoObjectKey(String videoObjectKey) {
+        this.videoObjectKey = videoObjectKey;
+    }
+
+    public Long getVideoSizeBytes() {
+        return this.videoSizeBytes;
+    }
+
+    public ClassMaterial videoSizeBytes(Long videoSizeBytes) {
+        this.setVideoSizeBytes(videoSizeBytes);
+        return this;
+    }
+
+    public void setVideoSizeBytes(Long videoSizeBytes) {
+        this.videoSizeBytes = videoSizeBytes;
+    }
+
+    public String getAiSummary() {
+        return this.aiSummary;
+    }
+
+    public ClassMaterial aiSummary(String aiSummary) {
+        this.setAiSummary(aiSummary);
+        return this;
+    }
+
+    public void setAiSummary(String aiSummary) {
+        this.aiSummary = aiSummary;
     }
 
     public Instant getUpdatedAt() {

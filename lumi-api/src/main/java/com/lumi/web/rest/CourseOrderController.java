@@ -1,11 +1,14 @@
 package com.lumi.web.rest;
 
 import com.lumi.service.payment.CourseOrderService;
+import com.lumi.service.payment.PaymentReceiptService;
+import com.lumi.service.dto.PaymentReceiptDTO;
 import com.lumi.service.dto.APIResponse;
 import com.lumi.service.dto.CreateCourseOrderRequestDTO;
 import com.lumi.service.dto.CreateCourseOrderResponseDTO;
 import com.lumi.service.dto.CourseOrderDetailDTO;
 import com.lumi.service.dto.CourseOrderPaymentInfoDTO;
+import com.lumi.service.dto.CourseOrderHistoryDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import java.util.UUID;
@@ -39,8 +42,22 @@ public class CourseOrderController {
     }
 
     CourseOrderService service;
+    PaymentReceiptService paymentReceiptService;
 
-    @Operation(summary = "Get owned course order", description = "Read the saved order and expire an overdue pending order")
+    @Operation(summary = "Get purchase history", description = "List course orders bought by the current parent, 20 per page, newest first")
+    @GetMapping
+    @PreAuthorize("hasRole('PARENT')")
+    public ResponseEntity<APIResponse<CourseOrderHistoryDTO>> getMyOrders(@RequestParam(defaultValue = "0") int page) {
+        APIResponse<CourseOrderHistoryDTO> response = APIResponse.<CourseOrderHistoryDTO>builder()
+            .code(1000)
+            .status(HttpStatus.OK.value())
+            .message("Lấy lịch sử mua hàng thành công")
+            .data(service.getMyOrders(page))
+            .build();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
+    }
+
+    @Operation(summary = "Get owned course order",description = "Read the saved order and expire an overdue pending order")
     @GetMapping("/{orderId}")
     @PreAuthorize("hasRole('PARENT')")
     public ResponseEntity<APIResponse<CourseOrderDetailDTO>> getOrderDetail(@PathVariable Long orderId) {
@@ -62,6 +79,19 @@ public class CourseOrderController {
             .status(HttpStatus.OK.value())
             .message("Lấy thông tin thanh toán thành công")
             .data(service.getPaymentInfo(orderId))
+            .build();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
+    }
+
+    @Operation(summary = "Get payment receipt", description = "Read the payment receipt of a paid order owned by the current parent")
+    @GetMapping("/{orderId}/receipt")
+    @PreAuthorize("hasRole('PARENT')")
+    public ResponseEntity<APIResponse<PaymentReceiptDTO>> getReceipt(@PathVariable Long orderId) {
+        APIResponse<PaymentReceiptDTO> response = APIResponse.<PaymentReceiptDTO>builder()
+            .code(1000)
+            .status(HttpStatus.OK.value())
+            .message("Lấy biên nhận thanh toán thành công")
+            .data(paymentReceiptService.getMyReceipt(orderId))
             .build();
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
     }

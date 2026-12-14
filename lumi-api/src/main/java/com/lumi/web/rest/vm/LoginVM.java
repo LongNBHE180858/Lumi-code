@@ -1,6 +1,7 @@
 package com.lumi.web.rest.vm;
 
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
@@ -18,7 +19,39 @@ public class LoginVM {
 
     private boolean rememberMe;
 
+    @Size(max = 255)
     private String deviceInfo;
+
+    @Pattern(regexp = "[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
+    private String browserId;
+
+    private boolean terminateOtherSessions;
+
+    private boolean switchBrowserAccount;
+
+    public String getBrowserId() {
+        return browserId;
+    }
+
+    public void setBrowserId(String browserId) {
+        this.browserId = browserId;
+    }
+
+    public boolean isTerminateOtherSessions() {
+        return terminateOtherSessions;
+    }
+
+    public void setTerminateOtherSessions(boolean terminateOtherSessions) {
+        this.terminateOtherSessions = terminateOtherSessions;
+    }
+
+    public boolean isSwitchBrowserAccount() {
+        return switchBrowserAccount;
+    }
+
+    public void setSwitchBrowserAccount(boolean switchBrowserAccount) {
+        this.switchBrowserAccount = switchBrowserAccount;
+    }
 
     public String getUsername() {
         return username;

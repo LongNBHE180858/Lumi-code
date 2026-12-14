@@ -77,4 +77,63 @@ describe('AdminFinance', () => {
     expect(within(payoutSection).getByText('Hiển thị 11–11 trong tổng số 11 yêu cầu.')).toBeTruthy();
     expect(financeApi.refunds).toHaveBeenCalledWith(1, 10);
   });
+
+  it('shows the payout account, amount and QR in the review dialog', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    vi.mocked(financeApi.payouts).mockResolvedValue({
+      items: [
+        {
+          ...payout(5),
+          status: 'PENDING',
+          bankVerifiedAt: '2026-11-25T08:30:00Z',
+          bankVerificationStatus: 'APPROVED',
+          qrImageUrl: 'https://img.vietqr.io/image/VCB-123456789-compact2.png?amount=50000&addInfo=LUMIRUT5',
+        },
+      ],
+      total: 1,
+    });
+    vi.mocked(financeApi.refunds).mockResolvedValue({ items: [], total: 0 });
+    render(
+      <MemoryRouter>
+        <AdminFinance />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Xem chi tiết' }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText('50.000 ₫')).toBeTruthy();
+    expect(within(dialog).getByText('123456789')).toBeTruthy();
+    expect(within(dialog).getByText('LUMIRUT5')).toBeTruthy();
+    expect(within(dialog).getByText('Xác minh tài khoản')).toBeTruthy();
+    expect(within(dialog).getByText(new Date('2026-11-25T08:30:00Z').toLocaleString('vi-VN'))).toBeTruthy();
+    expect(within(dialog).getByRole('img').getAttribute('src')).toContain('amount=50000');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Sao chép số tài khoản' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('123456789'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Sao chép nội dung chuyển khoản' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('LUMIRUT5'));
+  });
+
+  it('labels pending and unmatched bank verification differently', async () => {
+    vi.mocked(financeApi.payouts).mockResolvedValue({
+      items: [
+        { ...payout(5), status: 'PENDING', bankVerificationStatus: 'PENDING' },
+        { ...payout(6), status: 'APPROVED', bankVerificationStatus: 'UNVERIFIED' },
+      ],
+      total: 2,
+    });
+    vi.mocked(financeApi.refunds).mockResolvedValue({ items: [], total: 0 });
+    render(
+      <MemoryRouter>
+        <AdminFinance />
+      </MemoryRouter>,
+    );
+
+    const buttons = await screen.findAllByRole('button', { name: 'Xem chi tiết' });
+    fireEvent.click(buttons[0]);
+    expect(within(screen.getByRole('dialog')).getByText('Chưa xác minh').className).toContain('pending');
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Đóng' }));
+    fireEvent.click(buttons[1]);
+    expect(within(screen.getByRole('dialog')).getByText('Không xác minh').className).toContain('unverified');
+  });
 });

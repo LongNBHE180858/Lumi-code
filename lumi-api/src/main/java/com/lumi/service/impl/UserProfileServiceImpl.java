@@ -4,10 +4,11 @@ import com.lumi.domain.*;
 import com.lumi.domain.enumeration.InstructorApplicationStatus;
 import com.lumi.repository.*;
 import com.lumi.security.SecurityUtils;
+import com.lumi.service.ProfileAvatarService;
 import com.lumi.service.UserProfileService;
-import com.lumi.service.payment.ParentPurchaseAccessService;
 import com.lumi.service.dto.*;
 import com.lumi.service.mapper.UserProfileMapper;
+import com.lumi.service.payment.ParentPurchaseAccessService;
 import com.lumi.web.rest.errors.BadRequestAlertException;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +43,10 @@ public class UserProfileServiceImpl implements UserProfileService {
 
     private final CourseRepository courseRepository;
     private final ParentPurchaseAccessService purchaseAccessService;
+    private final ProfileAvatarService avatars;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private TeacherVerificationRepository teacherVerificationRepository;
 
     public UserProfileServiceImpl(
         UserProfileRepository userProfileRepository,
@@ -50,7 +55,8 @@ public class UserProfileServiceImpl implements UserProfileService {
         CourseEnrollmentRepository courseEnrollmentRepository,
         StudentStreakRepository studentStreakRepository,
         CourseRepository courseRepository,
-        ParentPurchaseAccessService purchaseAccessService
+        ParentPurchaseAccessService purchaseAccessService,
+        ProfileAvatarService avatars
     ) {
         this.userProfileRepository = userProfileRepository;
         this.userProfileMapper = userProfileMapper;
@@ -59,6 +65,7 @@ public class UserProfileServiceImpl implements UserProfileService {
         this.studentStreakRepository = studentStreakRepository;
         this.courseRepository = courseRepository;
         this.purchaseAccessService = purchaseAccessService;
+        this.avatars = avatars;
     }
 
     @Override
@@ -135,6 +142,20 @@ public class UserProfileServiceImpl implements UserProfileService {
             }
         }
 
+        String taxVerificationStatus = "UNVERIFIED";
+        String taxRejectionReason = null;
+        if (teacherVerificationRepository != null) {
+            Optional<TeacherVerification> taxVer = teacherVerificationRepository.findFirstByUserIdAndNationalIdHashIsNotNullOrderByIdDesc(
+                user.getId()
+            );
+            if (taxVer.isPresent()) {
+                if (taxVer.orElseThrow().getVerificationStatus() != null) {
+                    taxVerificationStatus = taxVer.orElseThrow().getVerificationStatus();
+                }
+                taxRejectionReason = taxVer.orElseThrow().getRejectionReason();
+            }
+        }
+
         return AccountProfileDTO.builder()
             .id(user.getId())
             .login(user.getLogin())
@@ -145,7 +166,7 @@ public class UserProfileServiceImpl implements UserProfileService {
             .fullName(
                 (user.getFirstName() != null ? user.getFirstName() + " " : "") + (user.getLastName() != null ? user.getLastName() : "")
             )
-            .imageUrl(user.getImageUrl())
+            .imageUrl(avatars.displayUrl(user))
             .authorities(
                 user.getAuthorities() != null
                     ? user
@@ -161,6 +182,8 @@ public class UserProfileServiceImpl implements UserProfileService {
             .schoolName(userProfile.getSchoolName())
             .gradeLevel(userProfile.getGradeLevel())
             .verificationStatus(verificationStatus)
+            .taxVerificationStatus(taxVerificationStatus)
+            .taxRejectionReason(taxRejectionReason)
             .build();
     }
 
@@ -196,9 +219,6 @@ public class UserProfileServiceImpl implements UserProfileService {
         }
         if (accountProfileDTO.getLastName() != null) {
             user.setLastName(accountProfileDTO.getLastName());
-        }
-        if (accountProfileDTO.getImageUrl() != null) {
-            user.setImageUrl(accountProfileDTO.getImageUrl());
         }
         // cập nhật bảng UserProfile
         if (accountProfileDTO.getBirthDate() != null) {
@@ -289,7 +309,7 @@ public class UserProfileServiceImpl implements UserProfileService {
         return InstructorPublicProfileDTO.builder()
             .id(user.getId())
             .fullName(fullName)
-            .imageUrl(user.getImageUrl())
+            .imageUrl(avatars.displayUrl(user))
             .bio(userProfile.getBio())
             .teachingScopes(teachingScopes)
             .build();

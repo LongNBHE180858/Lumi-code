@@ -34,6 +34,11 @@ public class QuestionBank implements Serializable {
     private String visibility;
 
     @NotNull
+    @Size(max = 16)
+    @Column(name = "usage_scope", length = 16, nullable = false)
+    private String usageScope = "EXAM_ONLY";
+
+    @NotNull
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -94,6 +99,19 @@ public class QuestionBank implements Serializable {
 
     public void setVisibility(String visibility) {
         this.visibility = visibility;
+    }
+
+    public String getUsageScope() {
+        return this.usageScope;
+    }
+
+    public QuestionBank usageScope(String usageScope) {
+        this.setUsageScope(usageScope);
+        return this;
+    }
+
+    public void setUsageScope(String usageScope) {
+        this.usageScope = usageScope;
     }
 
     public Instant getCreatedAt() {

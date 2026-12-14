@@ -16,7 +16,12 @@ public class ChatContextService {
     private final AiConversationRepository conversations;
     private final AiMessageRepository messages;
     private final LessonRepository lessons;
-    public record Context(Long lessonId, Long lastMessageId, String lesson, String history) {}
+    public record Context(Long lessonId, Long lastMessageId, String lesson, String history, Long courseId) {
+        /** Ngữ cảnh rỗng cho câu hỏi không gắn hội thoại hay bài học. */
+        public static Context empty() {
+            return new Context(null, null, "", "", null);
+        }
+    }
 
     @Transactional(readOnly = true)
     public Lesson requireLesson(Long id, String login) {
@@ -35,8 +40,10 @@ public class ChatContextService {
         Long lessonId = conversation.getLesson() == null ? null : conversation.getLesson().getId();
         Lesson lesson = requireLesson(lessonId, login);
         String description = "";
+        Long courseId = null;
         if (lesson != null) {
             var course = lesson.getChapter().getCourse();
+            courseId = course.getId();
             description = "Bài: " + lesson.getTitle() + "; Chương: " + lesson.getChapter().getTitle()
                 + "; Khóa: " + course.getTitle()
                 + "; Môn: " + (course.getSubject() == null ? "" : course.getSubject().getName())
@@ -77,7 +84,7 @@ public class ChatContextService {
             if (batch.size() < 32 || beforeTime == null) break;
         }
         Collections.reverse(pairs);
-        return new Context(lessonId, lastId, description, String.join("\n\n", pairs));
+        return new Context(lessonId, lastId, description, String.join("\n\n", pairs), courseId);
     }
 
     public static int words(String text) {

@@ -48,6 +48,13 @@ public class ClassMember implements Serializable {
     @Column(name = "decision_reason", length = 500)
     private String decisionReason;
 
+    @Size(max = 2000)
+    @Column(name = "instructor_remark", length = 2000)
+    private String instructorRemark;
+
+    @Column(name = "remark_updated_at")
+    private Instant remarkUpdatedAt;
+
     @Column(name = "left_at")
     private Instant leftAt;
 
@@ -155,6 +162,32 @@ public class ClassMember implements Serializable {
 
     public void setDecisionReason(String decisionReason) {
         this.decisionReason = decisionReason;
+    }
+
+    public String getInstructorRemark() {
+        return this.instructorRemark;
+    }
+
+    public ClassMember instructorRemark(String instructorRemark) {
+        this.setInstructorRemark(instructorRemark);
+        return this;
+    }
+
+    public void setInstructorRemark(String instructorRemark) {
+        this.instructorRemark = instructorRemark;
+    }
+
+    public Instant getRemarkUpdatedAt() {
+        return this.remarkUpdatedAt;
+    }
+
+    public ClassMember remarkUpdatedAt(Instant remarkUpdatedAt) {
+        this.setRemarkUpdatedAt(remarkUpdatedAt);
+        return this;
+    }
+
+    public void setRemarkUpdatedAt(Instant remarkUpdatedAt) {
+        this.remarkUpdatedAt = remarkUpdatedAt;
     }
 
     public Instant getLeftAt() {

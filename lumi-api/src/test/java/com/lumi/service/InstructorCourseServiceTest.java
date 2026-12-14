@@ -85,6 +85,9 @@ class InstructorCourseServiceTest {
     @Mock
     SgkCurriculumCatalog sgkCurriculumCatalog;
 
+    @Mock
+    KnowledgeNodeRepository knowledgeNodes;
+
     @Spy
     @InjectMocks
     InstructorCourseServiceImpl service;
@@ -440,5 +443,47 @@ class InstructorCourseServiceTest {
         verify(lessons, times(2)).save(any(Lesson.class));
         verify(courses).saveAndFlush(course);
         verify(service).changed(course);
+    }
+
+    @Test
+    void chapterAndLesson_MultiKnowledgeLinks_SaveAndPreserve() {
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "knowledgeNodes", knowledgeNodes);
+        KnowledgeNode kn1 = new KnowledgeNode().id(1001L).title("Chủ đề 1");
+        KnowledgeNode kn2 = new KnowledgeNode().id(1002L).title("Chủ đề 2");
+        when(knowledgeNodes.findAllById(anyIterable())).thenReturn(List.of(kn2, kn1));
+
+        doReturn(course).when(service).editable(1L, 1L);
+        doReturn(mockBuilder).when(service).changed(course);
+        when(chapters.findByCourseIdOrderByOrderIndexAscIdAsc(1L)).thenReturn(List.of());
+
+        service.addChapter(1L, new ChapterInput(1L, "Ôn tập chương 1 & 2", null, List.of(1001L, 1002L)));
+
+        ArgumentCaptor<Chapter> chCaptor = ArgumentCaptor.forClass(Chapter.class);
+        verify(chapters).save(chCaptor.capture());
+        Chapter savedChapter = chCaptor.getValue();
+        assertThat(savedChapter.getKnowledgeNode()).isEqualTo(kn1);
+        assertThat(savedChapter.getKnowledgeNodes()).containsExactly(kn1, kn2);
+
+        // Simple title edit without knowledgeNodeIds preserves existing links
+        doReturn(savedChapter).when(service).chapter(1L, 20L);
+        service.updateChapter(1L, 20L, new ChapterInput(1L, "Ôn tập nâng cao"));
+        assertThat(savedChapter.getKnowledgeNodes()).containsExactly(kn1, kn2);
+
+        // Multi-link Lesson save + explicit clear via []
+        Chapter ch = new Chapter().id(20L).course(course);
+        doReturn(ch).when(service).chapter(1L, 20L);
+        when(lessons.findByChapterIdOrderByOrderIndexAscIdAsc(20L)).thenReturn(List.of());
+        service.addLesson(1L, 20L, new LessonInput(1L, "Bài tổng hợp", "Mô tả", true, null, List.of(1001L, 1002L)));
+
+        ArgumentCaptor<Lesson> lsCaptor = ArgumentCaptor.forClass(Lesson.class);
+        verify(lessons).save(lsCaptor.capture());
+        Lesson savedLesson = lsCaptor.getValue();
+        assertThat(savedLesson.getKnowledgeNode()).isEqualTo(kn1);
+        assertThat(savedLesson.getKnowledgeNodes()).containsExactly(kn1, kn2);
+
+        doReturn(savedLesson).when(service).lesson(1L, 101L);
+        service.updateLesson(1L, 101L, new LessonInput(1L, "Bài tổng hợp", "Mô tả", true, null, List.of()));
+        assertThat(savedLesson.getKnowledgeNode()).isNull();
+        assertThat(savedLesson.getKnowledgeNodes()).isEmpty();
     }
 }

@@ -10,6 +10,7 @@ import com.lumi.domain.User;
 import com.lumi.domain.enumeration.RecordStatus;
 import com.lumi.domain.enumeration.AccessDurationUnit;
 import com.lumi.repository.CourseEnrollmentRepository;
+import com.lumi.repository.CourseMaterialRepository;
 import com.lumi.service.payment.ParentPurchaseAccessService;
 import com.lumi.repository.ChapterRepository;
 import com.lumi.repository.CourseRepository;
@@ -29,6 +30,8 @@ import com.lumi.service.dto.CourseRatingSummaryDTO;
 import com.lumi.service.dto.CourseReviewsResponse;
 import com.lumi.service.dto.InstructorPublicProfileDTO;
 import com.lumi.service.mapper.CourseMapper;
+import com.lumi.service.storage.CourseObjectStorage;
+import com.lumi.service.storage.CourseFileValidator.Kind;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -58,12 +61,14 @@ public class CourseServiceImpl implements CourseService {
 
     private final CourseRepository courseRepository;
     private final LessonRepository lessonRepository;
+    private final CourseMaterialRepository courseMaterialRepository;
     private final CourseReviewRepository courseReviewRepository;
     private final ChapterRepository chapterRepository;
     private final UserProfileService userProfileService;
     private final CourseEnrollmentRepository courseEnrollmentRepository;
     private final ParentPurchaseAccessService purchaseAccessService;
     private final StudentCourseService studentCourseService;
+    private final CourseObjectStorage courseStorage;
 
     private final CourseMapper courseMapper;
 
@@ -71,22 +76,26 @@ public class CourseServiceImpl implements CourseService {
         CourseRepository courseRepository,
         CourseMapper courseMapper,
         LessonRepository lessonRepository,
+        CourseMaterialRepository courseMaterialRepository,
         CourseReviewRepository courseReviewRepository,
         ChapterRepository chapterRepository,
         UserProfileService userProfileService,
         CourseEnrollmentRepository courseEnrollmentRepository,
         ParentPurchaseAccessService purchaseAccessService,
-        StudentCourseService studentCourseService
+        StudentCourseService studentCourseService,
+        CourseObjectStorage courseStorage
     ) {
         this.courseRepository = courseRepository;
         this.courseMapper = courseMapper;
         this.lessonRepository = lessonRepository;
+        this.courseMaterialRepository = courseMaterialRepository;
         this.courseReviewRepository = courseReviewRepository;
         this.chapterRepository = chapterRepository;
         this.userProfileService = userProfileService;
         this.courseEnrollmentRepository = courseEnrollmentRepository;
         this.purchaseAccessService = purchaseAccessService;
         this.studentCourseService = studentCourseService;
+        this.courseStorage = courseStorage;
     }
 
     @Override
@@ -183,6 +192,7 @@ public class CourseServiceImpl implements CourseService {
         Course course = getPublicCourse(id);
         List<Chapter> chapters = chapterRepository.findByCourseIdOrderByOrderIndexAscIdAsc(id);
         List<Lesson> lessons = lessonRepository.findActiveLessonsByCourseId(id);
+        Set<Long> lessonsWithMaterials = lessons.isEmpty() ? Set.of() : new HashSet<>(courseMaterialRepository.findActiveLessonIdsWithMaterials(id));
         Map<Long, List<CourseOverviewResponse.LessonItem>> lessonsByChapter = new HashMap<>();
 
         for (Lesson lesson : lessons) {
@@ -191,6 +201,8 @@ public class CourseServiceImpl implements CourseService {
                 .title(lesson.getTitle())
                 .orderIndex(lesson.getOrderIndex())
                 .contentType(lesson.getContentType())
+                .hasVideo(lesson.getVideoUrl() != null && !lesson.getVideoUrl().isBlank())
+                .hasMaterials(lessonsWithMaterials.contains(lesson.getId()))
                 .durationMinutes(lesson.getDurationMinutes())
                 .build();
             lessonsByChapter.computeIfAbsent(lesson.getChapter().getId(), key -> new ArrayList<>()).add(item);
@@ -215,8 +227,16 @@ public class CourseServiceImpl implements CourseService {
         return CourseOverviewResponse.builder()
             .id(course.getId())
             .title(course.getTitle())
+            .shortDescription(course.getShortDescription())
             .description(course.getDescription())
-            .thumbnailUrl(course.getThumbnailUrl())
+            .learningObjectives(course.getLearningObjectives())
+            .targetAudience(course.getTargetAudience())
+            .prerequisites(course.getPrerequisites())
+            .bookSeries(course.getBookSeries())
+            .semester(course.getSemester())
+            .systemCourse(Boolean.TRUE.equals(course.getIsSystemCourse()))
+            .thumbnailUrl(publicThumbnailUrl(course))
+            .hasIntroVideo(hasIntroVideo(course))
             .subjectId(subject == null ? null : subject.getId())
             .subjectName(subject == null ? null : subject.getName())
             .gradeId(grade.getId())
@@ -229,7 +249,7 @@ public class CourseServiceImpl implements CourseService {
             .studentAccess(
                 SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.STUDENT) ? studentCourseService.getAccess(id) : null
             )
-            .author(getPublicAuthor(course.getAuthor()))
+            .author(Boolean.TRUE.equals(course.getIsSystemCourse()) ? null : getPublicAuthor(course.getAuthor()))
             .chapterCount(chapterItems.size())
             .lessonCount(lessons.size())
             .ratingSummary(getRatingSummary(id))
@@ -337,6 +357,30 @@ public class CourseServiceImpl implements CourseService {
             .totalElements(reviews.getTotalElements())
             .totalPages(reviews.getTotalPages())
             .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CourseObjectStorage.Access introVideoPlayback(Long id) {
+        Course course = getPublicCourse(id);
+        if (!hasIntroVideo(course)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Khóa học chưa có video giới thiệu");
+        }
+        return courseStorage.access(course.getIntroVideoUrl(), "intro.mp4", false);
+    }
+
+    private boolean hasIntroVideo(Course course) {
+        return courseStorage.isCourseMediaReference(course.getId(), Kind.VIDEO, course.getIntroVideoUrl());
+    }
+
+    private String publicThumbnailUrl(Course course) {
+        String reference = course.getThumbnailUrl();
+        if (!courseStorage.isCourseMediaReference(course.getId(), Kind.THUMBNAIL, reference)) return reference;
+        try {
+            return courseStorage.access(reference, "thumbnail", false).url();
+        } catch (ResponseStatusException unavailable) {
+            return null;
+        }
     }
 
     private Course getPublicCourse(Long id) {

@@ -2,6 +2,7 @@ package com.lumi.web.rest;
 
 import com.lumi.service.ClassLearningProgressService;
 import com.lumi.service.dto.APIResponse;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +21,7 @@ public class ClassLearningProgressResource {
         this.service = service;
     }
 
+    @Operation(summary = "Lấy tổng hợp tiến độ học tập của lớp")
     @GetMapping
     public ResponseEntity<APIResponse<ClassLearningProgressService.Progress>> progress(@PathVariable Long classId) {
         return ResponseEntity.ok(

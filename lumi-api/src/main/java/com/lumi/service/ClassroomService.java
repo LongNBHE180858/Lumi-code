@@ -4,6 +4,8 @@ import com.lumi.domain.Assignment;
 import com.lumi.domain.AssignmentStudent;
 import com.lumi.domain.ClassMaterial;
 import com.lumi.domain.ClassMember;
+import com.lumi.domain.Exam;
+import com.lumi.domain.ExamAttempt;
 import com.lumi.domain.StudyClass;
 import com.lumi.domain.User;
 import com.lumi.domain.enumeration.ClassJoinMode;
@@ -13,6 +15,7 @@ import com.lumi.repository.AssignmentRepository;
 import com.lumi.repository.AssignmentStudentRepository;
 import com.lumi.repository.ClassMaterialRepository;
 import com.lumi.repository.ClassMemberRepository;
+import com.lumi.repository.ExamAttemptRepository;
 import com.lumi.repository.StudyClassRepository;
 import com.lumi.repository.UserRepository;
 import com.lumi.security.AuthoritiesConstants;
@@ -22,9 +25,11 @@ import com.lumi.service.storage.ClassroomObjectStorage;
 import com.lumi.service.storage.ClassroomStorageCleanup;
 import com.lumi.service.storage.CourseFileValidator;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -47,6 +52,7 @@ public class ClassroomService {
     private final CourseFileValidator fileValidator;
     private final ClassroomObjectStorage fileStorage;
     private final ClassroomStorageCleanup fileCleanup;
+    private final ExamAttemptRepository examAttempts;
 
     public ClassroomService(
         StudyClassRepository classes,
@@ -59,6 +65,22 @@ public class ClassroomService {
         ClassroomObjectStorage fileStorage,
         ClassroomStorageCleanup fileCleanup
     ) {
+        this(classes, members, materials, assignments, recipients, users, fileValidator, fileStorage, fileCleanup, null);
+    }
+
+    @Autowired
+    public ClassroomService(
+        StudyClassRepository classes,
+        ClassMemberRepository members,
+        ClassMaterialRepository materials,
+        AssignmentRepository assignments,
+        AssignmentStudentRepository recipients,
+        UserRepository users,
+        CourseFileValidator fileValidator,
+        ClassroomObjectStorage fileStorage,
+        ClassroomStorageCleanup fileCleanup,
+        ExamAttemptRepository examAttempts
+    ) {
         this.classes = classes;
         this.members = members;
         this.materials = materials;
@@ -68,6 +90,7 @@ public class ClassroomService {
         this.fileValidator = fileValidator;
         this.fileStorage = fileStorage;
         this.fileCleanup = fileCleanup;
+        this.examAttempts = examAttempts;
     }
 
     private User currentUser(String authority) {
@@ -103,7 +126,42 @@ public class ClassroomService {
         return studyClass;
     }
 
+    public static boolean isParentAssignedAssignment(Assignment assignment) {
+        return (
+            assignment != null &&
+            (assignment.getExam() != null ||
+                (assignment.getStudyClass() != null &&
+                    assignment.getStudyClass().getInstructor() != null &&
+                    assignment.getAssignedBy() != null &&
+                    !Objects.equals(assignment.getAssignedBy().getId(), assignment.getStudyClass().getInstructor().getId())))
+        );
+    }
+
     private ClassroomDTO.Task task(Assignment assignment) {
+        return taskForStudent(assignment, null);
+    }
+
+    private ClassroomDTO.Task taskForStudent(Assignment assignment, User student) {
+        Exam exam = assignment.getExam();
+        boolean byParent = isParentAssignedAssignment(assignment);
+        String examStatus = null;
+        BigDecimal examScore = null;
+        Long latestAttemptId = null;
+        if (exam != null && student != null && examAttempts != null) {
+            List<ExamAttempt> userAttempts = examAttempts.findByExamIdAndStudentIdOrderByStartTimeDesc(exam.getId(), student.getId());
+            if (userAttempts.isEmpty()) {
+                examStatus = "NOT_STARTED";
+            } else {
+                ExamAttempt latest = userAttempts.get(0);
+                latestAttemptId = latest.getId();
+                if ("SUBMITTED".equals(latest.getStatus()) || "AUTO_SUBMITTED".equals(latest.getStatus())) {
+                    examStatus = "COMPLETED";
+                    examScore = latest.getScore();
+                } else {
+                    examStatus = "IN_PROGRESS";
+                }
+            }
+        }
         return new ClassroomDTO.Task(
             assignment.getId(),
             assignment.getTitle(),
@@ -112,18 +170,28 @@ public class ClassroomService {
             assignment.getStatus(),
             assignment.getFileName(),
             assignment.getFileType(),
-            assignment.getFileSizeBytes()
+            assignment.getFileSizeBytes(),
+            exam == null ? null : exam.getId(),
+            byParent,
+            examStatus,
+            examScore,
+            latestAttemptId
         );
     }
 
     private ClassroomDTO.Material material(ClassMaterial item) {
+        Long classId = item.getStudyClass().getId();
+        boolean hasVideo = "VIDEO".equals(item.getFileType()) || "BOTH".equals(item.getFileType()) || item.getVideoUrl() != null;
         return new ClassroomDTO.Material(
             item.getId(),
             item.getTitle(),
             item.getFileType(),
-            "/api/classes/" + item.getStudyClass().getId() + "/materials/" + item.getId() + "/file",
+            "/api/classes/" + classId + "/materials/" + item.getId() + "/file",
             item.getUploadedAt(),
-            item.getOrderIndex()
+            item.getOrderIndex(),
+            item.getDescription(),
+            hasVideo ? "/api/classes/" + classId + "/materials/" + item.getId() + "/file?media=VIDEO" : null,
+            item.getAiSummary()
         );
     }
 
@@ -153,8 +221,18 @@ public class ClassroomService {
             studyClass.getDescription(),
             studyClass.getJoinCode(),
             List.of(),
-            materials.findByStudyClassIdOrderByOrderIndexAscIdAsc(id).stream().map(this::material).toList(),
-            assignments.findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(id).stream().map(this::task).toList()
+            materials
+                .findByStudyClassIdOrderByOrderIndexAscIdAsc(id)
+                .stream()
+                .filter(item -> !"DELETED".equals(item.getStatus()))
+                .map(this::material)
+                .toList(),
+            assignments
+                .findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(id)
+                .stream()
+                .filter(item -> !isParentAssignedAssignment(item))
+                .map(this::task)
+                .toList()
         );
     }
 
@@ -209,14 +287,20 @@ public class ClassroomService {
     }
 
     public void removeMember(Long classId, Long memberId, boolean pendingOnly) {
-        ownedClass(classId, currentUser(AuthoritiesConstants.INSTRUCTOR));
+        User instructor = currentUser(AuthoritiesConstants.INSTRUCTOR);
+        StudyClass classroom = lockedClass(classId);
+        if (!classroom.getInstructor().getId().equals(instructor.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không quản lý lớp này");
+        }
         ClassMember member = members
             .findById(memberId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy học sinh"));
         if (
             !Objects.equals(member.getStudyClass().getId(), classId) ||
             (pendingOnly && !ClassMemberStatus.PENDING.name().equals(member.getStatus())) ||
-            (!pendingOnly && !ClassMemberStatus.ACTIVE.name().equals(member.getStatus()))
+            (!pendingOnly &&
+                !ClassMemberStatus.ACTIVE.name().equals(member.getStatus()) &&
+                !ClassMemberStatus.INVITED.name().equals(member.getStatus()))
         ) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Thành viên không ở trạng thái phù hợp");
         }
@@ -233,7 +317,10 @@ public class ClassroomService {
 
     public ClassroomDTO.Task createTask(Long classId, ClassroomDTO.CreateTaskRequest request, MultipartFile file) {
         User instructor = currentUser(AuthoritiesConstants.INSTRUCTOR);
-        StudyClass studyClass = ownedClass(classId, instructor);
+        StudyClass studyClass = lockedClass(classId);
+        if (!studyClass.getInstructor().getId().equals(instructor.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không quản lý lớp này");
+        }
         if (
             request.title() == null ||
             request.title().isBlank() ||
@@ -242,6 +329,7 @@ public class ClassroomService {
         ) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bài tập không hợp lệ");
         }
+        requireClassOpen(studyClass);
         Instant now = Instant.now();
         Assignment assignment = new Assignment()
             .title(request.title().trim())
@@ -318,6 +406,7 @@ public class ClassroomService {
         User student = currentUser(AuthoritiesConstants.STUDENT);
         StudyClass studyClass = classes
             .findByJoinCodeIgnoreCase(code.trim())
+            .flatMap(item -> classes.findByIdForUpdate(item.getId()))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Mã lớp không tồn tại"));
         if (Boolean.TRUE.equals(studyClass.getIsDeleted()) || studyClass.getStatus() != RecordStatus.ACTIVE) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Lớp chưa mở tham gia");
@@ -356,8 +445,97 @@ public class ClassroomService {
         return new ClassroomDTO.JoinedClass(studyClass.getId(), studyClass.getName(), studyClass.getDescription(), member.getStatus());
     }
 
+    public ClassroomDTO.Member invite(Long classId, String username) {
+        User instructor = currentUser(AuthoritiesConstants.INSTRUCTOR);
+        StudyClass classroom = lockedClass(classId);
+        if (!classroom.getInstructor().getId().equals(instructor.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không quản lý lớp này");
+        }
+        requireClassOpen(classroom);
+        User student = users
+            .findOneByLogin(username.trim().toLowerCase(java.util.Locale.ROOT))
+            .filter(User::isActivated)
+            .filter(user ->
+                user
+                    .getAuthorities()
+                    .stream()
+                    .anyMatch(role -> AuthoritiesConstants.STUDENT.equals(role.getName()))
+            )
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tên đăng nhập học sinh không hợp lệ"));
+        ClassMember member = members
+            .findByStudyClassIdAndStudentId(classId, student.getId())
+            .orElseGet(() -> new ClassMember().studyClass(classroom).student(student));
+        if (member.getId() != null && !ClassMemberStatus.REMOVED.name().equals(member.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Học sinh đã có yêu cầu, lời mời hoặc đang trong lớp");
+        }
+        Instant now = Instant.now();
+        member.setStatus(ClassMemberStatus.INVITED.name());
+        member.setRequestedAt(now);
+        member.setAppliedAt(now);
+        member.setJoinedAt(null);
+        member.setApprovedAt(null);
+        member.setLeftAt(null);
+        member.setDecisionReason(null);
+        member.setUpdatedAt(now);
+        return member(members.save(member));
+    }
+
+    public void acceptInvitation(Long classId) {
+        User student = currentUser(AuthoritiesConstants.STUDENT);
+        StudyClass classroom = lockedClass(classId);
+        requireClassOpen(classroom);
+        ClassMember member = members
+            .findByStudyClassIdAndStudentId(classId, student.getId())
+            .filter(item -> ClassMemberStatus.INVITED.name().equals(item.getStatus()))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không có lời mời vào lớp"));
+        if (
+            classroom.getMaxStudents() != null &&
+            members.countByStudyClassIdAndStatus(classId, ClassMemberStatus.ACTIVE.name()) >= classroom.getMaxStudents()
+        ) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Lớp đã đủ sĩ số");
+        }
+        Instant now = Instant.now();
+        member.setStatus(ClassMemberStatus.ACTIVE.name());
+        member.setJoinedAt(now);
+        member.setApprovedAt(now);
+        member.setUpdatedAt(now);
+        members.save(member);
+        addExistingAssignments(member);
+    }
+
+    public void leaveClass(Long classId) {
+        User student = currentUser(AuthoritiesConstants.STUDENT);
+        lockedClass(classId);
+        ClassMember member = members
+            .findByStudyClassIdAndStudentId(classId, student.getId())
+            .filter(item -> !ClassMemberStatus.REMOVED.name().equals(item.getStatus()))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy yêu cầu hoặc thành viên"));
+        Instant now = Instant.now();
+        member.setStatus(ClassMemberStatus.REMOVED.name());
+        member.setDecisionReason("Học sinh rời lớp hoặc hủy tham gia");
+        member.setLeftAt(now);
+        member.setUpdatedAt(now);
+        members.save(member);
+    }
+
+    private StudyClass lockedClass(Long classId) {
+        return classes
+            .findByIdForUpdate(classId)
+            .filter(item -> !Boolean.TRUE.equals(item.getIsDeleted()))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lớp"));
+    }
+
+    private void requireClassOpen(StudyClass classroom) {
+        if (classroom.getStatus() != RecordStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Lớp không còn mở hoạt động mới");
+        }
+    }
+
     private void addExistingAssignments(ClassMember member) {
         for (Assignment assignment : assignments.findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(member.getStudyClass().getId())) {
+            if (isParentAssignedAssignment(assignment)) {
+                continue;
+            }
             if (!recipients.existsByAssignmentIdAndStudentId(assignment.getId(), member.getStudent().getId())) {
                 recipients.save(new AssignmentStudent().assignment(assignment).student(member.getStudent()));
             }
@@ -390,8 +568,11 @@ public class ClassroomService {
                 .findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(id)
                 .stream()
                 .filter(item -> "PUBLISHED".equals(item.getStatus()))
-                .map(this::task)
-                .toList()
+                .filter(item -> recipients.existsByAssignmentIdAndStudentId(item.getId(), student.getId()))
+                .map(item -> taskForStudent(item, student))
+                .toList(),
+            membership.getInstructorRemark(),
+            membership.getRemarkUpdatedAt()
         );
     }
 }

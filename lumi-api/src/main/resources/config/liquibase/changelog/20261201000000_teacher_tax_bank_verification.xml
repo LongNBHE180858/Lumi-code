@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261201000000-1" author="lumi">
+        <dropNotNullConstraint
+            tableName="teacher_verifications"
+            columnName="identity_document_url"
+            columnDataType="varchar(1000)"/>
+
+        <addColumn tableName="teacher_verifications">
+            <column name="national_id_encrypted" type="${clobType}">
+                <constraints nullable="true"/>
+            </column>
+            <column name="national_id_hash" type="varchar(64)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="tax_id_encrypted" type="${clobType}">
+                <constraints nullable="true"/>
+            </column>
+            <column name="bank_code" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="bank_name" type="varchar(255)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="bank_account_encrypted" type="${clobType}">
+                <constraints nullable="true"/>
+            </column>
+            <column name="account_holder_name" type="varchar(255)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="consent_accepted_at" type="${datetimeType}">
+                <constraints nullable="true"/>
+            </column>
+            <column name="consent_ip_address" type="varchar(64)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="consent_policy_version" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="rejection_reason" type="${clobType}">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <addUniqueConstraint
+            tableName="teacher_verifications"
+            columnNames="national_id_hash"
+            constraintName="ux_teacher_verifications_national_id_hash"/>
+
+        <createIndex indexName="idx_teacher_verifications_user_status" tableName="teacher_verifications">
+            <column name="user_id"/>
+            <column name="verification_status"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

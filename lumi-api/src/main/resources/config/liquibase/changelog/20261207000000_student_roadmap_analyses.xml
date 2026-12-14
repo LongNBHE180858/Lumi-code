@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261207000000-1" author="lumi">
+        <createTable tableName="student_roadmap_analyses">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="student_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="requested_by_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subject_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="grade_level" type="integer">
+                <constraints nullable="true"/>
+            </column>
+            <column name="scope_title" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ai_powered" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+            <column name="model_name" type="varchar(100)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="overall_summary" type="${clobType}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="result_json" type="${clobType}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="${datetimeType}">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseColumnNames="student_id"
+            baseTableName="student_roadmap_analyses"
+            constraintName="fk_student_roadmap_analyses__student_id"
+            referencedColumnNames="id"
+            referencedTableName="jhi_user"/>
+
+        <addForeignKeyConstraint
+            baseColumnNames="requested_by_id"
+            baseTableName="student_roadmap_analyses"
+            constraintName="fk_student_roadmap_analyses__requested_by_id"
+            referencedColumnNames="id"
+            referencedTableName="jhi_user"/>
+
+        <addForeignKeyConstraint
+            baseColumnNames="subject_id"
+            baseTableName="student_roadmap_analyses"
+            constraintName="fk_student_roadmap_analyses__subject_id"
+            referencedColumnNames="id"
+            referencedTableName="subjects"/>
+
+        <createIndex indexName="idx_roadmap_analyses_student_subject_created" tableName="student_roadmap_analyses">
+            <column name="student_id"/>
+            <column name="subject_id"/>
+            <column name="created_at"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

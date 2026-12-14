@@ -4,6 +4,7 @@ import com.lumi.service.ParentStudentRegistrationService;
 import com.lumi.service.dto.APIResponse;
 import com.lumi.service.dto.auth.PrimaryStudentRegisterRequestDTO;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -34,6 +35,15 @@ public class ParentStudentRegistrationResource {
                 .data(code)
                 .build()
         );
+    }
+
+    public record ExistingLinkRequest(@NotBlank @jakarta.validation.constraints.Size(max = 36) String code) {}
+
+    @PostMapping("/student/parent-links")
+    @PreAuthorize("hasAuthority('ROLE_STUDENT')")
+    public ResponseEntity<Void> linkExistingStudent(@Valid @RequestBody ExistingLinkRequest request) {
+        registration.linkExistingStudent(request.code());
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/auth/student/primary/register")

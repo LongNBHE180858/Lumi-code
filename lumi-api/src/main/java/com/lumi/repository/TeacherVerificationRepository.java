@@ -1,6 +1,7 @@
 package com.lumi.repository;
 
 import com.lumi.domain.TeacherVerification;
+import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
@@ -57,4 +58,21 @@ public interface TeacherVerificationRepository
     Optional<TeacherVerification> findOneByUserId(Long userId);
 
     Optional<TeacherVerification> findOneByUserLogin(String login);
+
+    Optional<TeacherVerification> findFirstByUserIdAndNationalIdHashIsNotNullOrderByIdDesc(Long userId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select tv from TeacherVerification tv join fetch tv.user where tv.id = :id and tv.nationalIdHash is not null")
+    Optional<TeacherVerification> findTaxVerificationForUpdate(@Param("id") Long id);
+
+    @Query(
+        value = "select tv from TeacherVerification tv join fetch tv.user left join fetch tv.reviewedBy " +
+            "where tv.nationalIdHash is not null and (:status is null or tv.verificationStatus = :status) " +
+            "order by tv.submittedAt desc, tv.id desc",
+        countQuery = "select count(tv) from TeacherVerification tv " +
+            "where tv.nationalIdHash is not null and (:status is null or tv.verificationStatus = :status)"
+    )
+    Page<TeacherVerification> findTaxVerificationsByStatus(@Param("status") String status, Pageable pageable);
+
+    boolean existsByNationalIdHashAndUserIdNot(String nationalIdHash, Long userId);
 }

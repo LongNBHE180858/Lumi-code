@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!-- Số trang in trên sách (khác số trang file PDF), dùng cho trích dẫn của chatbot. Null khi trang không có số in. -->
+    <changeSet id="20261126000000-1" author="lumi">
+        <addColumn tableName="pdf_chunks">
+            <column name="printed_page_number" type="integer">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        <rollback><dropColumn tableName="pdf_chunks" columnName="printed_page_number"/></rollback>
+    </changeSet>
+</databaseChangeLog>

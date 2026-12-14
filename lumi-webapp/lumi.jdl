@@ -313,6 +313,7 @@ entity CourseOrder (orders) {
   updatedAt Instant required
   // SQL JSONB: custom JSON mapping, không dùng TEXT khi generate migration.
   pricingSnapshot TextBlob
+  taxRemittanceData TextBlob
 }
 
 /** Lưu giao dịch thanh toán và thông tin đối chiếu từ cổng thanh toán. */
@@ -742,6 +743,12 @@ entity QuestionKnowledgeLink (question_knowledge_links) {
   // SQL composite PK: question_id, knowledge_node_id. JDL cần mapping khóa ghép thủ công; không dùng id tự sinh thay thế khi giữ schema SQL.
   // SQL weight numeric(6,4); giữ precision/scale trong JPA/Liquibase.
   weight BigDecimal required
+}
+
+entity Setting (settings) {
+  settingKey String required unique maxlength(100)
+  settingValue TextBlob required
+  version Long required
 }
 
 relationship OneToOne {

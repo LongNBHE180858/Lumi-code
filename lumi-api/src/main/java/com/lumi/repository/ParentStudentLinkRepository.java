@@ -17,7 +17,16 @@ import org.springframework.stereotype.Repository;
 public interface ParentStudentLinkRepository extends JpaRepository<ParentStudentLink, Long>, JpaSpecificationExecutor<ParentStudentLink> {
     boolean existsByLinkCode(String linkCode);
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from ParentStudentLink p where p.id = :id and p.parent.id = :parentId")
+    Optional<ParentStudentLink> findOwnedForMonitoringConsent(@Param("id") Long id, @Param("parentId") Long parentId);
+
     boolean existsByParentIdAndStudentIdAndStatusAndRevokedAtIsNull(Long parentId, Long studentId, String status);
+
+    @Query(
+        "select p from ParentStudentLink p left join fetch p.parent where p.student.id = :studentId and p.status = :status and p.revokedAt is null"
+    )
+    List<ParentStudentLink> findActiveParentsByStudentId(@Param("studentId") Long studentId, @Param("status") String status);
 
     List<ParentStudentLink> findAllByParentIdAndStudentIdOrderByIdAsc(Long parentId, Long studentId);
 

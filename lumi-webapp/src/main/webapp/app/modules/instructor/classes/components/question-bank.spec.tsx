@@ -17,9 +17,12 @@ vi.mock('app/shared/util/question-bank-api', () => ({
   downloadBankTemplate: vi.fn(),
   getBankQuestions: vi.fn(),
   getBankTopics: vi.fn(),
+  getClassTopics: vi.fn().mockResolvedValue([]),
   getQuestionBanks: vi.fn(),
   importBankExcel: vi.fn(),
+  manageClassTopic: vi.fn().mockResolvedValue([]),
   updateBankQuestion: vi.fn(),
+  updateQuestionBank: vi.fn(),
 }));
 
 const question: QuestionItem = {

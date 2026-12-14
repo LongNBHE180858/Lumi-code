@@ -234,6 +234,7 @@ const CoursePayment = () => {
                   <p>{paymentResultMessage(order.status, studentName)}</p>
                   {order.status === 'PAID' && (
                     <>
+                      <Link to={`/course-orders/${order.orderId}/receipt`}>Xem biên nhận</Link>{' '}
                       <Link to="/courses">Quay lại danh sách khóa học →</Link>{' '}
                       <Link to={`/refund-requests?orderId=${order.orderId}`}>Yêu cầu hoàn tiền</Link>
                     </>
@@ -289,10 +290,6 @@ const CoursePayment = () => {
                   <div>
                     <dt>Học phí</dt>
                     <dd>{amountLabel(order.originalPrice)}</dd>
-                  </div>
-                  <div>
-                    <dt>Thuế</dt>
-                    <dd>{amountLabel(order.taxAmount)}</dd>
                   </div>
                 </dl>
                 <div className="purchase-total">

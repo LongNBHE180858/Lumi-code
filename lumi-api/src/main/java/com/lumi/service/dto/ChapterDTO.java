@@ -2,6 +2,8 @@ package com.lumi.service.dto;
 
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -22,6 +24,12 @@ public class ChapterDTO implements Serializable {
 
     @NotNull
     private CourseDTO course;
+
+    private Long knowledgeNodeId;
+
+    private String knowledgeNodeTitle;
+
+    private List<KnowledgeLinkRef> knowledgeNodes = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -53,6 +61,30 @@ public class ChapterDTO implements Serializable {
 
     public void setCourse(CourseDTO course) {
         this.course = course;
+    }
+
+    public Long getKnowledgeNodeId() {
+        return knowledgeNodeId;
+    }
+
+    public void setKnowledgeNodeId(Long knowledgeNodeId) {
+        this.knowledgeNodeId = knowledgeNodeId;
+    }
+
+    public String getKnowledgeNodeTitle() {
+        return knowledgeNodeTitle;
+    }
+
+    public void setKnowledgeNodeTitle(String knowledgeNodeTitle) {
+        this.knowledgeNodeTitle = knowledgeNodeTitle;
+    }
+
+    public List<KnowledgeLinkRef> getKnowledgeNodes() {
+        return knowledgeNodes;
+    }
+
+    public void setKnowledgeNodes(List<KnowledgeLinkRef> knowledgeNodes) {
+        this.knowledgeNodes = knowledgeNodes != null ? knowledgeNodes : new ArrayList<>();
     }
 
     @Override

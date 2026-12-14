@@ -1,5 +1,6 @@
 package com.lumi.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.io.Serial;
@@ -23,10 +24,53 @@ public class TeacherVerification implements Serializable {
     @Column(name = "id")
     private Long id;
 
-    @NotNull
     @Size(max = 1000)
-    @Column(name = "identity_document_url", length = 1000, nullable = false)
+    @Column(name = "identity_document_url", length = 1000)
     private String identityDocumentUrl;
+
+    @JsonIgnore
+    @Column(name = "national_id_encrypted", columnDefinition = "text")
+    private String nationalIdEncrypted;
+
+    @JsonIgnore
+    @Size(max = 64)
+    @Column(name = "national_id_hash", length = 64, unique = true)
+    private String nationalIdHash;
+
+    @JsonIgnore
+    @Column(name = "tax_id_encrypted", columnDefinition = "text")
+    private String taxIdEncrypted;
+
+    @Size(max = 50)
+    @Column(name = "bank_code", length = 50)
+    private String bankCode;
+
+    @Size(max = 255)
+    @Column(name = "bank_name", length = 255)
+    private String bankName;
+
+    @JsonIgnore
+    @Column(name = "bank_account_encrypted", columnDefinition = "text")
+    private String bankAccountEncrypted;
+
+    @Size(max = 255)
+    @Column(name = "account_holder_name", length = 255)
+    private String accountHolderName;
+
+    @Column(name = "consent_accepted_at")
+    private Instant consentAcceptedAt;
+
+    @JsonIgnore
+    @Size(max = 64)
+    @Column(name = "consent_ip_address", length = 64)
+    private String consentIpAddress;
+
+    @Size(max = 50)
+    @Column(name = "consent_policy_version", length = 50)
+    private String consentPolicyVersion;
+
+    @Column(name = "rejection_reason", columnDefinition = "text")
+    private String rejectionReason;
 
     @Size(max = 20)
     @Column(name = "verification_status", length = 20)
@@ -168,6 +212,94 @@ public class TeacherVerification implements Serializable {
     public TeacherVerification reviewedBy(User user) {
         this.setReviewedBy(user);
         return this;
+    }
+
+    public String getNationalIdEncrypted() {
+        return this.nationalIdEncrypted;
+    }
+
+    public void setNationalIdEncrypted(String nationalIdEncrypted) {
+        this.nationalIdEncrypted = nationalIdEncrypted;
+    }
+
+    public String getNationalIdHash() {
+        return this.nationalIdHash;
+    }
+
+    public void setNationalIdHash(String nationalIdHash) {
+        this.nationalIdHash = nationalIdHash;
+    }
+
+    public String getTaxIdEncrypted() {
+        return this.taxIdEncrypted;
+    }
+
+    public void setTaxIdEncrypted(String taxIdEncrypted) {
+        this.taxIdEncrypted = taxIdEncrypted;
+    }
+
+    public String getBankCode() {
+        return this.bankCode;
+    }
+
+    public void setBankCode(String bankCode) {
+        this.bankCode = bankCode;
+    }
+
+    public String getBankName() {
+        return this.bankName;
+    }
+
+    public void setBankName(String bankName) {
+        this.bankName = bankName;
+    }
+
+    public String getBankAccountEncrypted() {
+        return this.bankAccountEncrypted;
+    }
+
+    public void setBankAccountEncrypted(String bankAccountEncrypted) {
+        this.bankAccountEncrypted = bankAccountEncrypted;
+    }
+
+    public String getAccountHolderName() {
+        return this.accountHolderName;
+    }
+
+    public void setAccountHolderName(String accountHolderName) {
+        this.accountHolderName = accountHolderName;
+    }
+
+    public Instant getConsentAcceptedAt() {
+        return this.consentAcceptedAt;
+    }
+
+    public void setConsentAcceptedAt(Instant consentAcceptedAt) {
+        this.consentAcceptedAt = consentAcceptedAt;
+    }
+
+    public String getConsentIpAddress() {
+        return this.consentIpAddress;
+    }
+
+    public void setConsentIpAddress(String consentIpAddress) {
+        this.consentIpAddress = consentIpAddress;
+    }
+
+    public String getConsentPolicyVersion() {
+        return this.consentPolicyVersion;
+    }
+
+    public void setConsentPolicyVersion(String consentPolicyVersion) {
+        this.consentPolicyVersion = consentPolicyVersion;
+    }
+
+    public String getRejectionReason() {
+        return this.rejectionReason;
+    }
+
+    public void setRejectionReason(String rejectionReason) {
+        this.rejectionReason = rejectionReason;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

@@ -73,6 +73,10 @@ public class CourseStorageCleanup {
                             .createQuery("select count(m) from CourseMaterial m where m.fileUrl = :url", Long.class)
                             .setParameter("url", url)
                             .getSingleResult();
+                        count += em
+                            .createQuery("select count(u) from User u where u.imageUrl = :url", Long.class)
+                            .setParameter("url", url)
+                            .getSingleResult();
                         if (count == 0) storage.delete(url);
                     });
                 } catch (RuntimeException failure) {

@@ -1,8 +1,8 @@
 import React from 'react';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import StudentClassExams from './student-class-exams';
-import { getStudentExams, getStudentExamResults } from 'app/shared/util/class-exam-api';
+import { getStudentExams, getStudentExamResults, getStudentTopicPracticeQuestions } from 'app/shared/util/class-exam-api';
 
 const navigateMock = vi.hoisted(() => vi.fn());
 vi.mock('react-router', () => ({ useNavigate: () => navigateMock }));
@@ -10,11 +10,35 @@ vi.mock('react-router', () => ({ useNavigate: () => navigateMock }));
 vi.mock('app/shared/util/class-exam-api', () => ({
   getStudentExams: vi.fn(),
   getStudentExamResults: vi.fn(),
+  getStudentTopicPracticeQuestions: vi.fn().mockResolvedValue([]),
 }));
 
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+});
+
+it('filters exams, teacher practice, and parent assignments separately', async () => {
+  const common = { materialId: null, questionCount: 5, durationMinutes: 20, passScore: 60, status: 'ACTIVE' as const };
+  vi.mocked(getStudentExams).mockResolvedValue([
+    { ...common, id: 1, title: 'Kiểm tra giữa kỳ', assessmentType: 'EXAM' },
+    { ...common, id: 2, title: 'Ôn phân số', assessmentType: 'PRACTICE' },
+    { ...common, id: 3, title: 'Bài luyện của mẹ', assessmentType: 'PRACTICE', assignedByParent: true },
+  ]);
+  vi.mocked(getStudentExamResults).mockResolvedValue([]);
+  render(<StudentClassExams classId={7} lessons={[]} />);
+
+  expect(await screen.findByRole('heading', { name: 'Bài luyện của mẹ' })).toBeTruthy();
+  const filters = within(screen.getByRole('group', { name: 'Lọc theo loại bài' }));
+  for (const [filter, title] of [
+    ['Bài kiểm tra', 'Kiểm tra giữa kỳ'],
+    ['Luyện tập', 'Ôn phân số'],
+    ['Phụ huynh giao', 'Bài luyện của mẹ'],
+  ]) {
+    fireEvent.click(filters.getByRole('button', { name: filter }));
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(within(screen.getByRole('article')).getByRole('heading', { name: title })).toBeTruthy();
+  }
 });
 
 it('shows a class-wide exam and its submitted attempts in learning history', async () => {
@@ -220,6 +244,8 @@ it('paginates missed questions and quizzes them without changing the original at
     },
   ]);
 
+  vi.mocked(getStudentTopicPracticeQuestions).mockResolvedValue([]);
+
   render(<StudentClassExams classId={7} lessons={[]} />);
   fireEvent.click(await screen.findByRole('button', { name: /Gợi ý ôn tập 7/ }));
   expect(screen.getByText('Câu hỏi 1?')).toBeTruthy();
@@ -227,8 +253,9 @@ it('paginates missed questions and quizzes them without changing the original at
   fireEvent.click(screen.getByRole('button', { name: 'Sau' }));
   expect(screen.getByText('Câu hỏi 6?')).toBeTruthy();
   expect(screen.getByText('Trang 2/2')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: /Làm bài với 7 câu cần ôn/ }));
-  expect(screen.getByText('Câu hỏi 1?')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /câu từng làm sai/i })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: /Luyện cả chủ đề "Phép cộng"/ }));
+  expect(await screen.findByText('Câu hỏi 1?')).toBeTruthy();
   expect(screen.queryByText('Đáp án đúng: 4')).toBeNull();
   fireEvent.click(screen.getByLabelText('4'));
   for (let index = 0; index < 6; index++) fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));

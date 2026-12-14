@@ -8,6 +8,7 @@ import com.lumi.service.dto.studyClass.CreateStudyClassRequestDTO;
 import com.lumi.service.dto.studyClass.InstructorClassListItemDTO;
 import com.lumi.service.dto.studyClass.StudyClassDetailDTO;
 import com.lumi.service.dto.studyClass.UpdateStudyClassRequestDTO;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,6 +41,7 @@ public class StudyClassResource {
         this.studyClassService = studyClassService;
     }
 
+    @Operation(summary = "Lấy danh sách lớp học của giáo viên")
     @GetMapping("/instructor/classes")
     @PreAuthorize("hasAuthority('ROLE_INSTRUCTOR')")
     public ResponseEntity<APIResponse<PageResponseDTO<InstructorClassListItemDTO>>> ListClass(
@@ -59,6 +61,7 @@ public class StudyClassResource {
         return ResponseEntity.status(HttpStatus.OK).body(body);
     }
 
+    @Operation(summary = "Tạo lớp học mới")
     @PostMapping("/instructor/classes")
     @PreAuthorize("hasAuthority('ROLE_INSTRUCTOR')")
     public ResponseEntity<APIResponse<StudyClassDetailDTO>> createClass(@Valid @RequestBody CreateStudyClassRequestDTO request) {
@@ -74,6 +77,7 @@ public class StudyClassResource {
         return ResponseEntity.status(HttpStatus.CREATED).body(body);
     }
 
+    @Operation(summary = "Cập nhật thông tin lớp học")
     @PutMapping("/instructor/classes/{id}")
     @PreAuthorize("hasAuthority('ROLE_INSTRUCTOR')")
     public ResponseEntity<APIResponse<StudyClassDetailDTO>> updateClass(
@@ -91,6 +95,7 @@ public class StudyClassResource {
         return ResponseEntity.status(HttpStatus.OK).body(body);
     }
 
+    @Operation(summary = "Xóa lớp học")
     @DeleteMapping("/instructor/classes/{id}")
     @PreAuthorize("hasAuthority('ROLE_INSTRUCTOR')")
     public ResponseEntity<Void> deleteClass(@PathVariable("id") Long id) {

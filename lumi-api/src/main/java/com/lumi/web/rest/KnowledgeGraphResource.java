@@ -2,6 +2,7 @@ package com.lumi.web.rest;
 
 import com.lumi.security.AuthoritiesConstants;
 import com.lumi.service.KnowledgeGraphService;
+import com.lumi.service.dto.GradeDTO;
 import com.lumi.service.dto.KnowledgeGraphDTO;
 import com.lumi.service.dto.SubjectDTO;
 import jakarta.validation.Valid;
@@ -30,9 +31,7 @@ public class KnowledgeGraphResource {
     }
 
     /**
-     * {@code GET /api/admin/knowledge-graph/subjects} : Get list of supported subjects for Knowledge Graph.
-     *
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of subjects in body.
+     * {@code GET /api/admin/knowledge-graph/subjects} : Get list of subjects for Knowledge Graph.
      */
     @GetMapping("/subjects")
     public ResponseEntity<List<SubjectDTO>> getAvailableSubjects() {
@@ -42,24 +41,29 @@ public class KnowledgeGraphResource {
     }
 
     /**
-     * {@code GET /api/admin/knowledge-graph/:subjectId} : Get knowledge graph for a subject.
-     *
-     * @param subjectId the identifier of the subject.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the KnowledgeGraphDTO in body.
+     * {@code GET /api/admin/knowledge-graph/grades} : Get list of grades for Knowledge Graph filtering.
+     */
+    @GetMapping("/grades")
+    public ResponseEntity<List<GradeDTO>> getAvailableGrades() {
+        LOG.debug("REST request to get available Knowledge Graph grades");
+        return ResponseEntity.ok(knowledgeGraphService.getAvailableGrades());
+    }
+
+    /**
+     * {@code GET /api/admin/knowledge-graph/:subjectId} : Get knowledge graph for a subject (optionally filtered by gradeId).
      */
     @GetMapping("/{subjectId}")
-    public ResponseEntity<KnowledgeGraphDTO> getKnowledgeGraph(@PathVariable("subjectId") Long subjectId) {
-        LOG.debug("REST request to get Knowledge Graph for subject: {}", subjectId);
-        KnowledgeGraphDTO graphDTO = knowledgeGraphService.loadGraph(subjectId);
+    public ResponseEntity<KnowledgeGraphDTO> getKnowledgeGraph(
+        @PathVariable("subjectId") Long subjectId,
+        @RequestParam(name = "gradeId", required = false) Long gradeId
+    ) {
+        LOG.debug("REST request to get Knowledge Graph for subject: {}, grade: {}", subjectId, gradeId);
+        KnowledgeGraphDTO graphDTO = knowledgeGraphService.loadGraph(subjectId, gradeId);
         return ResponseEntity.ok(graphDTO);
     }
 
     /**
-     * {@code PUT /api/admin/knowledge-graph/:subjectId} : Validate and save complete knowledge graph for a subject.
-     *
-     * @param subjectId the identifier of the subject.
-     * @param candidateGraph the complete candidate KnowledgeGraphDTO.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the persisted KnowledgeGraphDTO in body.
+     * {@code PUT /api/admin/knowledge-graph/:subjectId} : Validate and save knowledge graph for a subject.
      */
     @PutMapping("/{subjectId}")
     public ResponseEntity<KnowledgeGraphDTO> saveKnowledgeGraph(
@@ -69,5 +73,17 @@ public class KnowledgeGraphResource {
         LOG.debug("REST request to save Knowledge Graph for subject: {}", subjectId);
         KnowledgeGraphDTO saved = knowledgeGraphService.saveGraph(subjectId, candidateGraph);
         return ResponseEntity.ok(saved);
+    }
+
+    /**
+     * {@code POST /api/admin/knowledge-graph/:subjectId/sync-sgk} : Sync standard SGK chapters & lessons into Knowledge Graph.
+     */
+    @PostMapping("/{subjectId}/sync-sgk")
+    public ResponseEntity<KnowledgeGraphDTO> syncSgkToGraph(
+        @PathVariable("subjectId") Long subjectId,
+        @RequestParam(name = "gradeId", required = false) Long gradeId
+    ) {
+        LOG.debug("REST request to sync SGK into Knowledge Graph for subject: {}, grade: {}", subjectId, gradeId);
+        return ResponseEntity.ok(knowledgeGraphService.syncSgkToGraph(subjectId, gradeId));
     }
 }

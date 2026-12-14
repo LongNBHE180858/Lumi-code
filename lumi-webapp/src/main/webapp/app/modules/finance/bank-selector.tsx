@@ -5,9 +5,10 @@ interface BankSelectorProps {
   bankCode: string;
   onChange: (bankCode: string) => void;
   label: string;
+  required?: boolean;
 }
 
-const BankSelector = ({ bankCode, onChange, label }: BankSelectorProps) => {
+const BankSelector = ({ bankCode, onChange, label, required = false }: BankSelectorProps) => {
   const id = useId();
   const [banks, setBanks] = useState<Bank[]>(getFallbackBanks);
   const [query, setQuery] = useState('');
@@ -54,7 +55,14 @@ const BankSelector = ({ bankCode, onChange, label }: BankSelectorProps) => {
 
   return (
     <div className="finance-field finance-bank-field">
-      <label htmlFor={`${id}-input`}>{label}</label>
+      <label htmlFor={`${id}-input`}>
+        {label}{' '}
+        {required && (
+          <span className="finance-required" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
       <div className="finance-bank-control">
         <input
           id={`${id}-input`}

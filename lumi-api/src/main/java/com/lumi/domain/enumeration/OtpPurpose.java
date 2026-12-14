@@ -10,4 +10,5 @@ public enum OtpPurpose {
     LOGIN,
     STATUS2FA,
     PARENT_LINK,
+    TAX_BANK_UPDATE,
 }

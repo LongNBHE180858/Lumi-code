@@ -30,6 +30,11 @@ public class StudentKnowledgeProgress implements Serializable {
     @Column(name = "mastery_score", precision = 21, scale = 2)
     private BigDecimal masteryScore;
 
+    @DecimalMin(value = "0")
+    @DecimalMax(value = "100")
+    @Column(name = "bayesian_mastery_score", precision = 21, scale = 2)
+    private BigDecimal bayesianMasteryScore;
+
     @NotNull
     @Min(value = 0)
     @Column(name = "evidence_count", nullable = false)
@@ -78,6 +83,19 @@ public class StudentKnowledgeProgress implements Serializable {
 
     public void setMasteryScore(BigDecimal masteryScore) {
         this.masteryScore = masteryScore;
+    }
+
+    public BigDecimal getBayesianMasteryScore() {
+        return this.bayesianMasteryScore;
+    }
+
+    public StudentKnowledgeProgress bayesianMasteryScore(BigDecimal bayesianMasteryScore) {
+        this.setBayesianMasteryScore(bayesianMasteryScore);
+        return this;
+    }
+
+    public void setBayesianMasteryScore(BigDecimal bayesianMasteryScore) {
+        this.bayesianMasteryScore = bayesianMasteryScore;
     }
 
     public Integer getEvidenceCount() {
@@ -170,6 +188,7 @@ public class StudentKnowledgeProgress implements Serializable {
         return "StudentKnowledgeProgress{" +
             "id=" + getId() +
             ", masteryScore=" + getMasteryScore() +
+            ", bayesianMasteryScore=" + getBayesianMasteryScore() +
             ", evidenceCount=" + getEvidenceCount() +
             ", calculationVersion='" + getCalculationVersion() + "'" +
             ", updatedAt='" + getUpdatedAt() + "'" +

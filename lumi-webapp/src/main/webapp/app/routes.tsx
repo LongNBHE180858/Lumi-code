@@ -14,14 +14,18 @@ import Logout from 'app/modules/login/logout';
 import PrivateRoute from 'app/shared/auth/private-route';
 import InstructorAccessRoute from 'app/shared/auth/instructor-access-route';
 import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
+import PageNotFound from 'app/shared/error/page-not-found';
 import { Authority } from 'app/shared/jhipster/constants';
 import Profile from 'app/modules/profile/profile';
 import ProfileEdit from 'app/modules/profile/profile-edit';
+import StudentParentLink from 'app/modules/profile/student-parent-link';
 import InstructorProfile from 'app/modules/instructor-profile/instructor-profile';
 import Courses from 'app/modules/courses/courses';
 import CourseDetail from 'app/modules/course-detail/course-detail';
 import CourseCheckout from 'app/modules/course-purchase/course-checkout';
 import CoursePayment from 'app/modules/course-purchase/course-payment';
+import PaymentReceipt from 'app/modules/course-purchase/payment-receipt';
+import PurchaseHistory from 'app/modules/course-purchase/purchase-history';
 import FeedbackSubmit from 'app/entities/feedback/feedback-submit';
 import TicketList from 'app/modules/support-tickets/ticket-list';
 import TicketDetail from 'app/modules/support-tickets/ticket-detail';
@@ -29,6 +33,7 @@ import ParentRefunds from 'app/modules/finance/parent-refunds';
 import PremiumPlans from 'app/modules/premium-purchase/premium-plans';
 import PremiumPayment from 'app/modules/premium-purchase/premium-payment';
 import MyPremium from 'app/modules/premium-purchase/my-premium';
+import ParentDashboard from 'app/modules/parent/parent-dashboard';
 
 const loading = <div>loading ...</div>;
 
@@ -54,12 +59,16 @@ const Instructor = lazyWithRetry(() => import('app/modules/instructor'));
 
 const Student = lazyWithRetry(() => import('app/modules/student'));
 
+const Roadmap = lazyWithRetry(() => import('app/modules/roadmap/roadmap'));
+
 const AppRoutes = () => {
   return (
     <div className="view-routes">
       <Suspense fallback={loading}>
         <ErrorBoundaryRoutes>
           <Route index element={<Home />} />
+          <Route path="news" element={<PageNotFound />} />
+          <Route path="contact" element={<PageNotFound />} />
           <Route
             path="ai-chat"
             element={
@@ -103,10 +112,42 @@ const AppRoutes = () => {
             }
           />
           <Route
+            path="roadmap"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.STUDENT, Authority.PARENT]}>
+                <Roadmap />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="parent"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.PARENT]}>
+                <ParentDashboard />
+              </PrivateRoute>
+            }
+          />
+          <Route
             path="course-orders/:orderId/payment"
             element={
               <PrivateRoute hasAnyAuthorities={[Authority.PARENT]}>
                 <CoursePayment />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="course-orders/:orderId/receipt"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.PARENT]}>
+                <PaymentReceipt />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="purchase-history"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.PARENT]}>
+                <PurchaseHistory />
               </PrivateRoute>
             }
           />
@@ -176,6 +217,14 @@ const AppRoutes = () => {
           />
           <Route path="account">
             <Route path="register" element={<Register />} />
+            <Route
+              path="parent-link"
+              element={
+                <PrivateRoute hasAnyAuthorities={[Authority.STUDENT]}>
+                  <StudentParentLink />
+                </PrivateRoute>
+              }
+            />
             <Route path="activate" element={<Activate />} />
             <Route path="verify-email" element={<EmailVerificationPage />} />
             <Route path="reset">

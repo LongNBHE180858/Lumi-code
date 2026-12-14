@@ -2,6 +2,7 @@ import './instructor-applications.scss';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
+import { useLocation } from 'react-router';
 import { RefreshCw } from 'lucide-react';
 
 import AdminLayout from '../layout/admin-layout';
@@ -9,6 +10,7 @@ import { instructorApplicationsApi, type InstructorApplication, type InstructorA
 import { statuses, fullName, type InstructorDialogMode } from './instructor-application-format';
 import ApplicationTable from './components/application-table';
 import ApplicationDialog from './components/application-dialog';
+import TaxVerificationSection from './components/tax-verification-section';
 
 const pageSize = 10;
 const errorMessage = (error: unknown) => {
@@ -20,6 +22,9 @@ const errorMessage = (error: unknown) => {
 };
 
 const InstructorApplications = () => {
+  const location = useLocation();
+  const initialMode = new URLSearchParams(location.search).get('tab') === 'tax' ? 'tax' : 'applications';
+  const [sectionMode, setSectionMode] = useState<'applications' | 'tax'>(initialMode);
   const [status, setStatus] = useState<InstructorApplicationStatus>('PENDING');
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
@@ -128,54 +133,82 @@ const InstructorApplications = () => {
           <div className="instructor-applications-heading">
             <div>
               <h1>Giảng viên</h1>
-              <p>Xem và xử lý hồ sơ đăng ký giảng viên.</p>
+              <p>Xem và xử lý hồ sơ đăng ký giảng viên cùng hồ sơ thuế &amp; ngân hàng (CCCD/MST, STK).</p>
             </div>
-            <button type="button" className="instructor-applications-button" onClick={refresh} disabled={loading}>
+            <button
+              type="button"
+              className="instructor-applications-button"
+              onClick={refresh}
+              disabled={loading && sectionMode === 'applications'}
+            >
               <RefreshCw size={16} aria-hidden="true" /> Làm mới
             </button>
           </div>
 
-          <div className="instructor-applications-tabs" role="group" aria-label="Lọc theo trạng thái">
-            {statuses.map(item => (
-              <button
-                key={item.value}
-                type="button"
-                className={status === item.value ? 'active' : ''}
-                aria-pressed={status === item.value}
-                onClick={() => {
-                  setStatus(item.value);
-                  setPage(0);
-                  setSuccessMessage('');
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="d-flex flex-wrap gap-2 mb-3">
+            <button
+              type="button"
+              className={`instructor-applications-button${sectionMode === 'applications' ? ' primary' : ''}`}
+              onClick={() => setSectionMode('applications')}
+            >
+              Hồ sơ đăng ký giảng viên
+            </button>
+            <button
+              type="button"
+              className={`instructor-applications-button${sectionMode === 'tax' ? ' primary' : ''}`}
+              onClick={() => setSectionMode('tax')}
+            >
+              Hồ sơ thuế &amp; ngân hàng (CCCD/MST, STK)
+            </button>
           </div>
 
-          {loadError && (
-            <div className="instructor-applications-error" role="alert">
-              {loadError}
-            </div>
+          {sectionMode === 'tax' ? (
+            <TaxVerificationSection query={query} externalRefreshKey={refreshKey} />
+          ) : (
+            <>
+              <div className="instructor-applications-tabs" role="group" aria-label="Lọc theo trạng thái">
+                {statuses.map(item => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className={status === item.value ? 'active' : ''}
+                    aria-pressed={status === item.value}
+                    onClick={() => {
+                      setStatus(item.value);
+                      setPage(0);
+                      setSuccessMessage('');
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
+              {loadError && (
+                <div className="instructor-applications-error" role="alert">
+                  {loadError}
+                </div>
+              )}
+              {successMessage && (
+                <div className="instructor-applications-success" role="status">
+                  {successMessage}
+                </div>
+              )}
+              {search && <p className="instructor-applications-search-note">Tìm trong trang hiện tại: “{query.trim()}”</p>}
+              <ApplicationTable
+                visibleItems={visibleItems}
+                loading={loading}
+                search={search}
+                total={total}
+                page={page}
+                pageSize={pageSize}
+                pageCount={pageCount}
+                visiblePages={visiblePages}
+                setPage={setPage}
+                openDialog={openDialog}
+              />
+            </>
           )}
-          {successMessage && (
-            <div className="instructor-applications-success" role="status">
-              {successMessage}
-            </div>
-          )}
-          {search && <p className="instructor-applications-search-note">Tìm trong trang hiện tại: “{query.trim()}”</p>}
-          <ApplicationTable
-            visibleItems={visibleItems}
-            loading={loading}
-            search={search}
-            total={total}
-            page={page}
-            pageSize={pageSize}
-            pageCount={pageCount}
-            visiblePages={visiblePages}
-            setPage={setPage}
-            openDialog={openDialog}
-          />
         </div>
       </main>
 

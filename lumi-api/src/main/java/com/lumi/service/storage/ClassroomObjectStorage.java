@@ -35,6 +35,7 @@ public class ClassroomObjectStorage {
     public record Access(String url, Instant expiresAt) {}
 
     private final ClassroomStorageProperties properties;
+    private final Path localRoot = Path.of("uploads/classrooms").toAbsolutePath().normalize();
     private S3Client client;
     private S3Presigner presigner;
 
@@ -42,16 +43,43 @@ public class ClassroomObjectStorage {
         this.properties = properties;
     }
 
+    public boolean isLocalUrl(String url) {
+        return url != null && url.startsWith("local:");
+    }
+
+    public Path resolveLocalFile(Long classId, String url) {
+        String expectedPrefix = "local:classrooms/" + classId + "/";
+        if (url == null || !url.startsWith(expectedPrefix)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tệp lớp học");
+        }
+        String key = url.substring("local:".length());
+        if (!key.matches("classrooms/[0-9]+/(?:document|video|image)/[a-f0-9-]+\\.(?:pdf|docx|mp4|png|jpg)")) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tệp lớp học");
+        }
+        Path target = localRoot.resolve(key).normalize();
+        if (!target.startsWith(localRoot) || !Files.isRegularFile(target)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Tệp không tồn tại trên máy chủ");
+        }
+        return target;
+    }
+
+    private boolean isCloudConfigured() {
+        return (
+            properties.isEnabled() &&
+            !blank(properties.getEndpoint()) &&
+            !blank(properties.getBucket()) &&
+            !blank(properties.getAccessKey()) &&
+            !blank(properties.getSecretKey())
+        );
+    }
+
     private synchronized void ready() {
         if (client != null) return;
-        if (
-            !properties.isEnabled() ||
-            blank(properties.getEndpoint()) ||
-            blank(properties.getBucket()) ||
-            blank(properties.getAccessKey()) ||
-            blank(properties.getSecretKey())
-        ) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Classroom cloud storage is not configured");
+        if (!isCloudConfigured()) {
+            throw new ResponseStatusException(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "Tệp này được lưu trên đám mây (R2) nhưng máy chủ hiện chưa bật cấu hình R2."
+            );
         }
         URI endpoint = URI.create(properties.getEndpoint());
         if (
@@ -117,7 +145,6 @@ public class ClassroomObjectStorage {
         ) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported classroom file type");
         }
-        ready();
         String ext = switch (mimeType) {
             case "application/pdf" -> "pdf";
             case "application/vnd.openxmlformats-officedocument.wordprocessingml.document" -> "docx";
@@ -128,6 +155,21 @@ public class ClassroomObjectStorage {
         };
         String folder = kind == CourseFileValidator.Kind.THUMBNAIL ? "image" : kind.name().toLowerCase(Locale.ROOT);
         String key = "classrooms/" + classId + "/" + folder + "/" + UUID.randomUUID() + "." + ext;
+        if (!isCloudConfigured()) {
+            try {
+                Path target = localRoot.resolve(key).normalize();
+                if (!target.startsWith(localRoot)) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid classroom file path");
+                }
+                Files.createDirectories(target.getParent());
+                Files.copy(file, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                long size = Files.size(target);
+                return new Uploaded("local:" + key, name, mimeType, size);
+            } catch (java.io.IOException failure) {
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Không thể lưu tệp cục bộ");
+            }
+        }
+        ready();
         boolean uploaded = false;
         try {
             long size = Files.size(file);
@@ -150,6 +192,10 @@ public class ClassroomObjectStorage {
     }
 
     public Access access(Long classId, String url, String fileName) {
+        if (isLocalUrl(url)) {
+            resolveLocalFile(classId, url);
+            return new Access(url, Instant.now().plusSeconds(300));
+        }
         ready();
         String key = key(classId, url);
         try {
@@ -176,6 +222,12 @@ public class ClassroomObjectStorage {
     }
 
     public void delete(Long classId, String url) {
+        if (isLocalUrl(url)) {
+            try {
+                Files.deleteIfExists(resolveLocalFile(classId, url));
+            } catch (Exception ignored) {}
+            return;
+        }
         ready();
         client.deleteObject(DeleteObjectRequest.builder().bucket(properties.getBucket()).key(key(classId, url)).build());
     }

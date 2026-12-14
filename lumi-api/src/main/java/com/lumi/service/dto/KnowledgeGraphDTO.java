@@ -18,6 +18,8 @@ public class KnowledgeGraphDTO implements Serializable {
     @NotNull
     private Long subjectId;
 
+    private Long gradeId;
+
     private String subjectName;
 
     private String subjectDescription;
@@ -42,6 +44,14 @@ public class KnowledgeGraphDTO implements Serializable {
 
     public void setSubjectId(Long subjectId) {
         this.subjectId = subjectId;
+    }
+
+    public Long getGradeId() {
+        return gradeId;
+    }
+
+    public void setGradeId(Long gradeId) {
+        this.gradeId = gradeId;
     }
 
     public String getSubjectName() {
@@ -78,11 +88,18 @@ public class KnowledgeGraphDTO implements Serializable {
 
     @Override
     public String toString() {
-        return "KnowledgeGraphDTO{" +
-            "subjectId=" + subjectId +
-            ", subjectName='" + subjectName + '\'' +
-            ", nodeCount=" + (nodes != null ? nodes.size() : 0) +
-            ", edgeCount=" + (edges != null ? edges.size() : 0) +
-            '}';
+        return (
+            "KnowledgeGraphDTO{" +
+            "subjectId=" +
+            subjectId +
+            ", subjectName='" +
+            subjectName +
+            '\'' +
+            ", nodeCount=" +
+            (nodes != null ? nodes.size() : 0) +
+            ", edgeCount=" +
+            (edges != null ? edges.size() : 0) +
+            '}'
+        );
     }
 }

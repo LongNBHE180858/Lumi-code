@@ -26,14 +26,53 @@ public class FinanceResource {
 
     @GetMapping("/wallet/transactions")
     @PreAuthorize("hasRole('INSTRUCTOR')")
-    public ResponseEntity<List<TransactionView>> transactions() {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.transactions());
+    public ResponseEntity<CursorPage<TransactionView>> transactions(
+        @RequestParam(required = false) String cursor,
+        @RequestParam(required = false) String type,
+        @RequestParam(required = false) String bucket,
+        @RequestParam(required = false) String search
+    ) {
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .body(service.transactionPage(cursor, type, bucket, search));
+    }
+
+    @GetMapping("/wallet/taxes")
+    @PreAuthorize("hasRole('INSTRUCTOR')")
+    public ResponseEntity<CursorPage<TaxRecordView>> taxes(
+        @RequestParam(required = false) String cursor,
+        @RequestParam(required = false) String search
+    ) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.taxRecordPage(cursor, search));
+    }
+
+    @GetMapping("/admin/taxes")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<TaxRecordView>> adminTaxes(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size
+    ) {
+        if (page < 0 || size < 1 || size > 100) return ResponseEntity.badRequest().build();
+        Page<TaxRecordView> result = service.allTaxRecords(page, size);
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .header("X-Total-Count", String.valueOf(result.getTotalElements()))
+            .body(result.getContent());
+    }
+
+    @PostMapping("/admin/taxes/{orderId}/remittance")
+    @PreAuthorize("hasRole('ADMIN')")
+    public TaxRecordView recordTaxRemittance(@PathVariable Long orderId, @Valid @RequestBody TaxRemittanceCreate request) {
+        return service.recordTaxRemittance(orderId, request);
     }
 
     @GetMapping("/payouts/my")
     @PreAuthorize("hasRole('INSTRUCTOR')")
-    public ResponseEntity<List<PayoutView>> myPayouts() {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.myPayouts());
+    public ResponseEntity<CursorPage<PayoutView>> myPayouts(
+        @RequestParam(required = false) String cursor,
+        @RequestParam(required = false) String status
+    ) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.payoutPage(cursor, status));
     }
 
     @PostMapping("/payouts")
@@ -46,6 +85,12 @@ public class FinanceResource {
     @PreAuthorize("hasRole('PARENT')")
     public ResponseEntity<List<RefundView>> myRefunds() {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.myRefunds());
+    }
+
+    @GetMapping("/refunds/eligible-orders")
+    @PreAuthorize("hasRole('PARENT')")
+    public ResponseEntity<List<RefundEligibleOrderView>> eligibleRefundOrders() {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.eligibleRefundOrders());
     }
 
     @PostMapping("/refunds")

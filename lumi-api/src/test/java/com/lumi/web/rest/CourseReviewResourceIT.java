@@ -14,6 +14,7 @@ import com.lumi.domain.CourseReview;
 import com.lumi.domain.User;
 import com.lumi.repository.CourseReviewRepository;
 import com.lumi.repository.UserRepository;
+import com.lumi.security.AuthoritiesConstants;
 import com.lumi.service.CourseReviewService;
 import com.lumi.service.dto.CourseReviewDTO;
 import com.lumi.service.mapper.CourseReviewMapper;
@@ -44,7 +45,7 @@ import tools.jackson.databind.ObjectMapper;
 @IntegrationTest
 @ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
-@WithMockUser
+@WithMockUser(authorities = AuthoritiesConstants.ADMIN)
 class CourseReviewResourceIT {
 
     private static final Integer DEFAULT_RATING = 1;

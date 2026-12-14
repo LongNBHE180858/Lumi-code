@@ -157,4 +157,9 @@ public class InstructorCourseExamResource {
     ) {
         return ResponseEntity.ok(examService.deleteQuestionFromExam(courseId, examId, questionId));
     }
+
+    @GetMapping("/knowledge-nodes")
+    public ResponseEntity<List<com.lumi.service.dto.KnowledgeGraphNodeDTO>> getCourseKnowledgeNodes(@PathVariable Long courseId) {
+        return ResponseEntity.ok(examService.getCourseKnowledgeNodes(courseId));
+    }
 }

@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 
-import { IChapter } from 'app/shared/model/chapter.model';
+import { IChapter, IKnowledgeLinkRef } from 'app/shared/model/chapter.model';
 import { RecordStatus } from 'app/shared/model/enumerations/record-status.model';
 
 export interface ILesson {
@@ -19,6 +19,9 @@ export interface ILesson {
   videoObjectKey?: string | null;
   updatedAt?: dayjs.Dayjs;
   chapter?: IChapter;
+  knowledgeNodeId?: number | null;
+  knowledgeNodeTitle?: string | null;
+  knowledgeNodes?: IKnowledgeLinkRef[];
 }
 
 export const defaultValue: Readonly<ILesson> = {

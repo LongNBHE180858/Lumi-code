@@ -1,4 +1,4 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Dropdown, Nav } from 'react-bootstrap';
 import { Translate } from 'react-jhipster';
 import { ReactReduxContext } from 'react-redux';
@@ -94,7 +94,12 @@ const accountMenuItemsAuthenticated = (account: any = {}, instructorApproved = f
         </MenuItem>
       )}
       {isParent && (
-        <MenuItem icon="wallet" to="/refund-requests">
+        <MenuItem icon="receipt" to="/purchase-history">
+          Lịch sử mua hàng
+        </MenuItem>
+      )}
+      {isParent && (
+        <MenuItem icon="rotate-left" to="/refund-requests">
           Yêu cầu hoàn tiền
         </MenuItem>
       )}
@@ -169,6 +174,19 @@ const accountMenuItems = () => (
   </div>
 );
 
+const AccountAvatar = ({ imageUrl, initials }: { imageUrl?: string; initials: string }) => {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="lumi-avatar-circle" data-cy="accountAvatar" aria-hidden="true">
+      {imageUrl && !failed ? (
+        <img src={imageUrl} alt="" width={40} height={40} onError={() => setFailed(true)} />
+      ) : (
+        <span className="lumi-avatar-initials">{initials}</span>
+      )}
+    </div>
+  );
+};
+
 export const AccountMenu = ({ isAuthenticated = false, account: propAccount }: IAccountMenuProps) => {
   const reduxContext = use(ReactReduxContext);
   const reduxAccount = reduxContext ? reduxContext.store?.getState()?.authentication?.account : null;
@@ -188,14 +206,12 @@ export const AccountMenu = ({ isAuthenticated = false, account: propAccount }: I
   const roleLabel = getRoleLabel(account.authorities);
   const displayName = getAccountDisplayName(account);
   const initials = getInitials(displayName);
+  const imageUrl = typeof account.imageUrl === 'string' ? account.imageUrl.trim() : undefined;
 
   return (
     <Dropdown as={Nav.Item} id="account-menu" data-cy="accountMenu" className="lumi-account-dropdown">
       <Dropdown.Toggle as={Nav.Link} className="lumi-account-trigger d-flex align-items-center">
-        {/* Avatar circle (Figma #355:1807) */}
-        <div className="lumi-avatar-circle" data-cy="accountAvatar">
-          <span className="lumi-avatar-initials">{initials}</span>
-        </div>
+        <AccountAvatar key={imageUrl} imageUrl={imageUrl} initials={initials} />
 
         {/* User info (Figma #355:1809) */}
         <div className="lumi-user-info">

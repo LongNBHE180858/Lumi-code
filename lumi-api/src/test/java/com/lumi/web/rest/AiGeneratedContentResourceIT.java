@@ -46,7 +46,7 @@ import tools.jackson.databind.ObjectMapper;
 @IntegrationTest
 @ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
-@WithMockUser
+@WithMockUser(authorities = "ROLE_ADMIN")
 class AiGeneratedContentResourceIT {
 
     private static final String DEFAULT_CONTENT_TYPE = "AAAAAAAAAA";

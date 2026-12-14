@@ -63,6 +63,22 @@ class OrderStudentConstraintIT {
 
     @Test
     @Transactional
+    void premiumOrderWithoutStudentPersistsThroughJpa() {
+        CourseOrder order = new CourseOrder();
+        order.setOrderType("PREMIUM");
+        order.setStatus(OrderStatus.PENDING);
+        order.setOriginalPrice(BigDecimal.ONE);
+        order.setFinalPrice(BigDecimal.ONE);
+        order.setExpiresAt(Instant.now().plusSeconds(900));
+        order.setUpdatedAt(Instant.now());
+
+        CourseOrder saved = orders.saveAndFlush(order);
+        assertThat(saved.getStudent()).isNull();
+        assertThat(jdbc.queryForObject("SELECT student_id FROM orders WHERE id = ?", Long.class, saved.getId())).isNull();
+    }
+
+    @Test
+    @Transactional
     void courseOrderWithStudentStillPersists() {
         User student = new User();
         student.setLogin("constraint-course-student");

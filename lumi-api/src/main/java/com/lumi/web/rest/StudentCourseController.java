@@ -1,17 +1,19 @@
 package com.lumi.web.rest;
 
+import com.lumi.service.StudentCourseReviewService;
 import com.lumi.service.StudentCourseService;
 import com.lumi.service.dto.APIResponse;
 import com.lumi.service.dto.PageResponseDTO;
 import com.lumi.service.dto.StudentCourseEnrollmentResponseDTO;
 import com.lumi.service.dto.StudentCourseLearningResponseDTO;
 import com.lumi.service.dto.StudentCourseListItemDTO;
+import com.lumi.service.dto.StudentCourseReviewDTO;
+import com.lumi.service.dto.StudentCourseReviewRequestDTO;
 import com.lumi.service.dto.StudentLessonCompletionResponseDTO;
 import com.lumi.service.dto.StudentLessonDetailResponseDTO;
 import com.lumi.service.dto.StudentLessonMediaAccessResponseDTO;
 import com.lumi.service.dto.StudentLessonPositionRequestDTO;
 import com.lumi.service.dto.StudentLessonProgressDTO;
-import com.lumi.service.dto.StudentPracticeDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Valid;
@@ -51,6 +53,40 @@ public class StudentCourseController {
     }
 
     StudentCourseService service;
+    StudentCourseReviewService reviewService;
+
+    @Operation(summary = "Get my course review", description = "Get the current student's review and whether they may review the course")
+    @GetMapping("/{courseId}/review")
+    public ResponseEntity<APIResponse<StudentCourseReviewDTO>> getMyReview(@PathVariable @Positive Long courseId) {
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .body(
+                APIResponse.<StudentCourseReviewDTO>builder()
+                    .status(HttpStatus.OK.value())
+                    .code(1000)
+                    .message("Lấy đánh giá khóa học thành công")
+                    .data(reviewService.getMyReview(courseId))
+                    .build()
+            );
+    }
+
+    @Operation(summary = "Save my course review", description = "Create or update the current student's single review for the course")
+    @PutMapping("/{courseId}/review")
+    public ResponseEntity<APIResponse<StudentCourseReviewDTO>> saveMyReview(
+        @PathVariable @Positive Long courseId,
+        @Valid @RequestBody StudentCourseReviewRequestDTO request
+    ) {
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .body(
+                APIResponse.<StudentCourseReviewDTO>builder()
+                    .status(HttpStatus.OK.value())
+                    .code(1000)
+                    .message("Lưu đánh giá khóa học thành công")
+                    .data(reviewService.saveMyReview(courseId, request))
+                    .build()
+            );
+    }
 
     @Operation(summary = "Complete student lesson", description = "Mark a lesson completed once and recalculate current course progress")
     @PutMapping("/{courseId}/lessons/{lessonId}/completion")
@@ -108,131 +144,6 @@ public class StudentCourseController {
                     .code(1000)
                     .message("Lưu vị trí học thành công")
                     .data(service.savePosition(courseId, lessonId, request))
-                    .build()
-            );
-    }
-
-    @Operation(summary = "Get lesson practice overview", description = "Get practice information and latest attempt status")
-    @GetMapping("/{courseId}/lessons/{lessonId}/practices/{examId}")
-    public ResponseEntity<APIResponse<StudentPracticeDTO.Overview>> getPracticeOverview(
-        @PathVariable @Positive Long courseId,
-        @PathVariable @Positive Long lessonId,
-        @PathVariable @Positive Long examId
-    ) {
-        return ResponseEntity.ok()
-            .cacheControl(CacheControl.noStore())
-            .body(
-                APIResponse.<StudentPracticeDTO.Overview>builder()
-                    .status(HttpStatus.OK.value())
-                    .code(1000)
-                    .message("Lấy thông tin bài luyện tập thành công")
-                    .data(service.getPracticeOverview(courseId, lessonId, examId))
-                    .build()
-            );
-    }
-
-    @Operation(summary = "Start lesson practice attempt", description = "Start a new attempt or resume active attempt for practice exam")
-    @PostMapping("/{courseId}/lessons/{lessonId}/practices/{examId}/attempts")
-    public ResponseEntity<APIResponse<StudentPracticeDTO.AttemptView>> startPracticeAttempt(
-        @PathVariable @Positive Long courseId,
-        @PathVariable @Positive Long lessonId,
-        @PathVariable @Positive Long examId
-    ) {
-        return ResponseEntity.ok()
-            .cacheControl(CacheControl.noStore())
-            .body(
-                APIResponse.<StudentPracticeDTO.AttemptView>builder()
-                    .status(HttpStatus.OK.value())
-                    .code(1000)
-                    .message("Bắt đầu bài luyện tập thành công")
-                    .data(service.startPracticeAttempt(courseId, lessonId, examId))
-                    .build()
-            );
-    }
-
-    @Operation(summary = "Save practice draft answers", description = "Save student draft choices during practice attempt")
-    @PutMapping("/{courseId}/lessons/{lessonId}/practices/{examId}/attempts/{attemptId}/answers")
-    public ResponseEntity<APIResponse<StudentPracticeDTO.SaveDraftResponse>> savePracticeDraft(
-        @PathVariable @Positive Long courseId,
-        @PathVariable @Positive Long lessonId,
-        @PathVariable @Positive Long examId,
-        @PathVariable @Positive Long attemptId,
-        @Valid @RequestBody StudentPracticeDTO.SaveDraftRequest request
-    ) {
-        return ResponseEntity.ok()
-            .cacheControl(CacheControl.noStore())
-            .body(
-                APIResponse.<StudentPracticeDTO.SaveDraftResponse>builder()
-                    .status(HttpStatus.OK.value())
-                    .code(1000)
-                    .message("Lưu nháp câu trả lời thành công")
-                    .data(service.savePracticeDraft(courseId, lessonId, examId, attemptId, request))
-                    .build()
-            );
-    }
-
-    @Operation(
-        summary = "Check practice question answer",
-        description = "Check single question answer, get immediate correctness, explanation, and similar questions if wrong"
-    )
-    @PostMapping("/{courseId}/lessons/{lessonId}/practices/{examId}/attempts/{attemptId}/questions/{questionId}/check")
-    public ResponseEntity<APIResponse<StudentPracticeDTO.CheckQuestionResponse>> checkQuestion(
-        @PathVariable @Positive Long courseId,
-        @PathVariable @Positive Long lessonId,
-        @PathVariable @Positive Long examId,
-        @PathVariable @Positive Long attemptId,
-        @PathVariable @Positive Long questionId,
-        @Valid @RequestBody StudentPracticeDTO.CheckQuestionRequest request
-    ) {
-        return ResponseEntity.ok()
-            .cacheControl(CacheControl.noStore())
-            .body(
-                APIResponse.<StudentPracticeDTO.CheckQuestionResponse>builder()
-                    .status(HttpStatus.OK.value())
-                    .code(1000)
-                    .message("Kiểm tra câu trả lời thành công")
-                    .data(service.checkQuestion(courseId, lessonId, examId, attemptId, questionId, request))
-                    .build()
-            );
-    }
-
-    @Operation(summary = "Submit practice attempt", description = "Submit practice attempt and receive score, status, and feedback")
-    @PostMapping("/{courseId}/lessons/{lessonId}/practices/{examId}/attempts/{attemptId}/submit")
-    public ResponseEntity<APIResponse<StudentPracticeDTO.ResultView>> submitPractice(
-        @PathVariable @Positive Long courseId,
-        @PathVariable @Positive Long lessonId,
-        @PathVariable @Positive Long examId,
-        @PathVariable @Positive Long attemptId,
-        @Valid @RequestBody(required = false) StudentPracticeDTO.SubmitRequest request
-    ) {
-        return ResponseEntity.ok()
-            .cacheControl(CacheControl.noStore())
-            .body(
-                APIResponse.<StudentPracticeDTO.ResultView>builder()
-                    .status(HttpStatus.OK.value())
-                    .code(1000)
-                    .message("Nộp bài luyện tập thành công")
-                    .data(service.submitPractice(courseId, lessonId, examId, attemptId, request))
-                    .build()
-            );
-    }
-
-    @Operation(summary = "Get practice attempt result", description = "Get graded feedback and score of a completed practice attempt")
-    @GetMapping("/{courseId}/lessons/{lessonId}/practices/{examId}/attempts/{attemptId}/result")
-    public ResponseEntity<APIResponse<StudentPracticeDTO.ResultView>> getPracticeResult(
-        @PathVariable @Positive Long courseId,
-        @PathVariable @Positive Long lessonId,
-        @PathVariable @Positive Long examId,
-        @PathVariable @Positive Long attemptId
-    ) {
-        return ResponseEntity.ok()
-            .cacheControl(CacheControl.noStore())
-            .body(
-                APIResponse.<StudentPracticeDTO.ResultView>builder()
-                    .status(HttpStatus.OK.value())
-                    .code(1000)
-                    .message("Lấy kết quả bài luyện tập thành công")
-                    .data(service.getPracticeResult(courseId, lessonId, examId, attemptId))
                     .build()
             );
     }

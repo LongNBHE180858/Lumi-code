@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClipboardList } from 'lucide-react';
 import type { CourseLearning as CourseLearningData, LessonTab } from '../course-learning.model';
 import { getAvailableLessonTabs, tabLabels } from '../course-learning.model';
 export default function LearningCurriculum({
@@ -7,12 +8,14 @@ export default function LearningCurriculum({
   tab,
   onLesson,
   onTab,
+  onExam,
 }: {
   course: CourseLearningData;
   lessonId: number;
   tab: LessonTab | null;
   onLesson: (id: number) => void;
   onTab: (tab: LessonTab) => void;
+  onExam: (examId: number, lessonId?: number) => void;
 }) {
   const percent = Math.max(0, Math.min(100, Number(course.progress.progressPercent) || 0));
   return (
@@ -68,12 +71,46 @@ export default function LearningCurriculum({
                           {tabLabels[value]}
                         </button>
                       ))}
+                      {!!lesson.exams?.length && (
+                        <div className="learning-exam-list" role="group" aria-label="Bài kiểm tra của bài học">
+                          {lesson.exams.map(exam => (
+                            <button
+                              key={`exam-${exam.id}`}
+                              type="button"
+                              className="learning-exam-link"
+                              onClick={() => onExam(exam.id, lesson.id)}
+                            >
+                              <ClipboardList size={16} aria-hidden="true" />
+                              <span>
+                                {exam.title}
+                                <small>{exam.questionCount} câu hỏi</small>
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
               ))}
+              {(chapter.exams ?? []).map(exam => (
+                <button key={`chapter-exam-${exam.id}`} type="button" className="learning-lesson-link" onClick={() => onExam(exam.id)}>
+                  <span>
+                    ▣ {exam.title}
+                    <small>Kiểm tra chương · {exam.questionCount} câu</small>
+                  </span>
+                </button>
+              ))}
             </div>
           </details>
+        ))}
+        {(course.courseExams ?? []).map(exam => (
+          <button key={`course-exam-${exam.id}`} type="button" className="learning-lesson-link" onClick={() => onExam(exam.id)}>
+            <span>
+              ▣ {exam.title}
+              <small>Kiểm tra khóa học · {exam.questionCount} câu</small>
+            </span>
+          </button>
         ))}
       </div>
     </div>

@@ -17,7 +17,7 @@ const config = defineConfig({
     viteStaticCopy({
       targets: [
         ...['cmaps', 'standard_fonts', 'wasm'].map(directory => ({
-          src: normalizePath(fileURLToPath(new URL(`./node_modules/pdfjs-dist/${directory}/*`, import.meta.url))),
+          src: `../../../node_modules/pdfjs-dist/${directory}/*`,
           dest: `pdfjs/${directory}`,
         })),
         {

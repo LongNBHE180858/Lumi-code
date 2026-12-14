@@ -73,6 +73,8 @@ out/
 ######################
 /log/
 /target/
+/target-ide/
+/target-ide/
 
 ######################
 # Gradle

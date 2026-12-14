@@ -1,0 +1,436 @@
+{
+  "sourcePdfPages": 132,
+  "sourcePageMarkers": 132,
+  "unitFiles": 42,
+  "lessonFiles": 15,
+  "chunkCount": 334,
+  "contentTypes": {
+    "introduction": 20,
+    "concept": 35,
+    "example": 62,
+    "application": 9,
+    "exercise": 145,
+    "discussion": 3,
+    "challenge": 3,
+    "supplement": 2,
+    "exercise-section": 2,
+    "practice": 3,
+    "definition": 5,
+    "activity": 20,
+    "glossary": 25
+  },
+  "correctionEntries": 576,
+  "correctionOccurrences": 595,
+  "correctionsByKind": {
+    "format": 442,
+    "spelling": 134
+  },
+  "imageReferenceCount": 265,
+  "uniqueImages": 265,
+  "minChunkCharacters": 52,
+  "maxChunkCharacters": 2781,
+  "oversizedChunks": [],
+  "validation": "PASS",
+  "pdfChecksumChecked": true,
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [
+    4,
+    70
+  ],
+  "excludedContent": "Trang PDF 1–4 (bìa/hướng dẫn/mục lục), 131 (tra cứu từ ngữ theo số trang), chân trang và mốc phân trang Marker. Trang 133–134 (xuất bản/bìa sau) không OCR.",
+  "units": [
+    {
+      "file": "chuong-06-mo-dau.chunks.json",
+      "title": "Mở đầu chương VI",
+      "lessonNumber": null,
+      "chapterNumber": 6,
+      "chunkCount": 1,
+      "firstChunkIndex": 0,
+      "lastChunkIndex": 0
+    },
+    {
+      "file": "bai-18.chunks.json",
+      "title": "Hàm số y = ax² (a ≠ 0)",
+      "lessonNumber": 18,
+      "chapterNumber": 6,
+      "chunkCount": 14,
+      "firstChunkIndex": 1,
+      "lastChunkIndex": 14
+    },
+    {
+      "file": "bai-19.chunks.json",
+      "title": "Phương trình bậc hai một ẩn",
+      "lessonNumber": 19,
+      "chapterNumber": 6,
+      "chunkCount": 20,
+      "firstChunkIndex": 15,
+      "lastChunkIndex": 34
+    },
+    {
+      "file": "chuong-06-luyen-tap-chung-01.chunks.json",
+      "title": "Luyện tập chung — Bài 18 và Bài 19",
+      "lessonNumber": null,
+      "chapterNumber": 6,
+      "chunkCount": 9,
+      "firstChunkIndex": 35,
+      "lastChunkIndex": 43
+    },
+    {
+      "file": "bai-20.chunks.json",
+      "title": "Định lí Viète và ứng dụng",
+      "lessonNumber": 20,
+      "chapterNumber": 6,
+      "chunkCount": 12,
+      "firstChunkIndex": 44,
+      "lastChunkIndex": 55
+    },
+    {
+      "file": "bai-21.chunks.json",
+      "title": "Giải bài toán bằng cách lập phương trình",
+      "lessonNumber": 21,
+      "chapterNumber": 6,
+      "chunkCount": 8,
+      "firstChunkIndex": 56,
+      "lastChunkIndex": 63
+    },
+    {
+      "file": "chuong-06-luyen-tap-chung-02.chunks.json",
+      "title": "Luyện tập chung — Bài 20 và Bài 21",
+      "lessonNumber": null,
+      "chapterNumber": 6,
+      "chunkCount": 5,
+      "firstChunkIndex": 64,
+      "lastChunkIndex": 68
+    },
+    {
+      "file": "chuong-06-bai-tap.chunks.json",
+      "title": "Bài tập cuối chương VI",
+      "lessonNumber": null,
+      "chapterNumber": 6,
+      "chunkCount": 6,
+      "firstChunkIndex": 69,
+      "lastChunkIndex": 74
+    },
+    {
+      "file": "chuong-07-mo-dau.chunks.json",
+      "title": "Mở đầu chương VII",
+      "lessonNumber": null,
+      "chapterNumber": 7,
+      "chunkCount": 1,
+      "firstChunkIndex": 75,
+      "lastChunkIndex": 75
+    },
+    {
+      "file": "bai-22.chunks.json",
+      "title": "Bảng tần số và biểu đồ tần số",
+      "lessonNumber": 22,
+      "chapterNumber": 7,
+      "chunkCount": 10,
+      "firstChunkIndex": 76,
+      "lastChunkIndex": 85
+    },
+    {
+      "file": "bai-23.chunks.json",
+      "title": "Bảng tần số tương đối và biểu đồ tần số tương đối",
+      "lessonNumber": 23,
+      "chapterNumber": 7,
+      "chunkCount": 11,
+      "firstChunkIndex": 86,
+      "lastChunkIndex": 96
+    },
+    {
+      "file": "chuong-07-luyen-tap-chung.chunks.json",
+      "title": "Luyện tập chung — Bài 22 và Bài 23",
+      "lessonNumber": null,
+      "chapterNumber": 7,
+      "chunkCount": 7,
+      "firstChunkIndex": 97,
+      "lastChunkIndex": 103
+    },
+    {
+      "file": "bai-24.chunks.json",
+      "title": "Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+      "lessonNumber": 24,
+      "chapterNumber": 7,
+      "chunkCount": 8,
+      "firstChunkIndex": 104,
+      "lastChunkIndex": 111
+    },
+    {
+      "file": "chuong-07-doc-them.chunks.json",
+      "title": "Em có biết? — Chương VII",
+      "lessonNumber": null,
+      "chapterNumber": 7,
+      "chunkCount": 6,
+      "firstChunkIndex": 112,
+      "lastChunkIndex": 117
+    },
+    {
+      "file": "chuong-07-bai-tap.chunks.json",
+      "title": "Bài tập cuối chương VII",
+      "lessonNumber": null,
+      "chapterNumber": 7,
+      "chunkCount": 9,
+      "firstChunkIndex": 118,
+      "lastChunkIndex": 126
+    },
+    {
+      "file": "chuong-08-mo-dau.chunks.json",
+      "title": "Mở đầu chương VIII",
+      "lessonNumber": null,
+      "chapterNumber": 8,
+      "chunkCount": 1,
+      "firstChunkIndex": 127,
+      "lastChunkIndex": 127
+    },
+    {
+      "file": "bai-25.chunks.json",
+      "title": "Phép thử ngẫu nhiên và không gian mẫu",
+      "lessonNumber": 25,
+      "chapterNumber": 8,
+      "chunkCount": 7,
+      "firstChunkIndex": 128,
+      "lastChunkIndex": 134
+    },
+    {
+      "file": "bai-26.chunks.json",
+      "title": "Xác suất của biến cố liên quan tới phép thử",
+      "lessonNumber": 26,
+      "chapterNumber": 8,
+      "chunkCount": 10,
+      "firstChunkIndex": 135,
+      "lastChunkIndex": 144
+    },
+    {
+      "file": "chuong-08-luyen-tap-chung.chunks.json",
+      "title": "Luyện tập chung — Chương VIII",
+      "lessonNumber": null,
+      "chapterNumber": 8,
+      "chunkCount": 4,
+      "firstChunkIndex": 145,
+      "lastChunkIndex": 148
+    },
+    {
+      "file": "chuong-08-bai-tap.chunks.json",
+      "title": "Bài tập cuối chương VIII",
+      "lessonNumber": null,
+      "chapterNumber": 8,
+      "chunkCount": 6,
+      "firstChunkIndex": 149,
+      "lastChunkIndex": 154
+    },
+    {
+      "file": "chuong-09-mo-dau.chunks.json",
+      "title": "Mở đầu chương IX",
+      "lessonNumber": null,
+      "chapterNumber": 9,
+      "chunkCount": 1,
+      "firstChunkIndex": 155,
+      "lastChunkIndex": 155
+    },
+    {
+      "file": "bai-27.chunks.json",
+      "title": "Góc nội tiếp",
+      "lessonNumber": 27,
+      "chapterNumber": 9,
+      "chunkCount": 12,
+      "firstChunkIndex": 156,
+      "lastChunkIndex": 167
+    },
+    {
+      "file": "bai-28.chunks.json",
+      "title": "Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+      "lessonNumber": 28,
+      "chapterNumber": 9,
+      "chunkCount": 11,
+      "firstChunkIndex": 168,
+      "lastChunkIndex": 178
+    },
+    {
+      "file": "chuong-09-doc-them.chunks.json",
+      "title": "Em có biết? — Chương IX",
+      "lessonNumber": null,
+      "chapterNumber": 9,
+      "chunkCount": 1,
+      "firstChunkIndex": 179,
+      "lastChunkIndex": 179
+    },
+    {
+      "file": "chuong-09-luyen-tap-chung-01.chunks.json",
+      "title": "Luyện tập chung — Bài 27 và Bài 28",
+      "lessonNumber": null,
+      "chapterNumber": 9,
+      "chunkCount": 6,
+      "firstChunkIndex": 180,
+      "lastChunkIndex": 185
+    },
+    {
+      "file": "bai-29.chunks.json",
+      "title": "Tứ giác nội tiếp",
+      "lessonNumber": 29,
+      "chapterNumber": 9,
+      "chunkCount": 11,
+      "firstChunkIndex": 186,
+      "lastChunkIndex": 196
+    },
+    {
+      "file": "bai-30.chunks.json",
+      "title": "Đa giác đều",
+      "lessonNumber": 30,
+      "chapterNumber": 9,
+      "chunkCount": 13,
+      "firstChunkIndex": 197,
+      "lastChunkIndex": 209
+    },
+    {
+      "file": "chuong-09-luyen-tap-chung-02.chunks.json",
+      "title": "Luyện tập chung — Bài 29 và Bài 30",
+      "lessonNumber": null,
+      "chapterNumber": 9,
+      "chunkCount": 6,
+      "firstChunkIndex": 210,
+      "lastChunkIndex": 215
+    },
+    {
+      "file": "chuong-09-bai-tap.chunks.json",
+      "title": "Bài tập cuối chương IX",
+      "lessonNumber": null,
+      "chapterNumber": 9,
+      "chunkCount": 6,
+      "firstChunkIndex": 216,
+      "lastChunkIndex": 221
+    },
+    {
+      "file": "chuong-10-mo-dau.chunks.json",
+      "title": "Mở đầu chương X",
+      "lessonNumber": null,
+      "chapterNumber": 10,
+      "chunkCount": 1,
+      "firstChunkIndex": 222,
+      "lastChunkIndex": 222
+    },
+    {
+      "file": "bai-31.chunks.json",
+      "title": "Hình trụ và hình nón",
+      "lessonNumber": 31,
+      "chapterNumber": 10,
+      "chunkCount": 15,
+      "firstChunkIndex": 223,
+      "lastChunkIndex": 237
+    },
+    {
+      "file": "bai-32.chunks.json",
+      "title": "Hình cầu",
+      "lessonNumber": 32,
+      "chapterNumber": 10,
+      "chunkCount": 11,
+      "firstChunkIndex": 238,
+      "lastChunkIndex": 248
+    },
+    {
+      "file": "chuong-10-luyen-tap-chung.chunks.json",
+      "title": "Luyện tập chung — Chương X",
+      "lessonNumber": null,
+      "chapterNumber": 10,
+      "chunkCount": 7,
+      "firstChunkIndex": 249,
+      "lastChunkIndex": 255
+    },
+    {
+      "file": "chuong-10-bai-tap.chunks.json",
+      "title": "Bài tập cuối chương X",
+      "lessonNumber": null,
+      "chapterNumber": 10,
+      "chunkCount": 12,
+      "firstChunkIndex": 256,
+      "lastChunkIndex": 267
+    },
+    {
+      "file": "trai-nghiem-01.chunks.json",
+      "title": "Giải phương trình, hệ phương trình và vẽ đồ thị hàm số với phần mềm GeoGebra",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 8,
+      "firstChunkIndex": 268,
+      "lastChunkIndex": 275
+    },
+    {
+      "file": "trai-nghiem-02.chunks.json",
+      "title": "Vẽ hình đơn giản với phần mềm GeoGebra",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 6,
+      "firstChunkIndex": 276,
+      "lastChunkIndex": 281
+    },
+    {
+      "file": "trai-nghiem-03.chunks.json",
+      "title": "Xác định tần số, tần số tương đối, vẽ các biểu đồ bằng Excel",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 7,
+      "firstChunkIndex": 282,
+      "lastChunkIndex": 288
+    },
+    {
+      "file": "trai-nghiem-04.chunks.json",
+      "title": "Gene trội trong các thế hệ lai",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 5,
+      "firstChunkIndex": 289,
+      "lastChunkIndex": 293
+    },
+    {
+      "file": "on-tap-cuoi-nam-dai-so.chunks.json",
+      "title": "Bài tập ôn tập cuối năm — Đại số",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 7,
+      "firstChunkIndex": 294,
+      "lastChunkIndex": 300
+    },
+    {
+      "file": "on-tap-cuoi-nam-hinh-hoc.chunks.json",
+      "title": "Bài tập ôn tập cuối năm — Hình học và đo lường",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 6,
+      "firstChunkIndex": 301,
+      "lastChunkIndex": 306
+    },
+    {
+      "file": "on-tap-cuoi-nam-thong-ke-xac-suat.chunks.json",
+      "title": "Bài tập ôn tập cuối năm — Thống kê và xác suất",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 2,
+      "firstChunkIndex": 307,
+      "lastChunkIndex": 308
+    },
+    {
+      "file": "bang-giai-thich-thuat-ngu.chunks.json",
+      "title": "Bảng giải thích thuật ngữ",
+      "lessonNumber": null,
+      "chapterNumber": null,
+      "chunkCount": 25,
+      "firstChunkIndex": 309,
+      "lastChunkIndex": 333
+    }
+  ],
+  "checks": [
+    "Raw OCR checksum (LF)",
+    "PDF checksum",
+    "132 ordered page markers",
+    "15 lesson files",
+    "All teaching-content lines covered",
+    "Required chunk fields",
+    "Global consecutive chunkIndex",
+    "Audit replay reproduces corrected source",
+    "Source ranges reconstruct chunkText exactly",
+    "Image files exist",
+    "Balanced LaTeX delimiters and environments",
+    "embeddingText has book/lesson context and no image links or HTML",
+    "Book-specific regressions"
+  ]
+}

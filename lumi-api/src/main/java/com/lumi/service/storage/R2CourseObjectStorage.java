@@ -94,6 +94,13 @@ public class R2CourseObjectStorage implements CourseObjectStorage {
         return properties.getEndpoint().replaceAll("/+$", "") + "/" + properties.getBucket() + "/";
     }
 
+    @Override
+    public boolean isCourseMediaReference(Long courseId, CourseFileValidator.Kind kind, String url) {
+        if (blank(properties.getEndpoint()) || blank(properties.getBucket()) || url == null) return false;
+        String prefix = baseUrl() + "courses/" + courseId + "/" + kind.name().toLowerCase(java.util.Locale.ROOT) + "/";
+        return url.startsWith(prefix) && url.substring(prefix.length()).matches("[a-f0-9-]+\\.[a-z0-9]+");
+    }
+
     private String key(String url) {
         if (url == null || !url.startsWith(baseUrl())) throw new ResponseStatusException(
             HttpStatus.CONFLICT,
@@ -101,17 +108,36 @@ public class R2CourseObjectStorage implements CourseObjectStorage {
         );
         String key = url.substring(baseUrl().length());
         if (
-            !key.matches("courses/[0-9]+/[a-z]+/[a-f0-9-]+\\.[a-z0-9]+") && !key.matches("tickets/[0-9]+/[a-f0-9-]+\\.(png|jpg|jpeg)")
+            !key.matches("courses/[0-9]+/[a-z]+/[a-f0-9-]+\\.[a-z0-9]+") &&
+            !key.matches("tickets/[0-9]+/[a-f0-9-]+\\.(png|jpg|jpeg)") &&
+            !key.matches("parent-questions/[0-9]+/[a-f0-9-]+\\.(png|jpg|jpeg|webp)") &&
+            !key.matches("avatars/[0-9]+/[a-f0-9-]+\\.png")
         ) throw new ResponseStatusException(HttpStatus.CONFLICT, "Invalid stored file URL");
         return key;
     }
 
     @Override
     public Uploaded upload(Long courseId, CourseFileValidator.Kind kind, Path file, String name, String mimeType) {
-        ready();
         String extension = name.substring(name.lastIndexOf('.') + 1).toLowerCase(java.util.Locale.ROOT);
         String key =
             "courses/" + courseId + "/" + kind.name().toLowerCase(java.util.Locale.ROOT) + "/" + UUID.randomUUID() + "." + extension;
+        return uploadObject(key, file, name, mimeType);
+    }
+
+    @Override
+    public Uploaded uploadAvatar(Long userId, Path file) {
+        return uploadObject("avatars/" + userId + "/" + UUID.randomUUID() + ".png", file, "avatar.png", "image/png");
+    }
+
+    @Override
+    public boolean isAvatarReference(Long userId, String url) {
+        if (blank(properties.getEndpoint()) || blank(properties.getBucket()) || url == null) return false;
+        String prefix = baseUrl() + "avatars/" + userId + "/";
+        return url.startsWith(prefix) && url.substring(prefix.length()).matches("[a-f0-9-]+\\.png");
+    }
+
+    private Uploaded uploadObject(String key, Path file, String name, String mimeType) {
+        ready();
         boolean uploaded = false;
         try {
             long size = Files.size(file);
@@ -172,6 +198,42 @@ public class R2CourseObjectStorage implements CourseObjectStorage {
     public void deleteTicketImage(String key) {
         if (!key.matches("tickets/[0-9]+/[a-f0-9-]+\\.(png|jpg|jpeg)")) return;
         delete(baseUrl() + key);
+    }
+
+    @Override
+    public Uploaded uploadParentQuestionImage(Long userId, Path file, String name, String mimeType) {
+        ready();
+        String extension = name.substring(name.lastIndexOf('.') + 1).toLowerCase(java.util.Locale.ROOT);
+        String key = "parent-questions/" + userId + "/" + UUID.randomUUID() + "." + extension;
+        String url = baseUrl() + key;
+        boolean uploaded = false;
+        try {
+            long size = Files.size(file);
+            client.putObject(
+                PutObjectRequest.builder().bucket(properties.getBucket()).key(key).contentType(mimeType).build(),
+                RequestBody.fromFile(file)
+            );
+            uploaded = true;
+            var metadata = client.headObject(HeadObjectRequest.builder().bucket(properties.getBucket()).key(key).build());
+            if (metadata.contentLength() != size || !mimeType.equals(metadata.contentType())) {
+                throw new IllegalStateException("Cloud metadata mismatch");
+            }
+            return new Uploaded(url, name, mimeType, size);
+        } catch (Exception failure) {
+            if (uploaded) {
+                try {
+                    client.deleteObject(DeleteObjectRequest.builder().bucket(properties.getBucket()).key(key).build());
+                } catch (RuntimeException ignored) {}
+            }
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Cloud upload failed");
+        }
+    }
+
+    @Override
+    public boolean isParentQuestionImageReference(String url) {
+        if (blank(properties.getEndpoint()) || blank(properties.getBucket()) || url == null) return false;
+        String prefix = baseUrl() + "parent-questions/";
+        return url.startsWith(prefix) && url.substring(prefix.length()).matches("[0-9]+/[a-f0-9-]+\\.(png|jpg|jpeg|webp)");
     }
 
     @Override

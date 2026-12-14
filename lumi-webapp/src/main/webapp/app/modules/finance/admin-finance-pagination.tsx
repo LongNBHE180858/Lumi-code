@@ -7,11 +7,12 @@ interface AdminFinancePaginationProps {
   page: number;
   total: number;
   label: string;
+  itemName?: string;
   loading: boolean;
   onPageChange: (page: number) => void;
 }
 
-const AdminFinancePagination = ({ page, total, label, loading, onPageChange }: AdminFinancePaginationProps) => {
+const AdminFinancePagination = ({ page, total, label, itemName = 'yêu cầu', loading, onPageChange }: AdminFinancePaginationProps) => {
   if (total === 0) return null;
 
   const totalPages = Math.ceil(total / PAGE_SIZE);
@@ -22,7 +23,7 @@ const AdminFinancePagination = ({ page, total, label, loading, onPageChange }: A
   return (
     <div className="admin-finance-pagination-footer">
       <div className="admin-finance-item-count">
-        Hiển thị {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} trong tổng số {total} yêu cầu.
+        Hiển thị {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} trong tổng số {total} {itemName}.
       </div>
       <nav className="admin-finance-pagination" aria-label={`Phân trang ${label}`}>
         <button type="button" aria-label={`${label}: Trang đầu`} disabled={page === 1 || loading} onClick={() => onPageChange(1)}>

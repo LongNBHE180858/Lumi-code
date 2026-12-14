@@ -1,0 +1,93 @@
+.admin-settings {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  color: #102b59;
+}
+.admin-settings-heading h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+}
+.admin-settings-heading p,
+.admin-settings-card-heading p {
+  margin: 0;
+  color: #7894af;
+}
+.admin-settings-card {
+  padding: 24px;
+  border: 1px solid #d3e8f6;
+  border-radius: 16px;
+  background: #fff;
+}
+.admin-settings-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.admin-settings-card-heading h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+}
+.admin-settings-card form {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.admin-settings-card label {
+  font-weight: 700;
+}
+.admin-settings-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-settings-input-row input {
+  width: 180px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #d3e8f6;
+  border-radius: 9px;
+  color: #102b59;
+}
+.admin-settings-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #d3e8f6;
+  border-radius: 9px;
+  background: #fff;
+  color: #102b59;
+  font-weight: 700;
+}
+.admin-settings-button.primary {
+  background: #24a8e8;
+  border-color: #24a8e8;
+  color: #fff;
+}
+.admin-settings-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.admin-settings-error {
+  color: #c33535;
+}
+.admin-settings-success {
+  color: #168048;
+}
+.admin-settings > .admin-settings-error,
+.admin-settings > .admin-settings-success {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  background: #fff;
+}
+.admin-settings-tax-field {
+  display: grid;
+  gap: 8px;
+}

@@ -1,6 +1,7 @@
 package com.lumi.service.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
@@ -11,6 +12,27 @@ import lombok.*;
 public final class StudentPracticeDTO {
 
     private StudentPracticeDTO() {}
+
+    @Getter
+    @Setter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    public static class LessonMastery {
+
+        private BigDecimal masteryScore;
+        private BigDecimal bayesianMasteryScore;
+        private BigDecimal deficitPercentage;
+        private int answeredQuestions;
+        private int totalQuestions;
+        private int easyCount;
+        private int mediumCount;
+        private int hardCount;
+        private BigDecimal easyCredit;
+        private BigDecimal mediumCredit;
+        private BigDecimal hardCredit;
+    }
 
     @Getter
     @Setter
@@ -29,6 +51,7 @@ public final class StudentPracticeDTO {
         private int usedAttempts;
         private Long inProgressAttemptId;
         private AttemptSummary lastAttempt;
+        private LessonMastery lessonMastery;
     }
 
     @Getter
@@ -62,6 +85,7 @@ public final class StudentPracticeDTO {
         private Instant deadlineAt;
         private List<QuestionView> questions;
         private List<AnswerItem> savedAnswers;
+        private LessonMastery lessonMastery;
     }
 
     @Getter
@@ -74,6 +98,8 @@ public final class StudentPracticeDTO {
 
         private Long id;
         private String content;
+        private Integer difficulty;
+        private String difficultyTier;
         private BigDecimal score;
         private List<OptionView> options;
         private boolean hasSimilarQuestion;
@@ -87,12 +113,44 @@ public final class StudentPracticeDTO {
     @NoArgsConstructor
     @AllArgsConstructor
     @JsonInclude(JsonInclude.Include.ALWAYS)
+    public static class KnowledgeNodeProgress {
+
+        private Long knowledgeNodeId;
+        private String knowledgeNodeTitle;
+        private BigDecimal masteryScore;
+        private BigDecimal bayesianMasteryScore;
+        private BigDecimal deficitPercentage;
+        private Integer evidenceCount;
+        private Integer easyCount;
+        private Integer mediumCount;
+        private Integer hardCount;
+        private BigDecimal easyCredit;
+        private BigDecimal mediumCredit;
+        private BigDecimal hardCredit;
+        private String confidenceLevel;
+    }
+
+    @Getter
+    @Setter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @JsonInclude(JsonInclude.Include.ALWAYS)
     public static class AnswerFeedback {
 
         private Long selectedOptionId;
         private Long correctOptionId;
+
+        @JsonProperty("isCorrect")
         private boolean isCorrect;
+
         private String explanation;
+        private Long knowledgeNodeId;
+        private String knowledgeNodeTitle;
+        private BigDecimal masteryScore;
+        private BigDecimal bayesianMasteryScore;
+        private BigDecimal deficitPercentage;
+        private List<KnowledgeNodeProgress> knowledgeNodes;
     }
 
     @Getter
@@ -164,10 +222,20 @@ public final class StudentPracticeDTO {
         private Long questionId;
         private Long selectedOptionId;
         private Long correctOptionId;
+
+        @JsonProperty("isCorrect")
         private boolean isCorrect;
+
         private String explanation;
         private boolean hasSimilarQuestion;
         private List<QuestionView> similarQuestions;
+        private Long knowledgeNodeId;
+        private String knowledgeNodeTitle;
+        private BigDecimal masteryScore;
+        private BigDecimal bayesianMasteryScore;
+        private BigDecimal deficitPercentage;
+        private List<KnowledgeNodeProgress> knowledgeNodes;
+        private LessonMastery lessonMastery;
     }
 
     @Getter
@@ -198,6 +266,8 @@ public final class StudentPracticeDTO {
         private int totalQuestions;
         private int correctCount;
         private Instant submittedAt;
+        private LessonMastery lessonMastery;
+        private List<KnowledgeNodeProgress> knowledgeSummary;
         private List<QuestionFeedback> feedback;
     }
 
@@ -211,11 +281,22 @@ public final class StudentPracticeDTO {
 
         private Long questionId;
         private String content;
+        private Integer difficulty;
+        private String difficultyTier;
         private BigDecimal score;
         private List<OptionView> options;
         private Long selectedOptionId;
         private Long correctOptionId;
+
+        @JsonProperty("isCorrect")
         private boolean isCorrect;
+
         private String explanation;
+        private Long knowledgeNodeId;
+        private String knowledgeNodeTitle;
+        private BigDecimal masteryScore;
+        private BigDecimal bayesianMasteryScore;
+        private BigDecimal deficitPercentage;
+        private List<KnowledgeNodeProgress> knowledgeNodes;
     }
 }

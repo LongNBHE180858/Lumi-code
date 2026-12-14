@@ -18,6 +18,10 @@ import { CourseReviewList, CourseReviewDetail } from './reviewer';
 import AdminSystemCourseList from './system-courses/system-course-list';
 import { CourseBuilder } from 'app/modules/instructor/course-builder/course-builder';
 import AdminFinance from 'app/modules/finance/admin-finance';
+import AdminTaxRemittances from 'app/modules/finance/admin-tax-remittances';
+import AdminSettings from './settings/admin-settings';
+import PrivateRoute from 'app/shared/auth/private-route';
+import { Authority } from 'app/shared/jhipster/constants';
 
 const AdminUserManagement = () => {
   return (
@@ -48,6 +52,15 @@ const AdministrationRoutes = () => (
       <Route path="premium-orders" element={<Navigate to="/admin/premium-packages#premium-orders" replace />} />
       <Route path="audit-logs" element={<AdminAuditLogs />} />
       <Route path="finance" element={<AdminFinance />} />
+      <Route path="tax-remittances" element={<AdminTaxRemittances />} />
+      <Route
+        path="settings"
+        element={
+          <PrivateRoute hasAnyAuthorities={[Authority.ADMIN]}>
+            <AdminSettings />
+          </PrivateRoute>
+        }
+      />
       <Route path="support-tickets" element={<TicketList admin />} />
       <Route path="support-tickets/:id" element={<TicketDetail admin />} />
       <Route path="feedback" element={<FeedbackAdminList />} />

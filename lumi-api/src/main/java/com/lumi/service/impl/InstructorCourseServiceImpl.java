@@ -47,6 +47,18 @@ public class InstructorCourseServiceImpl {
     private final NotificationWebSocketService notificationWebSocketService;
     private final com.lumi.service.SgkCurriculumCatalog sgkCurriculumCatalog;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private KnowledgeNodeRepository knowledgeNodes;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private KnowledgeEdgeRepository knowledgeEdges;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private KnowledgeGraphServiceImpl knowledgeGraphService;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private TeacherVerificationRepository teacherVerifications;
+
     public InstructorCourseServiceImpl(
         CourseRepository courses,
         ChapterRepository chapters,
@@ -319,21 +331,46 @@ public class InstructorCourseServiceImpl {
             throw invalid("Không tìm thấy mục lục SGK phù hợp cho môn học và khối lớp này");
         }
 
+        if (knowledgeGraphService != null) {
+            knowledgeGraphService.ensureSgkNodesForCourse(course);
+        }
+
+        Map<String, KnowledgeNode> nodeByTitle = new HashMap<>();
+        if (knowledgeNodes != null && course.getSubject() != null && course.getGrade() != null) {
+            for (KnowledgeNode kn : knowledgeNodes.findAllWithSubjectAndGradeBySubjectIdAndGradeId(
+                course.getSubject().getId(),
+                course.getGrade().getId()
+            )) {
+                if (kn.getTitle() != null) {
+                    nodeByTitle.putIfAbsent(kn.getTitle().trim().toLowerCase(), kn);
+                }
+            }
+        }
+
         int chOrder = 0;
         for (var chTpl : templates) {
-            Chapter chapter = new Chapter().course(course).title(chTpl.title()).orderIndex(chOrder++);
+            KnowledgeNode chKn = nodeByTitle.get(chTpl.title().trim().toLowerCase());
+            Chapter chapter = new Chapter().course(course).title(chTpl.title()).orderIndex(chOrder++).knowledgeNode(chKn);
+            if (chKn != null) {
+                chapter.setKnowledgeNodes(new LinkedHashSet<>(List.of(chKn)));
+            }
             chapter = chapters.save(chapter);
 
             int lsOrder = 0;
             for (String lessonTitle : chTpl.lessonTitles()) {
+                KnowledgeNode lsKn = nodeByTitle.get(lessonTitle.trim().toLowerCase());
                 Lesson lesson = new Lesson()
                     .chapter(chapter)
                     .title(lessonTitle)
+                    .knowledgeNode(lsKn)
                     .orderIndex(lsOrder++)
                     .contentType("DOCUMENT")
                     .status(RecordStatus.DRAFT)
                     .isPreview(chOrder == 1 && lsOrder == 1)
                     .updatedAt(Instant.now());
+                if (lsKn != null) {
+                    lesson.setKnowledgeNodes(new LinkedHashSet<>(List.of(lsKn)));
+                }
                 lessons.save(lesson);
             }
         }
@@ -385,7 +422,24 @@ public class InstructorCourseServiceImpl {
         Course course = editable(id, input.version());
         if (!Boolean.TRUE.equals(input.confirmedRights())) throw invalid("Content rights must be confirmed");
         Builder current = builder(course);
-        if (!current.review().canSubmit()) throw invalid("Complete all required review checklist items before submitting");
+        if (!current.review().canSubmit()) {
+            boolean missingOnlyOrIncludesTax = current
+                .review()
+                .checks()
+                .stream()
+                .anyMatch(c -> "tax-verification".equals(c.code()) && c.required() && !c.complete());
+            boolean otherRequiredMissing = current
+                .review()
+                .checks()
+                .stream()
+                .anyMatch(c -> !"tax-verification".equals(c.code()) && c.required() && !c.complete());
+            if (missingOnlyOrIncludesTax && !otherRequiredMissing) {
+                throw invalid(
+                    "Khóa học có thu phí yêu cầu hồ sơ thuế & ngân hàng (CCCD/MST, STK) đã được Quản trị viên phê duyệt trước khi gửi duyệt."
+                );
+            }
+            throw invalid("Complete all required review checklist items before submitting");
+        }
         Instant now = Instant.now();
         course.setStatus(RecordStatus.PENDING);
         course.setUpdatedAt(now);
@@ -704,13 +758,23 @@ public class InstructorCourseServiceImpl {
     public Builder addChapter(Long id, ChapterInput input) {
         Course course = editable(id, input.version());
         List<Chapter> list = chapters.findByCourseIdOrderByOrderIndexAscIdAsc(id);
-        chapters.save(new Chapter().course(course).title(input.title().trim()).orderIndex(nextChapterIndex(list)));
+        Chapter chapter = new Chapter().course(course).title(input.title().trim()).orderIndex(nextChapterIndex(list));
+        applyKnowledgeNodes(input.knowledgeNodeId(), input.knowledgeNodeIds(), nodes -> {
+            chapter.setKnowledgeNodes(nodes);
+            chapter.setKnowledgeNode(nodes.isEmpty() ? null : nodes.iterator().next());
+        });
+        chapters.save(chapter);
         return changed(course);
     }
 
     public Builder updateChapter(Long id, Long chapterId, ChapterInput input) {
         Course course = editable(id, input.version());
-        chapter(id, chapterId).setTitle(input.title().trim());
+        Chapter ch = chapter(id, chapterId);
+        ch.setTitle(input.title().trim());
+        applyKnowledgeNodes(input.knowledgeNodeId(), input.knowledgeNodeIds(), nodes -> {
+            ch.setKnowledgeNodes(nodes);
+            ch.setKnowledgeNode(nodes.isEmpty() ? null : nodes.iterator().next());
+        });
         return changed(course);
     }
 
@@ -729,17 +793,20 @@ public class InstructorCourseServiceImpl {
         Chapter chapter = chapter(id, chapterId);
         int index =
             lessons.findByChapterIdOrderByOrderIndexAscIdAsc(chapterId).stream().mapToInt(Lesson::getOrderIndex).max().orElse(-1) + 1;
-        lessons.save(
-            new Lesson()
-                .chapter(chapter)
-                .title(input.title().trim())
-                .description(input.description())
-                .isPreview(input.isPreview())
-                .orderIndex(index)
-                .contentType("DOCUMENT")
-                .status(RecordStatus.DRAFT)
-                .updatedAt(Instant.now())
-        );
+        Lesson lesson = new Lesson()
+            .chapter(chapter)
+            .title(input.title().trim())
+            .description(input.description())
+            .isPreview(input.isPreview())
+            .orderIndex(index)
+            .contentType("DOCUMENT")
+            .status(RecordStatus.DRAFT)
+            .updatedAt(Instant.now());
+        applyKnowledgeNodes(input.knowledgeNodeId(), input.knowledgeNodeIds(), nodes -> {
+            lesson.setKnowledgeNodes(nodes);
+            lesson.setKnowledgeNode(nodes.isEmpty() ? null : nodes.iterator().next());
+        });
+        lessons.save(lesson);
         return changed(course);
     }
 
@@ -749,8 +816,125 @@ public class InstructorCourseServiceImpl {
         lesson.setTitle(input.title().trim());
         lesson.setDescription(input.description());
         lesson.setIsPreview(input.isPreview());
+        applyKnowledgeNodes(input.knowledgeNodeId(), input.knowledgeNodeIds(), nodes -> {
+            lesson.setKnowledgeNodes(nodes);
+            lesson.setKnowledgeNode(nodes.isEmpty() ? null : nodes.iterator().next());
+        });
         lesson.setUpdatedAt(Instant.now());
         return changed(course);
+    }
+
+    private void applyKnowledgeNodes(Long singleId, List<Long> multiIds, java.util.function.Consumer<Set<KnowledgeNode>> setter) {
+        if (multiIds != null) {
+            if (knowledgeNodes == null) {
+                setter.accept(new LinkedHashSet<>());
+                return;
+            }
+            Set<Long> uniqueIds = multiIds
+                .stream()
+                .filter(id -> id != null && id > 0)
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+            if (uniqueIds.isEmpty()) {
+                setter.accept(new LinkedHashSet<>());
+                return;
+            }
+            Map<Long, KnowledgeNode> fetched = knowledgeNodes
+                .findAllById(uniqueIds)
+                .stream()
+                .collect(Collectors.toMap(KnowledgeNode::getId, Function.identity()));
+            Set<KnowledgeNode> ordered = new LinkedHashSet<>();
+            for (Long uid : uniqueIds) {
+                KnowledgeNode kn = fetched.get(uid);
+                if (kn != null) ordered.add(kn);
+            }
+            setter.accept(ordered);
+            return;
+        }
+        if (singleId != null) {
+            if (singleId > 0 && knowledgeNodes != null) {
+                knowledgeNodes
+                    .findById(singleId)
+                    .ifPresentOrElse(kn -> setter.accept(new LinkedHashSet<>(List.of(kn))), () -> setter.accept(new LinkedHashSet<>()));
+            } else {
+                setter.accept(new LinkedHashSet<>());
+            }
+        }
+    }
+
+    @Transactional
+    public List<SgkChapterOption> getSgkOptions(Long courseId) {
+        Course course = owned(courseId);
+        if (course.getSubject() == null) return List.of();
+
+        if (knowledgeGraphService != null) {
+            knowledgeGraphService.ensureSgkNodesForCourse(course);
+        }
+
+        Long subjectId = course.getSubject().getId();
+        Long gradeId = course.getGrade() != null ? course.getGrade().getId() : null;
+
+        if (knowledgeNodes != null && knowledgeEdges != null && gradeId != null) {
+            List<KnowledgeNode> gradeNodes = knowledgeNodes.findAllWithSubjectAndGradeBySubjectIdAndGradeId(subjectId, gradeId);
+            List<KnowledgeNode> topics = gradeNodes
+                .stream()
+                .filter(n -> "TOPIC".equalsIgnoreCase(n.getType()))
+                .sorted(
+                    Comparator.comparing(KnowledgeNode::getOrderIndex, Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(
+                        KnowledgeNode::getId
+                    )
+                )
+                .toList();
+
+            if (!topics.isEmpty()) {
+                Map<Long, KnowledgeNode> nodeMap = gradeNodes.stream().collect(Collectors.toMap(KnowledgeNode::getId, Function.identity()));
+                List<KnowledgeEdge> edges = knowledgeEdges.findAllBySubjectId(subjectId);
+                Map<Long, List<KnowledgeNode>> childrenByTopic = new HashMap<>();
+                for (KnowledgeEdge e : edges) {
+                    if ("CONTAINS".equalsIgnoreCase(e.getRelationType()) && e.getFromNode() != null && e.getToNode() != null) {
+                        KnowledgeNode child = nodeMap.get(e.getToNode().getId());
+                        if (child != null) {
+                            childrenByTopic.computeIfAbsent(e.getFromNode().getId(), k -> new ArrayList<>()).add(child);
+                        }
+                    }
+                }
+
+                return topics
+                    .stream()
+                    .map(topic -> {
+                        List<SgkLessonOption> lessonOpts = childrenByTopic
+                            .getOrDefault(topic.getId(), List.of())
+                            .stream()
+                            .sorted(
+                                Comparator.comparing(
+                                    KnowledgeNode::getOrderIndex,
+                                    Comparator.nullsLast(Comparator.naturalOrder())
+                                ).thenComparing(KnowledgeNode::getId)
+                            )
+                            .map(ls -> new SgkLessonOption(ls.getId(), ls.getTitle(), ls.getOrderIndex()))
+                            .toList();
+                        return new SgkChapterOption(topic.getId(), topic.getTitle(), topic.getSemester(), lessonOpts);
+                    })
+                    .toList();
+            }
+        }
+
+        // Fallback to static SgkCurriculumCatalog if no Grade or no KG nodes exist yet
+        Integer targetSemester = course.getSemester() != null && course.getSemester() > 0 ? course.getSemester() : null;
+        List<com.lumi.service.SgkCurriculumCatalog.SgkChapterTemplate> templates = sgkCurriculumCatalog.getCurriculum(
+            course,
+            targetSemester,
+            true
+        );
+        List<SgkChapterOption> fallback = new ArrayList<>();
+        for (var chTpl : templates) {
+            List<SgkLessonOption> lsOpts = new ArrayList<>();
+            int idx = 1;
+            for (String lt : chTpl.lessonTitles()) {
+                lsOpts.add(new SgkLessonOption(null, lt, idx++));
+            }
+            fallback.add(new SgkChapterOption(null, chTpl.title(), targetSemester, lsOpts));
+        }
+        return fallback;
     }
 
     public Builder deleteLesson(Long id, Long lessonId, Long version) {
@@ -934,6 +1118,17 @@ public class InstructorCourseServiceImpl {
             .toList();
         var courseDto = courseMapper.toDto(course);
         var latest = reviews.findFirstByCourseIdOrderBySubmittedAtDescIdDesc(course.getId()).orElse(null);
+        String taxVerificationStatus = "UNVERIFIED";
+        String taxRejectionReason = null;
+        if (teacherVerifications != null && course.getAuthor() != null && course.getAuthor().getId() != null) {
+            var taxRecord = teacherVerifications.findFirstByUserIdAndNationalIdHashIsNotNullOrderByIdDesc(course.getAuthor().getId());
+            if (taxRecord.isPresent()) {
+                if (taxRecord.orElseThrow().getVerificationStatus() != null) {
+                    taxVerificationStatus = taxRecord.orElseThrow().getVerificationStatus();
+                }
+                taxRejectionReason = taxRecord.orElseThrow().getRejectionReason();
+            }
+        }
         return new Builder(
             courseDto,
             nodes,
@@ -943,7 +1138,7 @@ public class InstructorCourseServiceImpl {
                 .stream()
                 .filter(l -> l.getVideoUrl() != null)
                 .count(),
-            CourseReviewChecklistImpl.evaluate(courseDto, nodes, latest)
+            CourseReviewChecklistImpl.evaluate(courseDto, nodes, latest, taxVerificationStatus, taxRejectionReason)
         );
     }
 

@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useRef, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Offcanvas } from 'react-bootstrap';
 import { useAppSelector } from 'app/config/store';
 import { getCourseLearning, getLearningLesson } from './course-learning.api';
@@ -18,6 +18,8 @@ import LessonAi from './components/lesson-ai';
 import LessonPdf from './components/lesson-pdf';
 import LessonPractice from './components/lesson-practice/lesson-practice';
 import LessonVideo from './components/lesson-video';
+import LessonExams from '../course-exams/lesson-exams';
+import { courseExamPath } from '../course-exams/course-exam.model';
 import './course-learning.scss';
 const isId = (value: string | undefined) => value !== undefined && /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value));
 
@@ -45,10 +47,15 @@ function LessonWorkspace({
   reload: () => void;
 }) {
   const navigate = useNavigate();
+  const [search] = useSearchParams();
   const [course, setCourse] = useState(initialCourse);
   const tabs = getAvailableLessonTabs(detail.lesson.availableTabs);
   const [tab, setTab] = useState<LessonTab | null>(() =>
-    tabs.includes(detail.defaultTab as LessonTab) ? (detail.defaultTab as LessonTab) : (tabs[0] ?? null),
+    search.get('tab') === 'EXAM' && tabs.includes('EXAM')
+      ? 'EXAM'
+      : tabs.includes(detail.defaultTab as LessonTab)
+        ? (detail.defaultTab as LessonTab)
+        : (tabs[0] ?? null),
   );
   const savedPdf = detail.progress.pdfPosition;
   const [materialId, setMaterialId] = useState(
@@ -278,7 +285,7 @@ function LessonWorkspace({
               ) : tab === 'PRACTICE' ? (
                 <LessonPractice courseId={course.courseId} lessonId={detail.lesson.id} practiceId={detail.lesson.practices?.[0]?.id} />
               ) : (
-                <div className="learning-placeholder" aria-label={`${tabLabels[tab]} chưa được triển khai`} />
+                <LessonExams courseId={course.courseId} lessonId={detail.lesson.id} exams={detail.lesson.exams ?? []} />
               )}
             </div>
           </div>
@@ -349,10 +356,19 @@ function LessonWorkspace({
               )}
             </div>
             <div hidden={sidebarMode !== 'tree'}>
-              <LearningCurriculum course={curriculumCourse} lessonId={detail.lesson.id} tab={tab} onLesson={goLesson} onTab={changeTab} />
+              <LearningCurriculum
+                course={curriculumCourse}
+                lessonId={detail.lesson.id}
+                tab={tab}
+                onLesson={goLesson}
+                onTab={changeTab}
+                onExam={(examId, fromLessonId) => {
+                  void transition(() => navigate(courseExamPath(course.courseId, examId, '', fromLessonId ?? detail.lesson.id)));
+                }}
+              />
             </div>
             <div hidden={sidebarMode !== 'ai'}>
-              <LessonAi lessonId={detail.lesson.id} title={detail.lesson.title} lessonNumber={detail.lessonNumber} />
+              <LessonAi lessonId={detail.lesson.id} title={detail.lesson.title} />
             </div>
           </Offcanvas.Body>
         </Offcanvas>

@@ -2,9 +2,15 @@ package com.lumi.service;
 
 import com.lumi.config.Constants;
 import com.lumi.domain.User;
+import com.lumi.service.dto.PaymentReceiptDTO;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.text.NumberFormat;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,6 +37,18 @@ public class MailService {
     private static final String USER = "user";
 
     private static final String BASE_URL = "baseUrl";
+
+    private static final Locale VIETNAMESE = Locale.forLanguageTag("vi");
+
+    private static final Locale VIETNAMESE_VN = Locale.forLanguageTag("vi-VN");
+
+    private static final DateTimeFormatter RECEIPT_DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy").withZone(
+        ZoneId.of("Asia/Ho_Chi_Minh")
+    );
+
+    private static final DateTimeFormatter RECEIPT_TIME_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(
+        ZoneId.of("Asia/Ho_Chi_Minh")
+    );
 
     private final JHipsterProperties jHipsterProperties;
 
@@ -113,6 +131,57 @@ public class MailService {
     public void sendPasswordResetMail(User user) {
         LOG.debug("Sending password reset email to '{}'", user.getEmail());
         sendEmailFromTemplateSync(user, "mail/passwordResetEmail", "email.reset.title");
+    }
+
+    /**
+     * Gửi đồng bộ email biên nhận thanh toán. Trả về {@code true} nếu SMTP nhận thư, để bên gọi chỉ ghi nhận "đã gửi" khi thành công.
+     */
+    public boolean sendPaymentReceiptMail(String toEmail, PaymentReceiptDTO receipt) {
+        Context context = new Context(VIETNAMESE);
+        context.setVariable("parentName", receipt.getParentName());
+        context.setVariable("orderCode", receipt.getOrderCode());
+        context.setVariable("courseTitle", receipt.getCourseTitle());
+        context.setVariable("studentName", receipt.getStudentName());
+        context.setVariable("receiptDate", formatDate(receipt.getPaidAt()));
+        context.setVariable("paidAt", formatTime(receipt.getPaidAt()));
+        context.setVariable("paymentReference", receipt.getPaymentReference());
+        context.setVariable("accessStartsAt", formatDate(receipt.getAccessStartsAt()));
+        context.setVariable("accessExpiresAt", formatDate(receipt.getAccessExpiresAt()));
+        context.setVariable("finalPriceInWords", receipt.getFinalPriceInWords());
+        context.setVariable("originalPrice", formatMoney(receipt.getOriginalPrice()));
+        context.setVariable("taxAmount", formatMoney(receipt.getTaxAmount()));
+        context.setVariable("finalPrice", formatMoney(receipt.getFinalPrice()));
+        context.setVariable(
+            "receiptUrl",
+            jHipsterProperties.getMail().getBaseUrl() + "/course-orders/" + receipt.getOrderId() + "/receipt"
+        );
+        try {
+            String content = templateEngine.process("mail/paymentReceiptEmail", context);
+            MimeMessage mimeMessage = javaMailSender.createMimeMessage();
+            MimeMessageHelper message = new MimeMessageHelper(mimeMessage, false, StandardCharsets.UTF_8.name());
+            message.setTo(toEmail);
+            message.setFrom(jHipsterProperties.getMail().getFrom());
+            message.setSubject("Biên nhận thanh toán đơn " + receipt.getOrderCode() + " - Lumi Education");
+            message.setText(content, true);
+            javaMailSender.send(mimeMessage);
+            return true;
+        } catch (MessagingException | RuntimeException e) {
+            // RuntimeException gồm MailException và lỗi render template.
+            LOG.warn("Payment receipt email could not be sent for order {}", receipt.getOrderId(), e);
+            return false;
+        }
+    }
+
+    private static String formatTime(Instant value) {
+        return value == null ? null : RECEIPT_TIME_FORMAT.format(value);
+    }
+
+    private static String formatDate(Instant value) {
+        return value == null ? null : RECEIPT_DATE_FORMAT.format(value);
+    }
+
+    private static String formatMoney(BigDecimal value) {
+        return value == null ? null : NumberFormat.getCurrencyInstance(VIETNAMESE_VN).format(value);
     }
 
     public void sendOtpMail(String toEmail, String otpCode, String purposeDescription) {

@@ -26,6 +26,21 @@ public interface AiGeneratedContentRepository
     )
     List<AiGeneratedContent> findByReviewedByIsCurrentUser();
 
+    /** Lượt đã thành công, hoặc đang chạy và chưa quá hạn. */
+    @Query(
+        """
+        select count(c) from AiGeneratedContent c
+        where c.createdBy.id = :userId and c.contentType = :contentType and c.createdAt >= :dayStart
+          and (c.generationStatus = 'COMPLETED' or (c.generationStatus = 'GENERATING' and c.createdAt >= :staleBefore))
+        """
+    )
+    long countUsedGenerations(
+        @Param("userId") Long userId,
+        @Param("contentType") String contentType,
+        @Param("dayStart") java.time.Instant dayStart,
+        @Param("staleBefore") java.time.Instant staleBefore
+    );
+
     default Optional<AiGeneratedContent> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

@@ -2,12 +2,16 @@ package com.lumi.service.mapper;
 
 import com.lumi.domain.*;
 import com.lumi.repository.ExamQuestionRepository;
+import com.lumi.repository.QuestionKnowledgeLinkRepository;
 import com.lumi.repository.QuestionOptionRepository;
 import com.lumi.repository.QuestionRepository;
 import com.lumi.service.dto.InstructorExamDTOs.*;
+import com.lumi.service.dto.KnowledgeLinkRef;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -16,11 +20,18 @@ public class ExamMapper {
     private final ExamQuestionRepository examQuestions;
     private final QuestionOptionRepository questionOptions;
     private final QuestionRepository questions;
+    private final QuestionKnowledgeLinkRepository questionKnowledgeLinks;
 
-    public ExamMapper(ExamQuestionRepository examQuestions, QuestionOptionRepository questionOptions, QuestionRepository questions) {
+    public ExamMapper(
+        ExamQuestionRepository examQuestions,
+        QuestionOptionRepository questionOptions,
+        QuestionRepository questions,
+        QuestionKnowledgeLinkRepository questionKnowledgeLinks
+    ) {
         this.examQuestions = examQuestions;
         this.questionOptions = questionOptions;
         this.questions = questions;
+        this.questionKnowledgeLinks = questionKnowledgeLinks;
     }
 
     public ExamSummaryDTO toSummaryDto(Exam exam) {
@@ -72,6 +83,7 @@ public class ExamMapper {
                         .stream()
                         .map(o -> new OptionDTO(o.getId(), o.getContent(), o.getIsCorrect(), o.getOrderIndex()))
                         .toList();
+                    QuestionKnowledgeInfo sqInfo = toKnowledgeInfo(sq.getId());
                     similarDTOs.add(
                         new QuestionDetailDTO(
                             sq.getId(),
@@ -82,11 +94,17 @@ public class ExamMapper {
                             BigDecimal.ONE,
                             0,
                             sqOptDTOs,
-                            List.of()
+                            List.of(),
+                            sqInfo.primaryId(),
+                            sqInfo.primaryTitle(),
+                            sqInfo.ids(),
+                            sqInfo.refs()
                         )
                     );
                 }
             }
+
+            QuestionKnowledgeInfo qInfo = toKnowledgeInfo(q.getId());
 
             questionDTOs.add(
                 new QuestionDetailDTO(
@@ -98,7 +116,11 @@ public class ExamMapper {
                     eq.getScore(),
                     eq.getOrderIndex(),
                     optDTOs,
-                    similarDTOs
+                    similarDTOs,
+                    qInfo.primaryId(),
+                    qInfo.primaryTitle(),
+                    qInfo.ids(),
+                    qInfo.refs()
                 )
             );
         }
@@ -122,5 +144,29 @@ public class ExamMapper {
             questions,
             exam.getCreatedAt()
         );
+    }
+
+    private record QuestionKnowledgeInfo(Long primaryId, String primaryTitle, List<Long> ids, List<KnowledgeLinkRef> refs) {}
+
+    private QuestionKnowledgeInfo toKnowledgeInfo(Long questionId) {
+        List<QuestionKnowledgeLink> links = questionKnowledgeLinks.findByQuestionIdOrderByIdAsc(questionId);
+        if (links == null || links.isEmpty()) {
+            return new QuestionKnowledgeInfo(null, null, List.of(), List.of());
+        }
+        Map<Long, KnowledgeLinkRef> unique = new LinkedHashMap<>();
+        for (QuestionKnowledgeLink link : links) {
+            if (link.getKnowledgeNode() != null && link.getKnowledgeNode().getId() != null) {
+                unique.putIfAbsent(
+                    link.getKnowledgeNode().getId(),
+                    new KnowledgeLinkRef(link.getKnowledgeNode().getId(), link.getKnowledgeNode().getTitle())
+                );
+            }
+        }
+        if (unique.isEmpty()) {
+            return new QuestionKnowledgeInfo(null, null, List.of(), List.of());
+        }
+        List<KnowledgeLinkRef> refs = List.copyOf(unique.values());
+        List<Long> ids = refs.stream().map(KnowledgeLinkRef::id).toList();
+        return new QuestionKnowledgeInfo(refs.get(0).id(), refs.get(0).title(), ids, refs);
     }
 }

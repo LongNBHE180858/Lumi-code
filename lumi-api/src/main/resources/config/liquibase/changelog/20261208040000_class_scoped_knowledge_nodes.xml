@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261208040000-1" author="lumi">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="knowledge_nodes" columnName="class_id"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="knowledge_nodes">
+            <column name="class_id" type="bigint"/>
+        </addColumn>
+        <addForeignKeyConstraint
+            baseTableName="knowledge_nodes"
+            baseColumnNames="class_id"
+            referencedTableName="classes"
+            referencedColumnNames="id"
+            constraintName="fk_knowledge_nodes_class"/>
+    </changeSet>
+
+    <changeSet id="20261208040000-2" author="lumi" dbms="postgresql">
+        <sql>
+            CREATE UNIQUE INDEX IF NOT EXISTS ux_knowledge_nodes_class_title
+                ON knowledge_nodes (class_id, lower(btrim(title)))
+                WHERE class_id IS NOT NULL;
+        </sql>
+    </changeSet>
+
+    <changeSet id="20261208040000-3" author="lumi">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="question_banks" columnName="usage_scope"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="question_banks">
+            <column name="usage_scope" type="varchar(16)" defaultValue="EXAM_ONLY">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

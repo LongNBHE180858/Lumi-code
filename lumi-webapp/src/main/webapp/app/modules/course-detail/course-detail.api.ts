@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 import type { ApiResponse } from 'app/modules/profile/profile.model';
-import type { CourseOverview, CourseReviewsPage, CourseReviewSort } from './course-detail.model';
+import type { CourseOverview, CourseReviewsPage, CourseReviewSort, MyCourseReview, SaveMyCourseReview } from './course-detail.model';
 
 export const getCourseOverview = async (id: number, signal: AbortSignal): Promise<CourseOverview> => {
   const { data: body } = await axios.get<ApiResponse<CourseOverview>>(`api/courses/${id}/overview`, { signal });
@@ -9,6 +9,15 @@ export const getCourseOverview = async (id: number, signal: AbortSignal): Promis
     throw new Error('Không tải được thông tin khóa học.');
   }
   return body.data;
+};
+
+export const getCourseIntroPlaybackUrl = async (id: number, signal: AbortSignal): Promise<string> => {
+  const { data: body } = await axios.get<ApiResponse<{ url: string }>>(`api/courses/${id}/intro-video/playback`, { signal });
+  const url = body?.data?.url;
+  if (body?.code !== 1000 || body.status !== 200 || typeof url !== 'string' || !/^https?:\/\//i.test(url)) {
+    throw new Error('Không lấy được link phát video giới thiệu.');
+  }
+  return url;
 };
 
 export const enrollFreeCourse = async (courseId: number): Promise<void> => {
@@ -34,4 +43,22 @@ export const getCourseReviews = async (
     throw new Error('Không tải được đánh giá khóa học.');
   }
   return body.data;
+};
+
+const checkMyReview = (body: ApiResponse<MyCourseReview> | undefined, message: string) => {
+  const review = body?.data;
+  if (body?.code !== 1000 || body.status !== 200 || typeof review?.eligible !== 'boolean') {
+    throw new Error(message);
+  }
+  return review;
+};
+
+export const getMyCourseReview = async (courseId: number, signal: AbortSignal): Promise<MyCourseReview> => {
+  const { data: body } = await axios.get<ApiResponse<MyCourseReview>>(`api/student/courses/${courseId}/review`, { signal });
+  return checkMyReview(body, 'Không tải được đánh giá của bạn.');
+};
+
+export const saveMyCourseReview = async (courseId: number, review: SaveMyCourseReview): Promise<MyCourseReview> => {
+  const { data: body } = await axios.put<ApiResponse<MyCourseReview>>(`api/student/courses/${courseId}/review`, review);
+  return checkMyReview(body, 'Chưa lưu được đánh giá. Vui lòng thử lại.');
 };

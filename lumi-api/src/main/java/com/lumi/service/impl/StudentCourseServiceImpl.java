@@ -6,14 +6,9 @@ import com.lumi.domain.CourseEnrollment;
 import com.lumi.domain.CourseMaterial;
 import com.lumi.domain.CourseOrder;
 import com.lumi.domain.Exam;
-import com.lumi.domain.ExamAnswer;
-import com.lumi.domain.ExamAttempt;
-import com.lumi.domain.ExamQuestion;
 import com.lumi.domain.Grade;
 import com.lumi.domain.Lesson;
 import com.lumi.domain.LessonProgress;
-import com.lumi.domain.Question;
-import com.lumi.domain.QuestionOption;
 import com.lumi.domain.Subject;
 import com.lumi.domain.User;
 import com.lumi.domain.enumeration.AccessDurationUnit;
@@ -24,14 +19,10 @@ import com.lumi.repository.CourseEnrollmentRepository;
 import com.lumi.repository.CourseMaterialRepository;
 import com.lumi.repository.CourseOrderRepository;
 import com.lumi.repository.CourseRepository;
-import com.lumi.repository.ExamAnswerRepository;
-import com.lumi.repository.ExamAttemptRepository;
 import com.lumi.repository.ExamQuestionRepository;
 import com.lumi.repository.ExamRepository;
 import com.lumi.repository.LessonProgressRepository;
 import com.lumi.repository.LessonRepository;
-import com.lumi.repository.QuestionOptionRepository;
-import com.lumi.repository.QuestionRepository;
 import com.lumi.repository.UserRepository;
 import com.lumi.security.AuthoritiesConstants;
 import com.lumi.security.SecurityUtils;
@@ -49,7 +40,6 @@ import com.lumi.service.dto.StudentLessonMediaAccessResponseDTO;
 import com.lumi.service.dto.StudentLessonPositionRequestDTO;
 import com.lumi.service.dto.StudentLessonProgressDTO;
 import com.lumi.service.dto.StudentLessonProgressDTO.PdfPosition;
-import com.lumi.service.dto.StudentPracticeDTO;
 import com.lumi.service.storage.CourseObjectStorage;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -98,10 +88,6 @@ public class StudentCourseServiceImpl implements StudentCourseService {
     CourseOrderRepository courseOrderRepository;
     ExamRepository examRepository;
     ExamQuestionRepository examQuestionRepository;
-    ExamAttemptRepository examAttemptRepository;
-    ExamAnswerRepository examAnswerRepository;
-    QuestionOptionRepository questionOptionRepository;
-    QuestionRepository questionRepository;
 
     @Override
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -150,7 +136,14 @@ public class StudentCourseServiceImpl implements StudentCourseService {
             .accessStatus(access)
             .learningStatus(getLearningStatus(total, completed, started, validLast))
             .expiresAt(expiresAt)
+            .progressPercent(completionPercent(total, completed))
             .build();
+    }
+
+    private static BigDecimal completionPercent(long total, long completed) {
+        return total == 0
+            ? BigDecimal.ZERO
+            : BigDecimal.valueOf(completed).multiply(BigDecimal.valueOf(100)).divide(BigDecimal.valueOf(total), 2, RoundingMode.HALF_UP);
     }
 
     @Override
@@ -598,25 +591,11 @@ public class StudentCourseServiceImpl implements StudentCourseService {
     }
 
     private LearningContext loadLearningContext(Long courseId, boolean forUpdate) {
-        if (courseId == null || courseId <= 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã khóa học không hợp lệ.");
-        User student = currentStudent();
-        Course course = (
-            forUpdate ? courseRepository.findForBuilderUpdate(courseId) : courseRepository.findOneWithEagerRelationships(courseId)
-        )
-            .filter(item -> !Boolean.TRUE.equals(item.getIsDeleted()))
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy khóa học."));
-        if (course.getStatus() != RecordStatus.ACTIVE) throw new ResponseStatusException(
-            HttpStatus.FORBIDDEN,
-            "Khóa học chưa được công bố hoặc đã ngừng cung cấp."
-        );
-        CourseEnrollment enrollment = (
-            forUpdate
-                ? courseEnrollmentRepository.findForLearningUpdate(student.getId(), courseId)
-                : courseEnrollmentRepository.findByStudentIdAndCourseId(student.getId(), courseId)
-        ).orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn chưa có quyền học khóa học này."));
-        Instant now = Instant.now();
-        if (!active(enrollment, now)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Quyền học đã hết hạn hoặc bị thu hồi.");
-        Instant accessExpiresAt = validateLearningEntitlement(course, enrollment, student, now);
+        LearningAccess access = requireLearningAccess(courseId, forUpdate);
+        Course course = access.course();
+        CourseEnrollment enrollment = access.enrollment();
+        User student = enrollment.getStudent();
+        Instant accessExpiresAt = access.expiresAt();
 
         List<Chapter> chapters = chapterRepository.findByCourseIdOrderByOrderIndexAscIdAsc(courseId);
         List<Lesson> publishedLessons = lessonRepository.findActiveLessonsByCourseId(courseId);
@@ -657,6 +636,37 @@ public class StudentCourseServiceImpl implements StudentCourseService {
             accessExpiresAt
         );
     }
+
+    @Override
+    public void validateLearningAccess(Long courseId) {
+        requireLearningAccess(courseId, false);
+    }
+
+    // Dùng chung kiểm tra quyền; lưu đáp án không cần tải cả cây chương/bài, tài liệu và tiến độ.
+    private LearningAccess requireLearningAccess(Long courseId, boolean forUpdate) {
+        if (courseId == null || courseId <= 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã khóa học không hợp lệ.");
+        User student = currentStudent();
+        Course course = (
+            forUpdate ? courseRepository.findForBuilderUpdate(courseId) : courseRepository.findOneWithEagerRelationships(courseId)
+        )
+            .filter(item -> !Boolean.TRUE.equals(item.getIsDeleted()))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy khóa học."));
+        if (course.getStatus() != RecordStatus.ACTIVE) throw new ResponseStatusException(
+            HttpStatus.FORBIDDEN,
+            "Khóa học chưa được công bố hoặc đã ngừng cung cấp."
+        );
+        CourseEnrollment enrollment = (
+            forUpdate
+                ? courseEnrollmentRepository.findForLearningUpdate(student.getId(), courseId)
+                : courseEnrollmentRepository.findByStudentIdAndCourseId(student.getId(), courseId)
+        ).orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn chưa có quyền học khóa học này."));
+        Instant now = Instant.now();
+        if (!active(enrollment, now)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Quyền học đã hết hạn hoặc bị thu hồi.");
+        Instant accessExpiresAt = validateLearningEntitlement(course, enrollment, student, now);
+        return new LearningAccess(course, enrollment, accessExpiresAt);
+    }
+
+    private record LearningAccess(Course course, CourseEnrollment enrollment, Instant expiresAt) {}
 
     private Instant validateLearningEntitlement(Course course, CourseEnrollment enrollment, User student, Instant now) {
         if ("FREE".equals(enrollment.getAccessSource())) return enrollment.getExpiresAt();
@@ -1010,569 +1020,9 @@ public class StudentCourseServiceImpl implements StudentCourseService {
 
     @Override
     @Transactional(readOnly = true)
-    public StudentPracticeDTO.Overview getPracticeOverview(Long courseId, Long lessonId, Long examId) {
+    public User getAuthorizedStudentForPractice(Long courseId, Long lessonId) {
         LearningContext context = loadLearningContext(courseId, false);
         requireLearningLesson(context, lessonId);
-        Exam exam = requirePracticeExam(courseId, lessonId, examId);
-        User student = currentStudent();
-
-        List<ExamAttempt> attempts = examAttemptRepository.findByExamIdAndStudentIdOrderByStartTimeDesc(examId, student.getId());
-        Instant now = Instant.now();
-        Long inProgressAttemptId = attempts
-            .stream()
-            .filter(a -> "IN_PROGRESS".equals(a.getStatus()) && (a.getDeadlineAt() == null || a.getDeadlineAt().isAfter(now)))
-            .map(ExamAttempt::getId)
-            .findFirst()
-            .orElse(null);
-
-        Optional<ExamAttempt> lastSubmitted = attempts
-            .stream()
-            .filter(a -> !"IN_PROGRESS".equals(a.getStatus()))
-            .findFirst();
-
-        StudentPracticeDTO.AttemptSummary lastSummary = lastSubmitted
-            .map(a ->
-                StudentPracticeDTO.AttemptSummary.builder()
-                    .attemptId(a.getId())
-                    .score(a.getScore())
-                    .passed(exam.getPassScore() == null || (a.getScore() != null && a.getScore().compareTo(exam.getPassScore()) >= 0))
-                    .status(a.getStatus())
-                    .submittedAt(a.getSubmittedAt())
-                    .build()
-            )
-            .orElse(null);
-
-        long questionCount = examQuestionRepository.countByExamId(examId);
-
-        return StudentPracticeDTO.Overview.builder()
-            .examId(exam.getId())
-            .title(exam.getTitle())
-            .durationMinutes(exam.getDurationMinutes())
-            .passScore(exam.getPassScore())
-            .questionCount((int) questionCount)
-            .maxAttempts(exam.getMaxAttempts())
-            .usedAttempts(attempts.size())
-            .inProgressAttemptId(inProgressAttemptId)
-            .lastAttempt(lastSummary)
-            .build();
-    }
-
-    @Override
-    @Transactional
-    public StudentPracticeDTO.AttemptView startPracticeAttempt(Long courseId, Long lessonId, Long examId) {
-        LearningContext context = loadLearningContext(courseId, false);
-        requireLearningLesson(context, lessonId);
-        Exam exam = requirePracticeExam(courseId, lessonId, examId);
-        User student = currentStudent();
-        Instant now = Instant.now();
-
-        List<ExamAttempt> previous = examAttemptRepository.findByExamIdAndStudentIdOrderByStartTimeDesc(examId, student.getId());
-
-        // Check if there is an in-progress attempt that hasn't expired
-        ExamAttempt attempt = previous
-            .stream()
-            .filter(a -> "IN_PROGRESS".equals(a.getStatus()) && (a.getDeadlineAt() == null || a.getDeadlineAt().isAfter(now)))
-            .findFirst()
-            .orElse(null);
-
-        if (attempt == null) {
-            Instant deadline =
-                exam.getDurationMinutes() != null && exam.getDurationMinutes() > 0
-                    ? now.plusSeconds(exam.getDurationMinutes() * 60L)
-                    : now.plus(7, java.time.temporal.ChronoUnit.DAYS);
-
-            attempt = new ExamAttempt()
-                .exam(exam)
-                .student(student)
-                .startTime(now)
-                .deadlineAt(deadline)
-                .status("IN_PROGRESS")
-                .rowVersion(0L)
-                .monitoringStatus("NONE");
-            attempt = examAttemptRepository.saveAndFlush(attempt);
-        }
-
-        List<ExamQuestion> examQuestions = examQuestionRepository.findByExamIdOrderByOrderIndexAsc(examId);
-        List<ExamAnswer> saved = examAnswerRepository.findByAttemptId(attempt.getId());
-        Map<Long, ExamAnswer> savedAnswersMap = saved
-            .stream()
-            .collect(Collectors.toMap(a -> a.getQuestion().getId(), Function.identity(), (x, y) -> x));
-
-        List<StudentPracticeDTO.QuestionView> questionViews = examQuestions
-            .stream()
-            .map(eq -> {
-                Question q = eq.getQuestion();
-                List<QuestionOption> options = questionOptionRepository.findByQuestionIdOrderByOrderIndexAsc(q.getId());
-                List<StudentPracticeDTO.OptionView> optionViews = options
-                    .stream()
-                    .map(o -> StudentPracticeDTO.OptionView.builder().id(o.getId()).content(o.getContent()).build())
-                    .toList();
-
-                List<Question> similarList = questionRepository.findByPreviousQuestionIdAndIsDeletedFalseOrderByCreatedAtAsc(q.getId());
-                boolean hasSimilar = !similarList.isEmpty();
-
-                ExamAnswer existingAns = savedAnswersMap.get(q.getId());
-                StudentPracticeDTO.AnswerFeedback feedback = null;
-                List<StudentPracticeDTO.QuestionView> similarViews = new ArrayList<>();
-
-                if (existingAns != null && existingAns.getIsCorrect() != null) {
-                    QuestionOption correctOpt = options
-                        .stream()
-                        .filter(o -> Boolean.TRUE.equals(o.getIsCorrect()))
-                        .findFirst()
-                        .orElse(null);
-                    feedback = StudentPracticeDTO.AnswerFeedback.builder()
-                        .selectedOptionId(existingAns.getOption() != null ? existingAns.getOption().getId() : null)
-                        .correctOptionId(correctOpt != null ? correctOpt.getId() : null)
-                        .isCorrect(Boolean.TRUE.equals(existingAns.getIsCorrect()))
-                        .explanation(q.getExplanation())
-                        .build();
-
-                    if (hasSimilar) {
-                        for (Question sq : similarList) {
-                            List<QuestionOption> sqOptions = questionOptionRepository.findByQuestionIdOrderByOrderIndexAsc(sq.getId());
-                            ExamAnswer sqAns = savedAnswersMap.get(sq.getId());
-                            StudentPracticeDTO.AnswerFeedback sqFeedback = null;
-                            if (sqAns != null && sqAns.getIsCorrect() != null) {
-                                QuestionOption sqCorrectOpt = sqOptions
-                                    .stream()
-                                    .filter(o -> Boolean.TRUE.equals(o.getIsCorrect()))
-                                    .findFirst()
-                                    .orElse(null);
-                                sqFeedback = StudentPracticeDTO.AnswerFeedback.builder()
-                                    .selectedOptionId(sqAns.getOption() != null ? sqAns.getOption().getId() : null)
-                                    .correctOptionId(sqCorrectOpt != null ? sqCorrectOpt.getId() : null)
-                                    .isCorrect(Boolean.TRUE.equals(sqAns.getIsCorrect()))
-                                    .explanation(sq.getExplanation())
-                                    .build();
-                            }
-                            similarViews.add(
-                                StudentPracticeDTO.QuestionView.builder()
-                                    .id(sq.getId())
-                                    .content(sq.getContent())
-                                    .score(BigDecimal.ONE)
-                                    .options(
-                                        sqOptions
-                                            .stream()
-                                            .map(o -> StudentPracticeDTO.OptionView.builder().id(o.getId()).content(o.getContent()).build())
-                                            .toList()
-                                    )
-                                    .hasSimilarQuestion(false)
-                                    .checkedAnswer(sqFeedback)
-                                    .build()
-                            );
-                        }
-                    }
-                }
-
-                return StudentPracticeDTO.QuestionView.builder()
-                    .id(q.getId())
-                    .content(q.getContent())
-                    .score(eq.getScore() != null ? eq.getScore() : BigDecimal.ONE)
-                    .options(optionViews)
-                    .hasSimilarQuestion(hasSimilar)
-                    .checkedAnswer(feedback)
-                    .similarQuestions(similarViews)
-                    .build();
-            })
-            .toList();
-
-        List<StudentPracticeDTO.AnswerItem> savedAnswers = saved
-            .stream()
-            .map(a ->
-                StudentPracticeDTO.AnswerItem.builder()
-                    .questionId(a.getQuestion().getId())
-                    .optionId(a.getOption() != null ? a.getOption().getId() : null)
-                    .build()
-            )
-            .toList();
-
-        return StudentPracticeDTO.AttemptView.builder()
-            .attemptId(attempt.getId())
-            .examId(exam.getId())
-            .title(exam.getTitle())
-            .durationMinutes(exam.getDurationMinutes())
-            .passScore(exam.getPassScore())
-            .deadlineAt(attempt.getDeadlineAt())
-            .questions(questionViews)
-            .savedAnswers(savedAnswers)
-            .build();
-    }
-
-    @Override
-    @Transactional
-    public StudentPracticeDTO.CheckQuestionResponse checkQuestion(
-        Long courseId,
-        Long lessonId,
-        Long examId,
-        Long attemptId,
-        Long questionId,
-        StudentPracticeDTO.CheckQuestionRequest request
-    ) {
-        LearningContext context = loadLearningContext(courseId, false);
-        requireLearningLesson(context, lessonId);
-        requirePracticeExam(courseId, lessonId, examId);
-        User student = currentStudent();
-
-        ExamAttempt attempt = examAttemptRepository
-            .findByIdForUpdate(attemptId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lượt làm bài."));
-
-        if (!Objects.equals(attempt.getExam().getId(), examId) || !Objects.equals(attempt.getStudent().getId(), student.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Lượt làm bài không hợp lệ.");
-        }
-
-        Question question = questionRepository
-            .findById(questionId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy câu hỏi."));
-
-        List<QuestionOption> options = questionOptionRepository.findByQuestionIdOrderByOrderIndexAsc(questionId);
-        QuestionOption selected = options
-            .stream()
-            .filter(o -> Objects.equals(o.getId(), request.getOptionId()))
-            .findFirst()
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phương án không thuộc câu hỏi này."));
-
-        QuestionOption correctOption = options
-            .stream()
-            .filter(o -> Boolean.TRUE.equals(o.getIsCorrect()))
-            .findFirst()
-            .orElse(null);
-
-        boolean isCorrect = correctOption != null && Objects.equals(selected.getId(), correctOption.getId());
-        Instant now = Instant.now();
-
-        List<ExamAnswer> existingAnswers = examAnswerRepository.findByAttemptId(attemptId);
-        ExamAnswer answer = existingAnswers
-            .stream()
-            .filter(a -> a.getQuestion().getId().equals(questionId))
-            .findFirst()
-            .orElse(null);
-
-        if (answer == null) {
-            answer = new ExamAnswer().attempt(attempt).question(question).rowVersion(0L);
-        } else {
-            answer.setRowVersion((answer.getRowVersion() == null ? 0L : answer.getRowVersion()) + 1);
-        }
-        answer.setOption(selected);
-        answer.setIsCorrect(isCorrect);
-
-        List<ExamQuestion> eqList = examQuestionRepository.findByExamIdOrderByOrderIndexAsc(examId);
-        BigDecimal qScore = eqList
-            .stream()
-            .filter(eq -> eq.getQuestion().getId().equals(questionId))
-            .map(ExamQuestion::getScore)
-            .findFirst()
-            .orElse(BigDecimal.ONE);
-        answer.setScore(isCorrect ? qScore : BigDecimal.ZERO);
-        answer.setUpdatedAt(now);
-        examAnswerRepository.save(answer);
-
-        attempt.setLastSavedAt(now);
-        examAttemptRepository.save(attempt);
-
-        List<Question> similarQuestions = questionRepository.findByPreviousQuestionIdAndIsDeletedFalseOrderByCreatedAtAsc(questionId);
-        boolean hasSimilar = !similarQuestions.isEmpty();
-        List<StudentPracticeDTO.QuestionView> similarViews = new ArrayList<>();
-        if (hasSimilar) {
-            for (Question sq : similarQuestions) {
-                List<QuestionOption> sqOptions = questionOptionRepository.findByQuestionIdOrderByOrderIndexAsc(sq.getId());
-                similarViews.add(
-                    StudentPracticeDTO.QuestionView.builder()
-                        .id(sq.getId())
-                        .content(sq.getContent())
-                        .score(BigDecimal.ONE)
-                        .options(
-                            sqOptions
-                                .stream()
-                                .map(o -> StudentPracticeDTO.OptionView.builder().id(o.getId()).content(o.getContent()).build())
-                                .toList()
-                        )
-                        .hasSimilarQuestion(false)
-                        .build()
-                );
-            }
-        }
-
-        return StudentPracticeDTO.CheckQuestionResponse.builder()
-            .questionId(questionId)
-            .selectedOptionId(selected.getId())
-            .correctOptionId(correctOption != null ? correctOption.getId() : null)
-            .isCorrect(isCorrect)
-            .explanation(question.getExplanation())
-            .hasSimilarQuestion(hasSimilar)
-            .similarQuestions(similarViews)
-            .build();
-    }
-
-    @Override
-    @Transactional
-    public StudentPracticeDTO.SaveDraftResponse savePracticeDraft(
-        Long courseId,
-        Long lessonId,
-        Long examId,
-        Long attemptId,
-        StudentPracticeDTO.SaveDraftRequest request
-    ) {
-        LearningContext context = loadLearningContext(courseId, false);
-        requireLearningLesson(context, lessonId);
-        requirePracticeExam(courseId, lessonId, examId);
-        User student = currentStudent();
-
-        ExamAttempt attempt = examAttemptRepository
-            .findByIdForUpdate(attemptId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lượt làm bài."));
-
-        if (!Objects.equals(attempt.getExam().getId(), examId) || !Objects.equals(attempt.getStudent().getId(), student.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Lượt làm bài không hợp lệ.");
-        }
-        if (!"IN_PROGRESS".equals(attempt.getStatus())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Lượt làm bài đã kết thúc.");
-        }
-
-        Instant now = Instant.now();
-        List<ExamQuestion> examQuestions = examQuestionRepository.findByExamIdOrderByOrderIndexAsc(examId);
-        Map<Long, ExamQuestion> questionsMap = examQuestions
-            .stream()
-            .collect(Collectors.toMap(q -> q.getQuestion().getId(), Function.identity()));
-        Map<Long, ExamAnswer> byQuestion = examAnswerRepository
-            .findByAttemptId(attemptId)
-            .stream()
-            .collect(Collectors.toMap(a -> a.getQuestion().getId(), Function.identity(), (x, y) -> x));
-
-        List<ExamAnswer> toSave = new ArrayList<>();
-        if (request != null && request.getAnswers() != null) {
-            for (StudentPracticeDTO.AnswerItem item : request.getAnswers()) {
-                if (!questionsMap.containsKey(item.getQuestionId())) continue;
-                ExamAnswer row = byQuestion.get(item.getQuestionId());
-                if (row == null) {
-                    row = new ExamAnswer().attempt(attempt).question(questionsMap.get(item.getQuestionId()).getQuestion()).rowVersion(0L);
-                } else {
-                    row.setRowVersion((row.getRowVersion() == null ? 0L : row.getRowVersion()) + 1);
-                }
-                if (item.getOptionId() != null) {
-                    QuestionOption opt = questionOptionRepository.findById(item.getOptionId()).orElse(null);
-                    row.setOption(opt);
-                } else {
-                    row.setOption(null);
-                }
-                row.setUpdatedAt(now);
-                toSave.add(row);
-            }
-        }
-        examAnswerRepository.saveAll(toSave);
-        attempt.setLastSavedAt(now);
-        examAttemptRepository.save(attempt);
-
-        return new StudentPracticeDTO.SaveDraftResponse(toSave.size(), now);
-    }
-
-    @Override
-    @Transactional
-    public StudentPracticeDTO.ResultView submitPractice(
-        Long courseId,
-        Long lessonId,
-        Long examId,
-        Long attemptId,
-        StudentPracticeDTO.SubmitRequest request
-    ) {
-        LearningContext context = loadLearningContext(courseId, false);
-        requireLearningLesson(context, lessonId);
-        Exam exam = requirePracticeExam(courseId, lessonId, examId);
-        User student = currentStudent();
-
-        ExamAttempt attempt = examAttemptRepository
-            .findByIdForUpdate(attemptId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lượt làm bài."));
-
-        if (!Objects.equals(attempt.getExam().getId(), examId) || !Objects.equals(attempt.getStudent().getId(), student.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Lượt làm bài không hợp lệ.");
-        }
-
-        if ("SUBMITTED".equals(attempt.getStatus()) || "AUTO_SUBMITTED".equals(attempt.getStatus())) {
-            return buildResultView(attempt, exam);
-        }
-
-        Instant now = Instant.now();
-        List<ExamQuestion> examQuestions = examQuestionRepository.findByExamIdOrderByOrderIndexAsc(examId);
-        Map<Long, ExamQuestion> questionsMap = examQuestions
-            .stream()
-            .collect(Collectors.toMap(q -> q.getQuestion().getId(), Function.identity()));
-        Map<Long, ExamAnswer> savedByQuestion = examAnswerRepository
-            .findByAttemptId(attemptId)
-            .stream()
-            .collect(Collectors.toMap(a -> a.getQuestion().getId(), Function.identity(), (x, y) -> x));
-
-        // Save submitted answers if present
-        if (request != null && request.getAnswers() != null) {
-            List<ExamAnswer> toSave = new ArrayList<>();
-            for (StudentPracticeDTO.AnswerItem item : request.getAnswers()) {
-                if (!questionsMap.containsKey(item.getQuestionId())) continue;
-                ExamAnswer row = savedByQuestion.get(item.getQuestionId());
-                if (row == null) {
-                    row = new ExamAnswer().attempt(attempt).question(questionsMap.get(item.getQuestionId()).getQuestion()).rowVersion(0L);
-                    savedByQuestion.put(item.getQuestionId(), row);
-                } else {
-                    row.setRowVersion((row.getRowVersion() == null ? 0L : row.getRowVersion()) + 1);
-                }
-                if (item.getOptionId() != null) {
-                    QuestionOption opt = questionOptionRepository.findById(item.getOptionId()).orElse(null);
-                    row.setOption(opt);
-                } else {
-                    row.setOption(null);
-                }
-                row.setUpdatedAt(now);
-                toSave.add(row);
-            }
-            examAnswerRepository.saveAll(toSave);
-        }
-
-        // Grade
-        BigDecimal totalScore = BigDecimal.ZERO;
-        BigDecimal earnedScore = BigDecimal.ZERO;
-        List<ExamAnswer> gradedRows = new ArrayList<>();
-
-        for (ExamQuestion eq : examQuestions) {
-            Long qId = eq.getQuestion().getId();
-            ExamAnswer ans = savedByQuestion.get(qId);
-            Long optId = ans != null && ans.getOption() != null ? ans.getOption().getId() : null;
-            List<QuestionOption> options = questionOptionRepository.findByQuestionIdOrderByOrderIndexAsc(qId);
-            QuestionOption selected = null;
-            if (optId != null) {
-                selected = options
-                    .stream()
-                    .filter(o -> Objects.equals(o.getId(), optId))
-                    .findFirst()
-                    .orElse(null);
-            }
-            boolean isCorrect = selected != null && Boolean.TRUE.equals(selected.getIsCorrect());
-            BigDecimal qScore = eq.getScore() != null ? eq.getScore() : BigDecimal.ONE;
-            totalScore = totalScore.add(qScore);
-            if (isCorrect) {
-                earnedScore = earnedScore.add(qScore);
-            }
-            if (ans == null) {
-                ans = new ExamAnswer().attempt(attempt).question(eq.getQuestion()).rowVersion(0L);
-            } else {
-                ans.setRowVersion((ans.getRowVersion() == null ? 0L : ans.getRowVersion()) + 1);
-            }
-            ans.setOption(selected);
-            ans.setIsCorrect(isCorrect);
-            ans.setScore(isCorrect ? qScore : BigDecimal.ZERO);
-            ans.setUpdatedAt(now);
-            gradedRows.add(ans);
-        }
-        examAnswerRepository.saveAll(gradedRows);
-
-        BigDecimal finalScore =
-            totalScore.signum() == 0
-                ? BigDecimal.ZERO
-                : earnedScore.multiply(BigDecimal.valueOf(100)).divide(totalScore, 2, RoundingMode.HALF_UP);
-
-        attempt.setScore(finalScore);
-        attempt.setStatus("SUBMITTED");
-        attempt.setSubmittedAt(now);
-        attempt.setEndTime(now);
-        attempt.setRowVersion((attempt.getRowVersion() == null ? 0L : attempt.getRowVersion()) + 1);
-        examAttemptRepository.save(attempt);
-
-        return buildResultView(attempt, exam);
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public StudentPracticeDTO.ResultView getPracticeResult(Long courseId, Long lessonId, Long examId, Long attemptId) {
-        LearningContext context = loadLearningContext(courseId, false);
-        requireLearningLesson(context, lessonId);
-        Exam exam = requirePracticeExam(courseId, lessonId, examId);
-        User student = currentStudent();
-
-        ExamAttempt attempt = examAttemptRepository
-            .findById(attemptId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lượt làm bài."));
-
-        if (!Objects.equals(attempt.getExam().getId(), examId) || !Objects.equals(attempt.getStudent().getId(), student.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Lượt làm bài không hợp lệ.");
-        }
-        if ("IN_PROGRESS".equals(attempt.getStatus())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Lượt làm bài chưa được nộp.");
-        }
-
-        return buildResultView(attempt, exam);
-    }
-
-    private Exam requirePracticeExam(Long courseId, Long lessonId, Long examId) {
-        Exam exam = examRepository
-            .findById(examId)
-            .filter(e -> !Boolean.TRUE.equals(e.getIsDeleted()))
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy bài luyện tập."));
-        if (exam.getCourse() == null || !courseId.equals(exam.getCourse().getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bài luyện tập không thuộc khóa học này.");
-        }
-        if (exam.getLesson() == null || !lessonId.equals(exam.getLesson().getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bài luyện tập không thuộc bài học này.");
-        }
-        return exam;
-    }
-
-    private StudentPracticeDTO.ResultView buildResultView(ExamAttempt attempt, Exam exam) {
-        List<ExamQuestion> examQuestions = examQuestionRepository.findByExamIdOrderByOrderIndexAsc(exam.getId());
-        Map<Long, ExamAnswer> answers = examAnswerRepository
-            .findByAttemptId(attempt.getId())
-            .stream()
-            .collect(Collectors.toMap(a -> a.getQuestion().getId(), Function.identity(), (x, y) -> x));
-
-        int correctCount = 0;
-        List<StudentPracticeDTO.QuestionFeedback> feedbackList = new ArrayList<>();
-        for (ExamQuestion eq : examQuestions) {
-            Long qId = eq.getQuestion().getId();
-            Question q = eq.getQuestion();
-            List<QuestionOption> options = questionOptionRepository.findByQuestionIdOrderByOrderIndexAsc(qId);
-            ExamAnswer ans = answers.get(qId);
-            Long selectedId = ans != null && ans.getOption() != null ? ans.getOption().getId() : null;
-            QuestionOption correctOpt = options
-                .stream()
-                .filter(o -> Boolean.TRUE.equals(o.getIsCorrect()))
-                .findFirst()
-                .orElse(null);
-            Long correctId = correctOpt != null ? correctOpt.getId() : null;
-            boolean isCorrect = ans != null && Boolean.TRUE.equals(ans.getIsCorrect());
-            if (isCorrect) correctCount++;
-
-            feedbackList.add(
-                StudentPracticeDTO.QuestionFeedback.builder()
-                    .questionId(qId)
-                    .content(q.getContent())
-                    .score(eq.getScore())
-                    .options(
-                        options
-                            .stream()
-                            .map(o -> StudentPracticeDTO.OptionView.builder().id(o.getId()).content(o.getContent()).build())
-                            .toList()
-                    )
-                    .selectedOptionId(selectedId)
-                    .correctOptionId(correctId)
-                    .isCorrect(isCorrect)
-                    .explanation(q.getExplanation())
-                    .build()
-            );
-        }
-
-        boolean passed =
-            exam.getPassScore() == null || (attempt.getScore() != null && attempt.getScore().compareTo(exam.getPassScore()) >= 0);
-
-        return StudentPracticeDTO.ResultView.builder()
-            .attemptId(attempt.getId())
-            .examId(exam.getId())
-            .title(exam.getTitle())
-            .status(attempt.getStatus())
-            .score(attempt.getScore())
-            .passScore(exam.getPassScore())
-            .passed(passed)
-            .totalQuestions(examQuestions.size())
-            .correctCount(correctCount)
-            .submittedAt(attempt.getSubmittedAt())
-            .feedback(feedbackList)
-            .build();
+        return currentStudent();
     }
 }

@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface ChapterRepository extends JpaRepository<Chapter, Long>, JpaSpecificationExecutor<Chapter> {
+    @EntityGraph(attributePaths = { "knowledgeNode", "knowledgeNodes" })
     List<Chapter> findByCourseIdOrderByOrderIndexAscIdAsc(Long courseId);
 
     default Optional<Chapter> findOneWithEagerRelationships(Long id) {
@@ -39,4 +40,9 @@ public interface ChapterRepository extends JpaRepository<Chapter, Long>, JpaSpec
 
     @Query("select chapter from Chapter chapter left join fetch chapter.course where chapter.id =:id")
     Optional<Chapter> findOneWithToOneRelationships(@Param("id") Long id);
+
+    boolean existsByKnowledgeNodeIdIn(java.util.Collection<Long> knowledgeNodeIds);
+
+    @Query("select (count(ch) > 0) from Chapter ch left join ch.knowledgeNodes kn where ch.knowledgeNode.id in :ids or kn.id in :ids")
+    boolean existsAnyLinkByKnowledgeNodeIdIn(@Param("ids") java.util.Collection<Long> knowledgeNodeIds);
 }

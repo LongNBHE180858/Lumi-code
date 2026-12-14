@@ -1,0 +1,2747 @@
+{
+  "rawMarkdownSha256": "663b554e4ba56d0d1efb7c022b661a1dbb3988abd0b14568573098c5c68aea83",
+  "correctedMarkdownSha256": "4491b0b57af30dbafa5a523ad2e7fd9f9ebd26e7f9dfa2bc0d2e632e02b499a6",
+  "changes": [
+    {
+      "line": 7,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| MỤC                                               | NỘI DUNG                                                                        | TRANG |",
+      "after": "| MỤC | NỘI DUNG | TRANG |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 8,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|---------------------------------------------------|---------------------------------------------------------------------------------|-------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 9,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "PHÂN ĐỊA LÍ",
+      "after": "PHẦN ĐỊA LÍ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 9,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>PHẦN ĐỊA LÍ</b>                                |                                                                                 |       |",
+      "after": "| <b>PHẦN ĐỊA LÍ</b> | | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 10,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Chương 1. ĐỊA LÍ DÂN CƯ VIỆT NAM</b>           |                                                                                 | 117   |",
+      "after": "| <b>Chương 1. ĐỊA LÍ DÂN CƯ VIỆT NAM</b> | | 117 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 11,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 1</b>                                      | Dân tộc và dân số                                                               | 117   |",
+      "after": "| <b>Bài 1</b> | Dân tộc và dân số | 117 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 12,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 2</b>                                      | Phân bố dân cư và các loại hình quản cư                                         | 120   |",
+      "after": "| <b>Bài 2</b> | Phân bố dân cư và các loại hình quản cư | 120 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 13,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 3</b>                                      | Lao động và việc làm                                                            | 123   |",
+      "after": "| <b>Bài 3</b> | Lao động và việc làm | 123 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 14,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "Tim hiểu",
+      "after": "Tìm hiểu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 14,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 4</b>                                      | Thực hành: Tìm hiểu vấn đề việc làm ở địa phương và phân hoá thu nhập theo vùng | 127   |",
+      "after": "| <b>Bài 4</b> | Thực hành: Tìm hiểu vấn đề việc làm ở địa phương và phân hoá thu nhập theo vùng | 127 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 15,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Chương 2. ĐỊA LÍ CÁC NGÀNH KINH TẾ</b>         |                                                                                 | 129   |",
+      "after": "| <b>Chương 2. ĐỊA LÍ CÁC NGÀNH KINH TẾ</b> | | 129 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 16,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 5</b>                                      | Nông nghiệp                                                                     | 129   |",
+      "after": "| <b>Bài 5</b> | Nông nghiệp | 129 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 17,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 6</b>                                      | Lâm nghiệp và thuỷ sản                                                          | 136   |",
+      "after": "| <b>Bài 6</b> | Lâm nghiệp và thuỷ sản | 136 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 18,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 7</b>                                      | Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả         | 141   |",
+      "after": "| <b>Bài 7</b> | Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả | 141 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 19,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 8</b>                                      | Công nghiệp                                                                     | 142   |",
+      "after": "| <b>Bài 8</b> | Công nghiệp | 142 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 20,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 9</b>                                      | Thực hành: Xác định một số hình thức tổ chức lãnh thổ công nghiệp ở nước ta     | 151   |",
+      "after": "| <b>Bài 9</b> | Thực hành: Xác định một số hình thức tổ chức lãnh thổ công nghiệp ở nước ta | 151 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 21,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 10</b>                                     | Dịch vụ                                                                         | 152   |",
+      "after": "| <b>Bài 10</b> | Dịch vụ | 152 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 22,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "Tim hiểu",
+      "after": "Tìm hiểu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 22,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 11</b>                                     | Thực hành: Tìm hiểu xu hướng phát triển ngành thương mại, du lịch               | 157   |",
+      "after": "| <b>Bài 11</b> | Thực hành: Tìm hiểu xu hướng phát triển ngành thương mại, du lịch | 157 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 23,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Chương 3. ĐỊA LÍ CÁC VÙNG KINH TẾ – XÃ HỘI</b> |                                                                                 | 158   |",
+      "after": "| <b>Chương 3. ĐỊA LÍ CÁC VÙNG KINH TẾ – XÃ HỘI</b> | | 158 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 24,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 12</b>                                     | Vùng Trung du và miền núi phía Bắc                                              | 158   |",
+      "after": "| <b>Bài 12</b> | Vùng Trung du và miền núi phía Bắc | 158 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 25,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 13</b>                                     | Vùng Đồng bằng sông Hồng                                                        | 166   |",
+      "after": "| <b>Bài 13</b> | Vùng Đồng bằng sông Hồng | 166 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 27,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| MỤC                                                                                           | NỘI DUNG                                                                                                      | TRANG |",
+      "after": "| MỤC | NỘI DUNG | TRANG |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 28,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "|-----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|-------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 29,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 14</b>                                                                                 | Vùng Bắc Trung Bộ                                                                                             | 176   |",
+      "after": "| <b>Bài 14</b> | Vùng Bắc Trung Bộ | 176 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 30,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "Tim hiểu",
+      "after": "Tìm hiểu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 30,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 15</b>                                                                                 | Thực hành: Tìm hiểu vấn đề phòng, chống thiên tai và ứng phó với biến đổi khí hậu ở vùng Bắc Trung Bộ         | 185   |",
+      "after": "| <b>Bài 15</b> | Thực hành: Tìm hiểu vấn đề phòng, chống thiên tai và ứng phó với biến đổi khí hậu ở vùng Bắc Trung Bộ | 185 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 31,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 16</b>                                                                                 | Vùng Duyên hải Nam Trung Bộ và Tây Nguyên                                                                     | 186   |",
+      "after": "| <b>Bài 16</b> | Vùng Duyên hải Nam Trung Bộ và Tây Nguyên | 186 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 32,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 17</b>                                                                                 | Vùng Đông Nam Bộ                                                                                              | 195   |",
+      "after": "| <b>Bài 17</b> | Vùng Đông Nam Bộ | 195 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 33,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 18</b>                                                                                 | Thực hành: Phân tích ý nghĩa của việc tăng cường kết nối liên vùng đối với sự phát triển của vùng Đông Nam Bộ | 204   |",
+      "after": "| <b>Bài 18</b> | Thực hành: Phân tích ý nghĩa của việc tăng cường kết nối liên vùng đối với sự phát triển của vùng Đông Nam Bộ | 204 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 34,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 19</b>                                                                                 | Vùng Đồng bằng sông Cửu Long                                                                                  | 205   |",
+      "after": "| <b>Bài 19</b> | Vùng Đồng bằng sông Cửu Long | 205 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 35,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "Tim hiểu",
+      "after": "Tìm hiểu",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 35,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 20</b>                                                                                 | Thực hành: Tìm hiểu về tác động của biến đổi khí hậu đối với vùng Đồng bằng sông Cửu Long                     | 213   |",
+      "after": "| <b>Bài 20</b> | Thực hành: Tìm hiểu về tác động của biến đổi khí hậu đối với vùng Đồng bằng sông Cửu Long | 213 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 36,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Bài 21</b>                                                                                 | Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển, đảo                                        | 214   |",
+      "after": "| <b>Bài 21</b> | Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển, đảo | 214 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 37,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>CHỦ ĐÊ CHUNG</b>                                                                           |                                                                                                               | 221   |",
+      "after": "| <b>CHỦ ĐÊ CHUNG</b> | | 221 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 38,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Chủ đề 1. Đô thị: Lịch sử và hiện tại (2)</b>                                              |                                                                                                               | 221   |",
+      "after": "| <b>Chủ đề 1. Đô thị: Lịch sử và hiện tại (2)</b> | | 221 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 39,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Chủ đề 2. Văn minh châu thổ sông Hồng và sông Cửu Long (2)</b>                             |                                                                                                               | 225   |",
+      "after": "| <b>Chủ đề 2. Văn minh châu thổ sông Hồng và sông Cửu Long (2)</b> | | 225 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 40,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>Chủ đề 3. Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông (2)</b> |                                                                                                               | 230   |",
+      "after": "| <b>Chủ đề 3. Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông (2)</b> | | 230 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 41,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>GIẢI THÍCH THUẬT NGỮ PHÂN LỊCH SỬ</b>                                                      |                                                                                                               | 236   |",
+      "after": "| <b>GIẢI THÍCH THUẬT NGỮ PHÂN LỊCH SỬ</b> | | 236 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 42,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "PHÂN ĐỊA LÍ",
+      "after": "PHẦN ĐỊA LÍ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 42,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>GIẢI THÍCH THUẬT NGỮ PHẦN ĐỊA LÍ</b>                                                       |                                                                                                               | 237   |",
+      "after": "| <b>GIẢI THÍCH THUẬT NGỮ PHẦN ĐỊA LÍ</b> | | 237 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 43,
+      "pageNumber": 6,
+      "printedPageNumber": 4,
+      "before": "| <b>BẢNG PHIÊN ÂM</b>                                                                          |                                                                                                               | 238   |",
+      "after": "| <b>BẢNG PHIÊN ÂM</b> | | 238 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 78,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "thực tiện",
+      "after": "thực tiễn",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 84,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "| <b>Chữ viết tắt trên bản đồ</b> |           |                 |",
+      "after": "| <b>Chữ viết tắt trên bản đồ</b> | | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 85,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "|---------------------------------|-----------|-----------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 86,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "Quân đảo",
+      "after": "Quần đảo",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 86,
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "before": "| QĐ. – Quần đảo                  | S. – Sông | TP. – Thành phố |",
+      "after": "| QĐ. – Quần đảo | S. – Sông | TP. – Thành phố |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 110,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "TỬ NĂM",
+      "after": "TỪ NĂM",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 114,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "TỬ NĂM",
+      "after": "TỪ NĂM",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 118,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 119,
+      "pageNumber": 9,
+      "printedPageNumber": 7,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 147,
+      "pageNumber": 10,
+      "printedPageNumber": 8,
+      "before": "Lược đổ",
+      "after": "Lược đồ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 187,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Sản phẩm         | Năm | 1928 | 1932 | 1940 |",
+      "after": "| Sản phẩm | Năm | 1928 | 1932 | 1940 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 188,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "|------------------|-----|------|------|------|",
+      "after": "|---|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 189,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Thép (triệu tấn) |     | 4    | 6    | 18   |",
+      "after": "| Thép (triệu tấn) | | 4 | 6 | 18 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 190,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Dầu (triệu tấn)  |     | 12   | 21   | 26   |",
+      "after": "| Dầu (triệu tấn) | | 12 | 21 | 26 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 191,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Điện (tỉ KWh)    |     | 5    | 13,5 | 48,3 |",
+      "after": "| Điện (tỉ KWh) | | 5 | 13,5 | 48,3 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 213,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Lĩnh vực                  | Thành tựu tiêu biểu | Hạn chế |",
+      "after": "| Lĩnh vực | Thành tựu tiêu biểu | Hạn chế |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 214,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "|---------------------------|---------------------|---------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 215,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Chính trị                 | ?                   |         |",
+      "after": "| Chính trị | ? | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 216,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Kinh tế                   | ?                   | ?       |",
+      "after": "| Kinh tế | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 217,
+      "pageNumber": 11,
+      "printedPageNumber": 9,
+      "before": "| Xã hội, văn hoá, giáo dục | ?                   |         |",
+      "after": "| Xã hội, văn hoá, giáo dục | ? | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 446,
+      "pageNumber": 17,
+      "printedPageNumber": 15,
+      "before": "quân đảo",
+      "after": "quần đảo",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 548,
+      "pageNumber": 20,
+      "printedPageNumber": 18,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 549,
+      "pageNumber": 20,
+      "printedPageNumber": 18,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 550,
+      "pageNumber": 20,
+      "printedPageNumber": 18,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 611,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 612,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 613,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 614,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 615,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 616,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 630,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "| Danh mục thống kê                          | Số liệu |",
+      "after": "| Danh mục thống kê | Số liệu |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 631,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "|--------------------------------------------|---------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 632,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "| Số nước tham chiến                         | 76      |",
+      "after": "| Số nước tham chiến | 76 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 633,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "| Số người gia nhập quân đội (triệu người)   | 110     |",
+      "after": "| Số người gia nhập quân đội (triệu người) | 110 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 634,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "| Số người chết vì chiến tranh (triệu người) | 60      |",
+      "after": "| Số người chết vì chiến tranh (triệu người) | 60 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 635,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "| Số người bị thương (triệu người)           | 90      |",
+      "after": "| Số người bị thương (triệu người) | 90 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 636,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "| Thiệt hại về vật chất (tỉ USD)             | 4 000   |",
+      "after": "| Thiệt hại về vật chất (tỉ USD) | 4 000 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 637,
+      "pageNumber": 22,
+      "printedPageNumber": 20,
+      "before": "| Chi phí quân sự trực tiếp (tỉ USD)         | 1 384   |",
+      "after": "| Chi phí quân sự trực tiếp (tỉ USD) | 1 384 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 693,
+      "pageNumber": 24,
+      "printedPageNumber": 22,
+      "before": "TỬ NĂM",
+      "after": "TỪ NĂM",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 735,
+      "pageNumber": 25,
+      "printedPageNumber": 23,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 846,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 847,
+      "pageNumber": 28,
+      "printedPageNumber": 26,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 884,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 885,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 886,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 887,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 888,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 889,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 897,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 898,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 899,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 903,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 904,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 905,
+      "pageNumber": 29,
+      "printedPageNumber": 27,
+      "before": "- – ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1109,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1122,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "| Nội dung so sánh                 | Phong trào cách mạng 1930 – 1931 | Phong trào cách mạng 1936 – 1939 |",
+      "after": "| Nội dung so sánh | Phong trào cách mạng 1930 – 1931 | Phong trào cách mạng 1936 – 1939 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1123,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "|----------------------------------|----------------------------------|----------------------------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1124,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "| Kẻ thù                           | ?                                | ?                                |",
+      "after": "| Kẻ thù | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1125,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "| Nhiệm vụ                         | ?                                | ?                                |",
+      "after": "| Nhiệm vụ | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1126,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "| Hình thức, phương pháp đấu tranh | ?                                | ?                                |",
+      "after": "| Hình thức, phương pháp đấu tranh | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1127,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "| Lực lượng tham gia               | ?                                | ?                                |",
+      "after": "| Lực lượng tham gia | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1128,
+      "pageNumber": 35,
+      "printedPageNumber": 33,
+      "before": "| Ý nghĩa                          | ?                                | ?                                |",
+      "after": "| Ý nghĩa | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1146,
+      "pageNumber": 36,
+      "printedPageNumber": 34,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1147,
+      "pageNumber": 36,
+      "printedPageNumber": 34,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1148,
+      "pageNumber": 36,
+      "printedPageNumber": 34,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1149,
+      "pageNumber": 36,
+      "printedPageNumber": 34,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1285,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "| <b>Ngày 14 – 8</b>     | Một số cấp bộ Đảng và tổ chức Việt Minh ở nhiều xã, huyện thuộc các tỉnh đồng bằng châu thổ sông Hồng, Thanh Hoá, Nghệ An, Hà Tĩnh, Thừa Thiên, Quảng Ngãi, Khánh Hoà,... đã phát động nhân dân khởi nghĩa giành chính quyền.                                                            |",
+      "after": "| <b>Ngày 14 – 8</b> | Một số cấp bộ Đảng và tổ chức Việt Minh ở nhiều xã, huyện thuộc các tỉnh đồng bằng châu thổ sông Hồng, Thanh Hoá, Nghệ An, Hà Tĩnh, Thừa Thiên, Quảng Ngãi, Khánh Hoà,... đã phát động nhân dân khởi nghĩa giành chính quyền. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1286,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "|------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1287,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "| <b>Ngày 16 – 8</b>     | Võ Nguyên Giáp chỉ huy một đơn vị Giải phóng quân xuất phát từ Tân Trào tiến về giải phóng thị xã Thái Nguyên, mở đường tiến về Hà Nội.                                                                                                                                                  |",
+      "after": "| <b>Ngày 16 – 8</b> | Võ Nguyên Giáp chỉ huy một đơn vị Giải phóng quân xuất phát từ Tân Trào tiến về giải phóng thị xã Thái Nguyên, mở đường tiến về Hà Nội. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1288,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "| <b>Ngày 18 – 8</b>     | Nhân dân Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành được chính quyền ở tỉnh lị sớm nhất trong cả nước.                                                                                                                                                                               |",
+      "after": "| <b>Ngày 18 – 8</b> | Nhân dân Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành được chính quyền ở tỉnh lị sớm nhất trong cả nước. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1289,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "| <b>Ngày 19 – 8</b>     | Tại Hà Nội, quân chúng cách mạng có sự hỗ trợ của các đội tự vệ chiến đấu lần lượt chiếm Phủ Khâm sai, Sở Cảnh sát Trung ương, Trại Bảo an binh,... Đến tối, cuộc khởi nghĩa giành thắng lợi hoàn toàn.                                                                                  |",
+      "after": "| <b>Ngày 19 – 8</b> | Tại Hà Nội, quân chúng cách mạng có sự hỗ trợ của các đội tự vệ chiến đấu lần lượt chiếm Phủ Khâm sai, Sở Cảnh sát Trung ương, Trại Bảo an binh,... Đến tối, cuộc khởi nghĩa giành thắng lợi hoàn toàn. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1290,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "| <b>Ngày 23 – 8</b>     | Tại Huế, hàng vạn nhân dân nội, ngoại thành kéo về biểu tình thị uy, chiếm các công sở, giành chính quyền về tay nhân dân.                                                                                                                                                               |",
+      "after": "| <b>Ngày 23 – 8</b> | Tại Huế, hàng vạn nhân dân nội, ngoại thành kéo về biểu tình thị uy, chiếm các công sở, giành chính quyền về tay nhân dân. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1292,
+      "pageNumber": 40,
+      "printedPageNumber": 38,
+      "before": "| <b>Ngày 28 – 8</b>     | Đồng Nai Thượng và Hà Tiên là hai tỉnh cuối cùng giành được chính quyền.                                                                                                                                                                                                                 |",
+      "after": "| <b>Ngày 28 – 8</b> | Đồng Nai Thượng và Hà Tiên là hai tỉnh cuối cùng giành được chính quyền. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1355,
+      "pageNumber": 42,
+      "printedPageNumber": 40,
+      "before": "|-----------|-----------------|---------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1356,
+      "pageNumber": 42,
+      "printedPageNumber": 40,
+      "before": "| ?         | ?               | ?       |",
+      "after": "| ? | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1357,
+      "pageNumber": 42,
+      "printedPageNumber": 40,
+      "before": "| ?         | ?               | ?       |",
+      "after": "| ? | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1449,
+      "pageNumber": 45,
+      "printedPageNumber": 43,
+      "before": "|-----------------|----------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1450,
+      "pageNumber": 45,
+      "printedPageNumber": 43,
+      "before": "| Nguyên nhân     | ?              |",
+      "after": "| Nguyên nhân | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1451,
+      "pageNumber": 45,
+      "printedPageNumber": 43,
+      "before": "| Biểu hiện chính | ?              |",
+      "after": "| Biểu hiện chính | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1452,
+      "pageNumber": 45,
+      "printedPageNumber": 43,
+      "before": "| Hậu quả         | ?              |",
+      "after": "| Hậu quả | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1470,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1471,
+      "pageNumber": 46,
+      "printedPageNumber": 44,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1622,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "| Lĩnh vực          | Tóm tắt tình hình |                  |",
+      "after": "| Lĩnh vực | Tóm tắt tình hình | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1623,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "|-------------------|-------------------|------------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1624,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "|                   | Liên Xô           | Các nước Đông Âu |",
+      "after": "| | Liên Xô | Các nước Đông Âu |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1625,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "| Chính trị         | ?                 | ?                |",
+      "after": "| Chính trị | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1626,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "| Kinh tế           | ?                 | ?                |",
+      "after": "| Kinh tế | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1627,
+      "pageNumber": 50,
+      "printedPageNumber": 48,
+      "before": "| Xã hội và văn hoá | ?                 | ?                |",
+      "after": "| Xã hội và văn hoá | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1713,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "| Lĩnh vực  | Tóm tắt tình hình                                                                                                                                                         |                                                                                                                                                                                                                       |                                                                                                                                                                                                |",
+      "after": "| Lĩnh vực | Tóm tắt tình hình | | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1714,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1715,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "|           | Giai đoạn 1945 – 1950                                                                                                                                                     | Giai đoạn 1950 – 1973                                                                                                                                                                                                 | Giai đoạn 1973 – 1991                                                                                                                                                                          |",
+      "after": "| | Giai đoạn 1945 – 1950 | Giai đoạn 1950 – 1973 | Giai đoạn 1973 – 1991 |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1716,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "| Chính trị | – Củng cố, tăng cường chính quyền của giai cấp tư sản.<br>– Liên minh chặt chẽ với Mỹ, tham gia khối NATO.<br>– Khôi phục sự thống trị tại các thuộc địa cũ.              | – Tiếp tục liên minh chặt chẽ với Mỹ (tiêu biểu là Anh).<br>– Tìm cách giảm bớt sự lệ thuộc vào Mỹ (tiêu biểu là Pháp).                                                                                               | Thúc đẩy liên kết chính trị, đặt nền móng cho quá trình nhất thể hoá Tây Âu với thoả thuận về việc thành lập Liên minh châu Âu – EU (1991).                                                    |",
+      "after": "| Chính trị | – Củng cố, tăng cường chính quyền của giai cấp tư sản.<br>– Liên minh chặt chẽ với Mỹ, tham gia khối NATO.<br>– Khôi phục sự thống trị tại các thuộc địa cũ. | – Tiếp tục liên minh chặt chẽ với Mỹ (tiêu biểu là Anh).<br>– Tìm cách giảm bớt sự lệ thuộc vào Mỹ (tiêu biểu là Pháp). | Thúc đẩy liên kết chính trị, đặt nền móng cho quá trình nhất thể hoá Tây Âu với thoả thuận về việc thành lập Liên minh châu Âu – EU (1991). |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1717,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "| Kinh tế   | – Khôi phục kinh tế, nhận viện trợ của Mỹ (khoảng 13 tỉ USD) theo Kế hoạch Mác-san; năm 1950, kinh tế phục hồi, đạt mức trước chiến tranh.<br>– Lệ thuộc chặt chẽ vào Mỹ. | – Tăng trưởng cao, vươn lên trở thành một trong ba trung tâm kinh tế – tài chính của thế giới.<br>– Xuất hiện xu hướng liên kết: thành lập Cộng đồng Than – Thép châu Âu (1951), Cộng đồng Kinh tế châu Âu (1957),... | – Tăng trưởng thấp, nhưng vẫn là một trong những trung tâm kinh tế – tài chính của thế giới.<br>– Thông qua quyết định xây dựng thị trường tiền tệ với đồng tiền chung duy nhất (ơ-rô) (1991). |",
+      "after": "| Kinh tế | – Khôi phục kinh tế, nhận viện trợ của Mỹ (khoảng 13 tỉ USD) theo Kế hoạch Mác-san; năm 1950, kinh tế phục hồi, đạt mức trước chiến tranh.<br>– Lệ thuộc chặt chẽ vào Mỹ. | – Tăng trưởng cao, vươn lên trở thành một trong ba trung tâm kinh tế – tài chính của thế giới.<br>– Xuất hiện xu hướng liên kết: thành lập Cộng đồng Than – Thép châu Âu (1951), Cộng đồng Kinh tế châu Âu (1957),... | – Tăng trưởng thấp, nhưng vẫn là một trong những trung tâm kinh tế – tài chính của thế giới.<br>– Thông qua quyết định xây dựng thị trường tiền tệ với đồng tiền chung duy nhất (ơ-rô) (1991). |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1727,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "| Lĩnh vực  | Tóm tắt tình hình |         |",
+      "after": "| Lĩnh vực | Tóm tắt tình hình | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1728,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "|-----------|-------------------|---------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1729,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "|           | Các nước Tây Âu   | Nước Mỹ |",
+      "after": "| | Các nước Tây Âu | Nước Mỹ |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1730,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "| Chính trị | ?                 | ?       |",
+      "after": "| Chính trị | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1731,
+      "pageNumber": 53,
+      "printedPageNumber": 51,
+      "before": "| Kinh tế   | ?                 | ?       |",
+      "after": "| Kinh tế | ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1749,
+      "pageNumber": 54,
+      "printedPageNumber": 52,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1750,
+      "pageNumber": 54,
+      "printedPageNumber": 52,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1751,
+      "pageNumber": 54,
+      "printedPageNumber": 52,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1752,
+      "pageNumber": 54,
+      "printedPageNumber": 52,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1892,
+      "pageNumber": 58,
+      "printedPageNumber": 56,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1906,
+      "pageNumber": 58,
+      "printedPageNumber": 56,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 1978,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "| NHÓM NƯỚC/<br>NƯỚC                                                                  | QUÁ TRÌNH PHÁT TRIỂN           |                                                                                                                                                                                                                                                                                                                                                                                                             |",
+      "after": "| NHÓM NƯỚC/<br>NƯỚC | QUÁ TRÌNH PHÁT TRIỂN | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1979,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "|-------------------------------------------------------------------------------------|--------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1980,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "|                                                                                     | Giai đoạn                      | Nội dung                                                                                                                                                                                                                                                                                                                                                                                                    |",
+      "after": "| | Giai đoạn | Nội dung |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1981,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "| <b>Thái Lan,<br/>In-đô-nê-xi-a,<br/>Ma-lai-xi-a,<br/>Phi-líp-pin,<br/>Xin-ga-po</b> | Những năm 50, 60 của thế kỉ XX | <ul style=\"list-style-type: none;\"> <li>– Thực hiện công nghiệp hoá hướng nội, đẩy mạnh sản xuất công nghiệp tiêu dùng để thay thế nhập khẩu.</li> <li>– Đáp ứng được nhu cầu cơ bản của đất nước, giải quyết được thất nghiệp, sản phẩm quốc dân tăng, nhưng còn những bất cập: thiếu vốn, nguyên liệu, kĩ thuật.</li> </ul>                                                                               |",
+      "after": "| <b>Thái Lan,<br/>In-đô-nê-xi-a,<br/>Ma-lai-xi-a,<br/>Phi-líp-pin,<br/>Xin-ga-po</b> | Những năm 50, 60 của thế kỉ XX | <ul style=\"list-style-type: none;\"> <li>– Thực hiện công nghiệp hoá hướng nội, đẩy mạnh sản xuất công nghiệp tiêu dùng để thay thế nhập khẩu.</li> <li>– Đáp ứng được nhu cầu cơ bản của đất nước, giải quyết được thất nghiệp, sản phẩm quốc dân tăng, nhưng còn những bất cập: thiếu vốn, nguyên liệu, kĩ thuật.</li> </ul> |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1982,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "|                                                                                     | Những năm 70, 80 của thế kỉ XX | <ul style=\"list-style-type: none;\"> <li>– Thực hiện công nghiệp hoá hướng ngoại, đẩy mạnh sản xuất công nghiệp hướng vào xuất khẩu.</li> <li>– Tạo ra biến đổi to lớn về kinh tế – xã hội: tăng trưởng kinh tế khá cao, gia tăng nhanh tỉ trọng công nghiệp và ngoại thương. Nổi trội nhất là Xin-ga-po – đã trở thành “con rồng” kinh tế châu Á.</li> </ul>                                                |",
+      "after": "| | Những năm 70, 80 của thế kỉ XX | <ul style=\"list-style-type: none;\"> <li>– Thực hiện công nghiệp hoá hướng ngoại, đẩy mạnh sản xuất công nghiệp hướng vào xuất khẩu.</li> <li>– Tạo ra biến đổi to lớn về kinh tế – xã hội: tăng trưởng kinh tế khá cao, gia tăng nhanh tỉ trọng công nghiệp và ngoại thương. Nổi trội nhất là Xin-ga-po – đã trở thành “con rồng” kinh tế châu Á.</li> </ul> |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1983,
+      "pageNumber": 60,
+      "printedPageNumber": 58,
+      "before": "| <b>Việt Nam, Lào</b>                                                                | 1945 – 1975                    | <p>Vừa kháng chiến, vừa kiến quốc:</p> <ul style=\"list-style-type: none;\"> <li>– Tiến hành cuộc kháng chiến chống Pháp thắng lợi (1954), tiếp tục kháng chiến chống Mỹ và giải phóng hoàn toàn (1975).</li> <li>– Việt Nam: xây dựng, phát triển vùng giải phóng (1945 – 1954), xây dựng chủ nghĩa xã hội ở miền Bắc (1954 – 1975); Lào: xây dựng căn cứ địa cách mạng, mở rộng vùng giải phóng.</li> </ul> |",
+      "after": "| <b>Việt Nam, Lào</b> | 1945 – 1975 | <p>Vừa kháng chiến, vừa kiến quốc:</p> <ul style=\"list-style-type: none;\"> <li>– Tiến hành cuộc kháng chiến chống Pháp thắng lợi (1954), tiếp tục kháng chiến chống Mỹ và giải phóng hoàn toàn (1975).</li> <li>– Việt Nam: xây dựng, phát triển vùng giải phóng (1945 – 1954), xây dựng chủ nghĩa xã hội ở miền Bắc (1954 – 1975); Lào: xây dựng căn cứ địa cách mạng, mở rộng vùng giải phóng.</li> </ul> |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1991,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "| <b>Việt Nam, Lào</b> | 1975 – 1986 | – Xây dựng chủ nghĩa xã hội trên phạm vi cả nước: củng cố bộ máy nhà nước dân chủ nhân dân, xây dựng nền kinh tế kế hoạch hoá tập trung.<br>– Ổn định về chính trị, song còn nghèo nàn, kém phát triển về kinh tế.                                           |",
+      "after": "| <b>Việt Nam, Lào</b> | 1975 – 1986 | – Xây dựng chủ nghĩa xã hội trên phạm vi cả nước: củng cố bộ máy nhà nước dân chủ nhân dân, xây dựng nền kinh tế kế hoạch hoá tập trung.<br>– Ổn định về chính trị, song còn nghèo nàn, kém phát triển về kinh tế. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1992,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "|----------------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1993,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "|                      | 1986 – 1991 | – Tiến hành công cuộc Đổi mới, xây dựng nền kinh tế thị trường có sự điều tiết của Nhà nước.<br>– Kinh tế – xã hội đạt được những thành tựu bước đầu.                                                                                                        |",
+      "after": "| | 1986 – 1991 | – Tiến hành công cuộc Đổi mới, xây dựng nền kinh tế thị trường có sự điều tiết của Nhà nước.<br>– Kinh tế – xã hội đạt được những thành tựu bước đầu. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1994,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "| <b>Cam-pu-chia</b>   | 1953 – 1970 | Thành lập Chính phủ, thi hành chính sách hoà bình, trung lập.                                                                                                                                                                                                |",
+      "after": "| <b>Cam-pu-chia</b> | 1953 – 1970 | Thành lập Chính phủ, thi hành chính sách hoà bình, trung lập. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1995,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "|                      | 1970 – 1975 | Tiến hành cuộc kháng chiến chống Mỹ.                                                                                                                                                                                                                         |",
+      "after": "| | 1970 – 1975 | Tiến hành cuộc kháng chiến chống Mỹ. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1996,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "|                      | 1975 – 1979 | Rơi vào thảm hoạ diệt chủng dưới sự thống trị của tập đoàn Pôn Pốt.                                                                                                                                                                                          |",
+      "after": "| | 1975 – 1979 | Rơi vào thảm hoạ diệt chủng dưới sự thống trị của tập đoàn Pôn Pốt. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1997,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "|                      | 1979 – 1991 | – Năm 1979, các lực lượng cách mạng Cam-pu-chia được sự giúp đỡ của quân tình nguyện Việt Nam đã lật đổ tập đoàn phản động Pôn Pốt.<br>– Kí kết Hiệp định Hoà bình về Cam-pu-chia (10 – 1991), tạo điều kiện cho quá trình khôi phục và phát triển đất nước. |",
+      "after": "| | 1979 – 1991 | – Năm 1979, các lực lượng cách mạng Cam-pu-chia được sự giúp đỡ của quân tình nguyện Việt Nam đã lật đổ tập đoàn phản động Pôn Pốt.<br>– Kí kết Hiệp định Hoà bình về Cam-pu-chia (10 – 1991), tạo điều kiện cho quá trình khôi phục và phát triển đất nước. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1998,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "| <b>Bru-nây</b>       | 1984 – 1991 | Chuyển từ nền kinh tế hoàn toàn dựa vào nguồn dầu mỏ và khí tự nhiên sang nền kinh tế đa dạng hoá, phát triển công nghiệp tiêu dùng và xuất khẩu.                                                                                                            |",
+      "after": "| <b>Bru-nây</b> | 1984 – 1991 | Chuyển từ nền kinh tế hoàn toàn dựa vào nguồn dầu mỏ và khí tự nhiên sang nền kinh tế đa dạng hoá, phát triển công nghiệp tiêu dùng và xuất khẩu. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 1999,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "| <b>Miến Điện</b>     | 1948 – 1988 | Thực hiện chính sách tự lực, hướng nội. Dưới sự cấm quyền của chính quyền quân sự độc tài, những năm 80, Miến Điện lâm vào cuộc khủng hoảng toàn diện về kinh tế, chính trị, xã hội.                                                                         |",
+      "after": "| <b>Miến Điện</b> | 1948 – 1988 | Thực hiện chính sách tự lực, hướng nội. Dưới sự cấm quyền của chính quyền quân sự độc tài, những năm 80, Miến Điện lâm vào cuộc khủng hoảng toàn diện về kinh tế, chính trị, xã hội. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2000,
+      "pageNumber": 61,
+      "printedPageNumber": 59,
+      "before": "|                      | 1988 – 1991 | Khôi phục trật tự xã hội, đổi quốc hiệu thành Mi-an-ma (1989), cải cách, mở cửa nền kinh tế và đã đạt được thành tựu bước đầu.                                                                                                                               |",
+      "after": "| | 1988 – 1991 | Khôi phục trật tự xã hội, đổi quốc hiệu thành Mi-an-ma (1989), cải cách, mở cửa nền kinh tế và đã đạt được thành tựu bước đầu. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2039,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "|--------------------|-------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2040,
+      "pageNumber": 62,
+      "printedPageNumber": 60,
+      "before": "| ?                  | ?     |",
+      "after": "| ? | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2056,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "ĐÊN",
+      "after": "ĐẾN",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2060,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "NĂM ĐÂU",
+      "after": "NĂM ĐẦU",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2064,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2065,
+      "pageNumber": 63,
+      "printedPageNumber": 61,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2255,
+      "pageNumber": 68,
+      "printedPageNumber": 66,
+      "before": "| Nhiệm vụ                                 | Biện pháp |",
+      "after": "| Nhiệm vụ | Biện pháp |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2256,
+      "pageNumber": 68,
+      "printedPageNumber": 66,
+      "before": "|------------------------------------------|-----------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2257,
+      "pageNumber": 68,
+      "printedPageNumber": 66,
+      "before": "| Xây dựng và củng cố chính quyền          | ?         |",
+      "after": "| Xây dựng và củng cố chính quyền | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2258,
+      "pageNumber": 68,
+      "printedPageNumber": 66,
+      "before": "| Giải quyết khó khăn về kinh tế           | ?         |",
+      "after": "| Giải quyết khó khăn về kinh tế | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2259,
+      "pageNumber": 68,
+      "printedPageNumber": 66,
+      "before": "| Giải quyết khó khăn về văn hoá, giáo dục | ?         |",
+      "after": "| Giải quyết khó khăn về văn hoá, giáo dục | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2260,
+      "pageNumber": 68,
+      "printedPageNumber": 66,
+      "before": "| Chống ngoại xâm                          | ?         |",
+      "after": "| Chống ngoại xâm | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2280,
+      "pageNumber": 69,
+      "printedPageNumber": 67,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2281,
+      "pageNumber": 69,
+      "printedPageNumber": 67,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2282,
+      "pageNumber": 69,
+      "printedPageNumber": 67,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2399,
+      "pageNumber": 72,
+      "printedPageNumber": 70,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2411,
+      "pageNumber": 72,
+      "printedPageNumber": 70,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2441,
+      "pageNumber": 73,
+      "printedPageNumber": 71,
+      "before": "Lược đổ",
+      "after": "Lược đồ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2472,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| Lĩnh vực              | Thắng lợi/thành tựu tiêu biểu |",
+      "after": "| Lĩnh vực | Thắng lợi/thành tựu tiêu biểu |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2473,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "|-----------------------|-------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2474,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| Chính trị, ngoại giao | ?                             |",
+      "after": "| Chính trị, ngoại giao | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2475,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| Kinh tế               | ?                             |",
+      "after": "| Kinh tế | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2476,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| Văn hoá               | ?                             |",
+      "after": "| Văn hoá | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2477,
+      "pageNumber": 74,
+      "printedPageNumber": 72,
+      "before": "| Quân sự               | ?                             |",
+      "after": "| Quân sự | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2495,
+      "pageNumber": 75,
+      "printedPageNumber": 73,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2496,
+      "pageNumber": 75,
+      "printedPageNumber": 73,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2699,
+      "pageNumber": 81,
+      "printedPageNumber": 79,
+      "before": "| Nội dung   | Thắng lợi tiêu biểu |",
+      "after": "| Nội dung | Thắng lợi tiêu biểu |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2700,
+      "pageNumber": 81,
+      "printedPageNumber": 79,
+      "before": "|------------|---------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2701,
+      "pageNumber": 81,
+      "printedPageNumber": 79,
+      "before": "| Chính trị  | ?                   |",
+      "after": "| Chính trị | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2702,
+      "pageNumber": 81,
+      "printedPageNumber": 79,
+      "before": "| Kinh tế    | ?                   |",
+      "after": "| Kinh tế | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2703,
+      "pageNumber": 81,
+      "printedPageNumber": 79,
+      "before": "| Văn hoá    | ?                   |",
+      "after": "| Văn hoá | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2704,
+      "pageNumber": 81,
+      "printedPageNumber": 79,
+      "before": "| Quân sự    | ?                   |",
+      "after": "| Quân sự | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2705,
+      "pageNumber": 81,
+      "printedPageNumber": 79,
+      "before": "| Ngoại giao | ?                   |",
+      "after": "| Ngoại giao | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 2758,
+      "pageNumber": 83,
+      "printedPageNumber": 81,
+      "before": "dánh",
+      "after": "đánh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2865,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "TÓM TẤT",
+      "after": "TÓM TẮT",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2870,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2871,
+      "pageNumber": 86,
+      "printedPageNumber": 84,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2916,
+      "pageNumber": 87,
+      "printedPageNumber": 85,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2917,
+      "pageNumber": 87,
+      "printedPageNumber": 85,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2918,
+      "pageNumber": 87,
+      "printedPageNumber": 85,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2945,
+      "pageNumber": 88,
+      "printedPageNumber": 86,
+      "before": "TÓM TẤT",
+      "after": "TÓM TẮT",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 2958,
+      "pageNumber": 88,
+      "printedPageNumber": 86,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2959,
+      "pageNumber": 88,
+      "printedPageNumber": 86,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 2983,
+      "pageNumber": 89,
+      "printedPageNumber": 87,
+      "before": "TÓM TẤT",
+      "after": "TÓM TẮT",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3067,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "TÓM TẤT",
+      "after": "TÓM TẮT",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3074,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "dánh",
+      "after": "đánh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3074,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3075,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3076,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3083,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3084,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3085,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3092,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3093,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "dánh",
+      "after": "đánh",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3093,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3094,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3095,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3101,
+      "pageNumber": 92,
+      "printedPageNumber": 90,
+      "before": "quân đảo",
+      "after": "quần đảo",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3111,
+      "pageNumber": 93,
+      "printedPageNumber": 91,
+      "before": "lược đổ",
+      "after": "lược đồ",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3176,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3177,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3178,
+      "pageNumber": 95,
+      "printedPageNumber": 93,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3299,
+      "pageNumber": 98,
+      "printedPageNumber": 96,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3300,
+      "pageNumber": 98,
+      "printedPageNumber": 96,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3473,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3474,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3475,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3476,
+      "pageNumber": 103,
+      "printedPageNumber": 101,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3530,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3546,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3548,
+      "pageNumber": 105,
+      "printedPageNumber": 103,
+      "before": "quân đảo",
+      "after": "quần đảo",
+      "occurrences": 2,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3560,
+      "pageNumber": 106,
+      "printedPageNumber": 104,
+      "before": "quân đảo",
+      "after": "quần đảo",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3587,
+      "pageNumber": 107,
+      "printedPageNumber": 105,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3603,
+      "pageNumber": 107,
+      "printedPageNumber": 105,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3641,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "TÓM TẤT",
+      "after": "TÓM TẮT",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3645,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3646,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3647,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3648,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3652,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3653,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3654,
+      "pageNumber": 108,
+      "printedPageNumber": 106,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3709,
+      "pageNumber": 110,
+      "printedPageNumber": 108,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3725,
+      "pageNumber": 110,
+      "printedPageNumber": 108,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3755,
+      "pageNumber": 111,
+      "printedPageNumber": 109,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3799,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Nội dung              | Thành tựu tiêu biểu |",
+      "after": "| Nội dung | Thành tựu tiêu biểu |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3800,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "|-----------------------|---------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3801,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| <b>1976 – 1985</b>    |                     |",
+      "after": "| <b>1976 – 1985</b> | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3802,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Chính trị – đối ngoại | ?                   |",
+      "after": "| Chính trị – đối ngoại | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3803,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Kinh tế – xã hội      | ?                   |",
+      "after": "| Kinh tế – xã hội | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3804,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Bảo vệ Tổ quốc        | ?                   |",
+      "after": "| Bảo vệ Tổ quốc | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3805,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| <b>1986 – nay</b>     |                     |",
+      "after": "| <b>1986 – nay</b> | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3806,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Chính trị – đối ngoại | ?                   |",
+      "after": "| Chính trị – đối ngoại | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3807,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Kinh tế               | ?                   |",
+      "after": "| Kinh tế | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3808,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Văn hoá – xã hội      |                     |",
+      "after": "| Văn hoá – xã hội | |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3809,
+      "pageNumber": 112,
+      "printedPageNumber": 110,
+      "before": "| Quốc phòng – an ninh  | ?                   |",
+      "after": "| Quốc phòng – an ninh | ? |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3825,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "TOÀN CẨU",
+      "after": "TOÀN CẦU",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3829,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "TOÀN CẨU",
+      "after": "TOÀN CẦU",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 3833,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3834,
+      "pageNumber": 113,
+      "printedPageNumber": 111,
+      "before": "- • ",
+      "after": "- ",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Chuẩn hoá dấu đầu dòng Marker; không thay đổi nội dung."
+    },
+    {
+      "line": 3868,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Lĩnh vực              | Thành tựu tiêu biểu                                                                                                                                                                                                                                                                                                                                                                                                             |",
+      "after": "| Lĩnh vực | Thành tựu tiêu biểu |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3869,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+      "after": "|---|---|",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3870,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Khoa học cơ bản       | Đạt được nhiều thành tựu lớn trong các ngành Toán học, Vật lí, Sinh học, Hoá học...                                                                                                                                                                                                                                                                                                                                             |",
+      "after": "| Khoa học cơ bản | Đạt được nhiều thành tựu lớn trong các ngành Toán học, Vật lí, Sinh học, Hoá học... |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3871,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Công nghệ sinh học    | Đạt được những bước tiến dài về công nghệ di truyền, công nghệ tế bào, công nghệ vi sinh,... thúc đẩy cuộc \"Cách mạng xanh\" trong nông nghiệp, các tiến bộ y dược và công nghệ thực phẩm.                                                                                                                                                                                                                                       |",
+      "after": "| Công nghệ sinh học | Đạt được những bước tiến dài về công nghệ di truyền, công nghệ tế bào, công nghệ vi sinh,... thúc đẩy cuộc \"Cách mạng xanh\" trong nông nghiệp, các tiến bộ y dược và công nghệ thực phẩm. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3872,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Công nghệ vật liệu    | Tạo ra được những vật liệu mới chuyên dụng với tính năng vượt trội như: pô-li-me siêu dẻo; com-pô-dít siêu bền; na-nô siêu nhỏ;...                                                                                                                                                                                                                                                                                              |",
+      "after": "| Công nghệ vật liệu | Tạo ra được những vật liệu mới chuyên dụng với tính năng vượt trội như: pô-li-me siêu dẻo; com-pô-dít siêu bền; na-nô siêu nhỏ;... |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3873,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Công nghệ năng lượng  | Khám phá và đưa vào ứng dụng các nguồn năng lượng mới, đa dạng như: nguyên tử, gió, mặt trời, sinh học, nhiệt hạch,...                                                                                                                                                                                                                                                                                                          |",
+      "after": "| Công nghệ năng lượng | Khám phá và đưa vào ứng dụng các nguồn năng lượng mới, đa dạng như: nguyên tử, gió, mặt trời, sinh học, nhiệt hạch,... |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3874,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Công nghệ thông tin   | Tiến dài với các thế hệ máy tính điện tử có khả năng lưu trữ, xử lí thông tin, tính toán vượt trội và mạng internet được ứng dụng rộng rãi.                                                                                                                                                                                                                                                                                     |",
+      "after": "| Công nghệ thông tin | Tiến dài với các thế hệ máy tính điện tử có khả năng lưu trữ, xử lí thông tin, tính toán vượt trội và mạng internet được ứng dụng rộng rãi. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3875,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Giao thông vận tải    | Có những bước tiến vượt trội với sự xuất hiện của các loại máy bay siêu âm khổng lồ, các loại tàu hoả tốc độ cao.                                                                                                                                                                                                                                                                                                               |",
+      "after": "| Giao thông vận tải | Có những bước tiến vượt trội với sự xuất hiện của các loại máy bay siêu âm khổng lồ, các loại tàu hoả tốc độ cao. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3876,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Thông tin liên lạc    | Có bước tiến \"thần kì\" với sự xuất hiện của sóng vô tuyến qua hệ thống vệ tinh nhân tạo, điện thoại di động và đặc biệt là điện thoại thông minh.                                                                                                                                                                                                                                                                               |",
+      "after": "| Thông tin liên lạc | Có bước tiến \"thần kì\" với sự xuất hiện của sóng vô tuyến qua hệ thống vệ tinh nhân tạo, điện thoại di động và đặc biệt là điện thoại thông minh. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3878,
+      "pageNumber": 114,
+      "printedPageNumber": 112,
+      "before": "| Trí tuệ nhân tạo (AI) | Đạt bước tiến đột phá, không chỉ mô phỏng tư duy con người mà còn đóng vai trò hạt nhân, điều hành và tối ưu hoá thành tựu khoa học – công nghệ trên tất cả các lĩnh vực để tạo ra xã hội thông minh.                                                                                                                                                                                                                           |",
+      "after": "| Trí tuệ nhân tạo (AI) | Đạt bước tiến đột phá, không chỉ mô phỏng tư duy con người mà còn đóng vai trò hạt nhân, điều hành và tối ưu hoá thành tựu khoa học – công nghệ trên tất cả các lĩnh vực để tạo ra xã hội thông minh. |",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Bỏ khoảng trắng/dấu gạch căn bảng, giữ nguyên các ô và nội dung."
+    },
+    {
+      "line": 3957,
+      "pageNumber": 117,
+      "printedPageNumber": 115,
+      "before": "Nghèo đối",
+      "after": "Nghèo đói",
+      "occurrences": 1,
+      "kind": "spelling",
+      "evidence": "Chuẩn hoá cụm từ tiếng Việt/thuật ngữ; xem giới hạn rà soát trong README."
+    },
+    {
+      "line": 1420,
+      "pageNumber": 44,
+      "printedPageNumber": 42,
+      "before": "![]()",
+      "after": "",
+      "occurrences": 1,
+      "kind": "format",
+      "evidence": "Xoá liên kết ảnh rỗng do Marker sinh ra; không có ảnh hay chữ nào bị mất."
+    }
+  ],
+  "note": "pdf-confirmed: sửa theo ảnh PDF đã xem; spelling: chuẩn hoá cụm từ; label-recovery: phục hồi nhãn; format: chỉ cú pháp. Không phải chứng nhận toàn sách đã soát hết."
+}

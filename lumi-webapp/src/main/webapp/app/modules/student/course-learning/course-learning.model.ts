@@ -44,6 +44,7 @@ export interface LearningChapter {
   completedLessons: number;
   totalLessons: number;
   lessons: LearningLesson[];
+  exams?: LessonAssessmentItem[];
 }
 export interface CourseLearning {
   courseId: number;
@@ -59,6 +60,7 @@ export interface CourseLearning {
   lastAccessedLessonId: number | null;
   resumeLessonId: number | null;
   chapters: LearningChapter[];
+  courseExams?: LessonAssessmentItem[];
 }
 export interface LessonProgress {
   status: string;

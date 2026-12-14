@@ -26,6 +26,7 @@ import { chapterDuration } from '../curriculum/lesson/video-duration';
 import PricingSummaryCard from './pricing-summary-card';
 import { durationLabels } from './saved-pricing';
 import { isBuilderReadOnly } from '../course-lifecycle';
+import { courseCommissionApi, type CourseCommission } from 'app/shared/util/course-commission-api';
 
 export interface PricingNavigation {
   requestLeave: (action: () => void) => void;
@@ -59,6 +60,18 @@ const validatePricing = (form: ReturnType<typeof initialPricing>) => {
   return { price, duration, priceError, durationError, valid };
 };
 
+const calculateRevenueBreakdown = (listedPrice: number, commission: CourseCommission | null) => {
+  const vatTax = Math.round((listedPrice * (commission?.taxRates.instructorVatPercent ?? 0)) / 100);
+  const pitTax = Math.round((listedPrice * (commission?.taxRates.instructorPitPercent ?? 0)) / 100);
+  const totalTax = vatTax + pitTax;
+  const platformFee = Math.round((listedPrice * (commission?.lumiPercent ?? 0)) / 100);
+  const platformRevenue = Math.round(platformFee / (1 + (commission?.taxRates.lumiVatPercent ?? 0) / 100));
+  const platformVat = platformFee - platformRevenue;
+  const instructorBeforeTax = listedPrice - platformFee;
+  const instructorRevenue = Math.max(0, instructorBeforeTax - totalTax);
+  return { vatTax, pitTax, totalTax, platformFee, platformRevenue, platformVat, instructorBeforeTax, instructorRevenue };
+};
+
 const pricingSummary = (data: IBuilderAggregate | null) => {
   const course = data?.course;
   const lessons = (data?.chapters ?? []).flatMap(chapter => chapter.lessons.map(node => node.lesson));
@@ -86,11 +99,27 @@ export const CoursePricing = ({ onBack, onNext, navigationRef }: CoursePricingPr
   const [baseline, setBaseline] = useState(() => initialPricing(course));
   const [attempted, setAttempted] = useState(false);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+  const [showRevenueSplitModal, setShowRevenueSplitModal] = useState(false);
+  const [commission, setCommission] = useState<CourseCommission | null>(null);
   const requestRef = useRef(false);
   const dirty = JSON.stringify(form) !== JSON.stringify(baseline);
   const { price, duration, priceError, durationError, valid } = validatePricing(form);
+  const breakdown = calculateRevenueBreakdown(price, commission);
   const locked = !course || isBuilderReadOnly(data) || [403, 404, 409].includes(errorStatus!);
   const disabled = saving || loading || locked;
+
+  useEffect(() => {
+    let active = true;
+    courseCommissionApi
+      .get()
+      .then(response => {
+        if (active) setCommission(response.data);
+      })
+      .catch(() => toast.error('Không tải được tỷ lệ phân chia doanh thu. Vui lòng tải lại trang.'));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -328,6 +357,32 @@ export const CoursePricing = ({ onBack, onNext, navigationRef }: CoursePricingPr
                               Học phí: <strong>{Number(form.price).toLocaleString('vi-VN')} ₫</strong>
                             </Form.Text>
                           )}
+                          {!priceError && price > 0 && commission && (
+                            <div className="mt-2.5 p-3 rounded-3 bg-primary-subtle bg-opacity-25 border border-primary-subtle">
+                              <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                  <div className="fw-bold text-dark d-flex align-items-center gap-1 flex-wrap">
+                                    <span>Doanh thu dự kiến nhận vào ví:</span>
+                                    <span className="text-primary fs-6 fw-bold">
+                                      {breakdown.instructorRevenue.toLocaleString('vi-VN')} ₫
+                                    </span>
+                                    <span className="text-muted fw-normal small">/ lượt mua</span>
+                                  </div>
+                                  <div className="text-muted small mt-0.5">
+                                    (Phí LUMI {commission.lumiPercent}% đã gồm VAT; LUMI giữ thuế giảng viên để nộp thay)
+                                  </div>
+                                </div>
+                                <Button
+                                  variant="link"
+                                  size="sm"
+                                  className="p-0 text-decoration-none fw-semibold text-primary d-inline-flex align-items-center gap-1"
+                                  onClick={() => setShowRevenueSplitModal(true)}
+                                >
+                                  <span>🔗 [Xem chi tiết phân chia]</span>
+                                </Button>
+                              </div>
+                            </div>
+                          )}
                         </Form.Group>
                       </Col>
 
@@ -498,6 +553,75 @@ export const CoursePricing = ({ onBack, onNext, navigationRef }: CoursePricingPr
             }}
           >
             Lưu và tiếp tục
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      {/* MODAL CHI TIẾT PHÂN CHIA DOANH THU & CHÍNH SÁCH THUẾ */}
+      <Modal
+        show={showRevenueSplitModal}
+        onHide={() => setShowRevenueSplitModal(false)}
+        centered
+        aria-labelledby="revenue-split-modal-title"
+      >
+        <Modal.Header closeButton>
+          <Modal.Title id="revenue-split-modal-title" className="fw-bold fs-5">
+            Chi tiết phân chia doanh thu
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="p-3 rounded-3 bg-light border border-light-subtle mb-3">
+            <div className="d-flex justify-content-between align-items-center py-2 border-bottom border-light-subtle">
+              <span className="text-secondary">Giá bán niêm yết:</span>
+              <span className="fw-bold text-dark">
+                {price.toLocaleString('vi-VN')} ₫ <span className="text-muted fw-normal">(100%)</span>
+              </span>
+            </div>
+            <div className="d-flex justify-content-between align-items-center py-2 border-bottom border-light-subtle">
+              <span className="text-secondary">Phí LUMI đã gồm VAT:</span>
+              <span className="fw-bold text-danger">
+                - {breakdown.platformFee.toLocaleString('vi-VN')} ₫{' '}
+                <span className="text-muted fw-normal">({commission?.lumiPercent}%)</span>
+              </span>
+            </div>
+            <div className="d-flex justify-content-between align-items-center py-2 border-bottom border-light-subtle">
+              <span className="text-secondary">Trong phí LUMI: doanh thu / VAT ({commission?.taxRates.lumiVatPercent}%):</span>
+              <span className="fw-semibold text-dark">
+                {breakdown.platformRevenue.toLocaleString('vi-VN')} ₫ / {breakdown.platformVat.toLocaleString('vi-VN')} ₫
+              </span>
+            </div>
+            <div className="d-flex justify-content-between align-items-center py-2 border-bottom border-light-subtle">
+              <span className="text-secondary">Phần giảng viên trước thuế:</span>
+              <span className="fw-semibold text-dark">{breakdown.instructorBeforeTax.toLocaleString('vi-VN')} ₫</span>
+            </div>
+            <div className="d-flex justify-content-between align-items-center py-2 border-bottom border-light-subtle">
+              <span className="text-secondary">Thuế GTGT giảng viên LUMI giữ ({commission?.taxRates.instructorVatPercent}%):</span>
+              <span className="fw-bold text-danger">- {breakdown.vatTax.toLocaleString('vi-VN')} ₫</span>
+            </div>
+            <div className="d-flex justify-content-between align-items-center py-2 border-bottom border-light-subtle">
+              <span className="text-secondary">Thuế TNCN giảng viên LUMI giữ ({commission?.taxRates.instructorPitPercent}%):</span>
+              <span className="fw-bold text-danger">- {breakdown.pitTax.toLocaleString('vi-VN')} ₫</span>
+            </div>
+            <div className="d-flex justify-content-between align-items-center py-2">
+              <span className="fw-semibold text-dark">Doanh thu ghi nhận vào ví:</span>
+              <span className="fw-bold text-success fs-6">+ {breakdown.instructorRevenue.toLocaleString('vi-VN')} ₫</span>
+            </div>
+          </div>
+
+          <div
+            className="p-3 rounded-3 d-flex align-items-start gap-2.5"
+            style={{ backgroundColor: '#f0f7ff', border: '1px solid #d0e7ff' }}
+          >
+            <FontAwesomeIcon icon={faCircleInfo} className="text-primary mt-1 flex-shrink-0" />
+            <div className="small text-secondary" style={{ lineHeight: '1.5' }}>
+              Phí LUMI đã bao gồm VAT. Thuế giảng viên được LUMI giữ để nộp thay khi đơn thanh toán thành công. Doanh thu ghi nhận vào ví
+              được tạm khóa trong thời gian xét hoàn tiền; không khấu trừ thêm thuế khi rút.
+            </div>
+          </div>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="primary" className="rounded-pill px-4" onClick={() => setShowRevenueSplitModal(false)}>
+            Đã hiểu
           </Button>
         </Modal.Footer>
       </Modal>

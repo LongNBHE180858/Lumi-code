@@ -40,4 +40,8 @@ public interface ProctorEventRepository extends JpaRepository<ProctorEvent, Long
 
     @Query("select proctorEvent from ProctorEvent proctorEvent left join fetch proctorEvent.reviewedBy where proctorEvent.id =:id")
     Optional<ProctorEvent> findOneWithToOneRelationships(@Param("id") Long id);
+
+    List<ProctorEvent> findByAttemptIdOrderByOccurredAtDesc(Long attemptId);
+
+    List<ProctorEvent> findByAttemptIdInOrderByOccurredAtDesc(java.util.Collection<Long> attemptIds);
 }

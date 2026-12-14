@@ -53,6 +53,17 @@ export const QuestionDetailModal = ({ show, question, onClose }: QuestionDetailM
       </Modal.Header>
       <Modal.Body className="p-4">
         <div className="mb-3 d-flex flex-wrap gap-2 align-items-center">
+          {question.knowledgeNodes && question.knowledgeNodes.length > 0
+            ? question.knowledgeNodes.map(kn => (
+                <Badge key={kn.id} bg="info-subtle" className="text-info-emphasis border border-info-subtle px-2 py-1">
+                  📌 {kn.title}
+                </Badge>
+              ))
+            : question.knowledgeNodeTitle && (
+                <Badge bg="info-subtle" className="text-info-emphasis border border-info-subtle px-2 py-1">
+                  📌 {question.knowledgeNodeTitle}
+                </Badge>
+              )}
           <Badge bg={diffInfo.bg} className="px-2 py-1">
             Độ khó: {diffInfo.label}
           </Badge>

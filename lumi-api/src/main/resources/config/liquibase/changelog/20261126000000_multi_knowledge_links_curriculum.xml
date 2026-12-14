@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261126000000-1" author="lumi">
+        <createTable tableName="chapter_knowledge_links">
+            <column name="chapter_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="knowledge_node_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+            tableName="chapter_knowledge_links"
+            columnNames="chapter_id, knowledge_node_id"
+            constraintName="pk_chapter_knowledge_links"
+        />
+
+        <addForeignKeyConstraint
+            baseTableName="chapter_knowledge_links"
+            baseColumnNames="chapter_id"
+            constraintName="fk_chapter_knowledge_links__chapter_id"
+            referencedTableName="chapters"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+        />
+
+        <addForeignKeyConstraint
+            baseTableName="chapter_knowledge_links"
+            baseColumnNames="knowledge_node_id"
+            constraintName="fk_chapter_knowledge_links__knowledge_node_id"
+            referencedTableName="knowledge_nodes"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+        />
+
+        <createTable tableName="lesson_knowledge_links">
+            <column name="lesson_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="knowledge_node_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+            tableName="lesson_knowledge_links"
+            columnNames="lesson_id, knowledge_node_id"
+            constraintName="pk_lesson_knowledge_links"
+        />
+
+        <addForeignKeyConstraint
+            baseTableName="lesson_knowledge_links"
+            baseColumnNames="lesson_id"
+            constraintName="fk_lesson_knowledge_links__lesson_id"
+            referencedTableName="lessons"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+        />
+
+        <addForeignKeyConstraint
+            baseTableName="lesson_knowledge_links"
+            baseColumnNames="knowledge_node_id"
+            constraintName="fk_lesson_knowledge_links__knowledge_node_id"
+            referencedTableName="knowledge_nodes"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+        />
+    </changeSet>
+
+    <changeSet id="20261126000000-2" author="lumi">
+        <sql>
+            INSERT INTO chapter_knowledge_links (chapter_id, knowledge_node_id)
+            SELECT c.id, c.knowledge_node_id
+            FROM chapters c
+            WHERE c.knowledge_node_id IS NOT NULL
+              AND NOT EXISTS (
+                  SELECT 1 FROM chapter_knowledge_links ckl
+                  WHERE ckl.chapter_id = c.id AND ckl.knowledge_node_id = c.knowledge_node_id
+              );
+
+            INSERT INTO lesson_knowledge_links (lesson_id, knowledge_node_id)
+            SELECT l.id, l.knowledge_node_id
+            FROM lessons l
+            WHERE l.knowledge_node_id IS NOT NULL
+              AND NOT EXISTS (
+                  SELECT 1 FROM lesson_knowledge_links lkl
+                  WHERE lkl.lesson_id = l.id AND lkl.knowledge_node_id = l.knowledge_node_id
+              );
+        </sql>
+    </changeSet>
+</databaseChangeLog>

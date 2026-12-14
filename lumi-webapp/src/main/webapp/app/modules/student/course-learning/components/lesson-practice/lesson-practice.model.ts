@@ -3,16 +3,56 @@ export interface PracticeOption {
   content: string;
 }
 
+export type DifficultyTier = 'EASY' | 'MEDIUM' | 'HARD';
+
+export interface LessonMastery {
+  masteryScore?: number | null;
+  bayesianMasteryScore?: number | null;
+  deficitPercentage?: number | null;
+  answeredQuestions: number;
+  totalQuestions: number;
+  easyCount: number;
+  mediumCount: number;
+  hardCount: number;
+  easyCredit?: number | null;
+  mediumCredit?: number | null;
+  hardCredit?: number | null;
+}
+
+export interface KnowledgeNodeProgress {
+  knowledgeNodeId: number;
+  knowledgeNodeTitle: string;
+  masteryScore?: number | null;
+  bayesianMasteryScore?: number | null;
+  deficitPercentage?: number | null;
+  evidenceCount?: number | null;
+  easyCount?: number | null;
+  mediumCount?: number | null;
+  hardCount?: number | null;
+  easyCredit?: number | null;
+  mediumCredit?: number | null;
+  hardCredit?: number | null;
+  confidenceLevel?: 'NEW' | 'DEVELOPING' | 'HIGH' | null;
+}
+
 export interface AnswerFeedback {
   selectedOptionId: number | null;
   correctOptionId: number | null;
   isCorrect: boolean;
   explanation: string | null;
+  knowledgeNodeId?: number | null;
+  knowledgeNodeTitle?: string | null;
+  masteryScore?: number | null;
+  bayesianMasteryScore?: number | null;
+  deficitPercentage?: number | null;
+  knowledgeNodes?: KnowledgeNodeProgress[];
 }
 
 export interface PracticeQuestion {
   id: number;
   content: string;
+  difficulty?: number | null;
+  difficultyTier?: DifficultyTier | null;
   score: number;
   options: PracticeOption[];
   hasSimilarQuestion?: boolean;
@@ -33,6 +73,13 @@ export interface CheckQuestionResponse {
   explanation: string | null;
   hasSimilarQuestion: boolean;
   similarQuestions: PracticeQuestion[];
+  knowledgeNodeId?: number | null;
+  knowledgeNodeTitle?: string | null;
+  masteryScore?: number | null;
+  bayesianMasteryScore?: number | null;
+  deficitPercentage?: number | null;
+  knowledgeNodes?: KnowledgeNodeProgress[];
+  lessonMastery?: LessonMastery | null;
 }
 
 export interface PracticeAttemptSummary {
@@ -53,6 +100,7 @@ export interface PracticeOverview {
   usedAttempts: number;
   inProgressAttemptId: number | null;
   lastAttempt: PracticeAttemptSummary | null;
+  lessonMastery?: LessonMastery | null;
 }
 
 export interface PracticeAttempt {
@@ -64,17 +112,26 @@ export interface PracticeAttempt {
   deadlineAt: string | null;
   questions: PracticeQuestion[];
   savedAnswers: PracticeAnswerItem[];
+  lessonMastery?: LessonMastery | null;
 }
 
 export interface PracticeFeedback {
   questionId: number;
   content: string;
+  difficulty?: number | null;
+  difficultyTier?: DifficultyTier | null;
   score: number;
   options: PracticeOption[];
   selectedOptionId: number | null;
   correctOptionId: number | null;
   isCorrect: boolean;
   explanation: string | null;
+  knowledgeNodeId?: number | null;
+  knowledgeNodeTitle?: string | null;
+  masteryScore?: number | null;
+  bayesianMasteryScore?: number | null;
+  deficitPercentage?: number | null;
+  knowledgeNodes?: KnowledgeNodeProgress[];
 }
 
 export interface PracticeResult {
@@ -88,5 +145,7 @@ export interface PracticeResult {
   totalQuestions: number;
   correctCount: number;
   submittedAt: string;
+  lessonMastery?: LessonMastery | null;
+  knowledgeSummary?: KnowledgeNodeProgress[];
   feedback: PracticeFeedback[];
 }

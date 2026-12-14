@@ -15,11 +15,15 @@ import {
   faRightLeft,
   faListCheck,
   faWandMagicSparkles,
+  faBookOpen,
+  faCheck,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 
 import LessonEditor, { ILessonData } from './lesson/lesson-editor';
 import ChapterExamEditor from './chapter-exam-editor';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
+import type { IKnowledgeLinkRef } from 'app/shared/model/chapter.model';
 import { toast } from 'react-toastify';
 import { builderErrorText } from '../course-builder-error';
 import { isBuilderReadOnly } from '../course-lifecycle';
@@ -38,6 +42,7 @@ import {
   getChapterExams,
   deleteExam,
   initFromCurriculum,
+  getCourseSgkOptions,
   IExamSummaryDTO,
 } from '../course-builder.reducer';
 
@@ -57,8 +62,23 @@ interface IChapterItem {
   title: string;
   totalLessons: number;
   durationText: string;
+  knowledgeNodes: IKnowledgeLinkRef[];
   lessons: ILessonData[];
 }
+
+const resolveKnowledgeLinks = (
+  links?: IKnowledgeLinkRef[] | null,
+  fallbackId?: number | null,
+  fallbackTitle?: string | null,
+): IKnowledgeLinkRef[] => {
+  if (links && links.length > 0) return links;
+  if (fallbackId != null && fallbackId > 0) {
+    return [{ id: fallbackId, title: fallbackTitle || `Kiến thức #${fallbackId}` }];
+  }
+  return [];
+};
+
+const areIdListsEqual = (a: number[], b: number[]) => a.length === b.length && a.every((v, idx) => v === b[idx]);
 
 // Tự động sinh tên không trùng lặp (ví dụ: 'Chương mới' -> 'Chương mới (1)' -> 'Chương mới (2)')
 const generateUniqueTitle = (baseTitle: string, existingTitles: string[]): string => {
@@ -90,14 +110,26 @@ const getLessonEditorState = (chapter: IChapterItem | undefined, activeLessonId:
   // Chỉ giữ các trường đang soạn; metadata media luôn lấy mới nhất từ BE.
   const editorLesson =
     draft && currentLesson && draft.id === currentLesson.id
-      ? { ...currentLesson, title: draft.title, description: draft.description, isPreview: draft.isPreview }
+      ? {
+          ...currentLesson,
+          title: draft.title,
+          description: draft.description,
+          isPreview: draft.isPreview,
+          knowledgeNodeId: draft.knowledgeNodeId,
+          knowledgeNodeTitle: draft.knowledgeNodeTitle,
+          knowledgeNodes: draft.knowledgeNodes,
+        }
       : currentLesson;
   const hasLessonChanges = Boolean(
     currentLesson &&
     editorLesson &&
     (editorLesson.title !== currentLesson.title ||
       editorLesson.description !== currentLesson.description ||
-      editorLesson.isPreview !== currentLesson.isPreview),
+      editorLesson.isPreview !== currentLesson.isPreview ||
+      !areIdListsEqual(
+        editorLesson.knowledgeNodes.map(n => n.id),
+        currentLesson.knowledgeNodes.map(n => n.id),
+      )),
   );
   const lessonTitleError = editorLesson && !editorLesson.title.trim() ? 'Vui lòng nhập tên bài học.' : '';
 
@@ -108,7 +140,13 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
   const dispatch = useAppDispatch();
   const store = useStore<IRootState>();
 
-  const { data, loading, saving, errorMessage, errorStatus } = useAppSelector(state => state.courseBuilder);
+  const { data, loading, saving, errorMessage, errorStatus, sgkOptions = [] } = useAppSelector(state => state.courseBuilder);
+
+  useEffect(() => {
+    if (data?.course?.id && data?.course?.subject?.id) {
+      void dispatch(getCourseSgkOptions(data.course.id));
+    }
+  }, [dispatch, data?.course?.id, data?.course?.subject?.id, data?.course?.grade?.id]);
 
   const [showSgkModal, setShowSgkModal] = useState(false);
   const [initingSgk, setInitingSgk] = useState(false);
@@ -160,6 +198,8 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
   // null: không nhập, 'new': thêm chương, number: đổi tên chương
   const [editingChapter, setEditingChapter] = useState<number | 'new' | null>(null);
   const [chapterTitle, setChapterTitle] = useState('');
+  const [editingChapterKnowledgeNodeIds, setEditingChapterKnowledgeNodeIds] = useState<number[]>([]);
+  const [showChapterSgkPicker, setShowChapterSgkPicker] = useState(false);
 
   const [chapterToDelete, setChapterToDelete] = useState<IChapterItem | null>(null);
   const [chapterBusy, setChapterBusy] = useState(false);
@@ -193,23 +233,30 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
     title: node.chapter.title ?? '',
     totalLessons: node.lessons.length,
     durationText: chapterDuration(node.lessons.map(item => item.lesson)),
-    lessons: node.lessons.map(({ lesson, materials }) => ({
-      id: lesson.id,
-      title: lesson.title ?? '',
-      duration: lessonSeconds(lesson) != null ? formatDuration(lessonSeconds(lesson)!) : 'Chưa có thời lượng',
-      description: lesson.description ?? '',
-      videoFileName: lesson.videoFileName ?? '',
-      videoSize: formatFileSize(lesson.videoSizeBytes),
-      videoStatus: lesson.videoUrl ? 'Đã có video' : 'Chưa có video',
-      isPreview: lesson.isPreview ?? false,
-      attachments: materials.map(material => ({
-        id: material.id!,
-        name: material.displayName || material.fileName || 'Tài liệu',
-        size: formatFileSize(material.fileSizeBytes),
-        type: material.fileType || material.mimeType || 'Tài liệu',
-        status: 'Đã tải lên',
-      })),
-    })),
+    knowledgeNodes: resolveKnowledgeLinks(node.chapter.knowledgeNodes, node.chapter.knowledgeNodeId, node.chapter.knowledgeNodeTitle),
+    lessons: node.lessons.map(({ lesson, materials }) => {
+      const lessonKnList = resolveKnowledgeLinks(lesson.knowledgeNodes, lesson.knowledgeNodeId, lesson.knowledgeNodeTitle);
+      return {
+        id: lesson.id,
+        title: lesson.title ?? '',
+        duration: lessonSeconds(lesson) != null ? formatDuration(lessonSeconds(lesson)!) : 'Chưa có thời lượng',
+        description: lesson.description ?? '',
+        videoFileName: lesson.videoFileName ?? '',
+        videoSize: formatFileSize(lesson.videoSizeBytes),
+        videoStatus: lesson.videoUrl ? 'Đã có video' : 'Chưa có video',
+        isPreview: lesson.isPreview ?? false,
+        knowledgeNodeId: lesson.knowledgeNodeId ?? lessonKnList[0]?.id ?? null,
+        knowledgeNodeTitle: lesson.knowledgeNodeTitle ?? lessonKnList[0]?.title ?? null,
+        knowledgeNodes: lessonKnList,
+        attachments: materials.map(material => ({
+          id: material.id!,
+          name: material.displayName || material.fileName || 'Tài liệu',
+          size: formatFileSize(material.fileSizeBytes),
+          type: material.fileType || material.mimeType || 'Tài liệu',
+          status: 'Đã tải lên',
+        })),
+      };
+    }),
   }));
 
   const currentChapter = chapters.find(chapter => chapter.id === activeChapterId) ?? chapters[0];
@@ -289,11 +336,15 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
     );
     setEditingChapter('new');
     setChapterTitle(nextTitle);
+    setEditingChapterKnowledgeNodeIds([]);
+    setShowChapterSgkPicker(false);
   };
 
   const startRenameChapter = (chapter: IChapterItem) => {
     setEditingChapter(chapter.id);
     setChapterTitle(chapter.title);
+    setEditingChapterKnowledgeNodeIds(chapter.knowledgeNodes.map(kn => kn.id));
+    setShowChapterSgkPicker(false);
   };
 
   const cancelEditChapter = () => {
@@ -301,20 +352,30 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
 
     setEditingChapter(null);
     setChapterTitle('');
+    setEditingChapterKnowledgeNodeIds([]);
+    setShowChapterSgkPicker(false);
   };
 
-  const saveChapterTitle = async (resolvedTitle?: string) => {
+  const toggleEditingChapterKnowledgeNode = (nodeId: number) => {
+    setEditingChapterKnowledgeNodeIds(prev => (prev.includes(nodeId) ? prev.filter(id => id !== nodeId) : [...prev, nodeId]));
+  };
+
+  const saveChapterTitle = async (resolvedTitle?: string, resolvedKnowledgeNodeIds?: number[]) => {
     if (!data || saving || chapterRequestRef.current || editingChapter === null) return;
 
     const isNew = editingChapter === 'new';
-    const originalTitle = chapters.find(chapter => chapter.id === editingChapter)?.title ?? 'Chương mới';
+    const currentEditingChapterObj = chapters.find(chapter => chapter.id === editingChapter);
+    const originalTitle = currentEditingChapterObj?.title ?? 'Chương mới';
+    const originalKnIds = currentEditingChapterObj?.knowledgeNodes.map(kn => kn.id) ?? [];
     const otherTitles = chapters.filter(chapter => isNew || chapter.id !== editingChapter).map(chapter => chapter.title);
 
     let title = (resolvedTitle ?? chapterTitle).trim() || (isNew ? 'Chương mới' : originalTitle);
     title = generateUniqueTitle(title, otherTitles);
     setChapterTitle(title);
 
-    if (!isNew && title === originalTitle) {
+    const knIds = resolvedKnowledgeNodeIds !== undefined ? resolvedKnowledgeNodeIds : editingChapterKnowledgeNodeIds;
+
+    if (!isNew && title === originalTitle && areIdListsEqual(knIds, originalKnIds)) {
       cancelEditChapter();
       return;
     }
@@ -322,7 +383,13 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
     chapterRequestRef.current = true;
     setChapterBusy(true);
     try {
-      const payload = { courseId: data.course.id, version: data.course.version, title };
+      const payload = {
+        courseId: data.course.id,
+        version: data.course.version,
+        title,
+        knowledgeNodeIds: knIds,
+        knowledgeNodeId: knIds[0] ?? 0,
+      };
       const result = isNew
         ? await dispatch(createChapter(payload)).unwrap()
         : await dispatch(updateChapter({ ...payload, chapterId: editingChapter as number })).unwrap();
@@ -337,7 +404,9 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
       }
       setEditingChapter(null);
       setChapterTitle('');
-      toast.success(isNew ? 'Đã thêm chương.' : 'Đã đổi tên chương.');
+      setEditingChapterKnowledgeNodeIds([]);
+      setShowChapterSgkPicker(false);
+      toast.success(isNew ? 'Đã thêm chương.' : 'Đã cập nhật chương.');
     } catch (error) {
       toast.error(builderErrorText(error, 'Không thể lưu chương. Vui lòng thử lại.'));
     } finally {
@@ -346,7 +415,7 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
     }
   };
 
-  const submitWithAutoRename = (targetTitle?: string) => {
+  const submitWithAutoRename = (targetTitle?: string, targetKnIds?: number[]) => {
     const isNew = editingChapter === 'new';
     const originalTitle = chapters.find(chapter => chapter.id === editingChapter)?.title ?? 'Chương mới';
     const raw = (targetTitle ?? chapterTitle).trim() || (isNew ? 'Chương mới' : originalTitle);
@@ -355,39 +424,174 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
 
     const finalTitle = generateUniqueTitle(raw, otherTitles);
     setChapterTitle(finalTitle);
-    void saveChapterTitle(finalTitle);
+    void saveChapterTitle(finalTitle, targetKnIds);
   };
 
   const renderChapterInput = () => (
-    <div className="flex-grow-1" style={{ minWidth: 0 }}>
-      <Form.Control
-        autoFocus
-        size="sm"
-        aria-label="Tên chương"
-        value={chapterTitle}
-        maxLength={255}
-        isInvalid={isDuplicateTitle}
-        readOnly={chapterBusy}
-        onFocus={event => event.target.select()}
-        onClick={event => event.stopPropagation()}
-        onChange={event => setChapterTitle(event.target.value)}
-        onBlur={() => {
-          if (!chapterRequestRef.current && editingChapter !== null) {
-            submitWithAutoRename();
-          }
-        }}
-        onKeyDown={event => {
-          event.stopPropagation();
-          if (event.nativeEvent.isComposing) return;
-          if (event.key === 'Enter') {
+    <div
+      className="flex-grow-1 position-relative"
+      style={{ minWidth: 0 }}
+      onBlur={event => {
+        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+        if (!chapterRequestRef.current && editingChapter !== null) {
+          setShowChapterSgkPicker(false);
+          submitWithAutoRename();
+        }
+      }}
+    >
+      <div className="d-flex align-items-center gap-1">
+        <Form.Control
+          autoFocus
+          size="sm"
+          aria-label="Tên chương"
+          value={chapterTitle}
+          maxLength={255}
+          isInvalid={isDuplicateTitle}
+          readOnly={chapterBusy}
+          onFocus={event => event.target.select()}
+          onClick={event => event.stopPropagation()}
+          onChange={event => {
+            setChapterTitle(event.target.value);
+          }}
+          onKeyDown={event => {
+            event.stopPropagation();
+            if (event.nativeEvent.isComposing) return;
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              setShowChapterSgkPicker(false);
+              submitWithAutoRename();
+            } else if (event.key === 'Escape') {
+              event.preventDefault();
+              cancelEditChapter();
+            }
+          }}
+        />
+        {sgkOptions.length > 0 && (
+          <Button
+            type="button"
+            variant={editingChapterKnowledgeNodeIds.length > 0 ? 'primary' : 'outline-primary'}
+            size="sm"
+            className="flex-shrink-0 text-nowrap"
+            style={{ fontSize: '11px', padding: '4px 8px' }}
+            title="Liên kết chủ đề SGK & chọn tên chương mẫu"
+            onMouseDown={event => {
+              event.preventDefault();
+              event.stopPropagation();
+              setShowChapterSgkPicker(prev => !prev);
+            }}
+          >
+            <FontAwesomeIcon icon={faBookOpen} className="me-1" />
+            SGK{editingChapterKnowledgeNodeIds.length > 0 ? ` (${editingChapterKnowledgeNodeIds.length})` : ''}
+          </Button>
+        )}
+        <Button
+          type="button"
+          variant="success"
+          size="sm"
+          className="flex-shrink-0"
+          style={{ fontSize: '11px', padding: '4px 7px' }}
+          title="Lưu chương"
+          onMouseDown={event => {
             event.preventDefault();
+            event.stopPropagation();
+            setShowChapterSgkPicker(false);
             submitWithAutoRename();
-          } else if (event.key === 'Escape') {
+          }}
+        >
+          <FontAwesomeIcon icon={faCheck} />
+        </Button>
+        <Button
+          type="button"
+          variant="outline-secondary"
+          size="sm"
+          className="flex-shrink-0"
+          style={{ fontSize: '11px', padding: '4px 7px' }}
+          title="Hủy"
+          onMouseDown={event => {
             event.preventDefault();
+            event.stopPropagation();
             cancelEditChapter();
-          }
-        }}
-      />
+          }}
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </Button>
+      </div>
+      {showChapterSgkPicker && sgkOptions.length > 0 && (
+        <div
+          className="position-absolute start-0 end-0 mt-1 bg-white border rounded-3 shadow-lg p-2"
+          style={{ zIndex: 1050, maxHeight: '260px', overflowY: 'auto' }}
+          onMouseDown={event => event.preventDefault()}
+        >
+          <div className="d-flex justify-content-between align-items-center pb-1 mb-1 border-bottom">
+            <span className="text-muted fw-semibold" style={{ fontSize: '11px' }}>
+              Tick chọn chủ đề SGK liên quan (có thể chọn nhiều &amp; tự đặt tên chương):
+            </span>
+            {editingChapterKnowledgeNodeIds.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-link btn-sm p-0 text-danger text-decoration-none"
+                style={{ fontSize: '11px' }}
+                onMouseDown={event => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setEditingChapterKnowledgeNodeIds([]);
+                }}
+              >
+                Bỏ chọn ({editingChapterKnowledgeNodeIds.length})
+              </button>
+            )}
+          </div>
+          {sgkOptions.map((opt, idx) => {
+            const nodeId = opt.knowledgeNodeId;
+            const isChecked = nodeId != null && editingChapterKnowledgeNodeIds.includes(nodeId);
+            return (
+              <div
+                key={nodeId ?? idx}
+                className={`d-flex align-items-center justify-content-between gap-1 rounded-2 px-2 py-1 mt-1 ${
+                  isChecked ? 'bg-primary-subtle' : 'bg-light-subtle'
+                }`}
+                style={{ fontSize: '12px' }}
+              >
+                <label
+                  className="d-flex align-items-center gap-2 mb-0 flex-grow-1 cursor-pointer"
+                  style={{ minWidth: 0, cursor: nodeId != null ? 'pointer' : 'default' }}
+                  onMouseDown={event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (nodeId != null) toggleEditingChapterKnowledgeNode(nodeId);
+                  }}
+                >
+                  {nodeId != null && (
+                    <input type="checkbox" className="form-check-input mt-0 flex-shrink-0" checked={isChecked} onChange={() => {}} />
+                  )}
+                  <span className="text-truncate">{opt.title}</span>
+                  {opt.semester && (
+                    <span className="badge bg-info-subtle text-info-emphasis flex-shrink-0" style={{ fontSize: '10px' }}>
+                      HK{opt.semester}
+                    </span>
+                  )}
+                </label>
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary btn-sm py-0 px-1 flex-shrink-0"
+                  style={{ fontSize: '10px' }}
+                  title="Điền tên chương này vào ô tiêu đề"
+                  onMouseDown={event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    setChapterTitle(opt.title);
+                    if (nodeId != null && !editingChapterKnowledgeNodeIds.includes(nodeId)) {
+                      setEditingChapterKnowledgeNodeIds(prev => [...prev, nodeId]);
+                    }
+                  }}
+                >
+                  Dùng tên
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
       {isDuplicateTitle && (
         <div className="text-danger small mt-1" style={{ fontSize: '11px', lineHeight: '1.2' }}>
           Tên chương đã tồn tại. Nhấn Enter để tự động đổi thành{' '}
@@ -500,6 +704,10 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
     const otherTitles = currentChapter.lessons.filter(lesson => lesson.id !== editorLesson.id).map(lesson => lesson.title);
     const title = generateUniqueTitle(editorLesson.title, otherTitles);
 
+    const editorKnIds = editorLesson.knowledgeNodes.map(n => n.id);
+    const currentKnIds = currentLesson?.knowledgeNodes.map(n => n.id) ?? [];
+    const knChanged = !areIdListsEqual(editorKnIds, currentKnIds);
+
     try {
       await dispatch(
         updateLesson({
@@ -510,6 +718,7 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
             title,
             description: editorLesson.description,
             isPreview: editorLesson.isPreview,
+            ...(knChanged ? { knowledgeNodeIds: editorKnIds, knowledgeNodeId: editorKnIds[0] ?? 0 } : {}),
           },
         }),
       ).unwrap();
@@ -703,6 +912,7 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
         key={currentLesson.id}
         lesson={editorLesson!}
         chapterTitle={currentChapter.title}
+        chapterKnowledgeNodes={currentChapter.knowledgeNodes}
         lessonIndex={currentLessonIndex}
         totalLessonsInChapter={currentChapter.totalLessons}
         saving={saving || chapterBusy}
@@ -913,10 +1123,10 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
                           }}
                           disabled={controlsDisabled}
                           onClick={() => startRenameChapter(ch)}
-                          title="Đổi tên chương"
+                          title="Đổi tên chương & liên kết chủ đề SGK"
                         >
                           <FontAwesomeIcon icon={faPen} style={{ fontSize: '10px' }} />
-                          <span className="fw-medium">Đổi tên</span>
+                          <span className="fw-medium">Sửa</span>
                         </Button>
 
                         <Button
@@ -937,6 +1147,20 @@ export const CurriculumTab = ({ onBack, onNext, navigationRef, isSystemCourse }:
                         </Button>
                       </div>
                     </div>
+                    {ch.knowledgeNodes.length > 0 && (
+                      <div className="px-3 py-1 bg-white border-bottom d-flex flex-wrap align-items-center gap-1">
+                        {ch.knowledgeNodes.map(kn => (
+                          <span
+                            key={kn.id}
+                            className="badge bg-info-subtle text-info-emphasis border border-info-subtle fw-normal text-truncate"
+                            style={{ fontSize: '10.5px', maxWidth: '100%' }}
+                            title={`Liên kết SGK: ${kn.title}`}
+                          >
+                            📘 {kn.title}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     {/* Lessons list if expanded */}
                     {isExpanded && (

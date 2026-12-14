@@ -1,0 +1,295 @@
+0009 P CAPSTONE PROJECT REPORT
+0010 P Report 2 – Project Management Plan
+0020 P – Hanoi, September 2026 –
+0021 P Table of Contents
+0022 SDT Change Log2I. Project Overview41. Scope and Purpose41.1 Project Purpose41.2 In-Scope Functions and Features41.3 Out-of-Scope and Exclusions61.4 Relationship to Other Projects62. Assumptions & Constraints63. Cost & Time Estimations74. Capacity Planning95. Project Objectives96. Risks and Mitigations10II. Management Approach101. Project Process/Method
+0023 P Change Log
+0024 TABLE
+   000 | Date | A*M, D | In charge | Change Description
+   001 | 26/09/2026 | M | Dang Nguyen Hieu | Updated the project process and added relevant figures to improve the clarity of the documentation. Revised the timeline for technology training and usage to ensure it aligns with the updated project plan
+   002 | 26/09/2026 | M,A | Dam Van Hung | - Enhanced the QA process by integrating specific practical tools GitHub and clarifying AI Quality Control methods.- Restructured the communication matrix to resolve frequency inconsistencies and explicitly included Supervisor review meetings to match the Iterative & Incremental model.
+   003 | 26/09/2026 | M | Ngo Thanh Binh | Rewrite the content for Section 1 (Scope and Purpose) and adjust the formatting for Section 2 (Assumptions & Constraints).
+   004 | 26/09/2026 | M | Nguyen Bao Long | - Modified Section I.5: Filled in planned metrics.- Modified Section II.4: Fixed the organizational chart, supervisor name, and RACI matrix with correct student IDs.
+   005 | 26/09/2026 | M | Nguyen Hai Viet | Adjusted margins and alignment for proper layout and better readability for Section I.6 and II.6Modified 6.1, 6.2 of Section II.6 Configuration Management: Revise it to align with the actual process the team is following.
+   006 | 01/10/2026 | M | Dam Van Hung | Revised the Quality Management section to make the content clearer, more structured, and easier to understand
+   007 | 02/10/2026 | M | Nguyen Bao Long | - Modified Section I.5: Fixed Planned and Notes / References.- Modified Section II.4: Fixed the organizational chart, supervisor name, and RACI matrix with correct student IDs.
+   008 | 01/10/2026 | M | Ngo Thanh Binh | Cost & Time Estimations have been updated to be accurate and Capacity planning.
+   009 | 02/10/2026 | M | Dang Nguyen Hieu | Revised Section II (Project Process/Methodology) by adding common software development processes (Waterfall Model, Iterative Incremental Model, and Agile Model), and updating the benefits and process description.
+   010 | 02/10/2026 | M | Nguyen Hai Viet | Adjusted margins and alignment for proper layout and better readability for Section I.6 and II.6
+   011 | 26/11/2026 | M, A | Ngo Thanh Binh | Updated Scope, Out-of-Scope, Constraints, Risks, and Capacity/WBS alignment (I.3–I.5) to match Report 1 (course sales, 7% tax, teacher ID/tax/bank checks, and data protection).
+0025 P *A - Added M - Modified D - Deleted
+0028 P I. Project Overview
+0029 P 1. Scope and Purpose
+0030 P 1.1 Project Purpose
+0031 P The Lumi project develops an AI-powered online self-learning and assessment platform for Primary and Lower-Secondary students (Grades 1–9).
+0032 P General Objective: Building an online learning platform using AI (Lumi), to transform passive learning into an interactive, tested and personalized self-learning process. Smooth connection between standard textbook content of the Ministry of Education and Training, practice, automatic assessment and root cause feedback, and at the same time act as a bridge between students, teachers and parents in the same unified ecosystem.
+0033 P Specific Objectives:
+0034 P Solve 4/4 user pain points.
+0035 P Meet 6/7 requirements requested by students, instructors, and parents.
+0036 P AI Chatbot Accuracy: Give correct answers to at least 80% of test questions in each subject, checked by instructors.
+0037 P AI Response Speed: Give complete answers to short questions in 5 seconds or less on average.
+0038 P Lesson Summaries: Get an average instructor score of at least 4/5 for each point: correct facts, main ideas covered, clear order, and words suitable for the student’s grade.
+0039 P Questions and Tests: Get an average instructor score of at least 4/5 for each point: matches the lesson, tests the target knowledge, and gives clear questions with enough information to answer. Check that the answers are correct.
+0040 P Similar Questions: At least 80% of new questions need no content changes: same target skill, requested difficulty, new numbers or details, enough information, and correct answers.
+0041 P Personal Learning Paths: Score student skills (0–100%) using question difficulty weights (50% Easy, 35% Medium, 15% Hard) and Bayesian smoothing (m = 5, C = 0.50). AI builds up to 5 study steps for weak skills (< 80%) and links to lessons or courses.
+0042 P Practice Based on Student Level: At least 80% of AI practice questions are rated suitable by instructors. Questions must match the student’s current level and target skill, be clear, and have correct answers.
+0043 P Tab-Switch Lock: Automatically lock and submit the test (100% auto-submit) when a student reaches 3 recorded exam violations, including tab switching or leaving the exam screen.
+0044 P Student Progress Analytics: Track daily study time, completed exercises, and monthly progress graphs to highlight student improvements and weak areas.
+0045 P 1.2 In-Scope Functions and Features
+0046 P The system uses a "PDF-First" design where standard Ministry of Education and Training (MOET) textbook PDFs serve as the main learning material, supported by optional video lessons. The functional scope includes three main subsystems:
+0047 P A. Student Experience Subsystem
+0048 P PDF Reader & AI Summary: Shows textbook PDFs and creates summaries with correct facts, key ideas, a clear order, and words suitable for the student’s grade. Shows the source pages.
+0049 P AI Quick Tests: Creates short lesson tests and entry tests with clear questions and correct answers to check the student’s knowledge.
+0050 P AI Tutor: Answers questions based on textbook content, gives step-by-step math hints, and shows sources. Tells students when there is not enough information to answer.
+0051 P Similar Practice Questions: Creates new questions that test the same skill as the original question, with new numbers or details and correct answers.
+0052 P Personal Learning Paths: Uses test results and learning history to find weak skills and suggest what to study next, starting with basic knowledge.
+0053 P Practice Based on Student Level: Creates questions for the student’s current skills and level. Changes the difficulty based on recent results.
+0054 P Review Notebook: Saves notes and wrong answers for later review.
+0055 P Interactive Learning Tools: Features an Interactive History Timeline, AI Chat with Historical Figures, and Cause-and-Effect History Charts.
+0056 P Progress & Rewards: Student Dashboard, daily study streak, AI Skill Gap Reports, and Knowledge Graph view.
+0057 P Web & App Access: Course browsing, search, wishlist, free and paid course enrollment (via SePay), and Progressive Web App (PWA) installation to phone home screens.
+0058 P B. Instructor AI Copilot Subsystem
+0059 P Course & Class Management: Builds course structures, sets prices, and creates classes with custom join rules.
+0060 P AI Exam Generator: Creates test drafts and answer keys from selected lessons, with Easy, Medium, or Hard levels. Questions must match the lesson and have enough information to answer.
+0061 P AI Content Review: Lets teachers check and edit AI-generated questions, answers, and teaching materials before use.
+0062 P Extra Teaching Tools: Creates worksheets for different student levels, extra practice for weak skills, and lesson outlines based on textbook content.
+0063 P Chat & Reports: Q&A forums, class news, student score reports, and payout tracking.
+0064 P Course Sales & Tax Check: Instructors must verify their 12-digit ID/Tax ID and bank account before selling paid courses. Saved numbers are encrypted (AES-256), checked with VietQR Lookup, and any edit requires an email 2FA OTP and new Admin approval.
+0065 P C. Parent & Anti-Cheat Subsystem
+0066 P Parent Progress Tracker: Easy child account link with code, study reports, root-cause weak area analysis, and direct messages with teachers.
+0067 P Exam Rules & Safety: Blocks right-click and copy-paste, monitors tab switching and other exam violations, shows a red warning at 2 violations, and automatically locks and submits the test at 3 violations.
+0068 P Violation Logs & Parent Alerts: Helps teachers and parents check test warnings, sending automatic scores and warning alerts to parents via Email.
+0069 P D. Content Reviewer & Admin Control
+0070 P Content Reviewer: Publishes official system courses and reviews instructor courses and AI-generated learning content before students can see them.
+0071 P Admin Finance & Control: Approves teacher ID, tax code, and bank profiles; manages user accounts; checks payout/refund requests manually; and exports monthly tax records.
+0072 P E. Target Data & Curriculum Scope
+0073 P Subjects: Mathematics and History.
+0074 P Grade Levels: Primary (Grades 1–5) and Lower Secondary (Grades 6–9).
+0075 P Curriculum: Standard MOET PDF textbooks.
+0076 P 1.3 Out-of-Scope and Exclusions
+0077 P To finish the project within the 14-week schedule, product limits are clearly set below:
+0078 P Live 1-on-1 Tutoring Marketplace: No live video call tutoring or private tutor hiring market.
+0079 P School Management (ERP / LMS): No physical student attendance, teacher salary, tuition collection, or school timetable tools.
+0080 P Paper Handwriting OCR: No grading for handwritten paper photos due to accuracy risks.
+0081 P Open C2C Marketplace & Automatic Bank Payouts: Only admin-approved teachers can sell courses. Automatic bank payout APIs and direct links to the government tax website are excluded; admins process payouts and refunds manually.
+0082 P ID Photo / Face Check (eKYC): Uploading ID photos or doing live face checks (eKYC) is excluded in this version.
+0083 P Native Mobile Apps: Only PWA is supported; native iOS (.ipa) and Android (.apk) apps are excluded.
+0084 P 1.4 Relationship to Other Projects
+0085 P Lumi is an independent graduation project. It connects externally to AI APIs (OpenAI / Gemini), a Graph Database, and messaging services (Email) to run its smart learning system.
+0086 P 2. Assumptions & Constraints
+0087 P The LUMI project is executed under foundational assumptions and strictly enforced operational constraints detailed in Table 2.1 below:
+0088 SDT NoDescriptionNoteAssumptionsA01 AI services (OpenAI/Gemini) remain active and work with fast response times (< 5s). External Service A02 Digital PDF textbooks for MOET Math and History (Grades 1 to 9) are available for the system. Learning Content A03 System messages and alerts use active Email (SMTP) and real-time web notifications External Servic
+0089 P 3. Cost & Time Estimations
+0090 TABLE
+   000 | # | Work Package | Effort(pds) | Due Date
+   001 | 1 | Stage 1: Project Initiating (week 1) | 14 | End of Week 1
+   002 | 1.1 | Report 1 (Project Introduction) | 14 | Week 1
+   003 | 2. | Stage 2: Project Planning & Initial Requirements (weeks 2-3) | 28 | End of Week 3
+   004 | 2.1 | Report 3: SRS v0.9 (Overall Requirement) | 11 | Week 2
+   005 | 2.2 | Vertical Prototypes (Code Demo) | 9 | Week 3
+   006 | 2.3 | Report 2: Project Management Plan v1.0 | 8 | Week 3
+   007 | 3 | Stage 3: Software Design (weeks 4-5) | 28 | End of Week 5
+   008 | 3.1 | Vertical Prototypes (POC: AI Question Check & PostgreSQL RAG) | 8 | Week 4
+   009 | 3.2 | Report 4: SDS v1.0 (High Level Design Specifications) | 8 | Week 5
+   010 | 3.3 | Report 5: Test Planning (ref Report5_Test Documentation) | 6 | Week 5
+   011 | 3.4 | Report 3: SRS v1.0 (Detailed Requirements for Iteration 1) | 6 | Week 5
+   012 | 4 | Stage 4: Implementation (weeks 6-11)(Ref: Project Tracking, WBS sheet) | 84 | End of Week 11
+   013 | 4.1 | Implementation Iteration 1 (weeks 6-7) | 28 | End of Week 7
+   014 | 4.1.1 | Report 4: Detailed Design Specifications (SDS) v1.1 | 16 | Week 7
+   015 | 4.1.2 | Code Package & Unit Testing Report | 6 | Week 7
+   016 | 4. 1.3 | Report 5: Integration Test Cases | 2 | Week 7
+   017 | 4. 1.4 | Report 5: Integration Test Report | 1 | Week 7
+   018 | 4.1.5 | Report 3: SRS v1.1 (Detailed Requirements for Iteration 2) | 2 | Week 7
+   019 | 4.1.6 | Software Package Version 1 | 1 | Week 7
+   020 | 4.2 | Implementation Iteration 2 (weeks 8-9) | 28 | End of Week 9
+   021 | 4.2.1 | Report 4: Detailed Design Specifications (SDS) v1.2 | 16 | Week 9
+   022 | 4.2.2 | Code Package & Unit Testing Report | 6 | Week 9
+   023 | 4. 2.3 | Report 5: Integration Test Cases | 2 | Week 9
+   024 | 4. 2.4 | Report 5: Integration Test Report | 1 | Week 9
+   025 | 4.2.5 | Report 3: SRS v1.2 (Detailed Requirements for Iteration 3) | 2 | Week 9
+   026 | 4.2.6 | Software Package Version 2 | 1 | Week 9
+   027 | 4.3 | Implementation Iteration 3 (weeks 10-11) | 28 | End of Week 11
+   028 | 4.3.1 | Report 4: Detailed Design Specifications (SDS) v1.3 | 14 | Week 11
+   029 | 4.3.2 | Code Package & Unit Testing Report | 6 | Week 11
+   030 | 4.3.3 | Report 5: Integration Test Cases | 2 | Week 11
+   031 | 4.3.4 | Report 5: Integration Test Report | 1 | Week 11
+   032 | 4.3.5 | Report 5: System Test Cases | 3 | Week 11
+   033 | 4.3.6 | Software Package Version 3 | 2 | Week 11
+   034 | 5 | Stage 5: Verification & Validation (weeks 12-13) | 28 | End of Week 13
+   035 | 5.1 | Report 5: System Test Report | 8 | Week 12
+   036 | 5.2 | Report 5: Acceptance Test Support | 8 | Week 13
+   037 | 5.3 | Report 6: User Guides (Installation Guides, User Manuals) | 6 | Week 13
+   038 | 5.4 | Final Software Package (Documents, Source Codes, etc.) | 6 | Week 13
+   039 | 6 | Stage 6: Closing (week 14) | 14 | End of Week 14
+   040 | 6.1 | Report 7: Final Project Report | 8 | Week 14
+   041 | 6.2 | Presentation File | 6 | Week 14
+0091 P 4. Capacity Planning
+0092 P The project team consists of 5 members working full-time over a 14-week Capstone lifecycle. The gross and effective working capacities are planned as follows:
+0093 TABLE
+   000 | Item | Value
+   001 | Hours per person per week | 36h (6h/day × 6 days/week)
+   002 | Team total per week | 180h/week (5 people × 36h/week)
+   003 | Total duration | 14 weeks
+   004 | Gross capacity | 2,520h (5 people × 36h/week × 14 weeks = 315 person-days)
+   005 | Buffer (meetings, reviews, unplanned risks — 20%) | 504h (2,520h × 20% =  63 person-days)
+   006 | Effective working capacity | 2,016h (2,520h × 80% = 252 person-days)
+0094 P 5. Project Objectives
+0095 TABLE
+   000 | # | Metric | Unit | Planned | Actual | Notes / References
+   001 | 1 | Effort Usage | Person-day | 196 |  | WBS effort = 14 + 28 + 28 + 84 + 28 + 14 = 196 pd (Section I.3). Effective capacity = 315 × 80% = 252 pd (Section I.4); 252 − 196 = 56 pd unallocated.
+   002 | 2 | Review Defects | No of defects | 12 |  | 87 UCs × 0.5 planned defects/UC ≈ 44; review allocation: 12 of 44 (27.3%). The rate and phase split are LUMI assumptions for AI, payment and security risk. NASA SWEHB 7.06 supports requirements- and risk-based estimation, not this numeric rate.
+   003 | 3 | Unit Test Defects | No of defects | 11 |  | Unit-test allocation: 11 of 44 planned defects (25.0%).
+   004 | 4 | Integration Test Defects | No of defects | 12 |  | Integration-test allocation: 12 of 44 planned defects (27.3%).
+   005 | 5 | System Test Defects | No of defects | 6 |  | System-test allocation: 6 of 44 planned defects (13.6%).
+   006 | 6 | Acceptance Test Defects | No of defects | 3 |  | Acceptance-test allocation: 3 of 44 planned defects (6.8%). Total: 12 + 11 + 12 + 6 + 3 = 44.
+   007 | 7 | Timeliness | % | >= 90% |  | At least 29 of 32 WBS deliverables on time (Section I.3).
+   008 | 8 | Requirement Completeness | % | 100% |  | 87 of 87 UCs done and accepted; 87 ÷ 3 iterations = 29 UCs per iteration on average.
+   009 | 9 | Code Coverage | % | >= 60% |  | 55% after Iteration 2 (R02) + 5 points in Iteration 3.
+   010 | 10 | AI Accuracy (Math) | % | >= 95% |  | At least 95 of 100 Math step validations are correct. Note: General AI Chatbot content accuracy is targeted at >= 80% as evaluated by teachers.
+   011 | 11 | AI Response Speed | Second | <= 5 |  | Average response time for short AI tutor questions (Section I.1.1).
+   012 | 12 | Tax & Revenue Split Accuracy | % | 100% |  | All paid course orders calculate 7% tax (5% VAT + 2% PIT) and split revenue accurately (FE-10).
+0096 P 6. Risks and Mitigations
+0097 TABLE
+   000 | # | Risk | Prob | Impact | Mitigation
+   001 | R01 | Requirements change significantly after Phase I Gate | Medium | High | Freeze SRS after Week 5. Change requests require impact analysis before acceptance. Scope change → negotiate timeline with PO.
+   002 | R02 | Test coverage target falls below threshold at end of Iteration 2 | Medium | High | Check code coverage reports every even week. If overall coverage < 55% after Iteration 2, allocate 1 dedicated day at the start of Iteration 3 for test catch-up before continuing new features.
+   003 | R03 | Some complex features (automated quiz generation and AI tutoring assistant) have hard-to-reproduce bugs | Medium | Medium | Developer 1 writes unit tests for this feature with real AI responses (not mocks) from Week 9. QA tests on staging (real database) in Verification Iteration, not H2.
+   004 | R04 | Curriculum content (Math & History) contains errors or misaligns with 2018 MOET standards | Medium | High | Cross-check content against official MOET textbooks during Weeks 2–5.
+   005 | R05 | Tax calculation or SePay payment sync errors | Medium | High | Use idempotency keys, save price/tax snapshots per order, and let admins check records manually before approving payouts.
+   006 | R06 | Leak of teacher ID, tax code, or bank details | Low | High | Use HTTPS, encrypt saved data with AES-256-GCM, mask numbers on screen/logs, and require 2FA for bank/tax updates.
+0098 P II. Management Approach
+0099 P 1. Project Process/Methodology
+0100 P Several software development processes are commonly used in software projects:
+0101 P Waterfall Model: The project is developed step by step, with each phase completed before moving to the next phase
+0102 P Iterative Incremental Model: The system is developed in small parts through repeated development cycles. Each cycle adds or improves some functionality
+0103 P Agile Model: The system is developed in short cycles with frequent feedback and changes based on user needs
+0104 P For the LUMI project, the team follows the Iterative Incremental Model, which is suitable for the project because:
+0105 P Multiple Functional Groups: LUMI includes different functions for Students, Instructors, and Parents, as well as various AI features. These functions can be divided into smaller increments for development.
+0106 P Requirements:  The main requirements of the LUMI project are relatively clear and defined in the SRS document. Therefore, my team can develop and identify on these requirements
+0107 P Continuous Feedback: The results of each iteration can provide feedback for improving existing functions and planning the next iteration.
+0108 P Early Problem Detection: Regular testing helps the team identify and fix functional, UI, and integration problems early in the development process.
+0109 P The diagram in Figure 2.1 illustrates the process of the Iterative Incremental Model. The terms in the process are defined as follows:
+0110 P Initial Planning: Defines the overall scope, objectives, main requirements, and potential risks of the project.
+0111 P Iterate: A development cycle that is repeated to build and improve the system.
+0112 P Planning: Defines the objectives and tasks to be completed in the current iteration.
+0113 P Requirements: Analyzes the functional requirements that need to be implemented in the iteration.
+0114 P Analysis & Design: Analyzes the requirements and designs the architecture, interfaces, and necessary components before implementation.
+0115 P Implementation: Develops the required functionalities based on the defined design.
+0116 P Testing: Tests the implemented functionality, identifies defects, and verifies that the requirements are satisfied.
+0117 P Evaluation: Evaluates the results of the current iteration, identifies areas for improvement, and collects feedback for the next iteration.
+0118 P Deployment: Integrates the completed functionality into the system for use.
+0120 P Figure II.1.1. Iterative Incremental Model
+0121 P Benefits of Using the Iterative Incremental Model
+0122 P Early Delivery: Some completed features can be used before the whole system is finished.
+0123 P Easy Testing: Each increment can be tested separately, making testing easier.
+0124 P Early Error Detection: Problems can be found and fixed early in each iteration.
+0125 P Continuous Improvement: Each iteration helps the team improve the system based on evaluation and feedback.
+0126 P Flexible Development: The team can adjust features and priorities when requirements change.
+0127 P Lower Development Risk: Dividing the system into smaller increments reduces the impact of problems on the whole system.
+0128 P 2. Quality Management
+0129 P The LUMI team applies several activities to maintain project quality and reduce errors during development..
+0130 P Defect Prevention
+0131 P Requirement Clarification : The BA, Group Leader, and related developers discuss unclear requirements before implementation.
+0132 P Coding Standards : Developers follow common coding rules for Spring Boot and React.
+0133 P Design Review : Important design decisions are reviewed before development.
+0134 P Review Activities
+0135 P Code Review: Team members review each other's code before merging.
+0136 P Document Review: Important documents such as SRS, SDS, test documents, and reports are reviewed before submission.
+0137 P Unit Testing : Developers perform unit testing for important functions and business logic.
+0138 P Goal: Make sure each function works correctly before integration.
+0139 P Responsibility: Developers test the functions they implement.
+0140 P Integration Testing: Checks whether different parts of the system can work correctly together.
+0141 P Goal: Make sure the system meets the approved requirements.
+0142 P Responsibility: Developers support integration testing, while the Tester checks the integrated functions and records bugs.
+0143 P System Testing : Checks the complete system after the main functions are integrated.
+0144 P Goal: Make sure the system works according to the approved requirements.
+0145 P Execution: The Tester prepares test cases, performs testing, records bugs, and retests fixed issues.
+0146 P AI Output Checking : Because LUMI uses AI, AI-generated results also need to be checked.
+0147 P AI responses should match the learning content and context.
+0148 P Incorrect AI results should not be accepted as valid answers.
+0149 P Document Quality
+0150 P Documents must follow the FPT Capstone format.
+0151 P Font, size, headings, tables, and figures should be consistent.
+0152 P Draft notes and unfinished content must be removed before submission.
+0153 P The team reviews the final document before submitting it.
+0154 P 3. Project Training Plan
+0155 TABLE
+   000 | Training Area | Participants | When, Duration
+   001 | Java Spring Boot | Backend Developers | Week 2 – Week 3
+   002 | ReactJS & Frontend Development | Frontend Developers | Week 2 – Week 3
+   003 | Git & GitHub | All Team Members | Week 1
+   004 | PostgreSQL & Database Design | Leader | Week 2 – Week 3
+   005 | RESTful API & Spring Security | Backend Developers | Week 4 – Week 5
+   006 | JWT & Authentication | Backend Developers | Week 4 – Week 5
+   007 | Redis & Caching | Backend Developers | Week 4 – Week 6
+   008 | Cloud Storage & File Processing | Backend Developers | Week 5 – Week 6
+   009 | Docker & Deployment | Leader | Week 5 – Week 6
+   010 | AI API Integration | AI/Backend Developers | Week 6 – Week 7
+   011 | RAG & Vector Database | AI/Backend Developers | Week 8 – Week 9
+   012 | Knowledge Graph | AI/Backend Developers | Week 8 – Week 9
+   013 | Anti-Cheat & Browser Security | Frontend/Backend Developers | Week 9 – Week 10
+   014 | Payment Gateway Integration | Backend Developers | Week 10 – Week 11
+   015 | Testing & Integration Testing &Acceptance testing | Tester | Week 11 – Week 14
+0156 P 4. Responsibility Assignments
+0157 P The LUMI project team consists of five members under the supervision of Dr. Bui Trung Hieu (Supervisor). Roles and responsibilities are assigned as follows:
+0158 P Ngo Thanh Binh (HE181882) - Group Leader: Manages overall LUMI project progress, system architecture, and team coordination.
+0159 P Dang Nguyen Hieu (HE181465) - Backend Leader: Leads core backend development, database management, and API logic for LUMI.
+0160 P Nguyen Hai Viet (HE186343) - AI Leader: Leads AI integration, RAG workflows, and SymPy math verification for LUMI.
+0161 P Nguyen Bao Long (HE180858) - Frontend Leader: Leads UI/UX design, frontend architecture, and interactive components for LUMI.
+0162 P Dam Van Hung (HE186632) - DOC / Tester Leader: Leads requirement analysis, project documentation, test planning, and quality assurance for LUMI.
+0165 P Figure II.4.1. Team Structure Chart
+0166 TABLE
+   000 | Work Package | BinhNTHE181882 | HieuDNHE181465 | VietNHHE186343 | LongNBHE180858 | HungDVHE186632
+   001 | Stage 1: Project Initiating(Ideas, Survey, Report 1) | A | R | R | R | R
+   002 | Stage 2: Project Planning & Requirements(SRS, Management Plan) | A | C | C | C | R
+   003 | Stage 3: Software Design(SDS, Architecture, POC) | A | R | R | R | C
+   004 | Stage 4: Implementation & Coding(Iterative Sprints, Unit Test) | A | R | R | R | C
+   005 | Stage 5: Verification & Validation(System Test, UAT, User Guides) | C | I | I | R | A
+   006 | Stage 6: Project Closing(Final Report, Presentation) | A | R | R | R | R
+0167 P RACI Chart: R~Responsible, A~Accountable, C~Consulted, I~Informed
+0168 P 5. Project Communications
+0169 TABLE
+   000 | Communication Item | Who/ Target | Purpose | When, Frequency | Type, Tool, Method(s)
+   001 | Daily Team Sync | All team members | -Share current progress, daily tasks, and blockers. | Daily (1h) | Google Meet
+   002 | Weekly Status Sync | All team members | - Review weekly progress-Check the project schedule, and discuss unresolved issues. | Once per week | Google Meet
+   003 | Iteration Planning & Demo | All team    members, Supervisor | -Review completed work, receive feedback, and plan the next iteration. | End of each   Iteration | Google Meet .
+   004 | Requirement Clarification | BA/Tester, Group Leader, relevant Developers | -Clarify unclear requirements-Business rules.-Changes before implementation. | Ad-hoc | Online meeting
+0170 P 6. Configuration Management
+0171 P 6.1 Document Management
+0172 P All project documentation for LUMI is centrally stored, versioned, and shared to ensure data integrity, traceability, and seamless collaboration throughout the 14-week project lifecycle:
+0173 P Storage & Organization: All project documents—including formal reports, research notes, survey data, and meeting minutes—are stored centrally on a shared Google Drive accessible to all team members. Members work together directly on these shared documents, with specific sections assigned according to the project tracking sheet.
+0174 P Naming Convention: Official deliverables follow a clear and consistent naming syntax for export and submission: [ProjectCode]_[DocumentName]_v[Version].[ext]
+0175 P Example: LUMI_Report2_ProjectManagementPlan_v0.9.docx
+0176 P Change Tracking & Review Process:
+0177 P Team members work directly on their designated sections in Google Docs as assigned in the project tracking schedule.
+0178 P Changes, contributor identities, and edit timestamps are continuously and automatically recorded via Google Docs' native Version History, ensuring full traceability and the ability to revert edits if necessary.
+0179 P Before official submission, the team conducts cross-review to verify consistency across sections, with the Team Leader performing final checks before freezing the release version.
+0180 P 6.2 Source Code Management
+0181 P Source code for the LUMI platform is tracked and governed using Git hosted on GitHub, enforcing a structured branching strategy and rigorous code review guidelines:
+0182 P Branching Strategy (Git Flow):
+0183 P main / production: Contains production-ready, deployable code. Direct commits and force pushes are strictly prohibited.
+0184 P develop: Serves as the primary integration branch where all completed features and bug fixes converge.
+0185 P feature/[feature-name]: Branched off development for individual task implementation (e.g., feature/ai-quiz-generation, feature/learning-flow-state-machine).
+0186 P bugfix/[issue-name]: Branched off develop to resolve defects identified during iterative testing.
+0187 P hotfix/[issue-name]: Branched off main to address critical production blockers.
+0188 P Commit Message Conventions: Commits must adhere to the Conventional Commits specification:
+0189 P feat: [description] for new features.
+0190 P fix: [description] for bug fixes.
+0191 P test: [description] for adding or updating unit/integration tests.
+0192 P docs: [description] for documentation updates.
+0193 P refactor: [description] for code restructuring without behavioral changes.
+0194 P Pull Request (PR) & Code Review Policy:
+0195 P Developers must open a Pull Request from their feature/* or bugfix/* branch into develop.
+0196 P Every Pull Request requires at least one peer review and approval from another developer before merging.
+0197 P Pull Requests must pass automated CI pipeline checks (build verification and unit test execution) before merge.
+0198 P 6.3 Tools & Infrastructures
+0199 TABLE
+   000 | Category | Tools / Infrastructure
+   001 | Technology | React.js (FrontEnd), Java/SpringBoot (BackEnd)
+   002 | Database | PostgreSQL (with pgvector), Redis
+   003 | IDEs/Editors | Visual Studio Code, IntelliJ IDEA
+   004 | Diagramming | StarUML, DrawIO, Visual Paradigm
+   005 | Documentation | Ms Office, Google Docs/Sheets
+   006 | Version Control | GitHub (Source Codes), Google Drive (Documents)
+   007 | Deployment server | Cloud Hosting (AWS / Render / Vercel), Docker Containers
+   008 | Project management | Google Sheets (Sprint Tracking)

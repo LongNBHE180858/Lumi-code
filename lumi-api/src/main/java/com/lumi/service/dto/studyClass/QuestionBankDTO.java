@@ -8,9 +8,31 @@ public final class QuestionBankDTO {
 
     private QuestionBankDTO() {}
 
-    public record BankSummary(Long id, String name, Long classId, String className, long questionCount, Instant updatedAt) {}
+    public record BankSummary(
+        Long id,
+        String name,
+        Long classId,
+        String className,
+        long questionCount,
+        Instant updatedAt,
+        String usageScope
+    ) {
+        public BankSummary(Long id, String name, Long classId, String className, long questionCount, Instant updatedAt) {
+            this(id, name, classId, className, questionCount, updatedAt, "EXAM_ONLY");
+        }
+    }
 
-    public record CreateBank(@NotBlank @Size(max = 255) String name, Long classId) {}
+    public record CreateBank(@NotBlank @Size(max = 255) String name, Long classId, String usageScope) {
+        public CreateBank(String name, Long classId) {
+            this(name, classId, "EXAM_ONLY");
+        }
+    }
+
+    public record UpdateBank(@Size(max = 255) String name, String usageScope) {}
+
+    public record ClassTopicItem(Long id, String title, long questionCount) {}
+
+    public record ManageTopicRequest(@NotBlank @Size(max = 255) String sourceTopic, @NotBlank @Size(max = 255) String targetTopic) {}
 
     public record OptionItem(Long id, String content, boolean isCorrect, int orderIndex) {}
 

@@ -23,10 +23,13 @@ describe('Knowledge Graph Reducer Tests', () => {
     vi.clearAllMocks();
     initialState = {
       subjects: [],
+      grades: [],
       selectedSubjectId: null,
+      selectedGradeId: null,
       graph: null,
       loading: false,
       saving: false,
+      syncing: false,
       saveSuccess: false,
       errorMessage: null,
       cyclePath: null,

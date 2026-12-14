@@ -6,7 +6,9 @@ import type {
   CreatedCourseOrder,
   CreateCourseOrderRequest,
   CourseOrderDetail,
+  CourseOrderHistoryPage,
   CourseOrderPaymentInfo,
+  PaymentReceipt,
 } from './course-purchase.model';
 
 export const getCourseCheckout = async (courseId: number, studentId: number, signal: AbortSignal): Promise<CourseCheckout> => {
@@ -103,4 +105,38 @@ export const createCourseOrder = async (
     throw new Error('Không nhận được thông tin đơn hàng hợp lệ.');
   }
   return body.data;
+};
+
+export const getCourseOrderReceipt = async (orderId: number, signal: AbortSignal): Promise<PaymentReceipt> => {
+  const { data: body } = await axios.get<ApiResponse<PaymentReceipt>>(`api/course-orders/${orderId}/receipt`, { signal });
+  const receipt = body?.data;
+  if (
+    body?.code !== 1000 ||
+    body.status !== 200 ||
+    receipt?.orderId !== orderId ||
+    typeof receipt.courseTitle !== 'string' ||
+    !Number.isFinite(receipt.finalPrice) ||
+    !Number.isFinite(Date.parse(receipt.paidAt))
+  ) {
+    throw new Error('Thông tin biên nhận không hợp lệ. Vui lòng thử lại.');
+  }
+  return receipt;
+};
+
+export const getMyCourseOrders = async (page: number, signal: AbortSignal): Promise<CourseOrderHistoryPage> => {
+  const { data: body } = await axios.get<ApiResponse<CourseOrderHistoryPage>>('api/course-orders', { params: { page }, signal });
+  const history = body?.data;
+  if (
+    body?.code !== 1000 ||
+    body.status !== 200 ||
+    !Array.isArray(history?.content) ||
+    !Number.isSafeInteger(history.totalElements) ||
+    history.content.some(
+      order =>
+        !Number.isSafeInteger(order?.orderId) || !['PAID', 'REFUNDED'].includes(order.status) || typeof order.refundable !== 'boolean',
+    )
+  ) {
+    throw new Error('Không tải được lịch sử mua hàng. Vui lòng thử lại.');
+  }
+  return history;
 };

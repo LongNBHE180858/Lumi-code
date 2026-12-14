@@ -212,10 +212,6 @@ const PurchaseSummary = ({ request, title }: { request: CheckoutRequest; title: 
             <dt>Học phí</dt>
             <dd>{amountLabel(prices?.originalPrice)}</dd>
           </div>
-          <div>
-            <dt>Thuế</dt>
-            <dd>{amountLabel(prices?.taxAmount)}</dd>
-          </div>
         </dl>
         <div className="purchase-total">
           <span>Tổng thanh toán</span>

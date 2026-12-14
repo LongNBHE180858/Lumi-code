@@ -1,5 +1,7 @@
 package com.lumi.service.storage;
 
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -29,6 +31,17 @@ public class CourseFileValidator {
     }
 
     public ValidatedFile validate(MultipartFile upload, Kind kind) {
+        return validate(upload, kind, false);
+    }
+
+    public ValidatedFile validateAvatar(MultipartFile upload) {
+        if (upload != null && upload.getSize() > 5 * 1024 * 1024L) {
+            throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, "Ảnh đại diện không được vượt quá 5 MB.");
+        }
+        return validate(upload, Kind.THUMBNAIL, true);
+    }
+
+    private ValidatedFile validate(MultipartFile upload, Kind kind, boolean avatar) {
         if (upload == null || upload.isEmpty()) throw invalid("File is empty");
         String original = upload.getOriginalFilename();
         if (original == null) throw invalid("File name is required");
@@ -45,9 +58,9 @@ public class CourseFileValidator {
             String mime = switch (kind) {
                 case DOCUMENT -> document(temp, extension);
                 case VIDEO -> video(temp, extension);
-                case THUMBNAIL -> image(temp, extension);
+                case THUMBNAIL -> image(temp, extension, avatar);
             };
-            return new ValidatedFile(temp, name, mime);
+            return new ValidatedFile(temp, avatar ? "avatar.png" : name, mime);
         } catch (Exception failure) {
             if (temp != null) try {
                 Files.deleteIfExists(temp);
@@ -123,8 +136,9 @@ public class CourseFileValidator {
         return "video/mp4";
     }
 
-    private String image(Path file, String extension) throws IOException {
+    private String image(Path file, String extension, boolean avatar) throws IOException {
         if (!java.util.Set.of("png", "jpg", "jpeg").contains(extension)) throw invalid("Thumbnail must be PNG or JPEG");
+        BufferedImage source;
         try (var input = ImageIO.createImageInputStream(file.toFile())) {
             var readers = ImageIO.getImageReaders(input);
             if (!readers.hasNext()) throw invalid("Invalid thumbnail image");
@@ -137,13 +151,30 @@ public class CourseFileValidator {
                     "Thumbnail must match PNG or JPEG extension"
                 );
                 long pixels = (long) reader.getWidth(0) * reader.getHeight(0);
-                if (pixels < 1 || pixels > 40_000_000L) throw invalid("Thumbnail dimensions are too large");
-                if (reader.read(0) == null) throw invalid("Invalid thumbnail image");
-                return jpeg ? "image/jpeg" : "image/png";
+                if (pixels < 1 || pixels > (avatar ? 16_000_000L : 40_000_000L)) throw invalid("Image dimensions are too large");
+                source = reader.read(0);
+                if (source == null) throw invalid("Invalid thumbnail image");
+                if (!avatar) return jpeg ? "image/jpeg" : "image/png";
             } finally {
                 reader.dispose();
             }
         }
+        int side = Math.min(source.getWidth(), source.getHeight());
+        int left = (source.getWidth() - side) / 2;
+        int top = (source.getHeight() - side) / 2;
+        int size = Math.min(512, side);
+        var cropped = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        var graphics = cropped.createGraphics();
+        try {
+            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+            graphics.drawImage(source, 0, 0, size, size, left, top, left + side, top + side, null);
+        } finally {
+            graphics.dispose();
+        }
+        try (var output = Files.newOutputStream(file)) {
+            if (!ImageIO.write(cropped, "png", output)) throw new IOException("Cannot encode avatar");
+        }
+        return "image/png";
     }
 
     private ResponseStatusException invalid(String reason) {

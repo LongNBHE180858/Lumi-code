@@ -1,13 +1,21 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import axios from 'axios';
-import type { IKnowledgeGraph, IKnowledgeGraphNode, IKnowledgeGraphSubject } from 'app/shared/model/knowledge-graph.model';
+import type {
+  IKnowledgeGraph,
+  IKnowledgeGraphGrade,
+  IKnowledgeGraphNode,
+  IKnowledgeGraphSubject,
+} from 'app/shared/model/knowledge-graph.model';
 
 export interface KnowledgeGraphState {
   subjects: IKnowledgeGraphSubject[];
+  grades: IKnowledgeGraphGrade[];
   selectedSubjectId: number | null;
+  selectedGradeId: number | null;
   graph: IKnowledgeGraph | null;
   loading: boolean;
   saving: boolean;
+  syncing: boolean;
   saveSuccess: boolean;
   errorMessage: string | null;
   cyclePath: string | null;
@@ -16,10 +24,13 @@ export interface KnowledgeGraphState {
 
 const initialState: KnowledgeGraphState = {
   subjects: [],
+  grades: [],
   selectedSubjectId: null,
+  selectedGradeId: null,
   graph: null,
   loading: false,
   saving: false,
+  syncing: false,
   saveSuccess: false,
   errorMessage: null,
   cyclePath: null,
@@ -31,10 +42,22 @@ export const fetchSubjects = createAsyncThunk('knowledgeGraph/fetchSubjects', as
   return response.data;
 });
 
-export const fetchKnowledgeGraph = createAsyncThunk('knowledgeGraph/fetchGraph', async (subjectId: number) => {
-  const response = await axios.get<IKnowledgeGraph>(`/api/admin/knowledge-graph/${subjectId}`);
+export const fetchGrades = createAsyncThunk('knowledgeGraph/fetchGrades', async () => {
+  const response = await axios.get<IKnowledgeGraphGrade[]>('/api/admin/knowledge-graph/grades');
   return response.data;
 });
+
+export const fetchKnowledgeGraph = createAsyncThunk(
+  'knowledgeGraph/fetchGraph',
+  async (arg: number | { subjectId: number; gradeId?: number | null }) => {
+    const subjectId = typeof arg === 'number' ? arg : arg.subjectId;
+    const gradeId = typeof arg === 'number' ? null : (arg.gradeId ?? null);
+    const url = `/api/admin/knowledge-graph/${subjectId}`;
+    const response =
+      gradeId != null ? await axios.get<IKnowledgeGraph>(url, { params: { gradeId } }) : await axios.get<IKnowledgeGraph>(url);
+    return response.data;
+  },
+);
 
 export const saveKnowledgeGraph = createAsyncThunk(
   'knowledgeGraph/saveGraph',
@@ -44,6 +67,20 @@ export const saveKnowledgeGraph = createAsyncThunk(
       return response.data;
     } catch (err: any) {
       return rejectWithValue(err.response?.data || { message: err.message || 'Lỗi khi lưu cây kiến thức' });
+    }
+  },
+);
+
+export const syncSgkKnowledgeGraph = createAsyncThunk(
+  'knowledgeGraph/syncSgk',
+  async ({ subjectId, gradeId }: { subjectId: number; gradeId?: number | null }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post<IKnowledgeGraph>(`/api/admin/knowledge-graph/${subjectId}/sync-sgk`, null, {
+        params: gradeId != null ? { gradeId } : undefined,
+      });
+      return response.data;
+    } catch (err: any) {
+      return rejectWithValue(err.response?.data || { message: err.message || 'Không thể đồng bộ từ SGK chuẩn' });
     }
   },
 );
@@ -59,16 +96,28 @@ export const KnowledgeGraphSlice = createSlice({
       state.cyclePath = null;
       state.cycleNodeIds = [];
     },
-    addNode(state, action: PayloadAction<{ title: string; type?: string }>) {
+    setSelectedGradeId(state, action: PayloadAction<number | null>) {
+      state.selectedGradeId = action.payload;
+      state.saveSuccess = false;
+      state.errorMessage = null;
+      state.cyclePath = null;
+      state.cycleNodeIds = [];
+    },
+    addNode(state, action: PayloadAction<{ title: string; type?: string; gradeId?: number | null; semester?: number | null }>) {
       if (!state.graph) return;
-      // Assign temporary negative ID for new node
       const minId = state.graph.nodes.reduce((min, n) => (n.id < min ? n.id : min), 0);
       const nextTempId = minId <= 0 ? minId - 1 : -1;
+      const resolvedGradeId = action.payload.gradeId !== undefined ? action.payload.gradeId : state.selectedGradeId;
+      const matchedGrade = resolvedGradeId != null ? state.grades.find(g => g.id === resolvedGradeId) : undefined;
       const newNode: IKnowledgeGraphNode = {
         id: nextTempId,
         title: action.payload.title.trim(),
         type: action.payload.type || 'CONCEPT',
         subjectId: state.selectedSubjectId || undefined,
+        gradeId: resolvedGradeId,
+        gradeName: matchedGrade?.name ?? null,
+        gradeLevel: matchedGrade?.level ?? null,
+        semester: action.payload.semester ?? null,
       };
       state.graph.nodes.push(newNode);
       state.saveSuccess = false;
@@ -92,25 +141,26 @@ export const KnowledgeGraphSlice = createSlice({
       if (!state.graph) return;
       const targetId = action.payload;
       state.graph.nodes = state.graph.nodes.filter(n => n.id !== targetId);
-      // Clean up connected edges
       state.graph.edges = state.graph.edges.filter(e => e.fromNodeId !== targetId && e.toNodeId !== targetId);
       state.saveSuccess = false;
       state.errorMessage = null;
       state.cyclePath = null;
       state.cycleNodeIds = [];
     },
-    addEdge(state, action: PayloadAction<{ fromNodeId: number; toNodeId: number }>) {
+    addEdge(state, action: PayloadAction<{ fromNodeId: number; toNodeId: number; relationType?: string }>) {
       if (!state.graph) return;
-      const { fromNodeId, toNodeId } = action.payload;
+      const { fromNodeId, toNodeId, relationType = 'PREREQUISITE' } = action.payload;
       if (fromNodeId === toNodeId) return;
 
-      const exists = state.graph.edges.some(e => e.fromNodeId === fromNodeId && e.toNodeId === toNodeId);
+      const exists = state.graph.edges.some(
+        e => e.fromNodeId === fromNodeId && e.toNodeId === toNodeId && (e.relationType || 'PREREQUISITE') === relationType,
+      );
       if (!exists) {
         state.graph.edges.push({
           id: null,
           fromNodeId,
           toNodeId,
-          relationType: 'PREREQUISITE',
+          relationType,
         });
       }
       state.saveSuccess = false;
@@ -118,10 +168,15 @@ export const KnowledgeGraphSlice = createSlice({
       state.cyclePath = null;
       state.cycleNodeIds = [];
     },
-    deleteEdge(state, action: PayloadAction<{ fromNodeId: number; toNodeId: number }>) {
+    deleteEdge(state, action: PayloadAction<{ fromNodeId: number; toNodeId: number; relationType?: string }>) {
       if (!state.graph) return;
-      const { fromNodeId, toNodeId } = action.payload;
-      state.graph.edges = state.graph.edges.filter(e => !(e.fromNodeId === fromNodeId && e.toNodeId === toNodeId));
+      const { fromNodeId, toNodeId, relationType } = action.payload;
+      state.graph.edges = state.graph.edges.filter(e => {
+        const samePair = e.fromNodeId === fromNodeId && e.toNodeId === toNodeId;
+        if (!samePair) return true;
+        if (relationType && (e.relationType || 'PREREQUISITE') !== relationType) return true;
+        return false;
+      });
       state.saveSuccess = false;
       state.errorMessage = null;
       state.cyclePath = null;
@@ -141,6 +196,9 @@ export const KnowledgeGraphSlice = createSlice({
         if (action.payload.length > 0 && !state.selectedSubjectId) {
           state.selectedSubjectId = action.payload[0].id;
         }
+      })
+      .addCase(fetchGrades.fulfilled, (state, action) => {
+        state.grades = action.payload;
       })
       .addCase(fetchKnowledgeGraph.pending, state => {
         state.loading = true;
@@ -169,7 +227,7 @@ export const KnowledgeGraphSlice = createSlice({
         state.errorMessage = null;
         state.cyclePath = null;
         state.cycleNodeIds = [];
-        state.graph = action.payload; // Reconcile graph with server-saved stable IDs
+        state.graph = action.payload;
       })
       .addCase(saveKnowledgeGraph.rejected, (state, action: any) => {
         state.saving = false;
@@ -178,12 +236,25 @@ export const KnowledgeGraphSlice = createSlice({
         state.errorMessage = payload?.message || 'Lỗi khi lưu cây kiến thức.';
         state.cyclePath = payload?.cyclePath || null;
         state.cycleNodeIds = Array.isArray(payload?.cycleNodeIds) ? payload.cycleNodeIds : [];
-        // Note: state.graph is intentionally NOT overwritten, preserving candidate draft for editing
+      })
+      .addCase(syncSgkKnowledgeGraph.pending, state => {
+        state.syncing = true;
+        state.saveSuccess = false;
+        state.errorMessage = null;
+      })
+      .addCase(syncSgkKnowledgeGraph.fulfilled, (state, action) => {
+        state.syncing = false;
+        state.saveSuccess = true;
+        state.graph = action.payload;
+      })
+      .addCase(syncSgkKnowledgeGraph.rejected, (state, action: any) => {
+        state.syncing = false;
+        state.errorMessage = action.payload?.message || 'Không thể đồng bộ từ SGK chuẩn.';
       });
   },
 });
 
-export const { setSelectedSubjectId, addNode, updateNode, deleteNode, addEdge, deleteEdge, clearNotification } =
+export const { setSelectedSubjectId, setSelectedGradeId, addNode, updateNode, deleteNode, addEdge, deleteEdge, clearNotification } =
   KnowledgeGraphSlice.actions;
 
 export default KnowledgeGraphSlice.reducer;

@@ -17,6 +17,11 @@ import org.springframework.stereotype.Repository;
 public interface RefundRepository extends JpaRepository<Refund, Long>, JpaSpecificationExecutor<Refund> {
     List<Refund> findByOrderBuyerIdOrderByCreatedAtDesc(Long buyerId);
     boolean existsByOrderIdAndStatusIn(Long orderId, List<String> statuses);
+    Optional<Refund> findFirstByOrderIdAndStatusInOrderByIdDesc(Long orderId, List<String> statuses);
+
+    // Lấy một lần cho cả trang lịch sử, tránh gọi exists cho từng đơn.
+    @Query("select distinct r.order.id from Refund r where r.order.id in :orderIds and r.status in :statuses")
+    List<Long> findOrderIdsWithStatus(@Param("orderIds") List<Long> orderIds, @Param("statuses") List<String> statuses);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from Refund r where r.id = :id")

@@ -21,7 +21,18 @@ public class KnowledgeNodeDTO implements Serializable {
     @Size(max = 50)
     private String type;
 
+    @Size(max = 100)
+    private String code;
+
+    private String description;
+
+    private Integer semester;
+
+    private Integer orderIndex;
+
     private SubjectDTO subject;
+
+    private GradeDTO grade;
 
     public Long getId() {
         return id;
@@ -53,6 +64,46 @@ public class KnowledgeNodeDTO implements Serializable {
 
     public void setSubject(SubjectDTO subject) {
         this.subject = subject;
+    }
+
+    public GradeDTO getGrade() {
+        return grade;
+    }
+
+    public void setGrade(GradeDTO grade) {
+        this.grade = grade;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Integer getSemester() {
+        return semester;
+    }
+
+    public void setSemester(Integer semester) {
+        this.semester = semester;
+    }
+
+    public Integer getOrderIndex() {
+        return orderIndex;
+    }
+
+    public void setOrderIndex(Integer orderIndex) {
+        this.orderIndex = orderIndex;
     }
 
     @Override

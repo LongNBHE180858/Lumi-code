@@ -16,11 +16,62 @@ export interface AccountProfile {
   schoolName: string | null;
   gradeLevel: number | null;
   verificationStatus: string | null;
+  taxVerificationStatus?: string | null;
+  taxRejectionReason?: string | null;
+}
+
+export interface TaxVerificationView {
+  id: number | null;
+  status: string;
+  hasExistingProfile: boolean;
+  maskedNationalId: string | null;
+  maskedTaxId: string | null;
+  bankCode: string | null;
+  bankName: string | null;
+  maskedBankAccount: string | null;
+  accountHolderName: string | null;
+  registeredFullName: string;
+  bankLookupEnabled: boolean;
+  consentAcceptedAt: string | null;
+  consentPolicyVersion: string | null;
+  submittedAt: string | null;
+  reviewedAt: string | null;
+  approvedAt: string | null;
+  rejectionReason: string | null;
+}
+
+export interface RevealedTaxVerification {
+  id: number;
+  nationalId: string;
+  taxId: string;
+  bankCode: string | null;
+  bankName: string | null;
+  bankAccount: string;
+  accountHolderName: string | null;
+  vietQrImageUrl: string | null;
+  taxPortalLookupUrl: string | null;
+}
+
+export interface UpsertTaxVerificationPayload {
+  nationalId: string;
+  taxId: string;
+  bankCode: string;
+  bankName: string;
+  bankAccount: string;
+  accountHolderName: string;
+  consentAccepted: boolean;
+  policyVersion: string;
+  otpCode?: string;
+}
+
+export interface BankLookupResult {
+  accountHolderName: string;
+  verifiedViaProvider: boolean;
 }
 
 export type ProfileUpdate = Pick<
   AccountProfile,
-  'firstName' | 'lastName' | 'birthDate' | 'imageUrl' | 'phoneNumber' | 'schoolName' | 'gradeLevel' | 'bio'
+  'firstName' | 'lastName' | 'birthDate' | 'phoneNumber' | 'schoolName' | 'gradeLevel' | 'bio'
 >;
 
 export interface ProfileStatistics {

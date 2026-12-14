@@ -5,11 +5,22 @@ import com.lumi.domain.enumeration.OrderStatus;
 import com.lumi.domain.enumeration.TransactionType;
 import com.lumi.repository.*;
 import com.lumi.security.SecurityUtils;
+import com.lumi.security.SensitiveDataCipher;
+import com.lumi.service.BankAccountLookupService;
+import com.lumi.service.TeacherTaxVerificationService;
 import com.lumi.service.finance.FinanceDTOs.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.*;
+import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -29,7 +40,9 @@ public class FinanceService {
 
     private static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final Duration HOLD = Duration.ofDays(7);
-    private static final String REFUND_DETAILS_FORMAT = "lumi-refund-details-v1";
+    private static final int INSTRUCTOR_LIST_PAGE_SIZE = 10;
+    private static final String REFUND_DETAILS_FORMAT = "lumi-refund-details-v2";
+    private static final List<String> BLOCKING_REFUND_STATUSES = List.of("PENDING", "APPROVED", "COMPLETED");
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private final UserRepository users;
     private final InstructorWalletRepository wallets;
@@ -40,6 +53,9 @@ public class FinanceService {
     private final PaymentRepository payments;
     private final CourseEnrollmentRepository enrollments;
     private final AuditLogRepository audits;
+    private final TeacherVerificationRepository teacherVerifications;
+    private final SensitiveDataCipher sensitiveDataCipher;
+    private final BankAccountLookupService bankAccountLookupService;
 
     private User currentUser() {
         String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() -> error(HttpStatus.UNAUTHORIZED, "Cần đăng nhập"));
@@ -176,10 +192,92 @@ public class FinanceService {
 
     @Transactional(readOnly = true)
     public WalletView wallet() {
-        InstructorWallet wallet = wallets.findByInstructorId(currentUser().getId()).orElse(null);
+        Long instructorId = currentUser().getId();
+        InstructorWallet wallet = wallets.findByInstructorId(instructorId).orElse(null);
+        BigDecimal processing = payouts.sumProcessingAmount(instructorId);
         return wallet == null
-            ? new WalletView(BigDecimal.ZERO, BigDecimal.ZERO)
-            : new WalletView(money(wallet.getPendingAmount()), money(wallet.getAvailableAmount()));
+            ? new WalletView(BigDecimal.ZERO, BigDecimal.ZERO, money(processing))
+            : new WalletView(money(wallet.getPendingAmount()), money(wallet.getAvailableAmount()), money(processing));
+    }
+
+    private Long decodeCursor(String cursor) {
+        if (cursor == null || cursor.isBlank()) return null;
+        try {
+            String decoded = new String(Base64.getUrlDecoder().decode(cursor), StandardCharsets.UTF_8);
+            if (!decoded.matches("v1:[1-9][0-9]*")) throw new IllegalArgumentException();
+            return Long.valueOf(decoded.substring(3));
+        } catch (IllegalArgumentException exception) {
+            throw error(HttpStatus.BAD_REQUEST, "Cursor không hợp lệ");
+        }
+    }
+
+    private Long beforeId(String cursor) {
+        Long decoded = decodeCursor(cursor);
+        return decoded == null ? Long.MAX_VALUE : decoded;
+    }
+
+    private String encodeCursor(Long id) {
+        return Base64.getUrlEncoder()
+            .withoutPadding()
+            .encodeToString(("v1:" + id).getBytes(StandardCharsets.UTF_8));
+    }
+
+    private <T, V> CursorPage<V> cursorPage(List<T> fetched, Function<T, Long> id, Function<T, V> view) {
+        boolean hasMore = fetched.size() > INSTRUCTOR_LIST_PAGE_SIZE;
+        List<T> page = fetched.subList(0, Math.min(fetched.size(), INSTRUCTOR_LIST_PAGE_SIZE));
+        String nextCursor = hasMore ? encodeCursor(id.apply(page.getLast())) : null;
+        return new CursorPage<>(page.stream().map(view).toList(), nextCursor);
+    }
+
+    private Long searchId(String search) {
+        if (search == null || search.isBlank()) return null;
+        String normalized = search.trim().replaceFirst("^#", "");
+        if (!normalized.matches("[1-9][0-9]*")) return -1L;
+        try {
+            return Long.valueOf(normalized);
+        } catch (NumberFormatException exception) {
+            return -1L;
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public CursorPage<TransactionView> transactionPage(String cursor, String type, String bucket, String search) {
+        TransactionType transactionType = null;
+        if (type != null && !type.isBlank()) {
+            try {
+                transactionType = TransactionType.valueOf(type);
+            } catch (IllegalArgumentException exception) {
+                throw error(HttpStatus.BAD_REQUEST, "Loại giao dịch không hợp lệ");
+            }
+        }
+        if (bucket != null && !bucket.isBlank() && !List.of("PENDING", "AVAILABLE").contains(bucket)) {
+            throw error(HttpStatus.BAD_REQUEST, "Khoản giao dịch không hợp lệ");
+        }
+        Long searchId = searchId(search);
+        return cursorPage(
+            transactions.findInstructorPage(
+                currentUser().getId(),
+                beforeId(cursor),
+                transactionType == null ? Arrays.asList(TransactionType.values()) : List.of(transactionType),
+                bucket == null ? "" : bucket,
+                searchId == null ? -1L : searchId,
+                PageRequest.of(0, INSTRUCTOR_LIST_PAGE_SIZE + 1)
+            ),
+            WalletTransaction::getId,
+            this::transactionView
+        );
+    }
+
+    private TransactionView transactionView(WalletTransaction transaction) {
+        return new TransactionView(
+            transaction.getId(),
+            transaction.getType().name(),
+            transaction.getAmount(),
+            transaction.getStatus(),
+            transaction.getBalanceBucket(),
+            transaction.getOccurredAt(),
+            transaction.getOrder() == null ? null : transaction.getOrder().getId()
+        );
     }
 
     @Transactional(readOnly = true)
@@ -187,21 +285,197 @@ public class FinanceService {
         return transactions
             .findByWalletInstructorIdOrderByOccurredAtDesc(currentUser().getId())
             .stream()
-            .map(t ->
-                new TransactionView(
-                    t.getId(),
-                    t.getType().name(),
-                    t.getAmount(),
-                    t.getStatus(),
-                    t.getBalanceBucket(),
-                    t.getOccurredAt(),
-                    t.getOrder() == null ? null : t.getOrder().getId()
-                )
-            )
+            .map(this::transactionView)
             .toList();
     }
 
+    @Transactional(readOnly = true)
+    public CursorPage<TaxRecordView> taxRecordPage(String cursor, String search) {
+        Long orderId = searchId(search);
+        return cursorPage(
+            transactions.findInstructorTaxPage(
+                currentUser().getId(),
+                beforeId(cursor),
+                orderId == null ? -1L : orderId,
+                PageRequest.of(0, INSTRUCTOR_LIST_PAGE_SIZE + 1)
+            ),
+            WalletTransaction::getId,
+            transaction -> taxRecord(transaction.getOrder())
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<TaxRecordView> taxRecords() {
+        return transactions
+            .findByWalletInstructorIdOrderByOccurredAtDesc(currentUser().getId())
+            .stream()
+            .filter(t -> t.getType() == TransactionType.SALE && t.getOrder() != null && t.getOrder().getPricingSnapshot() != null)
+            .map(t -> taxRecord(t.getOrder()))
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public Page<TaxRecordView> allTaxRecords(int page, int size) {
+        return orders
+            .findByOrderTypeAndStatusIn(
+                "COURSE",
+                List.of(OrderStatus.PAID, OrderStatus.REFUNDED),
+                PageRequest.of(page, size, Sort.by(Sort.Order.desc("paidAt"), Sort.Order.desc("id")))
+            )
+            .map(this::taxRecord);
+    }
+
+    private record TaxRemittanceEntry(BigDecimal amount, Instant remittedAt, String reference, String documentReference) {}
+
+    private record TaxRemittanceData(int schemaVersion, List<TaxRemittanceEntry> entries) {}
+
+    private TaxRemittanceData remittanceData(CourseOrder order) {
+        if (order.getTaxRemittanceData() == null) return new TaxRemittanceData(1, List.of());
+        try {
+            TaxRemittanceData data = MAPPER.readValue(order.getTaxRemittanceData(), TaxRemittanceData.class);
+            if (data.schemaVersion() != 1 || data.entries() == null) throw error(HttpStatus.CONFLICT, "Dữ liệu nộp thuế không hợp lệ");
+            return data;
+        } catch (RuntimeException exception) {
+            throw error(HttpStatus.CONFLICT, "Dữ liệu nộp thuế không hợp lệ");
+        }
+    }
+
+    private TaxRecordView taxRecord(CourseOrder order) {
+        var snapshot = MAPPER.readTree(order.getPricingSnapshot() == null ? "{}" : order.getPricingSnapshot());
+        BigDecimal instructorVat = snapshotAmount(snapshot.get("vatAmount"));
+        BigDecimal instructorPit = snapshotAmount(snapshot.get("pitAmount"));
+        BigDecimal withheld = instructorVat.add(instructorPit);
+        BigDecimal refunded = refunds
+            .findFirstByOrderIdAndStatusInOrderByIdDesc(order.getId(), List.of("APPROVED", "COMPLETED"))
+            .map(r -> {
+                RefundSettlement settlement = refundDetails(r.getReason()).settlement();
+                return settlement == null ? BigDecimal.ZERO : settlement.instructorTaxReversal();
+            })
+            .orElse(BigDecimal.ZERO);
+        BigDecimal remaining = withheld.subtract(refunded);
+        TaxRemittanceData data = remittanceData(order);
+        BigDecimal remitted = data.entries().stream().map(TaxRemittanceEntry::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
+        TaxRemittanceEntry last = data.entries().isEmpty() ? null : data.entries().getLast();
+        String status;
+        if (snapshot.path("schemaVersion").asInt() < 3) status = "LEGACY_REVIEW";
+        else if (refunds.existsByOrderIdAndStatusIn(order.getId(), List.of("PENDING", "APPROVED"))) status = "REFUND_PENDING";
+        else if (withheld.signum() == 0) status = "NONE";
+        else if (remitted.compareTo(remaining) > 0) status = "ADJUSTMENT_REQUIRED";
+        else if (remitted.compareTo(remaining) == 0) status = "REMITTED";
+        else if (
+            order.getStatus() == OrderStatus.PAID &&
+            order.getPaidAt() != null &&
+            Instant.now().isBefore(order.getPaidAt().plus(7, ChronoUnit.DAYS))
+        ) status = "WAITING_PERIOD";
+        else status = remitted.signum() > 0 ? "PARTIAL" : "HELD";
+        return new TaxRecordView(
+            order.getId(),
+            order.getCourse().getAuthor().getLogin(),
+            order.getPaidAt(),
+            order.getFinalPrice(),
+            order.getPlatformAmount(),
+            snapshot.get("instructorBeforeTaxAmount") == null ? null : snapshotAmount(snapshot.get("instructorBeforeTaxAmount")),
+            instructorVat,
+            instructorPit,
+            withheld,
+            refunded,
+            remaining,
+            remitted,
+            status,
+            last == null ? null : last.remittedAt(),
+            last == null ? null : last.reference(),
+            last == null ? null : last.documentReference()
+        );
+    }
+
+    @Transactional
+    public TaxRecordView recordTaxRemittance(Long orderId, TaxRemittanceCreate request) {
+        User admin = currentUser();
+        CourseOrder order = orders
+            .findForPaymentUpdate(orderId)
+            .orElseThrow(() -> error(HttpStatus.NOT_FOUND, "Không tìm thấy đơn khóa học"));
+        if (order.getStatus() != OrderStatus.PAID && order.getStatus() != OrderStatus.REFUNDED) throw error(
+            HttpStatus.CONFLICT,
+            "Đơn chưa được thanh toán"
+        );
+        Instant earliestRemittance =
+            order.getPaidAt() == null || (order.getCreatedAt() != null && order.getCreatedAt().isAfter(order.getPaidAt()))
+                ? order.getCreatedAt()
+                : order.getPaidAt();
+        if (
+            request.remittedAt() == null ||
+            (earliestRemittance != null && request.remittedAt().isBefore(earliestRemittance)) ||
+            request.remittedAt().isAfter(Instant.now())
+        ) throw error(HttpStatus.BAD_REQUEST, "Ngày nộp phải từ khi đơn được thanh toán đến hiện tại");
+        if (request.amount().signum() == 0 || request.amount().stripTrailingZeros().scale() > 0) throw error(
+            HttpStatus.BAD_REQUEST,
+            "Số tiền đối soát thuế phải là số nguyên khác 0"
+        );
+        TaxRecordView record = taxRecord(order);
+        if (
+            List.of("LEGACY_REVIEW", "REFUND_PENDING", "WAITING_PERIOD", "NONE", "REMITTED").contains(record.remittanceStatus())
+        ) throw error(HttpStatus.CONFLICT, "Đơn chưa đủ điều kiện ghi nhận nộp thuế");
+        TaxRemittanceData data = remittanceData(order);
+        if (
+            data
+                .entries()
+                .stream()
+                .anyMatch(e -> e.reference().equalsIgnoreCase(request.reference().trim()))
+        ) throw error(HttpStatus.CONFLICT, "Mã chứng từ đã được ghi cho đơn này");
+        BigDecimal remitted = data.entries().stream().map(TaxRemittanceEntry::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal next = remitted.add(request.amount());
+        if (
+            ("ADJUSTMENT_REQUIRED".equals(record.remittanceStatus()) &&
+                (request.amount().signum() >= 0 || next.compareTo(record.remainingTax()) < 0)) ||
+            (!"ADJUSTMENT_REQUIRED".equals(record.remittanceStatus()) &&
+                (request.amount().signum() <= 0 || next.compareTo(record.remainingTax()) > 0))
+        ) throw error(HttpStatus.CONFLICT, "Số tiền giao dịch vượt phần thuế cần đối soát");
+        List<TaxRemittanceEntry> entries = new java.util.ArrayList<>(data.entries());
+        entries.add(
+            new TaxRemittanceEntry(request.amount(), request.remittedAt(), request.reference().trim(), request.documentReference().trim())
+        );
+        order.setTaxRemittanceData(MAPPER.writeValueAsString(new TaxRemittanceData(1, entries)));
+        order.setUpdatedAt(Instant.now());
+        audit(admin, "INSTRUCTOR_TAX_REMITTANCE", "CourseOrder", orderId, request.reference().trim());
+        return taxRecord(order);
+    }
+
+    private BigDecimal snapshotAmount(tools.jackson.databind.JsonNode node) {
+        return node == null || !node.isNumber() ? BigDecimal.ZERO : node.decimalValue();
+    }
+
     private PayoutView view(PayoutRequest p) {
+        String qrImageUrl = bankAccountLookupService.buildVietQrImageUrl(p.getBankCode(), p.getBankAccount(), p.getAccountHolderName());
+        if (qrImageUrl != null && p.getId() != null && p.getAmount() != null && p.getAmount().stripTrailingZeros().scale() <= 0) {
+            String separator = qrImageUrl.contains("?") ? "&" : "?";
+            qrImageUrl +=
+                separator +
+                "amount=" +
+                p.getAmount().toBigIntegerExact() +
+                "&addInfo=" +
+                URLEncoder.encode("LUMIRUT" + p.getId(), StandardCharsets.UTF_8);
+        }
+        TeacherVerification bankProfile = teacherVerifications
+            .findFirstByUserIdAndNationalIdHashIsNotNullOrderByIdDesc(p.getWallet().getInstructor().getId())
+            .filter(profile -> p.getBankCode().equalsIgnoreCase(profile.getBankCode()))
+            .filter(profile -> p.getAccountHolderName().equalsIgnoreCase(profile.getAccountHolderName()))
+            .filter(profile -> profile.getBankAccountEncrypted() != null)
+            .filter(profile -> p.getBankAccount().equals(sensitiveDataCipher.decrypt(profile.getBankAccountEncrypted())))
+            .orElse(null);
+        String bankVerificationStatus = TeacherTaxVerificationService.STATUS_UNVERIFIED;
+        Instant bankVerifiedAt = null;
+        if (bankProfile != null) {
+            if (TeacherTaxVerificationService.STATUS_PENDING.equals(bankProfile.getVerificationStatus())) {
+                bankVerificationStatus = TeacherTaxVerificationService.STATUS_PENDING;
+            } else if (
+                TeacherTaxVerificationService.STATUS_APPROVED.equals(bankProfile.getVerificationStatus()) &&
+                bankProfile.getApprovedAt() != null &&
+                !bankProfile.getApprovedAt().isAfter(p.getCreatedAt())
+            ) {
+                bankVerificationStatus = TeacherTaxVerificationService.STATUS_APPROVED;
+                bankVerifiedAt = bankProfile.getApprovedAt();
+            }
+        }
         return new PayoutView(
             p.getId(),
             p.getWallet().getInstructor().getLogin(),
@@ -213,13 +487,33 @@ public class FinanceService {
             p.getCreatedAt(),
             p.getProcessedAt(),
             p.getRejectionReason(),
-            p.getTransferReference()
+            p.getTransferReference(),
+            qrImageUrl,
+            bankVerifiedAt,
+            bankVerificationStatus
         );
     }
 
     @Transactional(readOnly = true)
     public List<PayoutView> myPayouts() {
         return payouts.findByWalletInstructorIdOrderByCreatedAtDesc(currentUser().getId()).stream().map(this::view).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public CursorPage<PayoutView> payoutPage(String cursor, String status) {
+        if (status != null && !status.isBlank() && !List.of("PENDING", "APPROVED", "COMPLETED", "REJECTED").contains(status)) {
+            throw error(HttpStatus.BAD_REQUEST, "Trạng thái yêu cầu không hợp lệ");
+        }
+        return cursorPage(
+            payouts.findInstructorPage(
+                currentUser().getId(),
+                beforeId(cursor),
+                status == null ? "" : status,
+                PageRequest.of(0, INSTRUCTOR_LIST_PAGE_SIZE + 1)
+            ),
+            PayoutRequest::getId,
+            this::view
+        );
     }
 
     @Transactional(readOnly = true)
@@ -230,6 +524,19 @@ public class FinanceService {
     @Transactional
     public PayoutView requestPayout(PayoutCreate request) {
         User actor = currentUser();
+        TeacherVerification verified = teacherVerifications
+            .findFirstByUserIdAndNationalIdHashIsNotNullOrderByIdDesc(actor.getId())
+            .filter(profile -> TeacherTaxVerificationService.STATUS_APPROVED.equals(profile.getVerificationStatus()))
+            .orElseThrow(() -> error(HttpStatus.BAD_REQUEST, "Cần có hồ sơ thuế và tài khoản ngân hàng đã được duyệt trước khi rút tiền"));
+        String bankAccount = sensitiveDataCipher.decrypt(verified.getBankAccountEncrypted());
+        if (
+            verified.getBankCode() == null ||
+            verified.getBankCode().isBlank() ||
+            bankAccount == null ||
+            !bankAccount.matches("\\d{6,25}") ||
+            verified.getAccountHolderName() == null ||
+            verified.getAccountHolderName().isBlank()
+        ) throw error(HttpStatus.CONFLICT, "Hồ sơ ngân hàng đã duyệt chưa đầy đủ");
         InstructorWallet wallet = wallets
             .lockByInstructorId(actor.getId())
             .orElseThrow(() -> error(HttpStatus.BAD_REQUEST, "Chưa có số dư ví"));
@@ -249,9 +556,9 @@ public class FinanceService {
         PayoutRequest payout = new PayoutRequest();
         payout.setWallet(wallet);
         payout.setAmount(request.amount());
-        payout.setBankCode(request.bankCode().trim());
-        payout.setBankAccount(request.bankAccount().trim());
-        payout.setAccountHolderName(request.accountHolderName().trim());
+        payout.setBankCode(verified.getBankCode().trim());
+        payout.setBankAccount(bankAccount);
+        payout.setAccountHolderName(verified.getAccountHolderName().trim());
         payout.setStatus("PENDING");
         payout.setCreatedAt(now);
         payout.setUpdatedAt(now);
@@ -332,24 +639,43 @@ public class FinanceService {
         User admin = currentUser();
         PayoutRequest payout = payouts.lockById(id).orElseThrow(() -> error(HttpStatus.NOT_FOUND, "Không tìm thấy yêu cầu"));
         if (!"APPROVED".equals(payout.getStatus())) throw error(HttpStatus.CONFLICT, "Yêu cầu chưa được duyệt hoặc đã hoàn tất");
+        String reference = transfer.reference().trim();
+        if (payouts.existsByTransferReferenceIgnoreCaseAndStatus(reference, "COMPLETED")) throw error(
+            HttpStatus.CONFLICT,
+            "Mã giao dịch đã được dùng cho yêu cầu rút tiền khác"
+        );
         payout.setStatus("COMPLETED");
-        payout.setTransferReference(transfer.reference().trim());
+        payout.setTransferReference(reference);
         payout.setUpdatedAt(Instant.now());
         transactions.findByIdempotencyKey("payout:" + id + ":reserve").ifPresent(t -> t.setStatus("POSTED"));
         audit(admin, "PAYOUT_COMPLETED", "PayoutRequest", id, transfer.reference());
         return view(payout);
     }
 
-    private record RefundDetails(String format, String reason, String bankCode, String bankAccount, String accountHolderName) {}
+    private record RefundSettlement(
+        BigDecimal instructorReversal,
+        BigDecimal platformFeeReversal,
+        BigDecimal platformVatReversal,
+        BigDecimal instructorTaxReversal
+    ) {}
+
+    private record RefundDetails(
+        String format,
+        String reason,
+        String bankCode,
+        String bankAccount,
+        String accountHolderName,
+        RefundSettlement settlement
+    ) {}
 
     private RefundDetails refundDetails(String stored) {
         if (stored != null && stored.startsWith("{")) {
             try {
                 RefundDetails details = MAPPER.readValue(stored, RefundDetails.class);
-                if (REFUND_DETAILS_FORMAT.equals(details.format())) return details;
+                if (REFUND_DETAILS_FORMAT.equals(details.format()) || "lumi-refund-details-v1".equals(details.format())) return details;
             } catch (RuntimeException ignored) {}
         }
-        return new RefundDetails(null, stored, null, null, null);
+        return new RefundDetails(null, stored, null, null, null, null);
     }
 
     private RefundView view(Refund r) {
@@ -367,7 +693,11 @@ public class FinanceService {
             r.getCreatedAt(),
             r.getProcessedAt(),
             r.getReviewNote(),
-            r.getRefundReference()
+            r.getRefundReference(),
+            details.settlement() == null ? null : details.settlement().instructorReversal(),
+            details.settlement() == null ? null : details.settlement().platformFeeReversal(),
+            details.settlement() == null ? null : details.settlement().platformVatReversal(),
+            details.settlement() == null ? null : details.settlement().instructorTaxReversal()
         );
     }
 
@@ -377,8 +707,56 @@ public class FinanceService {
     }
 
     @Transactional(readOnly = true)
+    public List<RefundEligibleOrderView> eligibleRefundOrders() {
+        List<CourseOrder> candidates = orders.findByBuyerIdAndOrderTypeAndStatusAndPaidAtAfterOrderByPaidAtDesc(
+            currentUser().getId(),
+            "COURSE",
+            OrderStatus.PAID,
+            Instant.now().minus(HOLD)
+        );
+        Set<Long> refundableIds = findRefundableOrderIds(candidates);
+        return candidates
+            .stream()
+            .filter(order -> refundableIds.contains(order.getId()))
+            .map(order -> new RefundEligibleOrderView(order.getId(), order.getCourse().getTitle()))
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
     public Page<RefundView> allRefunds(int page, int size) {
         return refunds.findAll(PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")))).map(this::view);
+    }
+
+    @Transactional(readOnly = true)
+    public Set<Long> findRefundableOrderIds(List<CourseOrder> candidates) {
+        Instant now = Instant.now();
+        List<Long> inWindow = candidates
+            .stream()
+            .filter(order -> isInRefundWindow(order, now))
+            .filter(order ->
+                enrollments
+                    .findByStudentIdAndCourseId(order.getStudent().getId(), order.getCourse().getId())
+                    .map(this::isUnderRefundProgressLimit)
+                    .orElse(false)
+            )
+            .map(CourseOrder::getId)
+            .toList();
+        if (inWindow.isEmpty()) return Set.of();
+        Set<Long> refundable = new HashSet<>(inWindow);
+        refundable.removeAll(refunds.findOrderIdsWithStatus(inWindow, BLOCKING_REFUND_STATUSES));
+        return refundable;
+    }
+
+    private boolean isInRefundWindow(CourseOrder order, Instant now) {
+        return order.getStatus() == OrderStatus.PAID && order.getPaidAt() != null && now.isBefore(order.getPaidAt().plus(HOLD));
+    }
+
+    private boolean isUnderRefundProgressLimit(CourseEnrollment enrollment) {
+        return (
+            enrollment.getProgressPercent() != null &&
+            enrollment.getProgressPercent().signum() >= 0 &&
+            enrollment.getProgressPercent().compareTo(new BigDecimal("20")) < 0
+        );
     }
 
     @Transactional
@@ -392,11 +770,15 @@ public class FinanceService {
             "Không tìm thấy đơn hàng"
         );
         Instant now = Instant.now();
-        if (order.getStatus() != OrderStatus.PAID || order.getPaidAt() == null || !now.isBefore(order.getPaidAt().plus(HOLD))) throw error(
+        if (!isInRefundWindow(order, now)) throw error(HttpStatus.BAD_REQUEST, "Đơn hàng không đủ điều kiện hoàn tiền");
+        CourseEnrollment enrollment = enrollments
+            .findForLearningUpdate(order.getStudent().getId(), order.getCourse().getId())
+            .orElseThrow(() -> error(HttpStatus.BAD_REQUEST, "Không tìm thấy tiến độ học của khóa học"));
+        if (!isUnderRefundProgressLimit(enrollment)) throw error(
             HttpStatus.BAD_REQUEST,
-            "Đơn hàng không đủ điều kiện hoàn tiền"
+            "Học sinh đã học từ 20% khóa học trở lên hoặc chưa có dữ liệu tiến độ"
         );
-        if (refunds.existsByOrderIdAndStatusIn(order.getId(), List.of("PENDING", "APPROVED", "COMPLETED"))) throw error(
+        if (refunds.existsByOrderIdAndStatusIn(order.getId(), BLOCKING_REFUND_STATUSES)) throw error(
             HttpStatus.CONFLICT,
             "Đơn hàng đã có yêu cầu hoàn tiền"
         );
@@ -406,7 +788,7 @@ public class FinanceService {
         Refund refund = new Refund();
         refund.setOrder(order);
         refund.setPayment(payment);
-        refund.setAmount(payment.getAmount().multiply(new BigDecimal("0.80")).setScale(2, RoundingMode.HALF_UP));
+        refund.setAmount(payment.getAmount().multiply(new BigDecimal("0.80")).setScale(0, RoundingMode.HALF_UP));
         refund.setReason(
             MAPPER.writeValueAsString(
                 new RefundDetails(
@@ -414,7 +796,8 @@ public class FinanceService {
                     request.reason().trim(),
                     request.bankCode().trim(),
                     request.bankAccount().trim(),
-                    request.accountHolderName().trim()
+                    request.accountHolderName().trim(),
+                    null
                 )
             )
         );
@@ -441,7 +824,38 @@ public class FinanceService {
             InstructorWallet wallet = wallets.lockById(sale.getWallet().getId()).orElseThrow();
             BigDecimal allocated = money(order.getInstructorAmount()).add(money(order.getPlatformAmount()));
             if (allocated.signum() <= 0) throw error(HttpStatus.CONFLICT, "Thiếu phân bổ doanh thu của đơn hàng");
-            BigDecimal reversal = refund.getAmount().multiply(order.getInstructorAmount()).divide(allocated, 2, RoundingMode.HALF_UP);
+            boolean grossFeeOrder =
+                order.getPricingSnapshot() != null && MAPPER.readTree(order.getPricingSnapshot()).path("schemaVersion").asInt() >= 3;
+            BigDecimal reversal = grossFeeOrder
+                ? refund.getAmount().multiply(order.getInstructorAmount()).divide(order.getFinalPrice(), 2, RoundingMode.HALF_UP)
+                : refund.getAmount().multiply(order.getInstructorAmount()).divide(allocated, 2, RoundingMode.HALF_UP);
+            var snapshot = MAPPER.readTree(order.getPricingSnapshot() == null ? "{}" : order.getPricingSnapshot());
+            BigDecimal taxReversal = grossFeeOrder
+                ? refund
+                      .getAmount()
+                      .multiply(snapshotAmount(snapshot.get("withheldTaxAmount")))
+                      .divide(order.getFinalPrice(), 0, RoundingMode.HALF_UP)
+                : BigDecimal.ZERO;
+            BigDecimal feeReversal = refund.getAmount().subtract(reversal).subtract(taxReversal);
+            BigDecimal feeVatReversal = grossFeeOrder
+                ? refund
+                      .getAmount()
+                      .multiply(snapshotAmount(snapshot.get("serviceFeeVatAmount")))
+                      .divide(order.getFinalPrice(), 0, RoundingMode.HALF_UP)
+                : BigDecimal.ZERO;
+            RefundDetails details = refundDetails(refund.getReason());
+            refund.setReason(
+                MAPPER.writeValueAsString(
+                    new RefundDetails(
+                        REFUND_DETAILS_FORMAT,
+                        details.reason(),
+                        details.bankCode(),
+                        details.bankAccount(),
+                        details.accountHolderName(),
+                        new RefundSettlement(reversal, feeReversal, feeVatReversal, taxReversal)
+                    )
+                )
+            );
             boolean released = "RELEASED".equals(sale.getStatus());
             change(wallet, released ? BigDecimal.ZERO : reversal.negate(), released ? reversal.negate() : BigDecimal.ZERO);
             entry(

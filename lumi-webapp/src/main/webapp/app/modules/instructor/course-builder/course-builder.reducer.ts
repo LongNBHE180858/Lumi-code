@@ -2,9 +2,10 @@ import { createAsyncThunk, createSlice, isPending, isRejected } from '@reduxjs/t
 import axios from 'axios';
 import { readVideoDuration } from './curriculum/lesson/video-duration';
 import { builderErrorStatus, builderErrorText } from './course-builder-error';
-import type { IChapter } from 'app/shared/model/chapter.model';
+import type { IChapter, IKnowledgeLinkRef } from 'app/shared/model/chapter.model';
 import type { ILesson } from 'app/shared/model/lesson.model';
 import type { ICourseMaterial } from 'app/shared/model/course-material.model';
+import type { IKnowledgeGraphNode } from 'app/shared/model/knowledge-graph.model';
 
 const API_BASE = '/api/instructor/courses';
 
@@ -76,6 +77,21 @@ export interface ILessonInput {
   title: string;
   description: string;
   isPreview: boolean;
+  knowledgeNodeId?: number | null;
+  knowledgeNodeIds?: number[];
+}
+
+export interface ISgkLessonOption {
+  knowledgeNodeId: number | null;
+  title: string;
+  orderIndex?: number | null;
+}
+
+export interface ISgkChapterOption {
+  knowledgeNodeId: number | null;
+  title: string;
+  semester?: number | null;
+  lessons: ISgkLessonOption[];
 }
 
 export interface IBuilderAggregate {
@@ -101,8 +117,16 @@ export interface IReviewSummary {
 export interface IReviewState {
   version: number;
   canSubmit: boolean;
-  checks: { code: string; tab: 'basic-info' | 'curriculum' | 'pricing'; label: string; required: boolean; complete: boolean }[];
+  checks: {
+    code: string;
+    tab: 'basic-info' | 'curriculum' | 'pricing' | 'account-settings';
+    label: string;
+    required: boolean;
+    complete: boolean;
+  }[];
   request?: IReviewSummary | null;
+  taxVerificationStatus?: string | null;
+  taxRejectionReason?: string | null;
 }
 
 export interface ISubmitReviewPayload {
@@ -131,6 +155,10 @@ export interface IQuestionDetailDTO {
   orderIndex: number;
   options: IOptionDTO[];
   similarQuestions?: IQuestionDetailDTO[];
+  knowledgeNodeId?: number;
+  knowledgeNodeTitle?: string;
+  knowledgeNodeIds?: number[];
+  knowledgeNodes?: IKnowledgeLinkRef[];
 }
 
 export interface IExamSummaryDTO {
@@ -172,6 +200,8 @@ export interface ICreateQuestionInput {
   orderIndex?: number;
   options: { content: string; isCorrect: boolean; orderIndex?: number }[];
   similarQuestions?: ICreateQuestionInput[];
+  knowledgeNodeId?: number;
+  knowledgeNodeIds?: number[];
 }
 
 // 1. ĐỊNH NGHĨA STATE CỦA COURSE BUILDER TRONG REDUX
@@ -183,6 +213,8 @@ export interface CourseBuilderState {
   data: IBuilderAggregate | null; // Cây dữ liệu Aggregate (course, chapters, lessons)
   errorMessage: string | null;
   lastSavedTime: string | null;
+  knowledgeNodes: IKnowledgeGraphNode[];
+  sgkOptions: ISgkChapterOption[];
 }
 
 const initialState: CourseBuilderState = {
@@ -193,6 +225,8 @@ const initialState: CourseBuilderState = {
   data: null,
   errorMessage: null,
   lastSavedTime: null,
+  knowledgeNodes: [],
+  sgkOptions: [],
 };
 
 export interface ILessonMediaTarget {
@@ -411,8 +445,26 @@ export const getIntroVideoPlaybackUrl = async (courseId: number) =>
 // Thêm chương
 export const createChapter = createAsyncThunk(
   'courseBuilder/create_chapter',
-  async ({ courseId, version, title }: { courseId: number; version: number; title: string }) => {
-    const response = await axios.post<IBuilderAggregate>(`${API_BASE}/${courseId}/chapters`, { version, title });
+  async ({
+    courseId,
+    version,
+    title,
+    knowledgeNodeId,
+    knowledgeNodeIds,
+  }: {
+    courseId: number;
+    version: number;
+    title: string;
+    knowledgeNodeId?: number | null;
+    knowledgeNodeIds?: number[];
+  }) => {
+    const body = {
+      version,
+      title,
+      ...(knowledgeNodeId !== undefined ? { knowledgeNodeId } : {}),
+      ...(knowledgeNodeIds !== undefined ? { knowledgeNodeIds } : {}),
+    };
+    const response = await axios.post<IBuilderAggregate>(`${API_BASE}/${courseId}/chapters`, body);
     return response.data;
   },
   writeOptions,
@@ -421,8 +473,28 @@ export const createChapter = createAsyncThunk(
 // Đổi tên chương
 export const updateChapter = createAsyncThunk(
   'courseBuilder/update_chapter',
-  async ({ courseId, chapterId, version, title }: { courseId: number; chapterId: number; version: number; title: string }) => {
-    const response = await axios.put<IBuilderAggregate>(`${API_BASE}/${courseId}/chapters/${chapterId}`, { version, title });
+  async ({
+    courseId,
+    chapterId,
+    version,
+    title,
+    knowledgeNodeId,
+    knowledgeNodeIds,
+  }: {
+    courseId: number;
+    chapterId: number;
+    version: number;
+    title: string;
+    knowledgeNodeId?: number | null;
+    knowledgeNodeIds?: number[];
+  }) => {
+    const body = {
+      version,
+      title,
+      ...(knowledgeNodeId !== undefined ? { knowledgeNodeId } : {}),
+      ...(knowledgeNodeIds !== undefined ? { knowledgeNodeIds } : {}),
+    };
+    const response = await axios.put<IBuilderAggregate>(`${API_BASE}/${courseId}/chapters/${chapterId}`, body);
     return response.data;
   },
   writeOptions,
@@ -706,6 +778,16 @@ export const deleteExamQuestion = createAsyncThunk(
     (await axios.delete<IExamDetailDTO>(`/api/instructor/courses/${courseId}/exams/${examId}/questions/${questionId}`)).data,
 );
 
+export const getCourseKnowledgeNodes = createAsyncThunk(
+  'courseBuilder/get_course_knowledge_nodes',
+  async (courseId: number) => (await axios.get<IKnowledgeGraphNode[]>(`/api/instructor/courses/${courseId}/knowledge-nodes`)).data,
+);
+
+export const getCourseSgkOptions = createAsyncThunk(
+  'courseBuilder/get_course_sgk_options',
+  async (courseId: number) => (await axios.get<ISgkChapterOption[]>(`/api/instructor/courses/${courseId}/sgk-options`)).data,
+);
+
 // 4. SLICE DEFINITION (LƯU VÀO REDUX STORE)
 // ==========================================
 export const CourseBuilderSlice = createSlice({
@@ -732,6 +814,12 @@ export const CourseBuilderSlice = createSlice({
         state.data = action.payload;
         state.errorMessage = null;
         state.errorStatus = null;
+      })
+      .addCase(getCourseKnowledgeNodes.fulfilled, (state, action) => {
+        state.knowledgeNodes = action.payload;
+      })
+      .addCase(getCourseSgkOptions.fulfilled, (state, action) => {
+        state.sgkOptions = action.payload;
       })
       // Khi bất kỳ API nào sửa đổi thành công -> cập nhật cây data mới nhất từ BE
       .addMatcher(

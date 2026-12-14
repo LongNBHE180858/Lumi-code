@@ -17,6 +17,14 @@ public interface CourseMaterialRepository extends JpaRepository<CourseMaterial, 
     List<CourseMaterial> findByLessonChapterCourseIdOrderByOrderIndexAscIdAsc(Long courseId);
     List<CourseMaterial> findByLessonIdOrderByOrderIndexAscIdAsc(Long lessonId);
 
+    @Query("""
+        select distinct m.lesson.id from CourseMaterial m
+        where m.lesson.chapter.course.id = :courseId
+          and m.lesson.status = com.lumi.domain.enumeration.RecordStatus.ACTIVE
+          and m.fileUrl is not null and trim(m.fileUrl) <> ''
+        """)
+    List<Long> findActiveLessonIdsWithMaterials(@Param("courseId") Long courseId);
+
     default Optional<CourseMaterial> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }

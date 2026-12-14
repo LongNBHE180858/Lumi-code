@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261130050000-1" author="lumi">
+        <sql>
+            ALTER TABLE class_members ADD COLUMN lesson_activity jsonb NOT NULL DEFAULT '{}'::jsonb;
+            ALTER TABLE classes ADD COLUMN announcements jsonb NOT NULL DEFAULT '[]'::jsonb;
+        </sql>
+        <sql splitStatements="false"><![CDATA[
+            DO $$
+            BEGIN
+                IF to_regclass('class_lesson_activity') IS NOT NULL THEN
+                    LOCK TABLE class_lesson_activity IN ACCESS EXCLUSIVE MODE;
+
+                    WITH lesson_states AS (
+                        SELECT member_id, jsonb_object_agg(material_id::text, jsonb_build_object(
+                            'pdf_page', pdf_page, 'video_second', video_second,
+                            'pdf_completed', pdf_completed, 'video_completed', video_completed
+                        )) AS payload
+                        FROM class_lesson_activity
+                        GROUP BY member_id
+                    )
+                    UPDATE class_members member SET lesson_activity = state.payload
+                    FROM lesson_states state WHERE member.id = state.member_id;
+
+                    IF EXISTS (
+                        SELECT 1 FROM class_lesson_activity old
+                        LEFT JOIN class_members member ON member.id = old.member_id
+                        WHERE (member.lesson_activity -> old.material_id::text) IS DISTINCT FROM jsonb_build_object(
+                            'pdf_page', old.pdf_page, 'video_second', old.video_second,
+                            'pdf_completed', old.pdf_completed, 'video_completed', old.video_completed
+                        )
+                    ) THEN
+                        RAISE EXCEPTION 'Class lesson activity was not fully copied';
+                    END IF;
+
+                    DROP TABLE class_lesson_activity;
+                END IF;
+
+                IF to_regclass('class_announcements') IS NOT NULL THEN
+                    LOCK TABLE class_announcements IN ACCESS EXCLUSIVE MODE;
+
+                    WITH class_notices AS (
+                        SELECT class_id, jsonb_agg(jsonb_build_object(
+                            'id', id, 'title', title, 'content', content, 'created_at', created_at
+                        ) ORDER BY id DESC) AS payload
+                        FROM class_announcements
+                        GROUP BY class_id
+                    )
+                    UPDATE classes classroom SET announcements = notice.payload
+                    FROM class_notices notice WHERE classroom.id = notice.class_id;
+
+                    IF EXISTS (
+                        SELECT 1 FROM class_announcements old
+                        LEFT JOIN classes classroom ON classroom.id = old.class_id
+                        WHERE (classroom.announcements @> jsonb_build_array(jsonb_build_object(
+                            'id', old.id, 'title', old.title, 'content', old.content, 'created_at', old.created_at
+                        ))) IS NOT TRUE
+                    ) THEN
+                        RAISE EXCEPTION 'Class announcements were not fully copied';
+                    END IF;
+
+                    DROP TABLE class_announcements;
+                END IF;
+            END $$;
+        ]]></sql>
+    </changeSet>
+</databaseChangeLog>

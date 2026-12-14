@@ -1,19 +1,17 @@
 import React from 'react';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import ClassProgress from './class-progress';
-import { getClassProgress } from 'app/shared/util/class-exam-api';
+import { getClassProgress, saveStudentProgressRemark } from 'app/shared/util/class-exam-api';
 import { getClassLearningProgress } from 'app/shared/util/classroom-api';
 
-vi.mock('app/shared/util/class-exam-api', () => ({ getClassProgress: vi.fn() }));
+vi.mock('app/shared/util/class-exam-api', () => ({ getClassProgress: vi.fn(), saveStudentProgressRemark: vi.fn() }));
 vi.mock('app/shared/util/classroom-api', () => ({
   getClassLearningProgress: vi.fn(),
   classroomError: (error: Error) => error.message,
 }));
-vi.mock('app/config/store', () => ({
-  useAppSelector: (selector: (state: { authentication: { account: { id: number } } }) => number) =>
-    selector({ authentication: { account: { id: 7 } } }),
-}));
+
+vi.mock('app/shared/util/class-activity-api', () => ({ getLessonCounts: vi.fn().mockResolvedValue([]) }));
 
 afterEach(() => {
   cleanup();
@@ -32,8 +30,7 @@ it('paginates students and resets to the first page when searching', async () =>
       completedExams: 1,
       totalExams: 1,
       averageScore: 75,
-      mistakes: 0,
-      details: [],
+      weakTopics: [],
     })),
   });
 
@@ -49,48 +46,10 @@ it('paginates students and resets to the first page when searching', async () =>
   expect(screen.getByText('Học sinh 10')).toBeTruthy();
 });
 
-it('expands long mistake reviews without a second paginator and keeps the remark editor accessible', async () => {
+it('shows only weak topics and their aggregates in the progress detail', async () => {
   vi.mocked(getClassLearningProgress).mockResolvedValue({ students: [] });
   vi.mocked(getClassProgress).mockResolvedValue({
     classAverageScore: 40,
-    totalExams: 1,
-    students: [
-      {
-        studentId: 11,
-        name: 'An',
-        completedExams: 1,
-        totalExams: 1,
-        averageScore: 40,
-        mistakes: 9,
-        details: Array.from({ length: 9 }, (_, index) => ({
-          examId: 4,
-          examTitle: 'Phương trình',
-          question: `Câu hỏi ${index + 1}?`,
-          selected: null,
-          correct: `${index + 1}`,
-          explanation: `Giải thích câu ${index + 1}.`,
-        })),
-      },
-    ],
-  });
-
-  render(<ClassProgress classId={3} />);
-  fireEvent.click(await screen.findByText('Xem câu sai và ghi nhận xét (9)'));
-  expect(screen.getByText('Câu hỏi 1?')).toBeTruthy();
-  expect(screen.queryByText('Câu hỏi 5?')).toBeNull();
-  expect(screen.queryByRole('navigation', { name: /Trang câu sai/ })).toBeNull();
-  expect(screen.getByLabelText('Nhận xét về kết quả học tập')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Xem thêm 4 câu' }));
-  expect(screen.getByText('Câu hỏi 5?')).toBeTruthy();
-  expect(screen.getByText('Câu hỏi 1?')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Thu gọn' }));
-  expect(screen.queryByText('Câu hỏi 5?')).toBeNull();
-});
-
-it('filters mistakes by exam when a student has results from multiple exams', async () => {
-  vi.mocked(getClassLearningProgress).mockResolvedValue({ students: [] });
-  vi.mocked(getClassProgress).mockResolvedValue({
-    classAverageScore: 50,
     totalExams: 2,
     students: [
       {
@@ -98,24 +57,21 @@ it('filters mistakes by exam when a student has results from multiple exams', as
         name: 'An',
         completedExams: 2,
         totalExams: 2,
-        averageScore: 50,
-        mistakes: 2,
-        details: [
-          { examId: 4, examTitle: 'Phân số', question: 'Câu phân số?', selected: null, correct: 'A', explanation: null },
-          { examId: 5, examTitle: 'Phương trình', question: 'Câu phương trình?', selected: null, correct: 'B', explanation: null },
-        ],
+        averageScore: 40,
+        weakTopics: [{ topic: 'Phân số', correctCount: 2, totalCount: 5 }],
       },
     ],
   });
 
   render(<ClassProgress classId={3} />);
-  fireEvent.click(await screen.findByText('Xem câu sai và ghi nhận xét (2)'));
-  fireEvent.change(screen.getByLabelText('Lọc theo bài kiểm tra'), { target: { value: '5' } });
-  expect(screen.getByText('Câu phương trình?')).toBeTruthy();
-  expect(screen.queryByText('Câu phân số?')).toBeNull();
+  fireEvent.click(await screen.findByText('Xem chủ đề cần ôn và ghi nhận xét'));
+  expect(screen.getByText('Phân số')).toBeTruthy();
+  expect(screen.getByText(/Đúng 2\/5 câu/)).toBeTruthy();
+  expect(screen.queryByText('Câu cần xem lại')).toBeNull();
+  expect(screen.queryByLabelText('Lọc theo bài kiểm tra')).toBeNull();
 });
 
-it('shows completion rate, filters students needing support and saves a local remark', async () => {
+it('shows completion rate, filters students needing support and saves a remark to the server', async () => {
   vi.mocked(getClassLearningProgress).mockResolvedValue({ students: [] });
   vi.mocked(getClassProgress).mockResolvedValue({
     classAverageScore: 70,
@@ -127,11 +83,15 @@ it('shows completion rate, filters students needing support and saves a local re
         completedExams: 1,
         totalExams: 2,
         averageScore: 40,
-        mistakes: 1,
-        details: [{ examId: 4, examTitle: 'Phân số', question: '1/2 + 1/2?', selected: '1/2', correct: '1', explanation: 'Cộng tử số.' }],
+        weakTopics: [{ topic: 'Phân số', correctCount: 0, totalCount: 1 }],
       },
-      { studentId: 12, name: 'Bình', completedExams: 2, totalExams: 2, averageScore: 100, mistakes: 0, details: [] },
+      { studentId: 12, name: 'Bình', completedExams: 2, totalExams: 2, averageScore: 100, weakTopics: [] },
     ],
+  });
+  vi.mocked(saveStudentProgressRemark).mockResolvedValue({
+    studentId: 11,
+    remark: 'Ôn lại phân số.',
+    updatedAt: '2026-11-30T02:50:00Z',
   });
 
   render(<ClassProgress classId={3} />);
@@ -139,24 +99,33 @@ it('shows completion rate, filters students needing support and saves a local re
   fireEvent.click(screen.getByLabelText('Chỉ xem học sinh cần hỗ trợ'));
   expect(screen.getByText('An')).toBeTruthy();
   expect(screen.queryByText('Bình')).toBeNull();
-  fireEvent.click(screen.getByText('Xem câu sai và ghi nhận xét (1)'));
-  expect(screen.getByText('1/2 + 1/2?')).toBeTruthy();
+  fireEvent.click(screen.getByText('Xem chủ đề cần ôn và ghi nhận xét'));
+  expect(screen.getByText('Phân số')).toBeTruthy();
   fireEvent.change(screen.getByLabelText('Nhận xét về kết quả học tập'), { target: { value: 'Ôn lại phân số.' } });
   fireEvent.click(screen.getByRole('button', { name: 'Lưu nhận xét' }));
-  expect(JSON.parse(window.localStorage.getItem('classroom-progress-notes:7:3') ?? '{}')['11']).toBe('Ôn lại phân số.');
+  await waitFor(() => expect(saveStudentProgressRemark).toHaveBeenCalledWith(3, 11, 'Ôn lại phân số.'));
+  expect(await screen.findByText('Đã lưu và gửi nhận xét tới học sinh.')).toBeTruthy();
 });
 
-it('explains why a student with repeated mistakes needs support', async () => {
+it('explains why a student with a weak topic needs support', async () => {
   vi.mocked(getClassLearningProgress).mockResolvedValue({ students: [] });
   vi.mocked(getClassProgress).mockResolvedValue({
     classAverageScore: 80,
     totalExams: 1,
-    students: [{ studentId: 11, name: 'An', completedExams: 1, totalExams: 1, averageScore: 80, mistakes: 3, details: [] }],
+    students: [
+      {
+        studentId: 11,
+        name: 'An',
+        completedExams: 1,
+        totalExams: 1,
+        averageScore: 80,
+        weakTopics: [{ topic: 'Phân số', correctCount: 0, totalCount: 3 }],
+      },
+    ],
   });
 
   render(<ClassProgress classId={3} />);
   expect(await screen.findByText('An')).toBeTruthy();
-  expect(screen.queryByText('Có từ 3 câu sai trong các lượt gần nhất')).toBeNull();
   fireEvent.click(screen.getByLabelText('Chỉ xem học sinh cần hỗ trợ'));
   expect(screen.getByText('An')).toBeTruthy();
 });

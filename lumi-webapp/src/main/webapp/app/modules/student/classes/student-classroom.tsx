@@ -12,6 +12,8 @@ import '../classroom.scss';
 import { useAppSelector } from 'app/config/store';
 import { getStudentExams, getStudentExamResults, type ExamResult, type ExamSummary } from 'app/shared/util/class-exam-api';
 import ClassroomMediaPreview from 'app/shared/components/classroom-media-preview';
+// import { ClassAnnouncements } from 'app/shared/components/class-announcements';
+import ClassroomLessonWorkspace from 'app/shared/components/classroom-lesson-workspace';
 
 export const StudentClassroom: React.FC = () => {
   const navigate = useNavigate();
@@ -26,17 +28,17 @@ export const StudentClassroom: React.FC = () => {
   const [draftNotice, setDraftNotice] = useState<string | null>(null);
   const [taskFile, setTaskFile] = useState<File | null>(null);
   const [fileInputKey, setFileInputKey] = useState(0);
-  const [resultUpdates, setResultUpdates] = useState<{ id: string; title: string; score: number; date: string }[]>([]);
+  // const [resultUpdates, setResultUpdates] = useState<{ id: string; title: string; score: number; date: string }[]>([]);
   const [inProgressExams, setInProgressExams] = useState<ExamSummary[]>([]);
   const [lessonPractices, setLessonPractices] = useState<ExamSummary[]>([]);
   const [practiceResults, setPracticeResults] = useState<Record<number, ExamResult[] | null>>({});
   const [practiceError, setPracticeError] = useState<string | null>(null);
-  const [readUpdateIds, setReadUpdateIds] = useState<string[]>([]);
-  const [tab, setTab] = useState<'overview' | 'lessons' | 'assignments' | 'updates'>('overview');
+  // const [readUpdateIds, setReadUpdateIds] = useState<string[]>([]);
+  const [tab, setTab] = useState<'overview' | 'lessons' | 'assignments'>('overview');
   const [now, setNow] = useState(() => Date.now());
   const accountId = useAppSelector(state => state.authentication.account.id);
   const taskKey = `classroom-task-drafts:${accountId}:${id}`;
-  const readUpdatesKey = `classroom-read-updates:${accountId}:${id}`;
+  // const readUpdatesKey = `classroom-read-updates:${accountId}:${id}`;
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
@@ -46,14 +48,14 @@ export const StudentClassroom: React.FC = () => {
   useEffect(() => {
     try {
       const drafts = JSON.parse(window.localStorage.getItem(taskKey) ?? '{}');
-      const read = JSON.parse(window.localStorage.getItem(readUpdatesKey) ?? '[]');
+      // const read = JSON.parse(window.localStorage.getItem(readUpdatesKey) ?? '[]');
       setTaskDrafts(drafts && typeof drafts === 'object' && !Array.isArray(drafts) ? drafts : {});
-      setReadUpdateIds(Array.isArray(read) ? read.filter((value): value is string => typeof value === 'string') : []);
+      // setReadUpdateIds(Array.isArray(read) ? read.filter((value): value is string => typeof value === 'string') : []);
     } catch {
       setTaskDrafts({});
-      setReadUpdateIds([]);
+      // setReadUpdateIds([]);
     }
-  }, [taskKey, readUpdatesKey]);
+  }, [taskKey]);
 
   useEffect(() => {
     if (!room) return;
@@ -74,6 +76,7 @@ export const StudentClassroom: React.FC = () => {
           }
         });
         setPracticeResults(nextPracticeResults);
+        /*
         setResultUpdates(
           results
             .flatMap((entry, index) =>
@@ -88,10 +91,11 @@ export const StudentClassroom: React.FC = () => {
             .sort((left, right) => Date.parse(right.date) - Date.parse(left.date))
             .slice(0, 5),
         );
+  */
       })
       .catch(() => {
         if (active) {
-          setResultUpdates([]);
+          // setResultUpdates([]);
           setInProgressExams([]);
           setLessonPractices([]);
           setPracticeError('Không tải được bài tập sau bài học. Vui lòng thử tải lại trang.');
@@ -111,12 +115,13 @@ export const StudentClassroom: React.FC = () => {
     if (!room) return;
     let active = true;
     setLoadingTaskSubmissions(true);
-    void Promise.all(room.assignments.map(task => getMyClassAssignmentSubmission(room.id, task.id)))
+    const textAssignments = room.assignments.filter(task => task.examId == null);
+    void Promise.all(textAssignments.map(task => getMyClassAssignmentSubmission(room.id, task.id)))
       .then(results => {
         if (!active) return;
         const found: Record<number, ClassAssignmentSubmission> = {};
         results.forEach((result, index) => {
-          if (result) found[room.assignments[index].id] = result;
+          if (result) found[textAssignments[index].id] = result;
         });
         setTaskSubmissions(found);
       })
@@ -129,7 +134,7 @@ export const StudentClassroom: React.FC = () => {
 
   const submitTask = async (taskId: number) => {
     if (!room) return;
-    const content = (taskDrafts[taskId] ?? '').trim();
+    const content = (taskDrafts[taskId] ?? (taskSubmissions[taskId]?.status === 'RETURNED' ? taskSubmissions[taskId].content : '')).trim();
     if (!content && !taskFile) {
       setDraftNotice('Hãy nhập câu trả lời hoặc chọn tệp bài làm trước khi nộp.');
       return;
@@ -158,12 +163,14 @@ export const StudentClassroom: React.FC = () => {
     }
   };
 
+  /*
   const markUpdateRead = (updateId: string) => {
     if (readUpdateIds.includes(updateId)) return;
     const updated = [...readUpdateIds, updateId];
     setReadUpdateIds(updated);
     window.localStorage.setItem(readUpdatesKey, JSON.stringify(updated));
   };
+  */
 
   useEffect(() => {
     const classId = Number(id);
@@ -182,10 +189,14 @@ export const StudentClassroom: React.FC = () => {
     .slice(0, 4);
   const undatedTasks = (room?.assignments ?? []).filter(task => !task.dueAt).slice(0, 4);
   const newLessons = (room?.lessons ?? []).filter(lesson => lesson.uploadedAt && now - new Date(lesson.uploadedAt).getTime() < 604800000);
-  const activeCompletedTaskIds = (room?.assignments ?? []).filter(task => Boolean(taskSubmissions[task.id])).map(task => task.id);
+  const activeCompletedTaskIds = (room?.assignments ?? [])
+    .filter(task => Boolean(taskSubmissions[task.id] && taskSubmissions[task.id].status !== 'RETURNED'))
+    .map(task => task.id);
   const taskProgress = room?.assignments.length ? Math.round((activeCompletedTaskIds.length / room.assignments.length) * 100) : 0;
   const selectedTask = room?.assignments.find(task => task.id === selectedTaskId);
-  const recentOverviewUpdates = [
+  const selectedSubmission = selectedTask ? taskSubmissions[selectedTask.id] : undefined;
+  const canEditTask = !selectedSubmission || selectedSubmission.status === 'RETURNED';
+  const upcomingAssignments = [
     ...upcoming.map(task => ({
       key: `task-${task.id}`,
       isNew: false,
@@ -200,6 +211,7 @@ export const StudentClassroom: React.FC = () => {
       subtitle: 'Không có hạn nộp',
       timestamp: 0,
     })),
+    /*
     ...[...newLessons]
       .sort((left, right) => Date.parse(right.uploadedAt ?? '1970-01-01') - Date.parse(left.uploadedAt ?? '1970-01-01'))
       .map(lesson => ({
@@ -209,12 +221,14 @@ export const StudentClassroom: React.FC = () => {
         subtitle: lesson.uploadedAt ? new Date(lesson.uploadedAt).toLocaleDateString('vi-VN') : '',
         timestamp: Date.parse(lesson.uploadedAt ?? '1970-01-01'),
       })),
+    */
   ]
     .sort((left, right) => right.timestamp - left.timestamp)
     .slice(0, 4);
   const recentLessons = [...(room?.lessons ?? [])]
     .sort((left, right) => Date.parse(right.uploadedAt ?? '1970-01-01') - Date.parse(left.uploadedAt ?? '1970-01-01'))
     .slice(0, 4);
+  /*
   const updates = [
     ...(room?.assignments ?? []).map(task => ({
       id: `task-${task.id}`,
@@ -239,6 +253,7 @@ export const StudentClassroom: React.FC = () => {
     })),
   ].sort((left, right) => Date.parse(right.date || '1970-01-01') - Date.parse(left.date || '1970-01-01'));
   const unreadCount = updates.filter(item => !readUpdateIds.includes(item.id)).length;
+  */
 
   return (
     <main className="classroom-page">
@@ -274,6 +289,11 @@ export const StudentClassroom: React.FC = () => {
             <button type="button" className={tab === 'assignments' ? 'active' : ''} onClick={() => setTab('assignments')}>
               Bài được giao <span>{room.assignments.length}</span>
             </button>
+            {/*
+            <button type="button" className={tab === 'updates' ? 'active' : ''} onClick={() => setTab('updates')}>
+              Cập nhật lớp
+            </button>
+            */}
             <button type="button" onClick={() => navigate(`/student/classes/${room.id}/exams`)}>
               Kiểm tra & ôn tập ↗
             </button>
@@ -299,6 +319,15 @@ export const StudentClassroom: React.FC = () => {
                   <small>Được thêm trong 7 ngày qua</small>
                 </div>
               </div>
+              {room.instructorRemark && (
+                <section className="classroom-student-remark-banner" aria-label="Nhận xét từ giáo viên">
+                  <div className="classroom-student-remark-head">
+                    <strong>💬 Nhận xét từ giáo viên</strong>
+                    {room.remarkUpdatedAt && <small>Cập nhật lúc {new Date(room.remarkUpdatedAt).toLocaleString('vi-VN')}</small>}
+                  </div>
+                  <p>{room.instructorRemark}</p>
+                </section>
+              )}
               {inProgressExams.length > 0 && (
                 <section className="classroom-panel" aria-label="Bài kiểm tra đang làm">
                   <div className="classroom-section-heading">
@@ -348,13 +377,10 @@ export const StudentClassroom: React.FC = () => {
                 </section>
                 <section className="classroom-panel">
                   <div className="classroom-section-heading">
-                    <div>
-                      <h2>Cập nhật & hạn nộp</h2>
-                      <p>Tổng hợp từ nội dung lớp, chưa có thông báo đẩy.</p>
-                    </div>
+                    <h2>Hạn nộp bài</h2>
                   </div>
-                  {recentOverviewUpdates.length === 0 && <p>Chưa có cập nhật trong lớp.</p>}
-                  {recentOverviewUpdates.map(item => (
+                  {upcomingAssignments.length === 0 && <p>Chưa có bài được giao.</p>}
+                  {upcomingAssignments.map(item => (
                     <div className="classroom-update-item" key={item.key}>
                       <span className={`classroom-update-dot${item.isNew ? ' is-new' : ''}`} />
                       <div>
@@ -397,149 +423,273 @@ export const StudentClassroom: React.FC = () => {
               <div className="classroom-section-heading">
                 <div>
                   <h2>Bài được giao</h2>
-                  <p>Xem yêu cầu, soạn câu trả lời và nộp cho giáo viên.</p>
+                  <p>Xem yêu cầu, soạn câu trả lời, đính kèm tệp và xem lại bài đã nộp cho giáo viên.</p>
                 </div>
                 <span className="classroom-count-badge">{room.assignments.length} bài</span>
               </div>
-              {room.assignments.length === 0 && <p>Giáo viên chưa giao bài tập.</p>}
-              {room.assignments.map(task => {
-                const dueTime = task.dueAt ? Date.parse(task.dueAt) : NaN;
-                const pending = !taskSubmissions[task.id];
-                const overdue = pending && Number.isFinite(dueTime) && dueTime <= now;
-                const dueSoon = pending && Number.isFinite(dueTime) && dueTime > now && dueTime - now <= 24 * 60 * 60 * 1000;
-                return (
-                  <div className={`classroom-row${overdue ? ' is-overdue' : dueSoon ? ' is-due-soon' : ''}`} key={task.id}>
-                    <div>
-                      <strong>{task.title}</strong>
-                      <small>{task.instructions || 'Không có hướng dẫn thêm.'}</small>
-                      <small>
-                        {taskSubmissions[task.id]
-                          ? taskSubmissions[task.id].status === 'GRADED'
-                            ? `Đã chấm: ${taskSubmissions[task.id].score}/100 điểm`
-                            : 'Đã nộp, chờ chấm'
-                          : taskDrafts[task.id]
-                            ? 'Có bản nháp trên thiết bị'
-                            : 'Chưa bắt đầu'}
-                      </small>
+              {room.assignments.length === 0 && <p className="classroom-empty-hint">Giáo viên chưa giao bài tập nào cho lớp.</p>}
+              <div className="classroom-assignment-list">
+                {room.assignments.map(task => {
+                  const isExamTask = task.examId != null;
+                  const submission = taskSubmissions[task.id];
+                  const dueTime = task.dueAt ? Date.parse(task.dueAt) : NaN;
+                  const pending = isExamTask ? task.examStatus !== 'COMPLETED' : !submission || submission.status === 'RETURNED';
+                  const overdue = pending && Number.isFinite(dueTime) && dueTime <= now;
+                  const dueSoon = pending && Number.isFinite(dueTime) && dueTime > now && dueTime - now <= 24 * 60 * 60 * 1000;
+                  const isActive = !isExamTask && selectedTaskId === task.id;
+                  const statusTone = isExamTask
+                    ? task.examStatus === 'COMPLETED'
+                      ? 'is-graded'
+                      : task.examStatus === 'IN_PROGRESS'
+                        ? 'is-draft'
+                        : 'is-pending'
+                    : submission
+                      ? submission.status === 'GRADED'
+                        ? 'is-graded'
+                        : 'is-submitted'
+                      : taskDrafts[task.id]
+                        ? 'is-draft'
+                        : 'is-pending';
+                  const statusText = isExamTask
+                    ? task.examStatus === 'COMPLETED'
+                      ? `Đã hoàn thành: ${task.examScore ?? 0}%`
+                      : task.examStatus === 'IN_PROGRESS'
+                        ? 'Đang làm dở'
+                        : 'Chưa làm'
+                    : submission
+                      ? submission.status === 'RETURNED'
+                        ? 'Cần nộp lại'
+                        : submission.status === 'GRADED'
+                          ? `Đã chấm: ${submission.score}/100 điểm`
+                          : 'Đã nộp, chờ chấm'
+                      : taskDrafts[task.id]
+                        ? 'Có bản nháp trên thiết bị'
+                        : 'Chưa bắt đầu';
+                  return (
+                    <div
+                      className={`classroom-row classroom-assignment-card${overdue ? ' is-overdue' : dueSoon ? ' is-due-soon' : ''}${isActive ? ' is-active' : ''}`}
+                      key={task.id}
+                    >
+                      <div className="classroom-assignment-card-main">
+                        <div className="classroom-assignment-card-title">
+                          <strong>{task.title}</strong>
+                          {task.assignedByParent && <span className="classroom-status-pill is-submitted">Phụ huynh giao</span>}
+                          <span className={`classroom-status-pill ${statusTone}`}>{statusText}</span>
+                        </div>
+                        <small className="classroom-assignment-desc">{task.instructions || 'Không có hướng dẫn thêm.'}</small>
+                        <div className="classroom-assignment-chips">
+                          {task.fileName && <span className="classroom-file-chip">📎 Đề bài: {task.fileName}</span>}
+                          {!isExamTask && submission?.attachments && submission.attachments.length > 0 && (
+                            <span className="classroom-file-chip is-submitted">📄 Đã nộp {submission.attachments.length} tệp</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="classroom-member-actions classroom-assignment-card-actions">
+                        <span className={`classroom-due-label${overdue ? ' is-overdue' : dueSoon ? ' is-due-soon' : ''}`}>
+                          {task.dueAt
+                            ? `${overdue ? 'Quá hạn' : dueSoon ? 'Sắp hết hạn' : 'Hạn'}: ${new Date(task.dueAt).toLocaleString('vi-VN')}`
+                            : 'Không có hạn'}
+                        </span>
+                        {isExamTask ? (
+                          task.examStatus === 'COMPLETED' && task.latestAttemptId != null ? (
+                            <button
+                              type="button"
+                              className="classroom-secondary-action"
+                              onClick={() =>
+                                navigate(`/student/classes/${room.id}/exams/${task.examId}/attempts/${task.latestAttemptId}/result`)
+                              }
+                            >
+                              Xem kết quả
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn-pill-primary"
+                              disabled={overdue}
+                              onClick={() => navigate(`/student/classes/${room.id}/exams/${task.examId}/take`)}
+                            >
+                              {task.examStatus === 'IN_PROGRESS' ? 'Tiếp tục làm' : 'Làm bài'}
+                            </button>
+                          )
+                        ) : (
+                          <button
+                            type="button"
+                            className="classroom-secondary-action"
+                            onClick={() => {
+                              setSelectedTaskId(task.id);
+                              setDraftNotice(null);
+                              setTaskFile(null);
+                              setFileInputKey(value => value + 1);
+                            }}
+                          >
+                            Soạn bài
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    <div className="classroom-member-actions">
-                      <span className={`classroom-due-label${overdue ? ' is-overdue' : dueSoon ? ' is-due-soon' : ''}`}>
-                        {task.dueAt
-                          ? `${overdue ? 'Quá hạn' : dueSoon ? 'Sắp hết hạn' : 'Hạn'}: ${new Date(task.dueAt).toLocaleString('vi-VN')}`
-                          : 'Không có hạn'}
-                      </span>
-                      <button
-                        type="button"
-                        className="classroom-secondary-action"
-                        onClick={() => {
-                          setSelectedTaskId(task.id);
-                          setDraftNotice(null);
-                          setTaskFile(null);
-                          setFileInputKey(value => value + 1);
-                        }}
-                      >
-                        Soạn bài
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
               {selectedTask && (
                 <div className="classroom-task-workspace">
-                  <div className="classroom-section-heading">
+                  <div className="classroom-section-heading classroom-task-header">
                     <div>
-                      <h3>{selectedTask.title}</h3>
-                      <p>{selectedTask.instructions || 'Giáo viên chưa thêm hướng dẫn.'}</p>
-                      {selectedTask.fileName && <p>Tệp đính kèm: {selectedTask.fileName}</p>}
+                      <div className="classroom-assignment-card-title">
+                        <h3>{selectedTask.title}</h3>
+                        {taskSubmissions[selectedTask.id] && (
+                          <span
+                            className={`classroom-status-pill ${
+                              taskSubmissions[selectedTask.id].status === 'GRADED' ? 'is-graded' : 'is-submitted'
+                            }`}
+                          >
+                            {selectedSubmission?.status === 'RETURNED'
+                              ? 'Cần nộp lại'
+                              : taskSubmissions[selectedTask.id].status === 'GRADED'
+                                ? `Đã chấm · ${taskSubmissions[selectedTask.id].score}/100`
+                                : 'Đã nộp, chờ chấm'}
+                          </span>
+                        )}
+                      </div>
+                      <p className="classroom-task-instructions">{selectedTask.instructions || 'Giáo viên chưa thêm hướng dẫn.'}</p>
                     </div>
                     <button type="button" className="classroom-outline-button" onClick={() => setSelectedTaskId(null)}>
                       Đóng
                     </button>
                   </div>
-                  {selectedTask.fileType && (
-                    <ClassroomMediaPreview
-                      classId={room.id}
-                      itemId={selectedTask.id}
-                      kind="assignment"
-                      fileType={selectedTask.fileType}
-                      title={selectedTask.title}
-                    />
-                  )}
-                  <label htmlFor="classroom-task-answer">Câu trả lời hoặc ghi chú của bạn</label>
-                  <textarea
-                    id="classroom-task-answer"
-                    value={taskDrafts[selectedTask.id] ?? ''}
-                    disabled={Boolean(taskSubmissions[selectedTask.id])}
-                    onChange={event => {
-                      setTaskDrafts(current => ({ ...current, [selectedTask.id]: event.target.value }));
-                      setDraftNotice(null);
-                    }}
-                    placeholder="Viết câu trả lời của bạn ở đây..."
-                  />
-                  <label htmlFor="classroom-task-file">Tệp bài làm (tùy chọn)</label>
-                  <input
-                    key={`${selectedTask.id}-${fileInputKey}`}
-                    id="classroom-task-file"
-                    type="file"
-                    accept=".pdf,.docx"
-                    disabled={Boolean(taskSubmissions[selectedTask.id]) || submittingTask}
-                    onChange={event => {
-                      setTaskFile(event.target.files?.[0] ?? null);
-                      setDraftNotice(null);
-                    }}
-                  />
-                  <small>PDF hoặc DOCX tối đa 25 MB. Tệp chỉ được tải lên khi bạn nộp bài.</small>
-                  {taskFile && (
-                    <button
-                      type="button"
-                      className="classroom-outline-button"
-                      onClick={() => {
-                        setTaskFile(null);
-                        setFileInputKey(value => value + 1);
-                      }}
-                    >
-                      Bỏ tệp đã chọn: {taskFile.name}
-                    </button>
-                  )}
-                  <div className="classroom-member-actions">
-                    <button
-                      type="button"
-                      disabled={Boolean(taskSubmissions[selectedTask.id])}
-                      onClick={() => saveTaskDraft(selectedTask.id)}
-                    >
-                      Lưu bản nháp
-                    </button>
-                    <button
-                      type="button"
-                      className="classroom-secondary-action"
-                      disabled={loadingTaskSubmissions || submittingTask || Boolean(taskSubmissions[selectedTask.id])}
-                      onClick={() => void submitTask(selectedTask.id)}
-                    >
-                      {submittingTask ? 'Đang nộp...' : 'Nộp cho giáo viên'}
-                    </button>
-                  </div>
-                  {taskSubmissions[selectedTask.id] && (
-                    <>
-                      <p className="classroom-notice">
-                        {taskSubmissions[selectedTask.id].status === 'GRADED'
-                          ? `Điểm: ${taskSubmissions[selectedTask.id].score}/100. Nhận xét: ${taskSubmissions[selectedTask.id].feedback || 'Không có'}`
-                          : 'Bài đã nộp, đang chờ giáo viên chấm.'}
-                      </p>
-                      {taskSubmissions[selectedTask.id].attachments?.map(file => (
-                        <div key={file.fileName}>
-                          <small>Tệp đã nộp: {file.fileName}</small>
-                          <ClassroomMediaPreview
-                            classId={room.id}
-                            assignmentId={selectedTask.id}
-                            itemId={taskSubmissions[selectedTask.id].id}
-                            kind="submission"
-                            fileType={file.fileType}
-                            title={file.fileName}
-                          />
+
+                  {(selectedTask.fileName || selectedTask.fileType) && (
+                    <div className="classroom-task-attachment-box">
+                      <div className="classroom-task-attachment-meta">
+                        <span className="classroom-task-attachment-icon">📄</span>
+                        <div>
+                          <strong>Tài liệu đề bài</strong>
+                          {selectedTask.fileName && <p>Tệp đính kèm: {selectedTask.fileName}</p>}
                         </div>
-                      ))}
-                    </>
+                      </div>
+                      {selectedTask.fileType && (
+                        <ClassroomMediaPreview
+                          classId={room.id}
+                          itemId={selectedTask.id}
+                          kind="assignment"
+                          fileType={selectedTask.fileType}
+                          title={selectedTask.fileName || selectedTask.title}
+                        />
+                      )}
+                    </div>
                   )}
+
+                  {taskSubmissions[selectedTask.id] && (
+                    <div
+                      className={`classroom-submission-result-card${
+                        taskSubmissions[selectedTask.id].status === 'GRADED' ? ' is-graded' : ''
+                      }`}
+                    >
+                      <div className="classroom-submission-result-head">
+                        <strong>Bài đã nộp của bạn</strong>
+                        {taskSubmissions[selectedTask.id].submittedAt && (
+                          <small>Nộp lúc {new Date(taskSubmissions[selectedTask.id].submittedAt).toLocaleString('vi-VN')}</small>
+                        )}
+                      </div>
+                      <p className="classroom-notice">
+                        {taskSubmissions[selectedTask.id].status === 'RETURNED'
+                          ? 'Giáo viên yêu cầu nộp lại: ' + (selectedSubmission?.feedback ?? '')
+                          : taskSubmissions[selectedTask.id].status === 'GRADED'
+                            ? `Điểm: ${taskSubmissions[selectedTask.id].score}/100. Nhận xét: ${taskSubmissions[selectedTask.id].feedback || 'Không có'}`
+                            : 'Bài đã nộp, đang chờ giáo viên chấm.'}
+                      </p>
+                      {taskSubmissions[selectedTask.id].attachments && taskSubmissions[selectedTask.id].attachments!.length > 0 && (
+                        <div className="classroom-submission-files">
+                          {taskSubmissions[selectedTask.id].attachments!.map(file => (
+                            <div className="classroom-task-attachment-box is-submitted" key={file.fileName}>
+                              <div className="classroom-task-attachment-meta">
+                                <span className="classroom-task-attachment-icon">📎</span>
+                                <div>
+                                  <small>Tệp đã nộp: {file.fileName}</small>
+                                  {file.sizeBytes > 0 && (
+                                    <span className="classroom-file-size">{(file.sizeBytes / 1024).toFixed(1)} KB</span>
+                                  )}
+                                </div>
+                              </div>
+                              <ClassroomMediaPreview
+                                classId={room.id}
+                                assignmentId={selectedTask.id}
+                                itemId={taskSubmissions[selectedTask.id].id}
+                                kind="submission"
+                                fileType={file.fileType}
+                                title={file.fileName}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="classroom-task-editor">
+                    <label htmlFor="classroom-task-answer">Câu trả lời hoặc ghi chú của bạn</label>
+                    <textarea
+                      id="classroom-task-answer"
+                      value={
+                        canEditTask
+                          ? (taskDrafts[selectedTask.id] ?? selectedSubmission?.content ?? '')
+                          : (selectedSubmission?.content ?? '')
+                      }
+                      disabled={!canEditTask}
+                      onChange={event => {
+                        setTaskDrafts(current => ({ ...current, [selectedTask.id]: event.target.value }));
+                        setDraftNotice(null);
+                      }}
+                      placeholder="Viết câu trả lời của bạn ở đây..."
+                    />
+                    <div className="classroom-task-upload-box">
+                      <label htmlFor="classroom-task-file">Tệp bài làm (tùy chọn)</label>
+                      <input
+                        key={`${selectedTask.id}-${fileInputKey}`}
+                        id="classroom-task-file"
+                        type="file"
+                        accept=".pdf,.docx"
+                        disabled={!canEditTask || submittingTask}
+                        onChange={event => {
+                          setTaskFile(event.target.files?.[0] ?? null);
+                          setDraftNotice(null);
+                        }}
+                      />
+                      <small>PDF hoặc DOCX tối đa 25 MB. Tệp chỉ được tải lên khi bạn nộp bài.</small>
+                      {taskFile && (
+                        <div className="classroom-selected-file-row">
+                          <span>📎 {taskFile.name}</span>
+                          <button
+                            type="button"
+                            className="classroom-outline-button"
+                            onClick={() => {
+                              setTaskFile(null);
+                              setFileInputKey(value => value + 1);
+                            }}
+                          >
+                            Bỏ tệp đã chọn: {taskFile.name}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    <div className="classroom-member-actions classroom-task-submit-bar">
+                      <button type="button" disabled={!canEditTask} onClick={() => saveTaskDraft(selectedTask.id)}>
+                        Lưu bản nháp
+                      </button>
+                      <button
+                        type="button"
+                        className="classroom-secondary-action"
+                        disabled={loadingTaskSubmissions || submittingTask || !canEditTask}
+                        onClick={() => void submitTask(selectedTask.id)}
+                      >
+                        {submittingTask
+                          ? 'Đang nộp...'
+                          : selectedSubmission?.status === 'RETURNED'
+                            ? 'Nộp lại cho giáo viên'
+                            : 'Nộp cho giáo viên'}
+                      </button>
+                    </div>
+                  </div>
+
                   {draftNotice && (
                     <p className="classroom-notice" role="status">
                       {draftNotice}
@@ -549,10 +699,14 @@ export const StudentClassroom: React.FC = () => {
                 </div>
               )}
               {!selectedTask && room.assignments.length > 0 && (
-                <p className="classroom-soft-note">Bạn có thể soạn bản nháp trên thiết bị, sau đó nộp bài cho giáo viên.</p>
+                <p className="classroom-soft-note">
+                  Chọn &ldquo;Soạn bài&rdquo; ở bất kỳ bài tập nào để xem đề, nộp tệp và theo dõi kết quả chấm.
+                </p>
               )}
             </section>
           )}
+          {/*
+          {tab === 'updates' && <ClassAnnouncements classId={room.id} />}
           {tab === 'updates' && (
             <section className="classroom-panel">
               <div className="classroom-section-heading">
@@ -588,109 +742,27 @@ export const StudentClassroom: React.FC = () => {
               <p className="classroom-soft-note">Thông báo được tổng hợp khi mở lớp; trạng thái đã đọc chỉ lưu trên trình duyệt này.</p>
             </section>
           )}
+          */}
           {tab === 'lessons' && (
             <section className="classroom-panel">
               <div className="classroom-section-heading">
                 <div>
                   <h2>Bài học & tài liệu</h2>
-                  <p>Theo đúng trình tự giáo viên đã sắp xếp.</p>
                 </div>
-                <span className="classroom-count-badge">{room.lessons.length} tài liệu</span>
+                <span className="classroom-count-badge">{room.lessons.length} bài học</span>
               </div>
-              {room.lessons.length === 0 && <p>Chưa có tài liệu bài học.</p>}
-              {practiceError && (
-                <p className="classroom-error" role="alert">
-                  {practiceError}
-                </p>
-              )}
-              {room.lessons.map((lesson, index) => {
-                const linkedPractices = lessonPractices.filter(exam => exam.materialId === lesson.id);
-                return (
-                  <div className="classroom-row classroom-lesson-row" key={lesson.id}>
-                    <div className="classroom-lesson-main">
-                      <span className="classroom-lesson-number">{String(index + 1).padStart(2, '0')}</span>
-                      <div className="classroom-lesson-info">
-                        <strong>{lesson.title}</strong>
-                        <small className={lesson.fileType === 'VIDEO' ? 'is-video' : 'is-pdf'}>{lesson.fileType}</small>
-                      </div>
-                      <ClassroomMediaPreview
-                        classId={room.id}
-                        itemId={lesson.id}
-                        kind="lesson"
-                        fileType={lesson.fileType}
-                        title={lesson.title}
-                      />
-                    </div>
-                    {linkedPractices.length > 0 && (
-                      <div className="classroom-lesson-practice">
-                        <div className="classroom-lesson-practice-heading">
-                          <span className="classroom-lesson-practice-tag">Luyện tập</span>
-                          <small>Củng cố kiến thức bài học</small>
-                        </div>
-                        <div className="classroom-lesson-practice-list">
-                          {linkedPractices.map(exam => {
-                            const results = practiceResults[exam.id];
-                            const latestResult = results?.reduce<ExamResult | null>(
-                              (latest, item) => (!latest || Date.parse(item.submittedAt) > Date.parse(latest.submittedAt) ? item : latest),
-                              null,
-                            );
-                            const canStart = exam.status === 'AVAILABLE' || exam.status === 'ACTIVE';
-                            const status =
-                              exam.inProgressAttemptId != null
-                                ? 'Đang làm'
-                                : {
-                                    AVAILABLE: 'Có thể làm',
-                                    ACTIVE: 'Có thể làm',
-                                    UPCOMING: 'Sắp mở',
-                                    COMPLETED: 'Đã hết lượt',
-                                    CLOSED: 'Đã đóng',
-                                    ARCHIVED: 'Đã lưu trữ',
-                                  }[exam.status];
-                            return (
-                              <div className="classroom-lesson-practice-item" key={exam.id}>
-                                <div className="classroom-lesson-practice-meta">
-                                  <strong>{exam.title}</strong>
-                                  <div className="classroom-lesson-practice-chips">
-                                    <span>{exam.questionCount} câu</span>
-                                    <span>{exam.durationMinutes ? `${exam.durationMinutes} phút` : 'Không giới hạn giờ'}</span>
-                                    <span className={`practice-status-dot${canStart ? ' is-open' : ''}`}>{status}</span>
-                                    {latestResult?.score != null && (
-                                      <span className="practice-score-pill">Điểm gần nhất: {latestResult.score}%</span>
-                                    )}
-                                  </div>
-                                  {results === null && <small>Không tải được kết quả luyện tập.</small>}
-                                </div>
-                                <div className="classroom-lesson-practice-actions">
-                                  {canStart && (
-                                    <button
-                                      type="button"
-                                      className="btn-pill-primary"
-                                      onClick={() => navigate(`/student/classes/${room.id}/exams/${exam.id}/take`)}
-                                    >
-                                      {exam.inProgressAttemptId != null ? 'Tiếp tục làm' : 'Luyện tập'}
-                                    </button>
-                                  )}
-                                  {latestResult && (
-                                    <button
-                                      type="button"
-                                      className="classroom-secondary-action"
-                                      onClick={() =>
-                                        navigate(`/student/classes/${room.id}/exams/${exam.id}/attempts/${latestResult.attemptId}/result`)
-                                      }
-                                    >
-                                      Xem kết quả
-                                    </button>
-                                  )}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+              <ClassroomLessonWorkspace
+                classId={room.id}
+                lessons={room.lessons}
+                lessonPractices={lessonPractices}
+                practiceError={practiceError}
+                mode="student"
+                practiceResults={practiceResults}
+                onStartPractice={examId => navigate(`/student/classes/${room.id}/exams/${examId}/take`)}
+                onViewPracticeResult={(examId, attemptId) =>
+                  navigate(`/student/classes/${room.id}/exams/${examId}/attempts/${attemptId}/result`)
+                }
+              />
             </section>
           )}
         </>

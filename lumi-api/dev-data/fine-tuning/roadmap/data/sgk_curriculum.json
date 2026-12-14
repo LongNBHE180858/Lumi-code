@@ -1,0 +1,4933 @@
+{
+  "source": "SgkCurriculumCatalog.java",
+  "curriculumStandard": "GDPT 2018 - Kết nối tri thức với cuộc sống",
+  "stats": {
+    "subjectSemesterUnits": 30,
+    "totalChapters": 124,
+    "totalLessons": 446
+  },
+  "curricula": [
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 1,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 1: Các số từ 0 đến 10",
+          "lessons": [
+            {
+              "nodeId": 1001,
+              "orderIndex": 1,
+              "title": "Bài 1: Các số 0, 1, 2, 3, 4, 5",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1002,
+              "orderIndex": 2,
+              "title": "Bài 2: Bé hơn, dấu <. Nhiều hơn, ít hơn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Các số 0, 1, 2, 3, 4, 5"
+              ]
+            },
+            {
+              "nodeId": 1003,
+              "orderIndex": 3,
+              "title": "Bài 3: Lớn hơn, dấu >. Bằng nhau, dấu =",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Bé hơn, dấu <. Nhiều hơn, ít hơn"
+              ]
+            },
+            {
+              "nodeId": 1004,
+              "orderIndex": 4,
+              "title": "Bài 4: So sánh số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Lớn hơn, dấu >. Bằng nhau, dấu ="
+              ]
+            },
+            {
+              "nodeId": 1005,
+              "orderIndex": 5,
+              "title": "Bài 5: Mấy và mấy",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: So sánh số"
+              ]
+            },
+            {
+              "nodeId": 1006,
+              "orderIndex": 6,
+              "title": "Bài 6: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 4: So sánh số",
+                "Bài 5: Mấy và mấy"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 2: Làm quen với một số hình khối",
+          "lessons": [
+            {
+              "nodeId": 1007,
+              "orderIndex": 1,
+              "title": "Bài 7: Hình vuông, hình tròn, hình tam giác, hình chữ nhật",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Mấy và mấy"
+              ]
+            },
+            {
+              "nodeId": 1008,
+              "orderIndex": 2,
+              "title": "Bài 8: Khối lập phương, khối hộp chữ nhật",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Hình vuông, hình tròn, hình tam giác, hình chữ nhật"
+              ]
+            },
+            {
+              "nodeId": 1009,
+              "orderIndex": 3,
+              "title": "Bài 9: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 7: Hình vuông, hình tròn, hình tam giác, hình chữ nhật",
+                "Bài 8: Khối lập phương, khối hộp chữ nhật"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 3: Phép cộng trong phạm vi 10",
+          "lessons": [
+            {
+              "nodeId": 1010,
+              "orderIndex": 1,
+              "title": "Bài 10: Phép cộng trong phạm vi 10",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Khối lập phương, khối hộp chữ nhật"
+              ]
+            },
+            {
+              "nodeId": 1011,
+              "orderIndex": 2,
+              "title": "Bài 11: Bảng cộng trong phạm vi 10",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Phép cộng trong phạm vi 10"
+              ]
+            },
+            {
+              "nodeId": 1012,
+              "orderIndex": 3,
+              "title": "Bài 12: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 10: Phép cộng trong phạm vi 10",
+                "Bài 11: Bảng cộng trong phạm vi 10"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 4: Phép trừ trong phạm vi 10",
+          "lessons": [
+            {
+              "nodeId": 1013,
+              "orderIndex": 1,
+              "title": "Bài 13: Phép trừ trong phạm vi 10",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Bảng cộng trong phạm vi 10"
+              ]
+            },
+            {
+              "nodeId": 1014,
+              "orderIndex": 2,
+              "title": "Bài 14: Bảng trừ trong phạm vi 10",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Phép trừ trong phạm vi 10"
+              ]
+            },
+            {
+              "nodeId": 1015,
+              "orderIndex": 3,
+              "title": "Bài 15: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 13: Phép trừ trong phạm vi 10",
+                "Bài 14: Bảng trừ trong phạm vi 10"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chủ đề 5: Ôn tập học kì 1",
+          "lessons": [
+            {
+              "nodeId": 1016,
+              "orderIndex": 1,
+              "title": "Bài 16: Ôn tập các số trong phạm vi 10",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1017,
+              "orderIndex": 2,
+              "title": "Bài 17: Ôn tập phép cộng, phép trừ trong phạm vi 10",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1018,
+              "orderIndex": 3,
+              "title": "Bài 18: Ôn tập hình học",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1019,
+              "orderIndex": 4,
+              "title": "Bài 19: Ôn tập chung",
+              "isReview": true,
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 1,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 6: Các số đến 20",
+          "lessons": [
+            {
+              "nodeId": 1020,
+              "orderIndex": 1,
+              "title": "Bài 20: Các số từ 11 đến 20",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1021,
+              "orderIndex": 2,
+              "title": "Bài 21: Phép cộng trong phạm vi 20",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Các số từ 11 đến 20"
+              ]
+            },
+            {
+              "nodeId": 1022,
+              "orderIndex": 3,
+              "title": "Bài 22: Phép trừ trong phạm vi 20",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Phép cộng trong phạm vi 20"
+              ]
+            },
+            {
+              "nodeId": 1023,
+              "orderIndex": 4,
+              "title": "Bài 23: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 21: Phép cộng trong phạm vi 20",
+                "Bài 22: Phép trừ trong phạm vi 20"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 7: Độ dài và đo độ dài",
+          "lessons": [
+            {
+              "nodeId": 1024,
+              "orderIndex": 1,
+              "title": "Bài 24: Dài hơn, ngắn hơn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Phép trừ trong phạm vi 20"
+              ]
+            },
+            {
+              "nodeId": 1025,
+              "orderIndex": 2,
+              "title": "Bài 25: Đo độ dài bằng đơn vị tự quy ước",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Dài hơn, ngắn hơn"
+              ]
+            },
+            {
+              "nodeId": 1026,
+              "orderIndex": 3,
+              "title": "Bài 26: Xăng-ti-mét. Đo độ dài",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Đo độ dài bằng đơn vị tự quy ước"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 8: Phép cộng, phép trừ trong phạm vi 100",
+          "lessons": [
+            {
+              "nodeId": 1027,
+              "orderIndex": 1,
+              "title": "Bài 27: Các số tròn chục",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Xăng-ti-mét. Đo độ dài"
+              ]
+            },
+            {
+              "nodeId": 1028,
+              "orderIndex": 2,
+              "title": "Bài 28: Phép cộng số tròn chục",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Các số tròn chục"
+              ]
+            },
+            {
+              "nodeId": 1029,
+              "orderIndex": 3,
+              "title": "Bài 29: Phép trừ số tròn chục",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Phép cộng số tròn chục"
+              ]
+            },
+            {
+              "nodeId": 1030,
+              "orderIndex": 4,
+              "title": "Bài 30: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 28: Phép cộng số tròn chục",
+                "Bài 29: Phép trừ số tròn chục"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 9: Thời gian và giờ",
+          "lessons": [
+            {
+              "nodeId": 1031,
+              "orderIndex": 1,
+              "title": "Bài 31: Hôm qua, hôm nay, ngày mai",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Phép trừ số tròn chục"
+              ]
+            },
+            {
+              "nodeId": 1032,
+              "orderIndex": 2,
+              "title": "Bài 32: Đồng hồ - Xem giờ đúng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 31: Hôm qua, hôm nay, ngày mai"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chủ đề 10: Ôn tập cuối năm",
+          "lessons": [
+            {
+              "nodeId": 1033,
+              "orderIndex": 1,
+              "title": "Bài 33: Ôn tập các số trong phạm vi 100",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1034,
+              "orderIndex": 2,
+              "title": "Bài 34: Ôn tập phép cộng, phép trừ trong phạm vi 100",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1035,
+              "orderIndex": 3,
+              "title": "Bài 35: Ôn tập chung cuối năm",
+              "isReview": true,
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 2,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 1: Ôn tập và bổ sung",
+          "lessons": [
+            {
+              "nodeId": 1036,
+              "orderIndex": 1,
+              "title": "Bài 1: Ôn tập các số đến 100",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1037,
+              "orderIndex": 2,
+              "title": "Bài 2: Tia số. Số liền trước, số liền sau",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1038,
+              "orderIndex": 3,
+              "title": "Bài 3: Các thành phần của phép cộng, phép trừ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Tia số. Số liền trước, số liền sau"
+              ]
+            },
+            {
+              "nodeId": 1039,
+              "orderIndex": 4,
+              "title": "Bài 4: Hơn, kém nhau bao nhiêu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Các thành phần của phép cộng, phép trừ"
+              ]
+            },
+            {
+              "nodeId": 1040,
+              "orderIndex": 5,
+              "title": "Bài 5: Ôn tập phép cộng, phép trừ không nhớ trong phạm vi 100",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 3: Các thành phần của phép cộng, phép trừ",
+                "Bài 4: Hơn, kém nhau bao nhiêu"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 2: Phép cộng, phép trừ qua 10 trong phạm vi 20",
+          "lessons": [
+            {
+              "nodeId": 1041,
+              "orderIndex": 1,
+              "title": "Bài 6: Điểm. Đoạn thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Hơn, kém nhau bao nhiêu"
+              ]
+            },
+            {
+              "nodeId": 1042,
+              "orderIndex": 2,
+              "title": "Bài 7: Bảng cộng (qua 10)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Điểm. Đoạn thẳng"
+              ]
+            },
+            {
+              "nodeId": 1043,
+              "orderIndex": 3,
+              "title": "Bài 8: Bảng trừ (qua 10)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Bảng cộng (qua 10)"
+              ]
+            },
+            {
+              "nodeId": 1044,
+              "orderIndex": 4,
+              "title": "Bài 9: Bài toán về nhiều hơn, ít hơn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Bảng trừ (qua 10)"
+              ]
+            },
+            {
+              "nodeId": 1045,
+              "orderIndex": 5,
+              "title": "Bài 10: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 8: Bảng trừ (qua 10)",
+                "Bài 9: Bài toán về nhiều hơn, ít hơn"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 3: Làm quen với hình phẳng",
+          "lessons": [
+            {
+              "nodeId": 1046,
+              "orderIndex": 1,
+              "title": "Bài 11: Đường thẳng, đường cong",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Bài toán về nhiều hơn, ít hơn"
+              ]
+            },
+            {
+              "nodeId": 1047,
+              "orderIndex": 2,
+              "title": "Bài 12: Độ dài đoạn thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Đường thẳng, đường cong"
+              ]
+            },
+            {
+              "nodeId": 1048,
+              "orderIndex": 3,
+              "title": "Bài 13: Thực hành gấp, cắt, ghép hình phẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Độ dài đoạn thẳng"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 4: Phép cộng, phép trừ có nhớ trong phạm vi 100",
+          "lessons": [
+            {
+              "nodeId": 1049,
+              "orderIndex": 1,
+              "title": "Bài 14: Phép cộng có nhớ trong phạm vi 100",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Thực hành gấp, cắt, ghép hình phẳng"
+              ]
+            },
+            {
+              "nodeId": 1050,
+              "orderIndex": 2,
+              "title": "Bài 15: Phép trừ có nhớ trong phạm vi 100",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Phép cộng có nhớ trong phạm vi 100"
+              ]
+            },
+            {
+              "nodeId": 1051,
+              "orderIndex": 3,
+              "title": "Bài 16: Luyện tập chung phép tính có nhớ",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 14: Phép cộng có nhớ trong phạm vi 100",
+                "Bài 15: Phép trừ có nhớ trong phạm vi 100"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chủ đề 5: Ôn tập học kì 1",
+          "lessons": [
+            {
+              "nodeId": 1052,
+              "orderIndex": 1,
+              "title": "Bài 17: Ôn tập các số và phép tính trong phạm vi 100",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1053,
+              "orderIndex": 2,
+              "title": "Bài 18: Ôn tập hình học và đo lường",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1054,
+              "orderIndex": 3,
+              "title": "Bài 19: Ôn tập chung học kì 1",
+              "isReview": true,
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 2,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 6: Ngày - giờ, ngày - tháng",
+          "lessons": [
+            {
+              "nodeId": 1055,
+              "orderIndex": 1,
+              "title": "Bài 20: Ngày - giờ",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1056,
+              "orderIndex": 2,
+              "title": "Bài 21: Ngày - tháng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Ngày - giờ"
+              ]
+            },
+            {
+              "nodeId": 1057,
+              "orderIndex": 3,
+              "title": "Bài 22: Luyện tập chung thời gian",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 20: Ngày - giờ",
+                "Bài 21: Ngày - tháng"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 7: Phép nhân và phép chia",
+          "lessons": [
+            {
+              "nodeId": 1058,
+              "orderIndex": 1,
+              "title": "Bài 23: Phép nhân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Ngày - tháng"
+              ]
+            },
+            {
+              "nodeId": 1059,
+              "orderIndex": 2,
+              "title": "Bài 24: Thừa số, tích",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Phép nhân"
+              ]
+            },
+            {
+              "nodeId": 1060,
+              "orderIndex": 3,
+              "title": "Bài 25: Bảng nhân 2, bảng nhân 5",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Thừa số, tích"
+              ]
+            },
+            {
+              "nodeId": 1061,
+              "orderIndex": 4,
+              "title": "Bài 26: Phép chia",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Bảng nhân 2, bảng nhân 5"
+              ]
+            },
+            {
+              "nodeId": 1062,
+              "orderIndex": 5,
+              "title": "Bài 27: Số bị chia, số chia, thương",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Phép chia"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 8: Các số trong phạm vi 1000",
+          "lessons": [
+            {
+              "nodeId": 1063,
+              "orderIndex": 1,
+              "title": "Bài 28: Đơn vị, chục, trăm, nghìn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Số bị chia, số chia, thương"
+              ]
+            },
+            {
+              "nodeId": 1064,
+              "orderIndex": 2,
+              "title": "Bài 29: Các số có ba chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Đơn vị, chục, trăm, nghìn"
+              ]
+            },
+            {
+              "nodeId": 1065,
+              "orderIndex": 3,
+              "title": "Bài 30: So sánh các số có ba chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Các số có ba chữ số"
+              ]
+            },
+            {
+              "nodeId": 1066,
+              "orderIndex": 4,
+              "title": "Bài 31: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 29: Các số có ba chữ số",
+                "Bài 30: So sánh các số có ba chữ số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 9: Độ dài và đơn vị đo độ dài",
+          "lessons": [
+            {
+              "nodeId": 1067,
+              "orderIndex": 1,
+              "title": "Bài 32: Đề-xi-mét, mét, ki-lô-mét",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 30: So sánh các số có ba chữ số"
+              ]
+            },
+            {
+              "nodeId": 1068,
+              "orderIndex": 2,
+              "title": "Bài 33: Thực hành đo độ dài",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 32: Đề-xi-mét, mét, ki-lô-mét"
+              ]
+            },
+            {
+              "nodeId": 1069,
+              "orderIndex": 3,
+              "title": "Bài 34: Luyện tập đo lường",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 33: Thực hành đo độ dài"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chủ đề 10: Phép cộng, phép trừ trong phạm vi 1000",
+          "lessons": [
+            {
+              "nodeId": 1070,
+              "orderIndex": 1,
+              "title": "Bài 35: Phép cộng không nhớ trong phạm vi 1000",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 34: Luyện tập đo lường"
+              ]
+            },
+            {
+              "nodeId": 1071,
+              "orderIndex": 2,
+              "title": "Bài 36: Phép trừ không nhớ trong phạm vi 1000",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 35: Phép cộng không nhớ trong phạm vi 1000"
+              ]
+            },
+            {
+              "nodeId": 1072,
+              "orderIndex": 3,
+              "title": "Bài 37: Phép cộng, trừ có nhớ trong phạm vi 1000",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 36: Phép trừ không nhớ trong phạm vi 1000"
+              ]
+            },
+            {
+              "nodeId": 1073,
+              "orderIndex": 4,
+              "title": "Bài 38: Ôn tập cuối năm",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 36: Phép trừ không nhớ trong phạm vi 1000",
+                "Bài 37: Phép cộng, trừ có nhớ trong phạm vi 1000"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 3,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 1: Bảng nhân, bảng chia",
+          "lessons": [
+            {
+              "nodeId": 1074,
+              "orderIndex": 1,
+              "title": "Bài 1: Ôn tập phép nhân, phép chia",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1075,
+              "orderIndex": 2,
+              "title": "Bài 2: Bảng nhân 6, bảng chia 6",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1076,
+              "orderIndex": 3,
+              "title": "Bài 3: Bảng nhân 7, bảng chia 7",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Bảng nhân 6, bảng chia 6"
+              ]
+            },
+            {
+              "nodeId": 1077,
+              "orderIndex": 4,
+              "title": "Bài 4: Bảng nhân 8, bảng chia 8",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Bảng nhân 7, bảng chia 7"
+              ]
+            },
+            {
+              "nodeId": 1078,
+              "orderIndex": 5,
+              "title": "Bài 5: Bảng nhân 9, bảng chia 9",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Bảng nhân 8, bảng chia 8"
+              ]
+            },
+            {
+              "nodeId": 1079,
+              "orderIndex": 6,
+              "title": "Bài 6: Luyện tập chung bảng nhân, chia",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 4: Bảng nhân 8, bảng chia 8",
+                "Bài 5: Bảng nhân 9, bảng chia 9"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 2: Góc, tam giác, tứ giác",
+          "lessons": [
+            {
+              "nodeId": 1080,
+              "orderIndex": 1,
+              "title": "Bài 7: Góc vuông, góc không vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Bảng nhân 9, bảng chia 9"
+              ]
+            },
+            {
+              "nodeId": 1081,
+              "orderIndex": 2,
+              "title": "Bài 8: Tam giác, tứ giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Góc vuông, góc không vuông"
+              ]
+            },
+            {
+              "nodeId": 1082,
+              "orderIndex": 3,
+              "title": "Bài 9: Chu vi hình tam giác, hình tứ giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Tam giác, tứ giác"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 3: Phép nhân, phép chia trong phạm vi 1000",
+          "lessons": [
+            {
+              "nodeId": 1083,
+              "orderIndex": 1,
+              "title": "Bài 10: Nhân số có hai chữ số với số có một chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Chu vi hình tam giác, hình tứ giác"
+              ]
+            },
+            {
+              "nodeId": 1084,
+              "orderIndex": 2,
+              "title": "Bài 11: Chia số có hai chữ số cho số có một chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Nhân số có hai chữ số với số có một chữ số"
+              ]
+            },
+            {
+              "nodeId": 1085,
+              "orderIndex": 3,
+              "title": "Bài 12: Luyện tập chung phép nhân, chia",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 10: Nhân số có hai chữ số với số có một chữ số",
+                "Bài 11: Chia số có hai chữ số cho số có một chữ số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 4: Đơn vị đo độ dài, khối lượng, dung tích",
+          "lessons": [
+            {
+              "nodeId": 1086,
+              "orderIndex": 1,
+              "title": "Bài 13: Mi-li-mét",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Chia số có hai chữ số cho số có một chữ số"
+              ]
+            },
+            {
+              "nodeId": 1087,
+              "orderIndex": 2,
+              "title": "Bài 14: Gam",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Mi-li-mét"
+              ]
+            },
+            {
+              "nodeId": 1088,
+              "orderIndex": 3,
+              "title": "Bài 15: Mi-li-lít",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Gam"
+              ]
+            },
+            {
+              "nodeId": 1089,
+              "orderIndex": 4,
+              "title": "Bài 16: Luyện tập chung đo lường",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 14: Gam",
+                "Bài 15: Mi-li-lít"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chủ đề 5: Ôn tập học kì 1",
+          "lessons": [
+            {
+              "nodeId": 1090,
+              "orderIndex": 1,
+              "title": "Bài 17: Ôn tập phép nhân, phép chia trong phạm vi 1000",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1091,
+              "orderIndex": 2,
+              "title": "Bài 18: Ôn tập hình học và đo lường",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1092,
+              "orderIndex": 3,
+              "title": "Bài 19: Ôn tập chung học kì 1",
+              "isReview": true,
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 3,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 6: Các số trong phạm vi 10 000",
+          "lessons": [
+            {
+              "nodeId": 1093,
+              "orderIndex": 1,
+              "title": "Bài 20: Các số có bốn chữ số",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1094,
+              "orderIndex": 2,
+              "title": "Bài 21: So sánh các số trong phạm vi 10 000",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Các số có bốn chữ số"
+              ]
+            },
+            {
+              "nodeId": 1095,
+              "orderIndex": 3,
+              "title": "Bài 22: Điểm ở giữa, trung điểm của đoạn thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: So sánh các số trong phạm vi 10 000"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 7: Phép cộng, phép trừ trong phạm vi 10 000",
+          "lessons": [
+            {
+              "nodeId": 1096,
+              "orderIndex": 1,
+              "title": "Bài 23: Phép cộng trong phạm vi 10 000",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Điểm ở giữa, trung điểm của đoạn thẳng"
+              ]
+            },
+            {
+              "nodeId": 1097,
+              "orderIndex": 2,
+              "title": "Bài 24: Phép trừ trong phạm vi 10 000",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Phép cộng trong phạm vi 10 000"
+              ]
+            },
+            {
+              "nodeId": 1098,
+              "orderIndex": 3,
+              "title": "Bài 25: Luyện tập chung",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 23: Phép cộng trong phạm vi 10 000",
+                "Bài 24: Phép trừ trong phạm vi 10 000"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 8: Chu vi và diện tích một số hình phẳng",
+          "lessons": [
+            {
+              "nodeId": 1099,
+              "orderIndex": 1,
+              "title": "Bài 26: Chu vi hình chữ nhật, hình vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Phép trừ trong phạm vi 10 000"
+              ]
+            },
+            {
+              "nodeId": 1100,
+              "orderIndex": 2,
+              "title": "Bài 27: Diện tích một hình. Xăng-ti-mét vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Chu vi hình chữ nhật, hình vuông"
+              ]
+            },
+            {
+              "nodeId": 1101,
+              "orderIndex": 3,
+              "title": "Bài 28: Diện tích hình chữ nhật, hình vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Diện tích một hình. Xăng-ti-mét vuông"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 9: Các số trong phạm vi 100 000",
+          "lessons": [
+            {
+              "nodeId": 1102,
+              "orderIndex": 1,
+              "title": "Bài 29: Các số có năm chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Diện tích hình chữ nhật, hình vuông"
+              ]
+            },
+            {
+              "nodeId": 1103,
+              "orderIndex": 2,
+              "title": "Bài 30: Phép nhân, chia trong phạm vi 100 000",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Các số có năm chữ số"
+              ]
+            },
+            {
+              "nodeId": 1104,
+              "orderIndex": 3,
+              "title": "Bài 31: Ôn tập cuối năm",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 29: Các số có năm chữ số",
+                "Bài 30: Phép nhân, chia trong phạm vi 100 000"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 4,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 1: Ôn tập và bổ sung",
+          "lessons": [
+            {
+              "nodeId": 1105,
+              "orderIndex": 1,
+              "title": "Bài 1: Ôn tập các số đến 100 000",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1106,
+              "orderIndex": 2,
+              "title": "Bài 2: Ôn tập các phép tính trong phạm vi 100 000",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1107,
+              "orderIndex": 3,
+              "title": "Bài 3: Các số có nhiều chữ số",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1108,
+              "orderIndex": 4,
+              "title": "Bài 4: Dãy số tự nhiên và so sánh các số tự nhiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Các số có nhiều chữ số"
+              ]
+            },
+            {
+              "nodeId": 1109,
+              "orderIndex": 5,
+              "title": "Bài 5: Luyện tập chung chủ đề 1",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 3: Các số có nhiều chữ số",
+                "Bài 4: Dãy số tự nhiên và so sánh các số tự nhiên"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 2: Góc và đơn vị đo góc. Đường thẳng vuông góc, song song",
+          "lessons": [
+            {
+              "nodeId": 1110,
+              "orderIndex": 1,
+              "title": "Bài 6: Góc nhọn, góc tù, góc bẹt",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Dãy số tự nhiên và so sánh các số tự nhiên"
+              ]
+            },
+            {
+              "nodeId": 1111,
+              "orderIndex": 2,
+              "title": "Bài 7: Đo góc, đơn vị đo góc độ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Góc nhọn, góc tù, góc bẹt"
+              ]
+            },
+            {
+              "nodeId": 1112,
+              "orderIndex": 3,
+              "title": "Bài 8: Hai đường thẳng vuông góc",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Đo góc, đơn vị đo góc độ"
+              ]
+            },
+            {
+              "nodeId": 1113,
+              "orderIndex": 4,
+              "title": "Bài 9: Hai đường thẳng song song",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Hai đường thẳng vuông góc"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 3: Phép cộng và phép trừ",
+          "lessons": [
+            {
+              "nodeId": 1114,
+              "orderIndex": 1,
+              "title": "Bài 10: Phép cộng các số có nhiều chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Hai đường thẳng song song"
+              ]
+            },
+            {
+              "nodeId": 1115,
+              "orderIndex": 2,
+              "title": "Bài 11: Phép trừ các số có nhiều chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Phép cộng các số có nhiều chữ số"
+              ]
+            },
+            {
+              "nodeId": 1116,
+              "orderIndex": 3,
+              "title": "Bài 12: Tính chất giao hoán và kết hợp của phép cộng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Phép trừ các số có nhiều chữ số"
+              ]
+            },
+            {
+              "nodeId": 1117,
+              "orderIndex": 4,
+              "title": "Bài 13: Luyện tập chung phép cộng và phép trừ",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 11: Phép trừ các số có nhiều chữ số",
+                "Bài 12: Tính chất giao hoán và kết hợp của phép cộng"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 4: Một số đơn vị đo khối lượng và thời gian",
+          "lessons": [
+            {
+              "nodeId": 1118,
+              "orderIndex": 1,
+              "title": "Bài 14: Yến, tạ, tấn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Tính chất giao hoán và kết hợp của phép cộng"
+              ]
+            },
+            {
+              "nodeId": 1119,
+              "orderIndex": 2,
+              "title": "Bài 15: Giây, thế kỉ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Yến, tạ, tấn"
+              ]
+            },
+            {
+              "nodeId": 1120,
+              "orderIndex": 3,
+              "title": "Bài 16: Luyện tập chung đo lường",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 14: Yến, tạ, tấn",
+                "Bài 15: Giây, thế kỉ"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chủ đề 5: Phép nhân và phép chia",
+          "lessons": [
+            {
+              "nodeId": 1121,
+              "orderIndex": 1,
+              "title": "Bài 17: Nhân với số có một chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Giây, thế kỉ"
+              ]
+            },
+            {
+              "nodeId": 1122,
+              "orderIndex": 2,
+              "title": "Bài 18: Nhân với số có hai chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Nhân với số có một chữ số"
+              ]
+            },
+            {
+              "nodeId": 1123,
+              "orderIndex": 3,
+              "title": "Bài 19: Chia cho số có một chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Nhân với số có hai chữ số"
+              ]
+            },
+            {
+              "nodeId": 1124,
+              "orderIndex": 4,
+              "title": "Bài 20: Chia cho số có hai chữ số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 19: Chia cho số có một chữ số"
+              ]
+            },
+            {
+              "nodeId": 1125,
+              "orderIndex": 5,
+              "title": "Bài 21: Ôn tập học kì 1",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 19: Chia cho số có một chữ số",
+                "Bài 20: Chia cho số có hai chữ số"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 4,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 6: Phân số",
+          "lessons": [
+            {
+              "nodeId": 1126,
+              "orderIndex": 1,
+              "title": "Bài 22: Khái niệm phân số",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1127,
+              "orderIndex": 2,
+              "title": "Bài 23: Phân số và phép chia số tự nhiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Khái niệm phân số"
+              ]
+            },
+            {
+              "nodeId": 1128,
+              "orderIndex": 3,
+              "title": "Bài 24: Phân số bằng nhau. Rút gọn phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Phân số và phép chia số tự nhiên"
+              ]
+            },
+            {
+              "nodeId": 1129,
+              "orderIndex": 4,
+              "title": "Bài 25: Quy đồng mẫu số các phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Phân số bằng nhau. Rút gọn phân số"
+              ]
+            },
+            {
+              "nodeId": 1130,
+              "orderIndex": 5,
+              "title": "Bài 26: So sánh hai phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Quy đồng mẫu số các phân số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 7: Các phép tính với phân số",
+          "lessons": [
+            {
+              "nodeId": 1131,
+              "orderIndex": 1,
+              "title": "Bài 27: Phép cộng phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: So sánh hai phân số"
+              ]
+            },
+            {
+              "nodeId": 1132,
+              "orderIndex": 2,
+              "title": "Bài 28: Phép trừ phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Phép cộng phân số"
+              ]
+            },
+            {
+              "nodeId": 1133,
+              "orderIndex": 3,
+              "title": "Bài 29: Phép nhân phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Phép trừ phân số"
+              ]
+            },
+            {
+              "nodeId": 1134,
+              "orderIndex": 4,
+              "title": "Bài 30: Phép chia phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Phép nhân phân số"
+              ]
+            },
+            {
+              "nodeId": 1135,
+              "orderIndex": 5,
+              "title": "Bài 31: Tìm phân số của một số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 30: Phép chia phân số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 8: Hình bình hành, hình thoi",
+          "lessons": [
+            {
+              "nodeId": 1136,
+              "orderIndex": 1,
+              "title": "Bài 32: Hình bình hành và diện tích hình bình hành",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 31: Tìm phân số của một số"
+              ]
+            },
+            {
+              "nodeId": 1137,
+              "orderIndex": 2,
+              "title": "Bài 33: Hình thoi và diện tích hình thoi",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 32: Hình bình hành và diện tích hình bình hành"
+              ]
+            },
+            {
+              "nodeId": 1138,
+              "orderIndex": 3,
+              "title": "Bài 34: Luyện tập chung hình học",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 32: Hình bình hành và diện tích hình bình hành",
+                "Bài 33: Hình thoi và diện tích hình thoi"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 9: Ôn tập cuối năm",
+          "lessons": [
+            {
+              "nodeId": 1139,
+              "orderIndex": 1,
+              "title": "Bài 35: Ôn tập số tự nhiên và phân số",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1140,
+              "orderIndex": 2,
+              "title": "Bài 36: Ôn tập các phép tính",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1141,
+              "orderIndex": 3,
+              "title": "Bài 37: Ôn tập hình học và đo lường",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1142,
+              "orderIndex": 4,
+              "title": "Bài 38: Ôn tập chung cuối năm",
+              "isReview": true,
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 5,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 1: Ôn tập và bổ sung về phân số",
+          "lessons": [
+            {
+              "nodeId": 1143,
+              "orderIndex": 1,
+              "title": "Bài 1: Ôn tập khái niệm và tính chất cơ bản của phân số",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1144,
+              "orderIndex": 2,
+              "title": "Bài 2: Ôn tập các phép tính với phân số",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1145,
+              "orderIndex": 3,
+              "title": "Bài 3: Hỗn số và các phép tính với hỗn số",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1146,
+              "orderIndex": 4,
+              "title": "Bài 4: Luyện tập chung phân số",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 3: Hỗn số và các phép tính với hỗn số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 2: Số thập phân",
+          "lessons": [
+            {
+              "nodeId": 1147,
+              "orderIndex": 1,
+              "title": "Bài 5: Khái niệm số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Hỗn số và các phép tính với hỗn số"
+              ]
+            },
+            {
+              "nodeId": 1148,
+              "orderIndex": 2,
+              "title": "Bài 6: Hàng của số thập phân. Đọc, viết số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Khái niệm số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1149,
+              "orderIndex": 3,
+              "title": "Bài 7: Số thập phân bằng nhau",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Hàng của số thập phân. Đọc, viết số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1150,
+              "orderIndex": 4,
+              "title": "Bài 8: So sánh hai số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Số thập phân bằng nhau"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 3: Các phép tính với số thập phân",
+          "lessons": [
+            {
+              "nodeId": 1151,
+              "orderIndex": 1,
+              "title": "Bài 9: Phép cộng số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: So sánh hai số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1152,
+              "orderIndex": 2,
+              "title": "Bài 10: Phép trừ số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Phép cộng số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1153,
+              "orderIndex": 3,
+              "title": "Bài 11: Phép nhân số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Phép trừ số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1154,
+              "orderIndex": 4,
+              "title": "Bài 12: Phép chia số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Phép nhân số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1155,
+              "orderIndex": 5,
+              "title": "Bài 13: Luyện tập chung các phép tính số thập phân",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 11: Phép nhân số thập phân",
+                "Bài 12: Phép chia số thập phân"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 4: Hình tam giác, hình thang",
+          "lessons": [
+            {
+              "nodeId": 1156,
+              "orderIndex": 1,
+              "title": "Bài 14: Hình tam giác. Diện tích hình tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Phép chia số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1157,
+              "orderIndex": 2,
+              "title": "Bài 15: Hình thang. Diện tích hình thang",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Hình tam giác. Diện tích hình tam giác"
+              ]
+            },
+            {
+              "nodeId": 1158,
+              "orderIndex": 3,
+              "title": "Bài 16: Ôn tập học kì 1",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 14: Hình tam giác. Diện tích hình tam giác",
+                "Bài 15: Hình thang. Diện tích hình thang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 5,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 5: Tỉ số và tỉ số phần trăm",
+          "lessons": [
+            {
+              "nodeId": 1159,
+              "orderIndex": 1,
+              "title": "Bài 17: Tỉ số phần trăm",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1160,
+              "orderIndex": 2,
+              "title": "Bài 18: Giải toán về tỉ số phần trăm",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Tỉ số phần trăm"
+              ]
+            },
+            {
+              "nodeId": 1161,
+              "orderIndex": 3,
+              "title": "Bài 19: Luyện tập chung tỉ số phần trăm",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 17: Tỉ số phần trăm",
+                "Bài 18: Giải toán về tỉ số phần trăm"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 6: Hình tròn, hình hộp chữ nhật, hình lập phương",
+          "lessons": [
+            {
+              "nodeId": 1162,
+              "orderIndex": 1,
+              "title": "Bài 20: Hình tròn. Chu vi và diện tích hình tròn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Giải toán về tỉ số phần trăm"
+              ]
+            },
+            {
+              "nodeId": 1163,
+              "orderIndex": 2,
+              "title": "Bài 21: Hình hộp chữ nhật, hình lập phương",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Hình tròn. Chu vi và diện tích hình tròn"
+              ]
+            },
+            {
+              "nodeId": 1164,
+              "orderIndex": 3,
+              "title": "Bài 22: Diện tích xung quanh và toàn phần",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Hình hộp chữ nhật, hình lập phương"
+              ]
+            },
+            {
+              "nodeId": 1165,
+              "orderIndex": 4,
+              "title": "Bài 23: Thể tích hình hộp chữ nhật, hình lập phương",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Diện tích xung quanh và toàn phần"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 7: Số đo thời gian và chuyển động đều",
+          "lessons": [
+            {
+              "nodeId": 1166,
+              "orderIndex": 1,
+              "title": "Bài 24: Bảng đơn vị đo thời gian",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Thể tích hình hộp chữ nhật, hình lập phương"
+              ]
+            },
+            {
+              "nodeId": 1167,
+              "orderIndex": 2,
+              "title": "Bài 25: Cộng, trừ số đo thời gian",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Bảng đơn vị đo thời gian"
+              ]
+            },
+            {
+              "nodeId": 1168,
+              "orderIndex": 3,
+              "title": "Bài 26: Vận tốc",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Cộng, trừ số đo thời gian"
+              ]
+            },
+            {
+              "nodeId": 1169,
+              "orderIndex": 4,
+              "title": "Bài 27: Quãng đường",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Vận tốc"
+              ]
+            },
+            {
+              "nodeId": 1170,
+              "orderIndex": 5,
+              "title": "Bài 28: Thời gian",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Quãng đường"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 8: Ôn tập cuối năm",
+          "lessons": [
+            {
+              "nodeId": 1171,
+              "orderIndex": 1,
+              "title": "Bài 29: Ôn tập số tự nhiên, phân số, số thập phân",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1172,
+              "orderIndex": 2,
+              "title": "Bài 30: Ôn tập các phép tính",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1173,
+              "orderIndex": 3,
+              "title": "Bài 31: Ôn tập hình học và đo lường",
+              "isReview": true,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1174,
+              "orderIndex": 4,
+              "title": "Bài 32: Ôn tập giải toán chuyển động đều",
+              "isReview": true,
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 6,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Tập hợp các số tự nhiên",
+          "lessons": [
+            {
+              "nodeId": 1175,
+              "orderIndex": 1,
+              "title": "Bài 1: Tập hợp",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1176,
+              "orderIndex": 2,
+              "title": "Bài 2: Cách ghi số tự nhiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Tập hợp"
+              ]
+            },
+            {
+              "nodeId": 1177,
+              "orderIndex": 3,
+              "title": "Bài 3: Thứ tự trong tập hợp các số tự nhiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Cách ghi số tự nhiên"
+              ]
+            },
+            {
+              "nodeId": 1178,
+              "orderIndex": 4,
+              "title": "Bài 4: Phép cộng và phép trừ số tự nhiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Thứ tự trong tập hợp các số tự nhiên"
+              ]
+            },
+            {
+              "nodeId": 1179,
+              "orderIndex": 5,
+              "title": "Bài 5: Phép nhân và phép chia số tự nhiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Phép cộng và phép trừ số tự nhiên"
+              ]
+            },
+            {
+              "nodeId": 1180,
+              "orderIndex": 6,
+              "title": "Bài 6: Lũy thừa với số mũ tự nhiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Phép nhân và phép chia số tự nhiên"
+              ]
+            },
+            {
+              "nodeId": 1181,
+              "orderIndex": 7,
+              "title": "Bài 7: Thứ tự thực hiện các phép tính",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Lũy thừa với số mũ tự nhiên"
+              ]
+            },
+            {
+              "nodeId": 1182,
+              "orderIndex": 8,
+              "title": "Luyện tập chung chương I",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 6: Lũy thừa với số mũ tự nhiên",
+                "Bài 7: Thứ tự thực hiện các phép tính"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Tính chia hết trong tập hợp các số tự nhiên",
+          "lessons": [
+            {
+              "nodeId": 1183,
+              "orderIndex": 1,
+              "title": "Bài 8: Quan hệ chia hết và tính chất",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Thứ tự thực hiện các phép tính"
+              ]
+            },
+            {
+              "nodeId": 1184,
+              "orderIndex": 2,
+              "title": "Bài 9: Dấu hiệu chia hết",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Quan hệ chia hết và tính chất"
+              ]
+            },
+            {
+              "nodeId": 1185,
+              "orderIndex": 3,
+              "title": "Bài 10: Số nguyên tố. Hợp số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Dấu hiệu chia hết"
+              ]
+            },
+            {
+              "nodeId": 1186,
+              "orderIndex": 4,
+              "title": "Bài 11: Ước chung. Ước chung lớn nhất",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Số nguyên tố. Hợp số"
+              ]
+            },
+            {
+              "nodeId": 1187,
+              "orderIndex": 5,
+              "title": "Bài 12: Bội chung. Bội chung nhỏ nhất",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Ước chung. Ước chung lớn nhất"
+              ]
+            },
+            {
+              "nodeId": 1188,
+              "orderIndex": 6,
+              "title": "Bài tập cuối chương II",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 11: Ước chung. Ước chung lớn nhất",
+                "Bài 12: Bội chung. Bội chung nhỏ nhất"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Số nguyên",
+          "lessons": [
+            {
+              "nodeId": 1189,
+              "orderIndex": 1,
+              "title": "Bài 13: Tập hợp các số nguyên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Bội chung. Bội chung nhỏ nhất"
+              ]
+            },
+            {
+              "nodeId": 1190,
+              "orderIndex": 2,
+              "title": "Bài 14: Phép cộng và phép trừ số nguyên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Tập hợp các số nguyên"
+              ]
+            },
+            {
+              "nodeId": 1191,
+              "orderIndex": 3,
+              "title": "Bài 15: Quy tắc dấu ngoặc",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Phép cộng và phép trừ số nguyên"
+              ]
+            },
+            {
+              "nodeId": 1192,
+              "orderIndex": 4,
+              "title": "Bài 16: Phép nhân số nguyên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Quy tắc dấu ngoặc"
+              ]
+            },
+            {
+              "nodeId": 1193,
+              "orderIndex": 5,
+              "title": "Bài 17: Phép chia hết. Ước và bội của một số nguyên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 16: Phép nhân số nguyên"
+              ]
+            },
+            {
+              "nodeId": 1194,
+              "orderIndex": 6,
+              "title": "Bài tập cuối chương III",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 16: Phép nhân số nguyên",
+                "Bài 17: Phép chia hết. Ước và bội của một số nguyên"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IV: Một số hình phẳng trong thực tiễn",
+          "lessons": [
+            {
+              "nodeId": 1195,
+              "orderIndex": 1,
+              "title": "Bài 18: Tam giác đều. Hình vuông. Lục giác đều",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Phép chia hết. Ước và bội của một số nguyên"
+              ]
+            },
+            {
+              "nodeId": 1196,
+              "orderIndex": 2,
+              "title": "Bài 19: Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Tam giác đều. Hình vuông. Lục giác đều"
+              ]
+            },
+            {
+              "nodeId": 1197,
+              "orderIndex": 3,
+              "title": "Bài 20: Chu vi và diện tích của một số tứ giác đã học",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 19: Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chương V: Tính đối xứng của hình phẳng",
+          "lessons": [
+            {
+              "nodeId": 1198,
+              "orderIndex": 1,
+              "title": "Bài 21: Hình có trục đối xứng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Chu vi và diện tích của một số tứ giác đã học"
+              ]
+            },
+            {
+              "nodeId": 1199,
+              "orderIndex": 2,
+              "title": "Bài 22: Hình có tâm đối xứng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Hình có trục đối xứng"
+              ]
+            },
+            {
+              "nodeId": 1200,
+              "orderIndex": 3,
+              "title": "Bài tập cuối chương V",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 21: Hình có trục đối xứng",
+                "Bài 22: Hình có tâm đối xứng"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 6,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương VI: Phân số",
+          "lessons": [
+            {
+              "nodeId": 1201,
+              "orderIndex": 1,
+              "title": "Bài 23: Mở rộng phân số. Phân số bằng nhau",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1202,
+              "orderIndex": 2,
+              "title": "Bài 24: So sánh phân số. Hỗn số dương",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Mở rộng phân số. Phân số bằng nhau"
+              ]
+            },
+            {
+              "nodeId": 1203,
+              "orderIndex": 3,
+              "title": "Bài 25: Phép cộng và phép trừ phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: So sánh phân số. Hỗn số dương"
+              ]
+            },
+            {
+              "nodeId": 1204,
+              "orderIndex": 4,
+              "title": "Bài 26: Phép nhân và phép chia phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Phép cộng và phép trừ phân số"
+              ]
+            },
+            {
+              "nodeId": 1205,
+              "orderIndex": 5,
+              "title": "Bài 27: Hai bài toán về phân số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Phép nhân và phép chia phân số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương VII: Số thập phân",
+          "lessons": [
+            {
+              "nodeId": 1206,
+              "orderIndex": 1,
+              "title": "Bài 28: Số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Hai bài toán về phân số"
+              ]
+            },
+            {
+              "nodeId": 1207,
+              "orderIndex": 2,
+              "title": "Bài 29: Tính toán với số thập phân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1208,
+              "orderIndex": 3,
+              "title": "Bài 30: Làm tròn và ước lượng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Tính toán với số thập phân"
+              ]
+            },
+            {
+              "nodeId": 1209,
+              "orderIndex": 4,
+              "title": "Bài 31: Một số bài toán về tỉ số và tỉ số phần trăm",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 30: Làm tròn và ước lượng"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VIII: Những hình hình học cơ bản",
+          "lessons": [
+            {
+              "nodeId": 1210,
+              "orderIndex": 1,
+              "title": "Bài 32: Điểm và đường thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 31: Một số bài toán về tỉ số và tỉ số phần trăm"
+              ]
+            },
+            {
+              "nodeId": 1211,
+              "orderIndex": 2,
+              "title": "Bài 33: Điểm nằm giữa hai điểm. Tia",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 32: Điểm và đường thẳng"
+              ]
+            },
+            {
+              "nodeId": 1212,
+              "orderIndex": 3,
+              "title": "Bài 34: Đoạn thẳng. Độ dài đoạn thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 33: Điểm nằm giữa hai điểm. Tia"
+              ]
+            },
+            {
+              "nodeId": 1213,
+              "orderIndex": 4,
+              "title": "Bài 35: Trung điểm của đoạn thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 34: Đoạn thẳng. Độ dài đoạn thẳng"
+              ]
+            },
+            {
+              "nodeId": 1214,
+              "orderIndex": 5,
+              "title": "Bài 36: Góc",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 35: Trung điểm của đoạn thẳng"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IX: Dữ liệu và xác suất thực nghiệm",
+          "lessons": [
+            {
+              "nodeId": 1215,
+              "orderIndex": 1,
+              "title": "Bài 38: Dữ liệu và thu thập dữ liệu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 36: Góc"
+              ]
+            },
+            {
+              "nodeId": 1216,
+              "orderIndex": 2,
+              "title": "Bài 39: Bảng thống kê và biểu đồ tranh",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 38: Dữ liệu và thu thập dữ liệu"
+              ]
+            },
+            {
+              "nodeId": 1217,
+              "orderIndex": 3,
+              "title": "Bài 40: Biểu đồ cột",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 39: Bảng thống kê và biểu đồ tranh"
+              ]
+            },
+            {
+              "nodeId": 1218,
+              "orderIndex": 4,
+              "title": "Bài 42: Kết quả có thể và sự kiện trong trò chơi, thí nghiệm",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 40: Biểu đồ cột"
+              ]
+            },
+            {
+              "nodeId": 1219,
+              "orderIndex": 5,
+              "title": "Bài 43: Xác suất thực nghiệm",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 42: Kết quả có thể và sự kiện trong trò chơi, thí nghiệm"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 7,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Số hữu tỉ",
+          "lessons": [
+            {
+              "nodeId": 1220,
+              "orderIndex": 1,
+              "title": "Bài 1: Tập hợp các số hữu tỉ",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1221,
+              "orderIndex": 2,
+              "title": "Bài 2: Cộng, trừ, nhân, chia số hữu tỉ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Tập hợp các số hữu tỉ"
+              ]
+            },
+            {
+              "nodeId": 1222,
+              "orderIndex": 3,
+              "title": "Bài 3: Luỹ thừa với số mũ tự nhiên của một số hữu tỉ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Cộng, trừ, nhân, chia số hữu tỉ"
+              ]
+            },
+            {
+              "nodeId": 1223,
+              "orderIndex": 4,
+              "title": "Bài 4: Thứ tự thực hiện các phép tính. Quy tắc chuyển vế",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Luỹ thừa với số mũ tự nhiên của một số hữu tỉ"
+              ]
+            },
+            {
+              "nodeId": 1224,
+              "orderIndex": 5,
+              "title": "Bài tập cuối chương I",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 3: Luỹ thừa với số mũ tự nhiên của một số hữu tỉ",
+                "Bài 4: Thứ tự thực hiện các phép tính. Quy tắc chuyển vế"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Số thực",
+          "lessons": [
+            {
+              "nodeId": 1225,
+              "orderIndex": 1,
+              "title": "Bài 5: Làm quen với số thập phân vô hạn tuần hoàn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Thứ tự thực hiện các phép tính. Quy tắc chuyển vế"
+              ]
+            },
+            {
+              "nodeId": 1226,
+              "orderIndex": 2,
+              "title": "Bài 6: Số vô tỉ. Căn bậc hai số học",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Làm quen với số thập phân vô hạn tuần hoàn"
+              ]
+            },
+            {
+              "nodeId": 1227,
+              "orderIndex": 3,
+              "title": "Bài 7: Tập hợp các số thực",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Số vô tỉ. Căn bậc hai số học"
+              ]
+            },
+            {
+              "nodeId": 1228,
+              "orderIndex": 4,
+              "title": "Bài tập cuối chương II",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 6: Số vô tỉ. Căn bậc hai số học",
+                "Bài 7: Tập hợp các số thực"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Góc và đường thẳng song song",
+          "lessons": [
+            {
+              "nodeId": 1229,
+              "orderIndex": 1,
+              "title": "Bài 8: Góc ở vị trí đặc biệt. Tia phân giác của một góc",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Tập hợp các số thực"
+              ]
+            },
+            {
+              "nodeId": 1230,
+              "orderIndex": 2,
+              "title": "Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Góc ở vị trí đặc biệt. Tia phân giác của một góc"
+              ]
+            },
+            {
+              "nodeId": 1231,
+              "orderIndex": 3,
+              "title": "Bài 10: Tiên đề Euclid. Tính chất của hai đường thẳng song song",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết"
+              ]
+            },
+            {
+              "nodeId": 1232,
+              "orderIndex": 4,
+              "title": "Bài 11: Định lí và chứng minh định lí",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Tiên đề Euclid. Tính chất của hai đường thẳng song song"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IV: Tam giác bằng nhau",
+          "lessons": [
+            {
+              "nodeId": 1233,
+              "orderIndex": 1,
+              "title": "Bài 12: Tổng các góc trong một tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Định lí và chứng minh định lí"
+              ]
+            },
+            {
+              "nodeId": 1234,
+              "orderIndex": 2,
+              "title": "Bài 13: Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất c-c-c",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Tổng các góc trong một tam giác"
+              ]
+            },
+            {
+              "nodeId": 1235,
+              "orderIndex": 3,
+              "title": "Bài 14: Trường hợp bằng nhau thứ hai và thứ ba của tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất c-c-c"
+              ]
+            },
+            {
+              "nodeId": 1236,
+              "orderIndex": 4,
+              "title": "Bài 15: Các trường hợp bằng nhau của tam giác vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Trường hợp bằng nhau thứ hai và thứ ba của tam giác"
+              ]
+            },
+            {
+              "nodeId": 1237,
+              "orderIndex": 5,
+              "title": "Bài 16: Tam giác cân. Đường trung trực của đoạn thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Các trường hợp bằng nhau của tam giác vuông"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chương V: Thu thập và biểu diễn dữ liệu",
+          "lessons": [
+            {
+              "nodeId": 1238,
+              "orderIndex": 1,
+              "title": "Bài 17: Thu thập và phân loại dữ liệu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 16: Tam giác cân. Đường trung trực của đoạn thẳng"
+              ]
+            },
+            {
+              "nodeId": 1239,
+              "orderIndex": 2,
+              "title": "Bài 18: Biểu đồ hình quạt tròn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Thu thập và phân loại dữ liệu"
+              ]
+            },
+            {
+              "nodeId": 1240,
+              "orderIndex": 3,
+              "title": "Bài 19: Biểu đồ đoạn thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Biểu đồ hình quạt tròn"
+              ]
+            },
+            {
+              "nodeId": 1241,
+              "orderIndex": 4,
+              "title": "Bài tập cuối chương V",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 18: Biểu đồ hình quạt tròn",
+                "Bài 19: Biểu đồ đoạn thẳng"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 7,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương VI: Tỉ lệ thức và đại lượng tỉ lệ",
+          "lessons": [
+            {
+              "nodeId": 1242,
+              "orderIndex": 1,
+              "title": "Bài 20: Tỉ lệ thức",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1243,
+              "orderIndex": 2,
+              "title": "Bài 21: Tính chất của dãy tỉ số bằng nhau",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Tỉ lệ thức"
+              ]
+            },
+            {
+              "nodeId": 1244,
+              "orderIndex": 3,
+              "title": "Bài 22: Đại lượng tỉ lệ thuận",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Tính chất của dãy tỉ số bằng nhau"
+              ]
+            },
+            {
+              "nodeId": 1245,
+              "orderIndex": 4,
+              "title": "Bài 23: Đại lượng tỉ lệ nghịch",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Đại lượng tỉ lệ thuận"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương VII: Biểu thức đại số và đa thức một biến",
+          "lessons": [
+            {
+              "nodeId": 1246,
+              "orderIndex": 1,
+              "title": "Bài 24: Biểu thức đại số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Đại lượng tỉ lệ nghịch"
+              ]
+            },
+            {
+              "nodeId": 1247,
+              "orderIndex": 2,
+              "title": "Bài 25: Đa thức một biến",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Biểu thức đại số"
+              ]
+            },
+            {
+              "nodeId": 1248,
+              "orderIndex": 3,
+              "title": "Bài 26: Phép cộng và phép trừ đa thức một biến",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Đa thức một biến"
+              ]
+            },
+            {
+              "nodeId": 1249,
+              "orderIndex": 4,
+              "title": "Bài 27: Phép nhân đa thức một biến",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Phép cộng và phép trừ đa thức một biến"
+              ]
+            },
+            {
+              "nodeId": 1250,
+              "orderIndex": 5,
+              "title": "Bài 28: Phép chia đa thức một biến",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Phép nhân đa thức một biến"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VIII: Làm quen với biến cố và xác suất của biến cố",
+          "lessons": [
+            {
+              "nodeId": 1251,
+              "orderIndex": 1,
+              "title": "Bài 29: Làm quen với biến cố",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Phép chia đa thức một biến"
+              ]
+            },
+            {
+              "nodeId": 1252,
+              "orderIndex": 2,
+              "title": "Bài 30: Làm quen với xác suất của biến cố",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Làm quen với biến cố"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IX: Quan hệ giữa các yếu tố trong một tam giác",
+          "lessons": [
+            {
+              "nodeId": 1253,
+              "orderIndex": 1,
+              "title": "Bài 31: Quan hệ giữa góc và cạnh đối diện trong một tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 30: Làm quen với xác suất của biến cố"
+              ]
+            },
+            {
+              "nodeId": 1254,
+              "orderIndex": 2,
+              "title": "Bài 32: Quan hệ giữa đường vuông góc và đường xiên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 31: Quan hệ giữa góc và cạnh đối diện trong một tam giác"
+              ]
+            },
+            {
+              "nodeId": 1255,
+              "orderIndex": 3,
+              "title": "Bài 33: Quan hệ giữa ba cạnh của một tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 32: Quan hệ giữa đường vuông góc và đường xiên"
+              ]
+            },
+            {
+              "nodeId": 1256,
+              "orderIndex": 4,
+              "title": "Bài 34: Sự đồng quy của ba đường trung tuyến, ba đường phân giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 33: Quan hệ giữa ba cạnh của một tam giác"
+              ]
+            },
+            {
+              "nodeId": 1257,
+              "orderIndex": 5,
+              "title": "Bài 35: Sự đồng quy của ba đường trung trực, ba đường cao",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 34: Sự đồng quy của ba đường trung tuyến, ba đường phân giác"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chương X: Một số hình khối trong thực tiễn",
+          "lessons": [
+            {
+              "nodeId": 1258,
+              "orderIndex": 1,
+              "title": "Bài 36: Hình hộp chữ nhật và hình lập phương",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 35: Sự đồng quy của ba đường trung trực, ba đường cao"
+              ]
+            },
+            {
+              "nodeId": 1259,
+              "orderIndex": 2,
+              "title": "Bài 37: Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 36: Hình hộp chữ nhật và hình lập phương"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 8,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Đa thức",
+          "lessons": [
+            {
+              "nodeId": 1260,
+              "orderIndex": 1,
+              "title": "Bài 1: Đơn thức nhiều biến. Đa thức nhiều biến",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1261,
+              "orderIndex": 2,
+              "title": "Bài 2: Các phép toán cộng, trừ, nhân đa thức nhiều biến",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Đơn thức nhiều biến. Đa thức nhiều biến"
+              ]
+            },
+            {
+              "nodeId": 1262,
+              "orderIndex": 3,
+              "title": "Bài 3: Phép chia đa thức cho đơn thức",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Các phép toán cộng, trừ, nhân đa thức nhiều biến"
+              ]
+            },
+            {
+              "nodeId": 1263,
+              "orderIndex": 4,
+              "title": "Bài tập cuối chương I",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 2: Các phép toán cộng, trừ, nhân đa thức nhiều biến",
+                "Bài 3: Phép chia đa thức cho đơn thức"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Hằng đẳng thức đáng nhớ và ứng dụng",
+          "lessons": [
+            {
+              "nodeId": 1264,
+              "orderIndex": 1,
+              "title": "Bài 6: Hiệu hai bình phương. Bình phương của một tổng hay một hiệu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Phép chia đa thức cho đơn thức"
+              ]
+            },
+            {
+              "nodeId": 1265,
+              "orderIndex": 2,
+              "title": "Bài 7: Lập phương của một tổng hay một hiệu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Hiệu hai bình phương. Bình phương của một tổng hay một hiệu"
+              ]
+            },
+            {
+              "nodeId": 1266,
+              "orderIndex": 3,
+              "title": "Bài 8: Tổng và hiệu hai lập phương",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Lập phương của một tổng hay một hiệu"
+              ]
+            },
+            {
+              "nodeId": 1267,
+              "orderIndex": 4,
+              "title": "Bài 9: Phân tích đa thức thành nhân tử",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Tổng và hiệu hai lập phương"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Tứ giác",
+          "lessons": [
+            {
+              "nodeId": 1268,
+              "orderIndex": 1,
+              "title": "Bài 10: Tứ giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Phân tích đa thức thành nhân tử"
+              ]
+            },
+            {
+              "nodeId": 1269,
+              "orderIndex": 2,
+              "title": "Bài 11: Hình thang cân",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Tứ giác"
+              ]
+            },
+            {
+              "nodeId": 1270,
+              "orderIndex": 3,
+              "title": "Bài 12: Hình bình hành",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Hình thang cân"
+              ]
+            },
+            {
+              "nodeId": 1271,
+              "orderIndex": 4,
+              "title": "Bài 13: Hình chữ nhật",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Hình bình hành"
+              ]
+            },
+            {
+              "nodeId": 1272,
+              "orderIndex": 5,
+              "title": "Bài 14: Hình thoi và hình vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Hình chữ nhật"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IV: Định lí Thalès",
+          "lessons": [
+            {
+              "nodeId": 1273,
+              "orderIndex": 1,
+              "title": "Bài 15: Định lí Thalès trong tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Hình thoi và hình vuông"
+              ]
+            },
+            {
+              "nodeId": 1274,
+              "orderIndex": 2,
+              "title": "Bài 16: Đường trung bình của tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Định lí Thalès trong tam giác"
+              ]
+            },
+            {
+              "nodeId": 1275,
+              "orderIndex": 3,
+              "title": "Bài 17: Tính chất đường phân giác của tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 16: Đường trung bình của tam giác"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chương V: Dữ liệu và biểu đồ",
+          "lessons": [
+            {
+              "nodeId": 1276,
+              "orderIndex": 1,
+              "title": "Bài 18: Thu thập và phân loại dữ liệu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Tính chất đường phân giác của tam giác"
+              ]
+            },
+            {
+              "nodeId": 1277,
+              "orderIndex": 2,
+              "title": "Bài 19: Biểu diễn dữ liệu bằng bảng, biểu đồ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Thu thập và phân loại dữ liệu"
+              ]
+            },
+            {
+              "nodeId": 1278,
+              "orderIndex": 3,
+              "title": "Bài 20: Phân tích số liệu thống kê",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 19: Biểu diễn dữ liệu bằng bảng, biểu đồ"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 8,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương VI: Phân thức đại số",
+          "lessons": [
+            {
+              "nodeId": 1279,
+              "orderIndex": 1,
+              "title": "Bài 21: Phân thức đại số",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1280,
+              "orderIndex": 2,
+              "title": "Bài 22: Tính chất cơ bản của phân thức đại số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Phân thức đại số"
+              ]
+            },
+            {
+              "nodeId": 1281,
+              "orderIndex": 3,
+              "title": "Bài 23: Phép cộng và phép trừ phân thức đại số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Tính chất cơ bản của phân thức đại số"
+              ]
+            },
+            {
+              "nodeId": 1282,
+              "orderIndex": 4,
+              "title": "Bài 24: Phép nhân và phép chia phân thức đại số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Phép cộng và phép trừ phân thức đại số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương VII: Phương trình bậc nhất và hàm số bậc nhất",
+          "lessons": [
+            {
+              "nodeId": 1283,
+              "orderIndex": 1,
+              "title": "Bài 25: Phương trình bậc nhất một ẩn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Phép nhân và phép chia phân thức đại số"
+              ]
+            },
+            {
+              "nodeId": 1284,
+              "orderIndex": 2,
+              "title": "Bài 26: Giải bài toán bằng cách lập phương trình",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Phương trình bậc nhất một ẩn"
+              ]
+            },
+            {
+              "nodeId": 1285,
+              "orderIndex": 3,
+              "title": "Bài 27: Khái niệm hàm số và đồ thị của hàm số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Giải bài toán bằng cách lập phương trình"
+              ]
+            },
+            {
+              "nodeId": 1286,
+              "orderIndex": 4,
+              "title": "Bài 28: Hàm số bậc nhất y = ax + b",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Khái niệm hàm số và đồ thị của hàm số"
+              ]
+            },
+            {
+              "nodeId": 1287,
+              "orderIndex": 5,
+              "title": "Bài 29: Hệ số góc của đường thẳng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Hàm số bậc nhất y = ax + b"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VIII: Mở đầu về tính xác suất của biến cố",
+          "lessons": [
+            {
+              "nodeId": 1288,
+              "orderIndex": 1,
+              "title": "Bài 30: Kết quả có thể và kết quả thuận lợi",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Hệ số góc của đường thẳng"
+              ]
+            },
+            {
+              "nodeId": 1289,
+              "orderIndex": 2,
+              "title": "Bài 31: Cách tính xác suất của biến cố",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 30: Kết quả có thể và kết quả thuận lợi"
+              ]
+            },
+            {
+              "nodeId": 1290,
+              "orderIndex": 3,
+              "title": "Bài 32: Mối liên hệ giữa xác suất thực nghiệm với xác suất lí thuyết",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 31: Cách tính xác suất của biến cố"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IX: Tam giác đồng dạng",
+          "lessons": [
+            {
+              "nodeId": 1291,
+              "orderIndex": 1,
+              "title": "Bài 33: Hai tam giác đồng dạng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 32: Mối liên hệ giữa xác suất thực nghiệm với xác suất lí thuyết"
+              ]
+            },
+            {
+              "nodeId": 1292,
+              "orderIndex": 2,
+              "title": "Bài 34: Ba trường hợp đồng dạng của hai tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 33: Hai tam giác đồng dạng"
+              ]
+            },
+            {
+              "nodeId": 1293,
+              "orderIndex": 3,
+              "title": "Bài 35: Định lí Pythagore và ứng dụng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 34: Ba trường hợp đồng dạng của hai tam giác"
+              ]
+            },
+            {
+              "nodeId": 1294,
+              "orderIndex": 4,
+              "title": "Bài 36: Các trường hợp đồng dạng của hai tam giác vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 35: Định lí Pythagore và ứng dụng"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chương X: Một số hình khối trong thực tiễn",
+          "lessons": [
+            {
+              "nodeId": 1295,
+              "orderIndex": 1,
+              "title": "Bài 38: Hình chóp tam giác đều",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 36: Các trường hợp đồng dạng của hai tam giác vuông"
+              ]
+            },
+            {
+              "nodeId": 1296,
+              "orderIndex": 2,
+              "title": "Bài 39: Hình chóp tứ giác đều",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 38: Hình chóp tam giác đều"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 9,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+          "lessons": [
+            {
+              "nodeId": 1297,
+              "orderIndex": 1,
+              "title": "Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1298,
+              "orderIndex": 2,
+              "title": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn"
+              ]
+            },
+            {
+              "nodeId": 1299,
+              "orderIndex": 3,
+              "title": "Bài 3: Giải bài toán bằng cách lập hệ phương trình",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn"
+              ]
+            },
+            {
+              "nodeId": 1300,
+              "orderIndex": 4,
+              "title": "Bài tập cuối chương I",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+                "Bài 3: Giải bài toán bằng cách lập hệ phương trình"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Phương trình và bất phương trình bậc nhất một ẩn",
+          "lessons": [
+            {
+              "nodeId": 1301,
+              "orderIndex": 1,
+              "title": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Giải bài toán bằng cách lập hệ phương trình"
+              ]
+            },
+            {
+              "nodeId": 1302,
+              "orderIndex": 2,
+              "title": "Bài 5: Bất đẳng thức và tính chất",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn"
+              ]
+            },
+            {
+              "nodeId": 1303,
+              "orderIndex": 3,
+              "title": "Bài 6: Bất phương trình bậc nhất một ẩn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Bất đẳng thức và tính chất"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Căn bậc hai và căn bậc ba",
+          "lessons": [
+            {
+              "nodeId": 1304,
+              "orderIndex": 1,
+              "title": "Bài 7: Căn bậc hai và căn thức bậc hai",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Bất phương trình bậc nhất một ẩn"
+              ]
+            },
+            {
+              "nodeId": 1305,
+              "orderIndex": 2,
+              "title": "Bài 8: Khai căn bậc hai với phép nhân và phép chia",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Căn bậc hai và căn thức bậc hai"
+              ]
+            },
+            {
+              "nodeId": 1306,
+              "orderIndex": 3,
+              "title": "Bài 9: Biến đổi đơn giản biểu thức chứa căn thức bậc hai",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Khai căn bậc hai với phép nhân và phép chia"
+              ]
+            },
+            {
+              "nodeId": 1307,
+              "orderIndex": 4,
+              "title": "Bài 10: Căn bậc ba và căn thức bậc ba",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Biến đổi đơn giản biểu thức chứa căn thức bậc hai"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IV: Hệ thức lượng trong tam giác vuông",
+          "lessons": [
+            {
+              "nodeId": 1308,
+              "orderIndex": 1,
+              "title": "Bài 11: Tỉ số lượng giác của góc nhọn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Căn bậc ba và căn thức bậc ba"
+              ]
+            },
+            {
+              "nodeId": 1309,
+              "orderIndex": 2,
+              "title": "Bài 12: Một số hệ thức về cạnh và góc trong tam giác vuông",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Tỉ số lượng giác của góc nhọn"
+              ]
+            },
+            {
+              "nodeId": 1310,
+              "orderIndex": 3,
+              "title": "Bài 13: Ứng dụng thực tế các tỉ số lượng giác của góc nhọn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Một số hệ thức về cạnh và góc trong tam giác vuông"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chương V: Đường tròn",
+          "lessons": [
+            {
+              "nodeId": 1311,
+              "orderIndex": 1,
+              "title": "Bài 14: Cung và dây của một đường tròn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Ứng dụng thực tế các tỉ số lượng giác của góc nhọn"
+              ]
+            },
+            {
+              "nodeId": 1312,
+              "orderIndex": 2,
+              "title": "Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Cung và dây của một đường tròn"
+              ]
+            },
+            {
+              "nodeId": 1313,
+              "orderIndex": 3,
+              "title": "Bài 16: Vị trí tương đối của đường thẳng và đường tròn. Tiếp tuyến của đường tròn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "toan",
+      "subjectName": "Toán học",
+      "grade": 9,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương VI: Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn",
+          "lessons": [
+            {
+              "nodeId": 1314,
+              "orderIndex": 1,
+              "title": "Bài 17: Hàm số y = ax² (a ≠ 0)",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1315,
+              "orderIndex": 2,
+              "title": "Bài 18: Phương trình bậc hai một ẩn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Hàm số y = ax² (a ≠ 0)"
+              ]
+            },
+            {
+              "nodeId": 1316,
+              "orderIndex": 3,
+              "title": "Bài 19: Định lí Viète và ứng dụng",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Phương trình bậc hai một ẩn"
+              ]
+            },
+            {
+              "nodeId": 1317,
+              "orderIndex": 4,
+              "title": "Bài 20: Giải bài toán bằng cách lập phương trình bậc hai",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 19: Định lí Viète và ứng dụng"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương VII: Tần số và tần số tương đối",
+          "lessons": [
+            {
+              "nodeId": 1318,
+              "orderIndex": 1,
+              "title": "Bài 21: Bảng tần số và biểu đồ tần số",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Giải bài toán bằng cách lập phương trình bậc hai"
+              ]
+            },
+            {
+              "nodeId": 1319,
+              "orderIndex": 2,
+              "title": "Bài 22: Bảng tần số tương đối và biểu đồ tần số tương đối",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Bảng tần số và biểu đồ tần số"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VIII: Xác suất của biến cố trong một số mô hình xác suất",
+          "lessons": [
+            {
+              "nodeId": 1320,
+              "orderIndex": 1,
+              "title": "Bài 23: Phép thử ngẫu nhiên và không gian mẫu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Bảng tần số tương đối và biểu đồ tần số tương đối"
+              ]
+            },
+            {
+              "nodeId": 1321,
+              "orderIndex": 2,
+              "title": "Bài 24: Xác suất của biến cố",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Phép thử ngẫu nhiên và không gian mẫu"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương IX: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+          "lessons": [
+            {
+              "nodeId": 1322,
+              "orderIndex": 1,
+              "title": "Bài 25: Góc ở tâm. Góc nội tiếp",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Xác suất của biến cố"
+              ]
+            },
+            {
+              "nodeId": 1323,
+              "orderIndex": 2,
+              "title": "Bài 26: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Góc ở tâm. Góc nội tiếp"
+              ]
+            },
+            {
+              "nodeId": 1324,
+              "orderIndex": 3,
+              "title": "Bài 27: Tứ giác nội tiếp",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 5,
+          "title": "Chương X: Một số hình khối trong thực tiễn",
+          "lessons": [
+            {
+              "nodeId": 1325,
+              "orderIndex": 1,
+              "title": "Bài 28: Hình trụ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Tứ giác nội tiếp"
+              ]
+            },
+            {
+              "nodeId": 1326,
+              "orderIndex": 2,
+              "title": "Bài 29: Hình nón",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 28: Hình trụ"
+              ]
+            },
+            {
+              "nodeId": 1327,
+              "orderIndex": 3,
+              "title": "Bài 30: Hình cầu",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 29: Hình nón"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 4,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Mở đầu",
+          "lessons": [
+            {
+              "nodeId": 1328,
+              "orderIndex": 1,
+              "title": "Bài 1: Làm quen với phương tiện học tập môn Lịch sử và Địa lí",
+              "isReview": false,
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 1: Địa phương em (Tỉnh, thành phố trực thuộc trung ương)",
+          "lessons": [
+            {
+              "nodeId": 1329,
+              "orderIndex": 1,
+              "title": "Bài 2: Thiên nhiên và con người địa phương em [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Làm quen với phương tiện học tập môn Lịch sử và Địa lí"
+              ]
+            },
+            {
+              "nodeId": 1330,
+              "orderIndex": 2,
+              "title": "Bài 3: Lịch sử và văn hoá truyền thống địa phương em [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Thiên nhiên và con người địa phương em [Địa lí]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 2: Vùng Trung du và miền núi Bắc Bộ",
+          "lessons": [
+            {
+              "nodeId": 1331,
+              "orderIndex": 1,
+              "title": "Bài 4: Thiên nhiên vùng Trung du và miền núi Bắc Bộ [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Lịch sử và văn hoá truyền thống địa phương em [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1332,
+              "orderIndex": 2,
+              "title": "Bài 5: Dân cư và hoạt động sản xuất ở vùng Trung du và miền núi Bắc Bộ [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Thiên nhiên vùng Trung du và miền núi Bắc Bộ [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1333,
+              "orderIndex": 3,
+              "title": "Bài 6: Một số nét văn hoá ở vùng Trung du và miền núi Bắc Bộ [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Dân cư và hoạt động sản xuất ở vùng Trung du và miền núi Bắc Bộ [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1334,
+              "orderIndex": 4,
+              "title": "Bài 7: Đền Hùng và lễ giỗ Tổ Hùng Vương [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Một số nét văn hoá ở vùng Trung du và miền núi Bắc Bộ [Lịch sử]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 3: Vùng Đồng bằng Bắc Bộ",
+          "lessons": [
+            {
+              "nodeId": 1335,
+              "orderIndex": 1,
+              "title": "Bài 8: Thiên nhiên vùng Đồng bằng Bắc Bộ [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Đền Hùng và lễ giỗ Tổ Hùng Vương [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1336,
+              "orderIndex": 2,
+              "title": "Bài 9: Dân cư và hoạt động sản xuất ở vùng Đồng bằng Bắc Bộ [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Thiên nhiên vùng Đồng bằng Bắc Bộ [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1337,
+              "orderIndex": 3,
+              "title": "Bài 10: Một số nét văn hoá ở vùng Đồng bằng Bắc Bộ [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Dân cư và hoạt động sản xuất ở vùng Đồng bằng Bắc Bộ [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1338,
+              "orderIndex": 4,
+              "title": "Bài 11: Sông Hồng và văn minh sông Hồng [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Một số nét văn hoá ở vùng Đồng bằng Bắc Bộ [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1339,
+              "orderIndex": 5,
+              "title": "Bài 12: Thăng Long – Hà Nội [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Sông Hồng và văn minh sông Hồng [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1340,
+              "orderIndex": 6,
+              "title": "Bài 13: Văn Miếu – Quốc Tử Giám [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Thăng Long – Hà Nội [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1341,
+              "orderIndex": 7,
+              "title": "Bài 14: Ôn tập học kì 1",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 12: Thăng Long – Hà Nội [Lịch sử]",
+                "Bài 13: Văn Miếu – Quốc Tử Giám [Lịch sử]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 4,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 4: Vùng Duyên hải miền Trung",
+          "lessons": [
+            {
+              "nodeId": 1342,
+              "orderIndex": 1,
+              "title": "Bài 15: Thiên nhiên vùng Duyên hải miền Trung [Địa lí]",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1343,
+              "orderIndex": 2,
+              "title": "Bài 16: Dân cư và hoạt động sản xuất ở vùng Duyên hải miền Trung [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Thiên nhiên vùng Duyên hải miền Trung [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1344,
+              "orderIndex": 3,
+              "title": "Bài 17: Một số nét văn hoá ở vùng Duyên hải miền Trung [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 16: Dân cư và hoạt động sản xuất ở vùng Duyên hải miền Trung [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1345,
+              "orderIndex": 4,
+              "title": "Bài 18: Cố đô Huế [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Một số nét văn hoá ở vùng Duyên hải miền Trung [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1346,
+              "orderIndex": 5,
+              "title": "Bài 19: Phố cổ Hội An [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Cố đô Huế [Lịch sử]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 5: Vùng Tây Nguyên",
+          "lessons": [
+            {
+              "nodeId": 1347,
+              "orderIndex": 1,
+              "title": "Bài 20: Thiên nhiên vùng Tây Nguyên [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 19: Phố cổ Hội An [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1348,
+              "orderIndex": 2,
+              "title": "Bài 21: Dân cư và hoạt động sản xuất ở vùng Tây Nguyên [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Thiên nhiên vùng Tây Nguyên [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1349,
+              "orderIndex": 3,
+              "title": "Bài 22: Một số nét văn hoá và truyền thống yêu nước, cách mạng của đồng bào Tây Nguyên [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Dân cư và hoạt động sản xuất ở vùng Tây Nguyên [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1350,
+              "orderIndex": 4,
+              "title": "Bài 23: Lễ hội Cồng chiêng Tây Nguyên [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Một số nét văn hoá và truyền thống yêu nước, cách mạng của đồng bào Tây Nguyên [Lịch sử]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 6: Vùng Nam Bộ",
+          "lessons": [
+            {
+              "nodeId": 1351,
+              "orderIndex": 1,
+              "title": "Bài 24: Thiên nhiên vùng Nam Bộ [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Lễ hội Cồng chiêng Tây Nguyên [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1352,
+              "orderIndex": 2,
+              "title": "Bài 25: Dân cư và hoạt động sản xuất ở vùng Nam Bộ [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Thiên nhiên vùng Nam Bộ [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1353,
+              "orderIndex": 3,
+              "title": "Bài 26: Một số nét văn hoá và truyền thống yêu nước, cách mạng của đồng bào Nam Bộ [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Dân cư và hoạt động sản xuất ở vùng Nam Bộ [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1354,
+              "orderIndex": 4,
+              "title": "Bài 27: Thành phố Hồ Chí Minh [Địa lí - Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Một số nét văn hoá và truyền thống yêu nước, cách mạng của đồng bào Nam Bộ [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1355,
+              "orderIndex": 5,
+              "title": "Bài 28: Địa đạo Củ Chi [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 27: Thành phố Hồ Chí Minh [Địa lí - Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1356,
+              "orderIndex": 6,
+              "title": "Bài 29: Ôn tập cuối năm",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 27: Thành phố Hồ Chí Minh [Địa lí - Lịch sử]",
+                "Bài 28: Địa đạo Củ Chi [Lịch sử]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 5,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 1: Đất nước và con người Việt Nam (Mạch Địa lí)",
+          "lessons": [
+            {
+              "nodeId": 1357,
+              "orderIndex": 1,
+              "title": "Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca [Địa lí]",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1358,
+              "orderIndex": 2,
+              "title": "Bài 2: Thiên nhiên Việt Nam [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1359,
+              "orderIndex": 3,
+              "title": "Bài 3: Biển, đảo Việt Nam [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Thiên nhiên Việt Nam [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1360,
+              "orderIndex": 4,
+              "title": "Bài 4: Dân cư và dân tộc ở Việt Nam [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Biển, đảo Việt Nam [Địa lí]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 2: Những quốc gia đầu tiên trên lãnh thổ Việt Nam (Mạch Lịch sử)",
+          "lessons": [
+            {
+              "nodeId": 1361,
+              "orderIndex": 1,
+              "title": "Bài 5: Nhà nước Văn Lang, Nhà nước Âu Lạc [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Dân cư và dân tộc ở Việt Nam [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1362,
+              "orderIndex": 2,
+              "title": "Bài 6: Vương quốc Phù Nam [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Nhà nước Văn Lang, Nhà nước Âu Lạc [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1363,
+              "orderIndex": 3,
+              "title": "Bài 7: Vương quốc Chăm-pa [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Vương quốc Phù Nam [Lịch sử]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 3: Xây dựng và bảo vệ đất nước Việt Nam (Mạch Lịch sử)",
+          "lessons": [
+            {
+              "nodeId": 1364,
+              "orderIndex": 1,
+              "title": "Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Vương quốc Chăm-pa [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1365,
+              "orderIndex": 2,
+              "title": "Bài 9: Triều Lý và việc định đô ở Thăng Long [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1366,
+              "orderIndex": 3,
+              "title": "Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông – Nguyên xâm lược [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Triều Lý và việc định đô ở Thăng Long [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1367,
+              "orderIndex": 4,
+              "title": "Bài 11: Ôn tập học kì 1",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 9: Triều Lý và việc định đô ở Thăng Long [Lịch sử]",
+                "Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông – Nguyên xâm lược [Lịch sử]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 5,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chủ đề 3: Xây dựng và bảo vệ đất nước Việt Nam (tiếp theo) (Mạch Lịch sử)",
+          "lessons": [
+            {
+              "nodeId": 1368,
+              "orderIndex": 1,
+              "title": "Bài 12: Khởi nghĩa Lam Sơn và Triều Hậu Lê [Lịch sử]",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1369,
+              "orderIndex": 2,
+              "title": "Bài 13: Triều Nguyễn [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Khởi nghĩa Lam Sơn và Triều Hậu Lê [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1370,
+              "orderIndex": 3,
+              "title": "Bài 14: Cách mạng tháng Tám năm 1945 [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Triều Nguyễn [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1371,
+              "orderIndex": 4,
+              "title": "Bài 15: Chiến dịch Điện Biên Phủ năm 1954 [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Cách mạng tháng Tám năm 1945 [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1372,
+              "orderIndex": 5,
+              "title": "Bài 16: Chiến dịch Hồ Chí Minh năm 1975 [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Chiến dịch Điện Biên Phủ năm 1954 [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1373,
+              "orderIndex": 6,
+              "title": "Bài 17: Đất nước Đổi mới [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 16: Chiến dịch Hồ Chí Minh năm 1975 [Lịch sử]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chủ đề 4: Các nước láng giềng (Tích hợp Địa lí - Lịch sử)",
+          "lessons": [
+            {
+              "nodeId": 1374,
+              "orderIndex": 1,
+              "title": "Bài 18: Nước Cộng hoà Nhân dân Trung Hoa [Địa lí - Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 17: Đất nước Đổi mới [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1375,
+              "orderIndex": 2,
+              "title": "Bài 19: Nước Cộng hoà Dân chủ Nhân dân Lào [Địa lí - Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 18: Nước Cộng hoà Nhân dân Trung Hoa [Địa lí - Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1376,
+              "orderIndex": 3,
+              "title": "Bài 20: Vương quốc Cam-pu-chia [Địa lí - Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 19: Nước Cộng hoà Dân chủ Nhân dân Lào [Địa lí - Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1377,
+              "orderIndex": 4,
+              "title": "Bài 21: Hiệp hội các quốc gia Đông Nam Á [Địa lí - Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 20: Vương quốc Cam-pu-chia [Địa lí - Lịch sử]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chủ đề 5: Tìm hiểu thế giới (Tích hợp Địa lí - Lịch sử)",
+          "lessons": [
+            {
+              "nodeId": 1378,
+              "orderIndex": 1,
+              "title": "Bài 22: Các châu lục và đại dương trên thế giới [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 21: Hiệp hội các quốc gia Đông Nam Á [Địa lí - Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1379,
+              "orderIndex": 2,
+              "title": "Bài 23: Dân số và các chủng tộc chính trên thế giới [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 22: Các châu lục và đại dương trên thế giới [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1380,
+              "orderIndex": 3,
+              "title": "Bài 24: Văn minh Ai Cập [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 23: Dân số và các chủng tộc chính trên thế giới [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1381,
+              "orderIndex": 4,
+              "title": "Bài 25: Văn minh Hy Lạp [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 24: Văn minh Ai Cập [Lịch sử]"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chủ đề 6: Chung tay xây dựng thế giới",
+          "lessons": [
+            {
+              "nodeId": 1382,
+              "orderIndex": 1,
+              "title": "Bài 26: Xây dựng thế giới xanh – sạch – đẹp [Địa lí]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 25: Văn minh Hy Lạp [Lịch sử]"
+              ]
+            },
+            {
+              "nodeId": 1383,
+              "orderIndex": 2,
+              "title": "Bài 27: Xây dựng thế giới hoà bình [Lịch sử]",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 26: Xây dựng thế giới xanh – sạch – đẹp [Địa lí]"
+              ]
+            },
+            {
+              "nodeId": 1384,
+              "orderIndex": 3,
+              "title": "Bài 28: Ôn tập cuối năm",
+              "isReview": true,
+              "prerequisites": [
+                "Bài 26: Xây dựng thế giới xanh – sạch – đẹp [Địa lí]",
+                "Bài 27: Xây dựng thế giới hoà bình [Lịch sử]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 6,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Tại sao cần học Lịch sử?",
+          "lessons": [
+            {
+              "nodeId": 1385,
+              "orderIndex": 1,
+              "title": "Bài 1: Lịch sử là gì?",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1386,
+              "orderIndex": 2,
+              "title": "Bài 2: Thời gian trong lịch sử",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Lịch sử là gì?"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Xã hội nguyên thủy",
+          "lessons": [
+            {
+              "nodeId": 1387,
+              "orderIndex": 1,
+              "title": "Bài 3: Nguồn gốc loài người",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Thời gian trong lịch sử"
+              ]
+            },
+            {
+              "nodeId": 1388,
+              "orderIndex": 2,
+              "title": "Bài 4: Xã hội nguyên thủy",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Nguồn gốc loài người"
+              ]
+            },
+            {
+              "nodeId": 1389,
+              "orderIndex": 3,
+              "title": "Bài 5: Sự chuyển biến từ xã hội nguyên thủy sang xã hội có giai cấp",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Xã hội nguyên thủy"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Xã hội cổ đại",
+          "lessons": [
+            {
+              "nodeId": 1390,
+              "orderIndex": 1,
+              "title": "Bài 6: Ai Cập và Lưỡng Hà cổ đại",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Sự chuyển biến từ xã hội nguyên thủy sang xã hội có giai cấp"
+              ]
+            },
+            {
+              "nodeId": 1391,
+              "orderIndex": 2,
+              "title": "Bài 7: Ấn Độ cổ đại",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Ai Cập và Lưỡng Hà cổ đại"
+              ]
+            },
+            {
+              "nodeId": 1392,
+              "orderIndex": 3,
+              "title": "Bài 8: Trung Quốc từ thời cổ đại đến thế kỉ VII",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Ấn Độ cổ đại"
+              ]
+            },
+            {
+              "nodeId": 1393,
+              "orderIndex": 4,
+              "title": "Bài 9: Hy Lạp và La Mã cổ đại",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Trung Quốc từ thời cổ đại đến thế kỉ VII"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 6,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương IV: Đông Nam Á từ những thế kỉ đầu Công nguyên đến thế kỉ X",
+          "lessons": [
+            {
+              "nodeId": 1394,
+              "orderIndex": 1,
+              "title": "Bài 10: Sự hình thành các quốc gia cổ đại ở Đông Nam Á",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1395,
+              "orderIndex": 2,
+              "title": "Bài 11: Các quốc gia phong kiến Đông Nam Á từ thế kỉ VII đến thế kỉ X",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Sự hình thành các quốc gia cổ đại ở Đông Nam Á"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương V: Nước ta thời kì Bắc thuộc và cuộc đấu tranh giành độc lập",
+          "lessons": [
+            {
+              "nodeId": 1396,
+              "orderIndex": 1,
+              "title": "Bài 12: Chính sách cai trị của các triều đại phong kiến phương Bắc",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Các quốc gia phong kiến Đông Nam Á từ thế kỉ VII đến thế kỉ X"
+              ]
+            },
+            {
+              "nodeId": 1397,
+              "orderIndex": 2,
+              "title": "Bài 13: Các cuộc khởi nghĩa tiêu biểu từ thế kỉ I đến đầu thế kỉ X",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Chính sách cai trị của các triều đại phong kiến phương Bắc"
+              ]
+            },
+            {
+              "nodeId": 1398,
+              "orderIndex": 3,
+              "title": "Bài 14: Bước ngoặt lịch sử đầu thế kỉ X",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Các cuộc khởi nghĩa tiêu biểu từ thế kỉ I đến đầu thế kỉ X"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VI: Vương quốc Phù Nam và Chăm Pa",
+          "lessons": [
+            {
+              "nodeId": 1399,
+              "orderIndex": 1,
+              "title": "Bài 15: Vương quốc Chăm Pa",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Bước ngoặt lịch sử đầu thế kỉ X"
+              ]
+            },
+            {
+              "nodeId": 1400,
+              "orderIndex": 2,
+              "title": "Bài 16: Vương quốc Phù Nam",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Vương quốc Chăm Pa"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 7,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Tây Âu từ thế kỉ V đến nửa đầu thế kỉ XVI",
+          "lessons": [
+            {
+              "nodeId": 1401,
+              "orderIndex": 1,
+              "title": "Bài 1: Quá trình hình thành xã hội phong kiến ở Tây Âu",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1402,
+              "orderIndex": 2,
+              "title": "Bài 2: Các cuộc phát kiến địa lí",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Quá trình hình thành xã hội phong kiến ở Tây Âu"
+              ]
+            },
+            {
+              "nodeId": 1403,
+              "orderIndex": 3,
+              "title": "Bài 3: Phong trào Văn hóa Phục hưng và Cải cách tôn giáo",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Các cuộc phát kiến địa lí"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Trung Quốc và Ấn Độ thời kì phong kiến",
+          "lessons": [
+            {
+              "nodeId": 1404,
+              "orderIndex": 1,
+              "title": "Bài 4: Trung Quốc từ thế kỉ VII đến giữa thế kỉ XIX",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Phong trào Văn hóa Phục hưng và Cải cách tôn giáo"
+              ]
+            },
+            {
+              "nodeId": 1405,
+              "orderIndex": 2,
+              "title": "Bài 5: Ấn Độ từ thế kỉ IV đến giữa thế kỉ XIX",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Trung Quốc từ thế kỉ VII đến giữa thế kỉ XIX"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI",
+          "lessons": [
+            {
+              "nodeId": 1406,
+              "orderIndex": 1,
+              "title": "Bài 6: Khái quát lịch sử Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Ấn Độ từ thế kỉ IV đến giữa thế kỉ XIX"
+              ]
+            },
+            {
+              "nodeId": 1407,
+              "orderIndex": 2,
+              "title": "Bài 7: Vương quốc Lào và Cam-pu-chia thời kì phong kiến",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Khái quát lịch sử Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 7,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương IV: Đất nước dưới thời Ngô - Đinh - Tiền Lê (939 - 1009)",
+          "lessons": [
+            {
+              "nodeId": 1408,
+              "orderIndex": 1,
+              "title": "Bài 8: Đất nước thời Ngô - Đinh - Tiền Lê",
+              "isReview": false,
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương V: Đại Việt thời Lý (1009 - 1225)",
+          "lessons": [
+            {
+              "nodeId": 1409,
+              "orderIndex": 1,
+              "title": "Bài 9: Sự thành lập nhà Lý và bảo vệ đất nước",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 8: Đất nước thời Ngô - Đinh - Tiền Lê"
+              ]
+            },
+            {
+              "nodeId": 1410,
+              "orderIndex": 2,
+              "title": "Bài 10: Cuộc kháng chiến chống quân xâm lược Tống (1075 - 1077)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Sự thành lập nhà Lý và bảo vệ đất nước"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VI: Đại Việt thời Trần (1226 - 1400)",
+          "lessons": [
+            {
+              "nodeId": 1411,
+              "orderIndex": 1,
+              "title": "Bài 11: Nhà Trần thành lập và xây dựng đất nước",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Cuộc kháng chiến chống quân xâm lược Tống (1075 - 1077)"
+              ]
+            },
+            {
+              "nodeId": 1412,
+              "orderIndex": 2,
+              "title": "Bài 12: Cuộc kháng chiến chống quân xâm lược Mông - Nguyên",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Nhà Trần thành lập và xây dựng đất nước"
+              ]
+            },
+            {
+              "nodeId": 1413,
+              "orderIndex": 3,
+              "title": "Bài 13: Tình hình kinh tế, xã hội và sự sụp đổ của nhà Trần",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Cuộc kháng chiến chống quân xâm lược Mông - Nguyên"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 4,
+          "title": "Chương VII: Đại Việt thời Hồ và khởi nghĩa Lam Sơn (1400 - 1427)",
+          "lessons": [
+            {
+              "nodeId": 1414,
+              "orderIndex": 1,
+              "title": "Bài 14: Vương triều Hồ và cuộc kháng chiến chống quân Minh",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Tình hình kinh tế, xã hội và sự sụp đổ của nhà Trần"
+              ]
+            },
+            {
+              "nodeId": 1415,
+              "orderIndex": 2,
+              "title": "Bài 15: Khởi nghĩa Lam Sơn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Vương triều Hồ và cuộc kháng chiến chống quân Minh"
+              ]
+            },
+            {
+              "nodeId": 1416,
+              "orderIndex": 3,
+              "title": "Bài 16: Đại Việt thời Lê sơ (1428 - 1527)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Khởi nghĩa Lam Sơn"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 8,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Châu Âu và Bắc Mỹ từ nửa sau thế kỉ XVI đến thế kỉ XVIII",
+          "lessons": [
+            {
+              "nodeId": 1417,
+              "orderIndex": 1,
+              "title": "Bài 1: Cách mạng tư sản Anh và Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1418,
+              "orderIndex": 2,
+              "title": "Bài 2: Cách mạng tư sản Pháp cuối thế kỉ XVIII",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Cách mạng tư sản Anh và Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ"
+              ]
+            },
+            {
+              "nodeId": 1419,
+              "orderIndex": 3,
+              "title": "Bài 3: Cách mạng công nghiệp nửa sau thế kỉ XVIII - giữa thế kỉ XIX",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Cách mạng tư sản Pháp cuối thế kỉ XVIII"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Đông Nam Á từ nửa sau thế kỉ XVI đến đầu thế kỉ XX",
+          "lessons": [
+            {
+              "nodeId": 1420,
+              "orderIndex": 1,
+              "title": "Bài 4: Sự xâm lược của chủ nghĩa tư bản phương Tây vào Đông Nam Á",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Cách mạng công nghiệp nửa sau thế kỉ XVIII - giữa thế kỉ XIX"
+              ]
+            },
+            {
+              "nodeId": 1421,
+              "orderIndex": 2,
+              "title": "Bài 5: Phong trào đấu tranh giải phóng dân tộc ở Đông Nam Á",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Sự xâm lược của chủ nghĩa tư bản phương Tây vào Đông Nam Á"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Việt Nam từ đầu thế kỉ XVI đến thế kỉ XVIII",
+          "lessons": [
+            {
+              "nodeId": 1422,
+              "orderIndex": 1,
+              "title": "Bài 6: Xung đột Nam - Bắc triều và Trịnh - Nguyễn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Phong trào đấu tranh giải phóng dân tộc ở Đông Nam Á"
+              ]
+            },
+            {
+              "nodeId": 1423,
+              "orderIndex": 2,
+              "title": "Bài 7: Phong trào nông dân Tây Sơn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Xung đột Nam - Bắc triều và Trịnh - Nguyễn"
+              ]
+            },
+            {
+              "nodeId": 1424,
+              "orderIndex": 3,
+              "title": "Bài 8: Tình hình kinh tế, văn hóa thế kỉ XVI - XVIII",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Phong trào nông dân Tây Sơn"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 8,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương IV: Châu Âu và nước Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX",
+          "lessons": [
+            {
+              "nodeId": 1425,
+              "orderIndex": 1,
+              "title": "Bài 9: Các nước đế quốc cuối thế kỉ XIX - đầu thế kỉ XX",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1426,
+              "orderIndex": 2,
+              "title": "Bài 10: Chiến tranh thế giới thứ nhất (1914 - 1918)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Các nước đế quốc cuối thế kỉ XIX - đầu thế kỉ XX"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương V: Châu Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX",
+          "lessons": [
+            {
+              "nodeId": 1427,
+              "orderIndex": 1,
+              "title": "Bài 11: Phong trào dân tộc ở Ấn Độ, Trung Quốc và Nhật Bản",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Chiến tranh thế giới thứ nhất (1914 - 1918)"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VI: Việt Nam từ đầu thế kỉ XIX đến đầu thế kỉ XX",
+          "lessons": [
+            {
+              "nodeId": 1428,
+              "orderIndex": 1,
+              "title": "Bài 12: Sự thành lập và phát triển của nhà Nguyễn",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Phong trào dân tộc ở Ấn Độ, Trung Quốc và Nhật Bản"
+              ]
+            },
+            {
+              "nodeId": 1429,
+              "orderIndex": 2,
+              "title": "Bài 13: Thực dân Pháp xâm lược và cuộc kháng chiến của nhân dân ta (1858 - 1884)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Sự thành lập và phát triển của nhà Nguyễn"
+              ]
+            },
+            {
+              "nodeId": 1430,
+              "orderIndex": 3,
+              "title": "Bài 14: Phong trào Cần vương và phong trào nông dân Yên Thế",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Thực dân Pháp xâm lược và cuộc kháng chiến của nhân dân ta (1858 - 1884)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 9,
+      "semester": 1,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương I: Thế giới từ năm 1918 đến năm 1945",
+          "lessons": [
+            {
+              "nodeId": 1431,
+              "orderIndex": 1,
+              "title": "Bài 1: Nước Nga và Liên Xô từ năm 1918 đến năm 1945",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1432,
+              "orderIndex": 2,
+              "title": "Bài 2: Châu Âu và nước Mỹ giữa hai cuộc chiến tranh thế giới",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 1: Nước Nga và Liên Xô từ năm 1918 đến năm 1945"
+              ]
+            },
+            {
+              "nodeId": 1433,
+              "orderIndex": 3,
+              "title": "Bài 3: Chiến tranh thế giới thứ hai (1939 - 1945)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 2: Châu Âu và nước Mỹ giữa hai cuộc chiến tranh thế giới"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương II: Việt Nam từ năm 1918 đến năm 1930",
+          "lessons": [
+            {
+              "nodeId": 1434,
+              "orderIndex": 1,
+              "title": "Bài 4: Phong trào dân tộc dân chủ ở Việt Nam từ năm 1918 đến năm 1930",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 3: Chiến tranh thế giới thứ hai (1939 - 1945)"
+              ]
+            },
+            {
+              "nodeId": 1435,
+              "orderIndex": 2,
+              "title": "Bài 5: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 4: Phong trào dân tộc dân chủ ở Việt Nam từ năm 1918 đến năm 1930"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương III: Việt Nam từ năm 1930 đến năm 1945",
+          "lessons": [
+            {
+              "nodeId": 1436,
+              "orderIndex": 1,
+              "title": "Bài 6: Phong trào cách mạng 1930 - 1935",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 5: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam"
+              ]
+            },
+            {
+              "nodeId": 1437,
+              "orderIndex": 2,
+              "title": "Bài 7: Phong trào dân chủ 1936 - 1939 và phong trào giải phóng dân tộc 1939 - 1945",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 6: Phong trào cách mạng 1930 - 1935"
+              ]
+            },
+            {
+              "nodeId": 1438,
+              "orderIndex": 3,
+              "title": "Bài 8: Cách mạng tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 7: Phong trào dân chủ 1936 - 1939 và phong trào giải phóng dân tộc 1939 - 1945"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectKey": "su",
+      "subjectName": "Lịch sử và Địa lí",
+      "grade": 9,
+      "semester": 2,
+      "chapters": [
+        {
+          "chapterIndex": 1,
+          "title": "Chương IV: Chiến tranh thế giới thứ hai đến nay",
+          "lessons": [
+            {
+              "nodeId": 1439,
+              "orderIndex": 1,
+              "title": "Bài 9: Chiến tranh lạnh và trật tự thế giới hai cực I-an-ta",
+              "isReview": false,
+              "prerequisites": []
+            },
+            {
+              "nodeId": 1440,
+              "orderIndex": 2,
+              "title": "Bài 10: Liên Xô và các nước Đông Âu sau năm 1945",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 9: Chiến tranh lạnh và trật tự thế giới hai cực I-an-ta"
+              ]
+            },
+            {
+              "nodeId": 1441,
+              "orderIndex": 3,
+              "title": "Bài 11: Phong trào giải phóng dân tộc ở Á, Phi, Mỹ La-tinh",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 10: Liên Xô và các nước Đông Âu sau năm 1945"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 2,
+          "title": "Chương V: Việt Nam từ năm 1945 đến năm 1954",
+          "lessons": [
+            {
+              "nodeId": 1442,
+              "orderIndex": 1,
+              "title": "Bài 12: Cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 11: Phong trào giải phóng dân tộc ở Á, Phi, Mỹ La-tinh"
+              ]
+            },
+            {
+              "nodeId": 1443,
+              "orderIndex": 2,
+              "title": "Bài 13: Bước phát triển mới của cuộc kháng chiến toàn quốc chống Pháp (1951 - 1953)",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 12: Cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ"
+              ]
+            },
+            {
+              "nodeId": 1444,
+              "orderIndex": 3,
+              "title": "Bài 14: Chiến dịch Điện Biên Phủ và Hiệp định Giơ-ne-vơ năm 1954",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 13: Bước phát triển mới của cuộc kháng chiến toàn quốc chống Pháp (1951 - 1953)"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterIndex": 3,
+          "title": "Chương VI: Việt Nam từ năm 1954 đến năm 1975",
+          "lessons": [
+            {
+              "nodeId": 1445,
+              "orderIndex": 1,
+              "title": "Bài 15: Xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh chống đế quốc Mỹ ở miền Nam",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 14: Chiến dịch Điện Biên Phủ và Hiệp định Giơ-ne-vơ năm 1954"
+              ]
+            },
+            {
+              "nodeId": 1446,
+              "orderIndex": 2,
+              "title": "Bài 16: Đại thắng mùa Xuân năm 1975 giải phóng hoàn toàn miền Nam thống nhất đất nước",
+              "isReview": false,
+              "prerequisites": [
+                "Bài 15: Xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh chống đế quốc Mỹ ở miền Nam"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

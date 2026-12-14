@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router';
+import { BookOpen, Check, Play, Users } from 'lucide-react';
 
 import authorIcon from '/content/images/course-detail/author.svg';
 import breadcrumbIcon from '/content/images/course-detail/breadcrumb.svg';
@@ -13,7 +14,9 @@ import monitorIcon from '/content/images/course-detail/monitor.svg';
 import starIcon from '/content/images/course-detail/star.svg';
 import { useAppSelector } from 'app/config/store';
 import { Authority } from 'app/shared/jhipster/constants';
+import { getCourseIntroPlaybackUrl } from './course-detail.api';
 import type { CourseChapter, CourseOverview, CourseRatingSummary, CourseReviewSort } from './course-detail.model';
+import MyCourseReviewBox from './my-course-review';
 import { useCourseOverview, useCourseReviews, useFreeCourseEnrollment } from './use-course-detail';
 
 import './course-detail.scss';
@@ -22,6 +25,8 @@ const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: '
 const decimal = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const dateFormat = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const priceLabel = (price: number | null) => (price === null ? 'Chưa cập nhật giá' : price === 0 ? 'Miễn phí' : currency.format(price));
+const paymentLabel = (price: number | null) =>
+  price === 0 ? 'Không cần thanh toán' : price === null ? 'Thông tin học phí đang được cập nhật' : 'Thanh toán một lần';
 
 const Stars = ({ value }: { value: number }) => (
   <span className="course-detail-stars" role="img" aria-label={`${decimal.format(value)} trên 5 sao`}>
@@ -60,6 +65,50 @@ const PersonImage = ({ imageUrl, name, instructor = false }: { imageUrl: string 
 
 const CourseCover = ({ course }: { course: CourseOverview }) => {
   const [failed, setFailed] = useState(false);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+  const pendingRef = useRef<AbortController | null>(null);
+  useEffect(() => () => pendingRef.current?.abort(), []);
+
+  const loadVideo = async () => {
+    if (pendingRef.current) return;
+    const controller = new AbortController();
+    pendingRef.current = controller;
+    setVideoError(false);
+    setLoading(true);
+    try {
+      const url = await getCourseIntroPlaybackUrl(course.id, controller.signal);
+      if (!controller.signal.aborted) setVideoUrl(url);
+    } catch {
+      if (!controller.signal.aborted) setVideoError(true);
+    } finally {
+      if (!controller.signal.aborted) {
+        pendingRef.current = null;
+        setLoading(false);
+      }
+    }
+  };
+
+  if (videoUrl) {
+    return (
+      <div className="course-detail-cover">
+        <video
+          src={videoUrl}
+          poster={!failed ? course.thumbnailUrl?.trim() || undefined : undefined}
+          aria-label="Video giới thiệu khóa học"
+          autoPlay
+          controls
+          playsInline
+          onError={() => {
+            setVideoUrl(null);
+            setVideoError(true);
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="course-detail-cover">
       {course.thumbnailUrl?.trim() && !failed ? (
@@ -72,6 +121,15 @@ const CourseCover = ({ course }: { course: CourseOverview }) => {
           </span>
           <strong>{course.title}</strong>
           <span>Học theo nhịp của bạn</span>
+        </div>
+      )}
+      {course.hasIntroVideo && (
+        <div className="course-detail-cover-action">
+          <button className="course-detail-button" type="button" disabled={loading} onClick={() => void loadVideo()}>
+            <Play size={18} aria-hidden="true" />
+            {loading ? 'Đang tải video…' : videoError ? 'Thử phát lại' : 'Xem video giới thiệu'}
+          </button>
+          {videoError && <p role="alert">Không phát được video giới thiệu. Vui lòng thử lại.</p>}
         </div>
       )}
     </div>
@@ -207,7 +265,7 @@ const Chapter = ({
             </small>
           )}
         </span>
-        <small>{chapter.lessonCount} bài</small>
+        <small>{chapter.lessonCount} bài học</small>
       </button>
       <div id={`course-chapter-${chapter.id}`} hidden={!expanded}>
         {lessons.length === 0 && <p className="course-detail-no-lessons">Chương này chưa có bài học công khai.</p>}
@@ -215,8 +273,8 @@ const Chapter = ({
           {visibleLessons.map(lesson => (
             <li key={lesson.id}>
               <strong>{lesson.title}</strong>
-              <span>
-                {lesson.contentType?.trim() || 'Bài học'}
+              <span className="course-detail-lesson-meta">
+                {lesson.hasVideo ? (lesson.hasMaterials ? 'Video · Tài liệu' : 'Video') : lesson.hasMaterials ? 'Tài liệu' : 'Bài học'}
                 {lesson.durationMinutes != null && lesson.durationMinutes > 0 && ` · ${lesson.durationMinutes} phút`}
               </span>
             </li>
@@ -224,7 +282,7 @@ const Chapter = ({
         </ul>
         {visibleLessons.length < lessons.length && (
           <button className="course-detail-text-button" type="button" onClick={() => setAllLessons(true)}>
-            Xem thêm {lessons.length - visibleLessons.length} bài trong chương
+            Xem thêm {lessons.length - visibleLessons.length} bài học
           </button>
         )}
       </div>
@@ -272,14 +330,29 @@ const CourseReviews = ({
 }) => {
   const [query, setQuery] = useState<{ page: number; sort: CourseReviewSort }>({ page: 0, sort: 'createdAt,desc' });
   const request = useCourseReviews(course.id, query.page, query.sort);
+  const isStudent = useAppSelector(
+    state => isAuthenticated && (state.authentication.account.authorities ?? []).includes(Authority.STUDENT),
+  );
+  const { hash } = useLocation();
+  const sectionRef = useRef<HTMLElement>(null);
+  // Mở từ link "Đánh giá khóa học" ở trang Khóa học của tôi: router không tự cuộn tới hash.
+  useEffect(() => {
+    if (hash === '#course-reviews') sectionRef.current?.scrollIntoView({ block: 'start' });
+  }, [hash]);
   const data = request.data;
   const summary = data?.ratingSummary ?? course.ratingSummary;
   const hasReviews = data != null && data.content.length > 0;
   const firstResult = hasReviews ? data.page * data.size + 1 : 0;
   const lastResult = hasReviews ? data.page * data.size + data.content.length : 0;
   return (
-    <section className="course-detail-panel course-detail-reviews" id="course-reviews" aria-labelledby="course-reviews-title">
+    <section
+      ref={sectionRef}
+      className="course-detail-panel course-detail-reviews"
+      id="course-reviews"
+      aria-labelledby="course-reviews-title"
+    >
       <h2 id="course-reviews-title">Đánh giá học viên</h2>
+      {isStudent && <MyCourseReviewBox courseId={course.id} onSaved={request.reload} />}
       <div className="course-detail-review-layout">
         {summary.totalReviews > 0 && <RatingSummary summary={summary} />}
         <div className="course-detail-review-list" aria-busy={request.loading}>
@@ -377,11 +450,83 @@ const CourseReviews = ({
   );
 };
 
+const courseInformation = (course: CourseOverview) => {
+  const shortDescription = course.shortDescription?.trim();
+  const description = course.description?.trim();
+  const objectives = (course.learningObjectives ?? []).map(item => item?.trim()).filter((item): item is string => !!item);
+  const targetAudience = course.targetAudience?.trim();
+  const prerequisites = course.prerequisites?.trim();
+  const bookSeries = course.bookSeries?.trim();
+  const hasOverview = !!(description || objectives.length || targetAudience || prerequisites);
+  const author = course.isSystemCourse ? null : course.author;
+  return { shortDescription, description, objectives, targetAudience, prerequisites, bookSeries, hasOverview, author };
+};
+
+const CourseIntroduction = ({ information }: { information: ReturnType<typeof courseInformation> }) => {
+  const { description, objectives, targetAudience, prerequisites } = information;
+  const hasDetails = !!(targetAudience || prerequisites);
+  return (
+    <section className="course-detail-introduction" id="course-introduction" aria-labelledby="course-introduction-title">
+      {description ? (
+        <div className="course-detail-panel">
+          <h2 id="course-introduction-title">Giới thiệu khóa học</h2>
+          <p className="course-detail-description">{description}</p>
+        </div>
+      ) : (
+        <h2 id="course-introduction-title" className="visually-hidden">
+          Giới thiệu khóa học
+        </h2>
+      )}
+      {objectives.length > 0 && (
+        <div className="course-detail-panel course-detail-outcomes">
+          <h2>Bạn sẽ học được gì?</h2>
+          <ul className={`course-detail-objectives${objectives.length === 1 ? ' is-single' : ''}`}>
+            {objectives.map((objective, index) => (
+              <li key={`${index}:${objective}`}>
+                <Check size={17} strokeWidth={2.5} aria-hidden="true" />
+                <span>{objective}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {hasDetails && (
+        <div className="course-detail-panel course-detail-overview-details">
+          {targetAudience && (
+            <div className="course-detail-info-item">
+              <span className="course-detail-info-icon" aria-hidden="true">
+                <Users size={20} />
+              </span>
+              <div>
+                <h3>Khóa học dành cho ai?</h3>
+                <p className="course-detail-description">{targetAudience}</p>
+              </div>
+            </div>
+          )}
+          {prerequisites && (
+            <div className="course-detail-info-item">
+              <span className="course-detail-info-icon" aria-hidden="true">
+                <BookOpen size={20} />
+              </span>
+              <div>
+                <h3>Yêu cầu trước khi học</h3>
+                <p className="course-detail-description">{prerequisites}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+};
+
 const CourseContent = ({ course }: { course: CourseOverview }) => {
   const isAuthenticated = useAppSelector(state => state.authentication.isAuthenticated);
   const enrollment = useFreeCourseEnrollment(course.id);
   const duration = courseDurationLabel(course);
-  const [activeSection, setActiveSection] = useState('course-introduction');
+  const information = courseInformation(course);
+  const { shortDescription, bookSeries, hasOverview } = information;
+  const [activeSection, setActiveSection] = useState(hasOverview ? 'course-introduction' : 'course-curriculum');
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set(course.chapters.slice(0, 1).map(chapter => chapter.id)));
   const [allChapters, setAllChapters] = useState(false);
   const [allLessons, setAllLessons] = useState(false);
@@ -389,15 +534,20 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
   const allExpanded = course.chapters.length > 0 && course.chapters.every(chapter => expanded.has(chapter.id));
   const free = course.price === 0;
   const summary = course.ratingSummary;
-  const author = course.author;
+  const author = information.author;
   const authorName = author?.fullName?.trim() || 'Giảng viên';
-  const hasVideo = course.chapters.some(chapter => chapter.lessons.some(lesson => lesson.contentType?.toUpperCase().includes('VIDEO')));
-  const allPdf =
-    course.lessonCount > 0 &&
-    course.chapters.every(chapter => chapter.lessons.every(lesson => lesson.contentType?.toUpperCase() === 'PDF'));
-  const materialsLabel = allPdf ? 'Tài liệu PDF theo từng bài' : hasVideo ? 'Bài học và tài liệu, kèm video' : 'Nội dung theo từng bài học';
+  const lessons = course.chapters.flatMap(chapter => chapter.lessons);
+  const hasVideo = lessons.some(lesson => lesson.hasVideo);
+  const hasMaterials = lessons.some(lesson => lesson.hasMaterials);
+  const materialsLabel = hasVideo
+    ? hasMaterials
+      ? 'Video và tài liệu học tập'
+      : 'Video bài học'
+    : hasMaterials
+      ? 'Tài liệu học tập'
+      : 'Nội dung theo từng bài học';
   const sections = [
-    { id: 'course-introduction', label: 'Tổng quan' },
+    ...(hasOverview ? [{ id: 'course-introduction', label: 'Tổng quan' }] : []),
     { id: 'course-curriculum', label: 'Đề cương' },
     ...(author ? [{ id: 'course-instructor', label: 'Giảng viên' }] : []),
     { id: 'course-reviews', label: 'Đánh giá' },
@@ -416,7 +566,7 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
       if (element) observer.observe(element);
     }
     return () => observer.disconnect();
-  }, [course.id]);
+  }, [course.id, hasOverview, !!author]);
 
   const toggleChapter = (id: number) =>
     setExpanded(previous => {
@@ -435,16 +585,25 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
     <>
       <div className="course-detail-heading">
         <div className="course-detail-tags">
-          {course.subjectName && <span>{course.subjectName}</span>}
-          {course.gradeLevel != null && <span>Lớp {course.gradeLevel}</span>}
+          {course.isSystemCourse && <span className="course-detail-source">Nội dung hệ thống LUMI</span>}
+          {(course.subjectName || course.gradeLevel != null) && (
+            <span>{[course.subjectName, course.gradeLevel != null ? `Lớp ${course.gradeLevel}` : null].filter(Boolean).join(' · ')}</span>
+          )}
+          {bookSeries && <span>{bookSeries}</span>}
+          {course.semester != null && course.semester > 0 && <span>Học kỳ {course.semester}</span>}
           {course.price != null && <span>{free ? 'Miễn phí' : 'Có học phí'}</span>}
         </div>
         <h1>{course.title}</h1>
-        <p>Nội dung được sắp xếp theo chương và bài học, giúp bạn chủ động học tập.</p>
+        {shortDescription && <p className="course-detail-description">{shortDescription}</p>}
         <div className="course-detail-heading-meta">
-          {author && <Link to={`/instructors/${author.id}`}>Giảng viên: {authorName}</Link>}
+          {author && (
+            <Link className="course-detail-teacher-link" to={`/instructors/${author.id}`}>
+              <span>Giảng viên:</span>
+              <strong>{authorName}</strong>
+            </Link>
+          )}
           {summary.totalReviews > 0 && summary.averageRating !== null && (
-            <a href="#course-reviews">
+            <a href={`/courses/${course.id}#course-reviews`}>
               <Stars value={summary.averageRating} />
               <strong>{decimal.format(summary.averageRating)} / 5</strong>
               <span>({summary.totalReviews} đánh giá)</span>
@@ -453,20 +612,17 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
         </div>
       </div>
 
-      <div className="course-detail-columns course-detail-hero">
-        <div>
+      <div className="course-detail-layout">
+        <div className="course-detail-cover-area">
           <CourseCover key={course.thumbnailUrl} course={course} />
-          <p className="course-detail-cover-caption">
-            {course.subjectName}
-            {course.gradeLevel != null ? ` · Lớp ${course.gradeLevel}` : ''} · {course.lessonCount} bài học
-          </p>
         </div>
         <aside className="course-detail-panel course-detail-purchase" aria-label="Thông tin học phí">
           <div>
             <p className="course-detail-eyebrow">{free ? 'KHÓA HỌC MIỄN PHÍ' : 'HỌC PHÍ KHÓA HỌC'}</p>
             <p className="course-detail-price">{priceLabel(course.price)}</p>
-            <p className="course-detail-muted">{free ? 'Không cần thanh toán' : 'Thanh toán một lần'}</p>
+            <p className="course-detail-muted">{paymentLabel(course.price)}</p>
           </div>
+          <EnrollAction course={course} isAuthenticated={isAuthenticated} enrollment={enrollment} />
           <ul>
             <li>
               <img src={fileIcon} alt="" width={18} height={18} />
@@ -487,33 +643,23 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
               Học trực tuyến, chủ động theo tiến độ
             </li>
           </ul>
-          <EnrollAction course={course} isAuthenticated={isAuthenticated} enrollment={enrollment} />
         </aside>
-      </div>
 
-      <nav className="course-detail-tabs" aria-label="Nội dung khóa học">
-        {sections.map(section => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            aria-current={activeSection === section.id ? 'location' : undefined}
-            onClick={() => setActiveSection(section.id)}
-          >
-            {section.label}
-          </a>
-        ))}
-      </nav>
+        <nav className="course-detail-tabs" aria-label="Nội dung khóa học">
+          {sections.map(section => (
+            <a
+              key={section.id}
+              href={`/courses/${course.id}#${section.id}`}
+              aria-current={activeSection === section.id ? 'location' : undefined}
+              onClick={() => setActiveSection(section.id)}
+            >
+              {section.label}
+            </a>
+          ))}
+        </nav>
 
-      <section
-        className="course-detail-panel course-detail-introduction"
-        id="course-introduction"
-        aria-labelledby="course-introduction-title"
-      >
-        <h2 id="course-introduction-title">Giới thiệu khóa học</h2>
-        <p>{course.description?.trim() || 'Thông tin giới thiệu khóa học đang được cập nhật.'}</p>
-      </section>
+        {hasOverview && <CourseIntroduction information={information} />}
 
-      <div className="course-detail-columns">
         <section className="course-detail-panel course-detail-curriculum" id="course-curriculum" aria-labelledby="course-curriculum-title">
           <h2 id="course-curriculum-title">Đề cương khóa học</h2>
           <div className="course-detail-curriculum-toolbar">
@@ -563,7 +709,7 @@ const CourseContent = ({ course }: { course: CourseOverview }) => {
               <li>
                 <span>02</span>
                 <div>
-                  <strong>{allPdf ? 'Đọc tài liệu PDF' : 'Khám phá bài học'}</strong>
+                  <strong>{hasMaterials && !hasVideo ? 'Đọc tài liệu' : 'Khám phá bài học'}</strong>
                   <p>Theo dõi nội dung và các ví dụ trong bài.</p>
                 </div>
               </li>

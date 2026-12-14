@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261208020000-1" author="lumi">
+        <addColumn tableName="parent_student_links">
+            <column name="monitoring_consented_at" type="${datetimeType}"/>
+            <column name="monitoring_consent_revoked_at" type="${datetimeType}"/>
+            <column name="monitoring_consent_version" type="varchar(30)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

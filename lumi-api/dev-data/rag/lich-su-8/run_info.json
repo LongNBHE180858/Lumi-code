@@ -1,0 +1,28 @@
+{
+  "book": "SGK Lịch sử và Địa lí 8 - Phần Lịch sử",
+  "pdfPages": [
+    6,
+    94
+  ],
+  "printedPageRule": "printedPage = pdfPage - 2",
+  "sources": [
+    {
+      "pdfPages": [
+        6,
+        92
+      ],
+      "run": "full_book_20261126_210631",
+      "pdf": "SGK Lịch sử và Địa lí 8-mau.pdf",
+      "sha256": "c98f9ec94fe31e92a8d82c2976fd8ba8cba239cda2357870b83e5f3f89408d9e"
+    },
+    {
+      "pdfPages": [
+        93,
+        94
+      ],
+      "run": "bosung_full_book_20261127_064141",
+      "pdf": "SGK Lịch sử và Địa lí 8-mau.pdf",
+      "sha256": "c98f9ec94fe31e92a8d82c2976fd8ba8cba239cda2357870b83e5f3f89408d9e"
+    }
+  ]
+}

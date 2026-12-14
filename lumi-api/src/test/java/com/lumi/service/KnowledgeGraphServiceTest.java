@@ -11,6 +11,7 @@ import com.lumi.domain.Subject;
 import com.lumi.repository.KnowledgeEdgeRepository;
 import com.lumi.repository.KnowledgeNodeRepository;
 import com.lumi.repository.SubjectRepository;
+import com.lumi.service.builder.KnowledgeGraphDTOBuilder;
 import com.lumi.service.dto.KnowledgeGraphDTO;
 import com.lumi.service.dto.KnowledgeGraphEdgeDTO;
 import com.lumi.service.dto.KnowledgeGraphNodeDTO;
@@ -24,12 +25,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.ArgumentCaptor;
-import org.mockito.InOrder;
-import com.lumi.service.builder.KnowledgeGraphDTOBuilder;
 
 @ExtendWith(MockitoExtension.class)
 class KnowledgeGraphServiceTest {
@@ -96,15 +96,16 @@ class KnowledgeGraphServiceTest {
         });
 
         KnowledgeGraphDTO candidate = new KnowledgeGraphDTO(1L, "Mathematics", "Desc");
-        candidate.setNodes(List.of(
-            new KnowledgeGraphNodeDTO(-1L, "Node A", "CONCEPT", 1L),
-            new KnowledgeGraphNodeDTO(-2L, "Node B", "CONCEPT", 1L),
-            new KnowledgeGraphNodeDTO(-3L, "Node C", "CONCEPT", 1L)
-        ));
-        candidate.setEdges(List.of(
-            new KnowledgeGraphEdgeDTO(null, -1L, -2L, "PREREQUISITE"),
-            new KnowledgeGraphEdgeDTO(null, -2L, -3L, "PREREQUISITE")
-        ));
+        candidate.setNodes(
+            List.of(
+                new KnowledgeGraphNodeDTO(-1L, "Node A", "CONCEPT", 1L),
+                new KnowledgeGraphNodeDTO(-2L, "Node B", "CONCEPT", 1L),
+                new KnowledgeGraphNodeDTO(-3L, "Node C", "CONCEPT", 1L)
+            )
+        );
+        candidate.setEdges(
+            List.of(new KnowledgeGraphEdgeDTO(null, -1L, -2L, "PREREQUISITE"), new KnowledgeGraphEdgeDTO(null, -2L, -3L, "PREREQUISITE"))
+        );
 
         KnowledgeGraphDTO saved = service.saveGraph(1L, candidate);
 
@@ -182,6 +183,7 @@ class KnowledgeGraphServiceTest {
                 assertThat(bre.getErrorKey()).isEqualTo("selfReferencingEdge");
             });
     }
+
     // TC-KG-036-001: Reject duplicate prerequisite relationship between same nodes
     @Test
     @DisplayName("TC-KG-036-001: Reject duplicate prerequisite relationship between same nodes with duplicateEdge")
@@ -225,6 +227,7 @@ class KnowledgeGraphServiceTest {
                 assertThat(bre.getErrorKey()).isEqualTo("duplicateNodeId");
             });
     }
+
     // TC-KG-032-001: Reject edge when fromNodeId is null
     @Test
     @DisplayName("TC-KG-032-001: Reject edge when fromNodeId is null with edgeEndpointsNull")
@@ -292,7 +295,9 @@ class KnowledgeGraphServiceTest {
 
     // TC-KG-028-001: Reject update when node belongs to another subject
     @Test
-    @DisplayName("TC-KG-028-001: Saving candidate node with positive ID belonging to another subject must be rejected with crossSubjectNode")
+    @DisplayName(
+        "TC-KG-028-001: Saving candidate node with positive ID belonging to another subject must be rejected with crossSubjectNode"
+    )
     void crossSubjectEndpoint_shouldBeRejected() {
         when(subjectRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(mathSubject));
         when(subjectRepository.findById(1L)).thenReturn(Optional.of(mathSubject));
@@ -317,15 +322,17 @@ class KnowledgeGraphServiceTest {
     }
 
     @Test
-    @DisplayName("Invalid or unsupported subject must be rejected")
-    void invalidSubject_shouldBeRejected() {
+    @DisplayName("Any valid subject in DB should pass validation and CONTAINS hierarchy edges should be accepted")
+    void validAnySubjectAndContainsEdge_shouldPassValidation() {
         when(subjectRepository.findById(3L)).thenReturn(Optional.of(literatureSubject));
 
-        KnowledgeGraphDTO candidate = new KnowledgeGraphDTO(3L, "Literature", "Desc");
+        KnowledgeGraphDTO candidate = KnowledgeGraphDTOBuilder.forSubject(3L, "Literature")
+            .addNode(1L, "Chủ đề 1", "TOPIC")
+            .addNode(2L, "Bài 1", "LESSON")
+            .addEdge(10L, 1L, 2L, KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS)
+            .build();
 
-        assertThatThrownBy(() -> service.validateGraph(3L, candidate))
-            .isInstanceOf(BadRequestAlertException.class)
-            .hasMessageContaining("not supported for Knowledge Graph management");
+        service.validateGraph(3L, candidate);
     }
 
     // TC-KG-020-001: Reject candidate node when title is blank
@@ -334,9 +341,7 @@ class KnowledgeGraphServiceTest {
     void missingRequiredNodeFields_shouldBeRejected() {
         when(subjectRepository.findById(1L)).thenReturn(Optional.of(mathSubject));
 
-        KnowledgeGraphDTO candidate = KnowledgeGraphDTOBuilder.forSubject(1L, "Mathematics")
-            .addNode(1L, "   ", "CONCEPT")
-            .build();
+        KnowledgeGraphDTO candidate = KnowledgeGraphDTOBuilder.forSubject(1L, "Mathematics").addNode(1L, "   ", "CONCEPT").build();
 
         assertThatThrownBy(() -> service.validateGraph(1L, candidate))
             .isInstanceOf(BadRequestAlertException.class)
@@ -347,6 +352,7 @@ class KnowledgeGraphServiceTest {
                 assertThat(bre.getErrorKey()).isEqualTo("nodeTitleRequired");
             });
     }
+
     // TC-KG-035-001: Reject edge with unsupported relation type
     @Test
     @DisplayName("TC-KG-035-001: Reject edge with unsupported relation type with unsupportedRelationType")
@@ -375,15 +381,16 @@ class KnowledgeGraphServiceTest {
         when(subjectRepository.findById(1L)).thenReturn(Optional.of(mathSubject));
 
         KnowledgeGraphDTO candidate = new KnowledgeGraphDTO(1L, "Mathematics", "Desc");
-        candidate.setNodes(List.of(
-            new KnowledgeGraphNodeDTO(1L, "Node 1", "CONCEPT", 1L),
-            new KnowledgeGraphNodeDTO(2L, "Node 2", "CONCEPT", 1L),
-            new KnowledgeGraphNodeDTO(3L, "Node 3", "CONCEPT", 1L)
-        ));
-        candidate.setEdges(List.of(
-            new KnowledgeGraphEdgeDTO(99L, 1L, 2L, "PREREQUISITE"),
-            new KnowledgeGraphEdgeDTO(99L, 2L, 3L, "PREREQUISITE")
-        ));
+        candidate.setNodes(
+            List.of(
+                new KnowledgeGraphNodeDTO(1L, "Node 1", "CONCEPT", 1L),
+                new KnowledgeGraphNodeDTO(2L, "Node 2", "CONCEPT", 1L),
+                new KnowledgeGraphNodeDTO(3L, "Node 3", "CONCEPT", 1L)
+            )
+        );
+        candidate.setEdges(
+            List.of(new KnowledgeGraphEdgeDTO(99L, 1L, 2L, "PREREQUISITE"), new KnowledgeGraphEdgeDTO(99L, 2L, 3L, "PREREQUISITE"))
+        );
 
         assertThatThrownBy(() -> service.validateGraph(1L, candidate))
             .isInstanceOf(BadRequestAlertException.class)
@@ -462,8 +469,7 @@ class KnowledgeGraphServiceTest {
             .addPrerequisiteEdge(null, -2L, -1L)
             .build();
 
-        assertThatThrownBy(() -> service.saveGraph(1L, cyclicCandidate))
-            .isInstanceOf(GraphCycleException.class);
+        assertThatThrownBy(() -> service.saveGraph(1L, cyclicCandidate)).isInstanceOf(GraphCycleException.class);
 
         // Verify zero writes were performed during failed validation
         verify(knowledgeNodeRepository, never()).save(any());
@@ -505,13 +511,16 @@ class KnowledgeGraphServiceTest {
         when(subjectRepository.findAll()).thenReturn(List.of(mathSubject, historySubject));
         when(subjectMapper.toDto(anyList())).thenAnswer(inv -> {
             List<Subject> list = inv.getArgument(0);
-            return list.stream().map(s -> {
-                SubjectDTO d = new SubjectDTO();
-                d.setId(s.getId());
-                d.setName(s.getName());
-                d.setDescription(s.getDescription());
-                return d;
-            }).toList();
+            return list
+                .stream()
+                .map(s -> {
+                    SubjectDTO d = new SubjectDTO();
+                    d.setId(s.getId());
+                    d.setName(s.getName());
+                    d.setDescription(s.getDescription());
+                    return d;
+                })
+                .toList();
         });
 
         List<SubjectDTO> subjects = service.getAvailableSubjects();
@@ -522,29 +531,40 @@ class KnowledgeGraphServiceTest {
         verify(subjectRepository, never()).save(any());
     }
 
-    // TC-KG-002-001: Throw BadRequest when required History subject is missing
+    // TC-KG-002-001: Return available subjects without throwing when some subjects are absent
     @Test
-    @DisplayName("TC-KG-002-001: Missing History subject should throw BadRequestAlertException and never persist")
-    void getAvailableSubjects_missingRequiredSubject_shouldThrowExceptionAndNeverPersist() {
-        when(subjectRepository.findAll()).thenReturn(List.of(mathSubject)); // History missing
+    @DisplayName("TC-KG-002-001: Return all available subjects even if only Mathematics exists")
+    void getAvailableSubjects_singleSubjectExists_shouldReturnItWithoutPersisting() {
+        when(subjectRepository.findAll()).thenReturn(List.of(mathSubject));
+        when(subjectMapper.toDto(anyList())).thenAnswer(inv -> {
+            List<Subject> list = inv.getArgument(0);
+            return list
+                .stream()
+                .map(s -> {
+                    SubjectDTO d = new SubjectDTO();
+                    d.setId(s.getId());
+                    d.setName(s.getName());
+                    d.setDescription(s.getDescription());
+                    return d;
+                })
+                .toList();
+        });
 
-        assertThatThrownBy(() -> service.getAvailableSubjects())
-            .isInstanceOf(BadRequestAlertException.class)
-            .hasMessageContaining("Required knowledge graph subject(s) missing from database: History");
-
+        List<SubjectDTO> subjects = service.getAvailableSubjects();
+        assertThat(subjects).hasSize(1);
+        assertThat(subjects.get(0).getName()).isEqualTo("Mathematics");
         verify(subjectRepository, never()).save(any());
     }
 
-    // TC-KG-003-001: Throw BadRequest when both required subjects are missing
+    // TC-KG-003-001: Return empty list when no subjects exist
     @Test
-    @DisplayName("TC-KG-003-001: Both subjects missing should throw BadRequestAlertException and never persist")
-    void getAvailableSubjects_bothMissing_shouldThrowExceptionAndNeverPersist() {
+    @DisplayName("TC-KG-003-001: Return empty list when no subjects exist")
+    void getAvailableSubjects_emptyList_shouldReturnEmpty() {
         when(subjectRepository.findAll()).thenReturn(Collections.emptyList());
+        when(subjectMapper.toDto(anyList())).thenReturn(Collections.emptyList());
 
-        assertThatThrownBy(() -> service.getAvailableSubjects())
-            .isInstanceOf(BadRequestAlertException.class)
-            .hasMessageContaining("Required knowledge graph subject(s) missing from database: Mathematics and History");
-
+        List<SubjectDTO> subjects = service.getAvailableSubjects();
+        assertThat(subjects).isEmpty();
         verify(subjectRepository, never()).save(any());
     }
 
@@ -564,10 +584,8 @@ class KnowledgeGraphServiceTest {
         assertThat(graph.getSubjectId()).isEqualTo(1L);
         assertThat(graph.getSubjectName()).isEqualTo("Mathematics");
         assertThat(graph.getNodes()).hasSize(2);
-        assertThat(graph.getNodes()).extracting(KnowledgeGraphNodeDTO::getTitle)
-            .containsExactly("Algebra Fundamentals", "Calculus Basics");
-        assertThat(graph.getNodes()).extracting(KnowledgeGraphNodeDTO::getId)
-            .containsExactly(101L, 102L);
+        assertThat(graph.getNodes()).extracting(KnowledgeGraphNodeDTO::getTitle).containsExactly("Algebra Fundamentals", "Calculus Basics");
+        assertThat(graph.getNodes()).extracting(KnowledgeGraphNodeDTO::getId).containsExactly(101L, 102L);
         assertThat(graph.getNodes()).allMatch(n -> "CONCEPT".equals(n.getType()) && Long.valueOf(1L).equals(n.getSubjectId()));
 
         verify(subjectRepository, times(1)).findById(1L);
@@ -591,11 +609,7 @@ class KnowledgeGraphServiceTest {
             .toNode(node2)
             .relationType(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE);
 
-        KnowledgeEdge relatedEdge = new KnowledgeEdge()
-            .id(502L)
-            .fromNode(node2)
-            .toNode(node3)
-            .relationType("RELATED_TO");
+        KnowledgeEdge relatedEdge = new KnowledgeEdge().id(502L).fromNode(node2).toNode(node3).relationType("RELATED_TO");
 
         when(knowledgeEdgeRepository.findAllBySubjectId(1L)).thenReturn(List.of(prereqEdge, relatedEdge));
 
@@ -636,23 +650,18 @@ class KnowledgeGraphServiceTest {
         verify(knowledgeEdgeRepository, never()).findAllBySubjectId(any());
     }
 
-    // TC-KG-014-001: Verify RejectLoadGraphWhenSubjectIsNotSupported
+    // TC-KG-014-001: Load graph for any valid subject including Literature
     @Test
-    @DisplayName("TC-KG-014-001: Load graph when subject is unsupported should throw BadRequestAlertException")
-    void loadGraph_whenSubjectIsNotSupported_shouldThrowBadRequestAlertException() {
+    @DisplayName("TC-KG-014-001: Load graph for any valid subject in DB should succeed")
+    void loadGraph_forAnyValidSubject_shouldSucceed() {
         when(subjectRepository.findById(3L)).thenReturn(Optional.of(literatureSubject));
+        when(knowledgeNodeRepository.findAllWithSubjectBySubjectId(3L)).thenReturn(Collections.emptyList());
+        when(knowledgeEdgeRepository.findAllBySubjectId(3L)).thenReturn(Collections.emptyList());
 
-        assertThatThrownBy(() -> service.loadGraph(3L))
-            .isInstanceOf(BadRequestAlertException.class)
-            .hasMessageContaining("Subject 'Literature' is not supported for Knowledge Graph management")
-            .satisfies(ex -> {
-                BadRequestAlertException bre = (BadRequestAlertException) ex;
-                assertThat(bre.getEntityName()).isEqualTo("knowledgeGraph");
-                assertThat(bre.getErrorKey()).isEqualTo("unsupportedSubject");
-            });
-
-        verify(knowledgeNodeRepository, never()).findAllWithSubjectBySubjectId(any());
-        verify(knowledgeEdgeRepository, never()).findAllBySubjectId(any());
+        KnowledgeGraphDTO graph = service.loadGraph(3L);
+        assertThat(graph).isNotNull();
+        assertThat(graph.getSubjectId()).isEqualTo(3L);
+        assertThat(graph.getSubjectName()).isEqualTo("Literature");
     }
 
     // =========================================================================
@@ -701,11 +710,7 @@ class KnowledgeGraphServiceTest {
         when(subjectRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(mathSubject));
         when(subjectRepository.findById(1L)).thenReturn(Optional.of(mathSubject));
 
-        KnowledgeNode existingNode = new KnowledgeNode()
-            .id(10L)
-            .title("Original Title")
-            .type("OLD_TYPE")
-            .subject(mathSubject);
+        KnowledgeNode existingNode = new KnowledgeNode().id(10L).title("Original Title").type("OLD_TYPE").subject(mathSubject);
         when(knowledgeNodeRepository.findAllWithSubjectBySubjectId(1L)).thenReturn(List.of(existingNode));
         when(knowledgeEdgeRepository.findAllReferencingSubjectId(1L)).thenReturn(Collections.emptyList());
 
@@ -731,6 +736,7 @@ class KnowledgeGraphServiceTest {
         assertThat(capturedNode.getType()).isEqualTo("UPDATED_TYPE");
         assertThat(capturedNode.getSubject()).isEqualTo(mathSubject);
     }
+
     // TC-KG-040-001: Update existing edge endpoints in selected subject
     @Test
     @DisplayName("TC-KG-040-001: Existing edge endpoints in selected subject can be updated successfully")
@@ -774,6 +780,7 @@ class KnowledgeGraphServiceTest {
         assertThat(capturedEdge.getToNode().getId()).isEqualTo(30L);
         assertThat(capturedEdge.getRelationType()).isEqualTo(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE);
     }
+
     // TC-KG-031-001: Persist new prerequisite edge with generated ID
     @Test
     @DisplayName("TC-KG-031-001: Persist new prerequisite edge with generated positive ID")
@@ -815,10 +822,13 @@ class KnowledgeGraphServiceTest {
         assertThat(capturedEdge.getToNode().getId()).isEqualTo(20L);
         assertThat(capturedEdge.getRelationType()).isEqualTo(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE);
     }
+
     // TC-KG-041-001: Reject edge update when edge belongs to another subject
     // NC-04 Governance: CHARACTERIZATION TEST — IMPLEMENTATION BEHAVIOR ONLY (NEED CONFIRMATION / PARTIALLY DEFERRED)
     @Test
-    @DisplayName("TC-KG-041-001 [NC-04 Characterization]: Edge ID from another subject is rejected with crossSubjectEdge and leaves data unchanged")
+    @DisplayName(
+        "TC-KG-041-001 [NC-04 Characterization]: Edge ID from another subject is rejected with crossSubjectEdge and leaves data unchanged"
+    )
     void saveGraph_edgeIdFromAnotherSubject_shouldBeRejectedAndLeaveDataUnchanged() {
         when(subjectRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(mathSubject));
         when(subjectRepository.findById(1L)).thenReturn(Optional.of(mathSubject));
@@ -850,6 +860,7 @@ class KnowledgeGraphServiceTest {
         verify(knowledgeEdgeRepository, never()).save(any());
         verify(knowledgeNodeRepository, never()).save(any());
     }
+
     // TC-KG-042-001: Reject edge update when edge ID does not exist in database
     @Test
     @DisplayName("TC-KG-042-001: Unknown positive edge ID is rejected with edgeNotFound and leaves data unchanged")
@@ -1038,9 +1049,7 @@ class KnowledgeGraphServiceTest {
                 GraphCycleException gce = (GraphCycleException) ex;
                 assertThat(gce.getErrorKey()).isEqualTo("cycleDetected");
                 assertThat(gce.getEntityName()).isEqualTo("knowledgeGraph");
-                assertThat(gce.getCyclePath())
-                    .isNotBlank()
-                    .contains("Node A -> Node B -> Node A");
+                assertThat(gce.getCyclePath()).isNotBlank().contains("Node A -> Node B -> Node A");
             });
     }
 
@@ -1064,9 +1073,7 @@ class KnowledgeGraphServiceTest {
             .satisfies(ex -> {
                 GraphCycleException gce = (GraphCycleException) ex;
                 assertThat(gce.getErrorKey()).isEqualTo("cycleDetected");
-                assertThat(gce.getCycleNodeIds())
-                    .isNotNull()
-                    .contains(101L, 102L, 103L);
+                assertThat(gce.getCycleNodeIds()).isNotNull().contains(101L, 102L, 103L);
             });
     }
 
@@ -1084,8 +1091,7 @@ class KnowledgeGraphServiceTest {
             .addPrerequisiteEdge(2L, 102L, 101L)
             .build();
 
-        assertThatThrownBy(() -> service.saveGraph(1L, candidate))
-            .isInstanceOf(GraphCycleException.class);
+        assertThatThrownBy(() -> service.saveGraph(1L, candidate)).isInstanceOf(GraphCycleException.class);
 
         verify(knowledgeNodeRepository, never()).save(any());
         verify(knowledgeEdgeRepository, never()).save(any());
@@ -1107,7 +1113,11 @@ class KnowledgeGraphServiceTest {
         KnowledgeNode existingNodeToDelete = new KnowledgeNode().id(20L).title("Node 2 to delete").subject(mathSubject);
         when(knowledgeNodeRepository.findAllWithSubjectBySubjectId(1L)).thenReturn(List.of(existingNode1, existingNodeToDelete));
 
-        KnowledgeEdge existingEdgeToDelete = new KnowledgeEdge().id(501L).fromNode(existingNode1).toNode(existingNodeToDelete).relationType("PREREQUISITE");
+        KnowledgeEdge existingEdgeToDelete = new KnowledgeEdge()
+            .id(501L)
+            .fromNode(existingNode1)
+            .toNode(existingNodeToDelete)
+            .relationType("PREREQUISITE");
         when(knowledgeEdgeRepository.findAllReferencingSubjectId(1L)).thenReturn(List.of(existingEdgeToDelete));
 
         when(knowledgeNodeRepository.save(any(KnowledgeNode.class))).thenAnswer(inv -> inv.getArgument(0));

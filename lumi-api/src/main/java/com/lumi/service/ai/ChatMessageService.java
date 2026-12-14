@@ -78,9 +78,8 @@ public class ChatMessageService {
 
         // 2. Gọi Gemini ngoài transaction ghi DB.
         var snapshot = contexts.snapshot(conversationId, login, normalizedQuestion);
-        var result = snapshot.lesson().isBlank() && snapshot.history().isBlank()
-            ? ragChatService.chat(login, normalizedQuestion)
-            : ragChatService.chat(login, normalizedQuestion, snapshot);
+        // Luôn truyền snapshot để giữ phạm vi khóa học của hội thoại gắn bài.
+        var result = ragChatService.chat(login, normalizedQuestion, snapshot);
 
         // 3. Chỉ mở transaction khi đã có kết quả RAG.
         return new TransactionTemplate(transactionManager).execute(tx -> {
@@ -118,6 +117,7 @@ public class ChatMessageService {
                     citation.put("chunkId", source.chunkId());
                     citation.put("documentTitle", source.documentTitle());
                     citation.put("pageNumber", source.pageNumber());
+                    citation.put("printedPageNumber", source.printedPageNumber());
 
                     return citation;
                 })
@@ -179,9 +179,10 @@ public class ChatMessageService {
             ));
 
         // Phân biệt hội thoại chưa có tin nhắn với hội thoại không được truy cập.
-        if (!conversationRepository.existsByIdAndUser_LoginAndTypeIn(conversationId, login, SUPPORTED_CONVERSATION_TYPES)) {
-            throw conversationNotFound();
-        }
+        var conversation = conversationRepository.findByIdAndUser_Login(conversationId, login)
+            .filter(value -> SUPPORTED_CONVERSATION_TYPES.contains(value.getType()))
+            .orElseThrow(this::conversationNotFound);
+        contexts.requireLesson(conversation.getLesson() == null ? null : conversation.getLesson().getId(), login);
 
         return messageRepository
             .findByConversation_IdAndConversation_User_LoginAndConversation_TypeInOrderByCreatedAtAscIdAsc(

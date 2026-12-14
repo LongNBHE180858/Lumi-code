@@ -1,0 +1,216 @@
+0009 P CAPSTONE PROJECT REPORT
+0010 P Report 5 – Software Test Documentation
+0020 P – Hanoi, Aug 2026 –
+0021 P Table of Contents
+0022 SDT Change Log3I. Overall Plan41. Scope of Testing41.1 Features and Functions to Be Tested41.2 Features and Functions Not to Be Tested42. Test Strategy52.1 Testing Types52.2 Test Levels62.3 Supporting Tools63. Test Plan73.1 Test Environment73.2 Test Milestones8II. Implementation & Schedule81. Test Data81.1 Minium Test Account91.2 Minimum Domain Data92.
+0024 P Change Log
+0025 TABLE
+   000 | Date | A*M, D | In charge | Change Description
+   001 | 05/10/2026 | A | Dam Van Hung | Created the initial test plan: testing scope, four test levels, tools, and WBS milestones (Weeks 5–13).
+   002 | 12/10/2026 | A,M | Dam Van Hung | Set up test accounts for all 5 user roles (Admin, Teacher, Student, Parent, Content Reviewer) in database lumig46.
+   003 | 19/10/2026 | A,M | Dam Van Hung | Completed Iteration 1 unit and API checks for sign-in, user profiles, and course creation.
+   004 | 02/11/2026 | M | Dam Van Hung | Set up isolated Docker PostgreSQL 18 database (lumi-postgresql-1) and Liquibase migration scripts.
+   005 | 15/11/2026 | A,M | Dam Van Hung | Added test coverage for Private Classes, Timed Exams, SePay VietQR Payment, Knowledge Graph, Refunds, and Teacher Wallet.
+   006 | 28/11/2026 | A,M | Dam Van Hung | Executed Round #1 live tests across Reports 5.1–5.5 with Postman, Playwright Chromium, and NFR benchmark scripts.
+   007 | 06/12/2026 | A,M | Dam Van Hung | Added 6 backend JUnit 5 service unit test classes (36/36 Passed) and ran full automated Unit Test suite (Maven Surefire + Vitest).
+   008 | 08/12/2026 | A,M | Dam Van Hung | Rebuilt Report 5.2 (v5.0) to 21 deep sub-function Sprint 1–2 integration modules (350 TCs, 325/350 Passed) via Postman CLI 1.97.2 with 350 redacted screenshots.
+   009 | 09/12/2026 | A,M | Dam Van Hung | Aligned all 5 test workbooks 100% with Coding Plan Sprint 1 (W4–W6) & Sprint 2 (W7–W9) (zero Sprint 3): 5.1 v3.0 (44 modules / 502 TCs, uniform UTC_<MOD>_001 IDs), 5.3 v3.0 (180 E2E TCs), 5.4 v4.0 (140 NFR TCs incl. 100-VU & Decree 13/2023), 5.5 v3.0 (82 AT items) -> 1,254 total TCs (1,192 Passed = 95.06%).
+   010 |  |  |  | 
+   011 |  |  |  | 
+   012 |  |  |  | 
+   013 |  |  |  | 
+0026 P *A - Added M - Modified D - Deleted
+0028 P I. Overall Plan
+0029 P 1. Scope of Testing
+0030 P This section lists the LUMI features we tested across Unit, Integration, System, and Acceptance testing during Sprints 1, 2, and 3. All 21 tested feature groups match the feature coverage table in Section II.2.1.
+0031 P 1.1 Features and Functions to Be Tested
+0032 P We tested the following 21 built feature groups across all five reports:
+0033 P Accounts, Login Security & Admin Management:  Student sign-up (Grades 1–5 with a Parent Link Code; Grades 6–9 with Email OTP), holding new Teacher accounts until Admin approves them, login and logout, allowing only one device at a time for students, password reset by email OTP, 2-step login (2FA), signing out of other devices, Admin user search and lock, Subject/Grade lists (Grades 1–9, Math & History), and permissions for all 5 roles.
+0034 P Home Page, Wishlist, Feedback, Course Builder & Review (S1-F3, S1-F4, S2-F2): Home page, public course search and filters, course detail and teacher profile pages, Wishlist, user feedback, step-by-step Course Builder (drafts, chapters, lessons, ordering, thumbnails, quizzes, prices, stopping two edits from overwriting each other with HTTP 409), and sending courses to Content Reviewer for approval (blocking paid courses until teacher tax info is approved).
+0035 P Private Classes, Lesson Files, Homework & Class Exams (S2-F1): Creating private classes, 8-character join codes, approving students, uploading and sorting video/PDF lessons, viewing PDF files safely, homework and grading, teacher question banks, manual and auto-picked class exams, auto-saving student answers, instant multiple-choice grading, and mistake reports.
+0036 P Course Learning, Self-Study Exams & Lesson Practice (S2-F4): Joining free and paid courses, watching unlocked videos and reading PDFs, pause-and-answer questions inside videos, self-study course/chapter exams with safe answer saving, and interactive lesson practice with instant scores and skill progress updates.
+0037 P PDF Summarization, Basic AI Tutoring, Knowledge Maps & Learning Roadmaps (S2-F5, S2-F7, S2-F14, S3-F4): Process content from PDF, DOCX, and TXT files; utilize basic AI tutoring APIs; access subject-specific knowledge maps; and follow learning roadmaps (/roadmap) to track student skill proficiency across chapters, semesters, and grade levels complemented by AI-driven study recommendations.
+0038 P Anti-Cheating, Live Exam Watch & AI Exam Generator : Parent approval and turn-off controls before watching students under 16 during exams (version 2026-12-08-v1), ignoring repeated alerts within 2 seconds, 3-warning rule (1st warning, 2nd red alert + parent notice, 3rd auto-lock and submit), online check-in signal, Teacher Live Watch screen with violation review, and the AI Exam Generator (lumi.ai.exam.enabled=true) with book/file
+0039 P User Profile, Parent–Child Link, Parent Portal & Practice Tests : Viewing and editing profiles, one-time parent child link codes with a 60-second wait time, Parent Portal (/parent) showing class progress and exam alerts for multiple children, switching between children on /roadmap, and letting parents build custom practice tests (blocking raw pasted image code, allowing edits before the child starts, and grading right away).
+0040 P Course Payment (SePay VietQR), Tax Check, Teacher Wallet & Refunds (S2-F3, S2-F13, S3-F3): Paid course checkout calculating 7% tax (5% VAT + 2% PIT) and an 80/20 teacher/platform split saved on each order, real SePay payment confirmation signals, Teacher Wallet balance and payouts, 7-day / under-20%-watched refund check that turns off course access right away, and Teacher 12-digit ID/bank check (hiding private numbers on screen and blocking non-Admins from viewing them).
+0041 P Notifications, Premium Plans, Support Tickets, Admin Dashboard & Audit Logs: Live notification bell, Admin setup for Premium plans and Parent/Teacher VietQR checkout without double-charging, User–Admin support chat tickets, Admin Dashboard charts, and read-only activity logs (Audit Logs) with Excel export.
+0042 P Security, Speed, Screen Layout & Stability Checks (NFR): 77 live security checks (trying to break login or view other people's data), 60 page-speed and multi-user load tests (20–100 users at once), 15 desktop/tablet/mobile screen layout and Vietnamese text checks, and 18 error-handling and data-safety checks..
+0043 P 1.2 Features and Functions Not to Be Tested
+0044 P LUMI's own connections to SePay (VietQR payment & webhooks), Cloudflare R2 (file/PDF storage), email OTP sending, and AI APIs ARE tested across Reports 5.1–5.5 (local vs. staging setup limits are noted in Section I.3.1). We did NOT test the following items:
+0045 P Native mobile store apps (iOS .ipa and Android .apk) — we only tested the web app on desktop, tablet, and mobile screens
+0046 P Internal systems of outside services (such as how third-party AI models are trained, their private code, or external server uptime promises). We only tested how LUMI talks to them.
+0047 P Old or unsupported web browsers outside Playwright Chromium 1.63.0 on desktop (1366x800), tablet (768x1024), and mobile (375x667).
+0048 P Real bank money transfers, real student or parent personal data, and heavy load tests on a live public server. All tests ran safely using fake test accounts, test payment keys, and our separate test database (lumig46).
+0049 P 2. Test Strategy
+0050 P 2.1 Testing Types
+0051 P We organized our testing into eight main types to check both features and system quality. The Completion Criteria column shows what must be true for testing to succeed; the actual test numbers and open bugs are shown in Section II.3.
+0052 TABLE
+   000 | Testing Type | Objective | Technique | Completion Criteria
+   001 | Functional Testing | Verify that implemented features in Sprints 1, 2, and 3 meet functional requirements across all five user roles. | Unit tests (607 Excel cases across 51 modules backed by automated JUnit Jupiter and Vitest tests) and end-to-end browser workflow tests (240 Playwright cases across 10 user flows). | All planned in-scope cases are executed (or marked Blocked/N/A with a reason); core user flows meet expected results; every deviation is logged as a defect.
+   002 | Input Validation Testing | Verify that forms and APIs accept valid inputs and reject invalid, blank, or out-of-range inputs before saving. | Valid, invalid, and boundary-value inputs (such as weak passwords, feedback length, 12-digit ID numbers, question difficulty 1–4, negative video times, raw pasted image data, and missing guardian consent). | Invalid inputs are rejected with the expected HTTP status defined by each API contract (such as 400 or 409) without saving bad data or causing HTTP 500.
+   003 | API Testing | Verify backend API contracts, status codes, and database consistency across linked modules. | Running Postman CLI 1.97.2 across 27 feature modules (470 API cases plus 43 extra SecurityTest checks kept separate from the 1,593 total) to verify API responses and PostgreSQL 18 data. | API responses and database updates match expected results across all 27 modules; test evidence (sanitized screenshots and logs) verifies each tested case.
+   004 | UI & Responsive Layout Testing | Verify interface rendering, clear Vietnamese labels, and responsive layouts across screen sizes. | Playwright v1.63.0 (Chromium browser) layout and text checks (15 test cases in Report 5.4) across desktop (1366x800), tablet (768x1024), and mobile (375x667) viewports. | Core pages render cleanly across the three tested viewports without horizontal overflow on 375px screens, raw translation keys, or crash screens.
+   005 | Performance Testing | Evaluate page load speed, API response time, and concurrent-user capacity. | Playwright page-load measurements (10 pages, 3 runs each) and Python 3.11 load tests with 20 to 100 concurrent users (60 planned performance cases in Report 5.4). | Each tested endpoint meets its Report 5.4 benchmark (pages < 2s; Login < 800 ms; Profile Save < 2s; read APIs 25-user avg < 500 ms; 50-user < 1s; 100-user < 2s) with 0% request errors; pending tiers are marked for staging.
+   006 | Security Testing | Verify authentication, session safety, role permissions, and protection of under-16 and private tax records. | 77 security test cases in Report 5.4 (fake tokens, single-device login check, role checks on raw APIs, cross-family access checks, and blocking Reviewers from viewing teacher IDs). | Unauthorized requests are denied with the expected status (401, 403, or 404) and private data stays masked; any missing role check or policy gap is recorded as FAIL.
+   007 | Reliability Testing | Verify system stability, safe error handling, concurrency guards, and data integrity. | 18 reliability test cases in Report 5.4 plus negative Unit/API tests: duplicate checkout clicks, fake SePay webhooks, simultaneous course edits (HTTP 409), circular Knowledge Graph links, 3-warning exam lock, and approved refund access revocation. | Errors and duplicate requests are handled safely without unintended data changes; simultaneous edits return HTTP 409; loops are blocked; approved refunds revoke course access within 3 seconds.
+   008 | Functional Testing | Verify that implemented features in Sprints 1, 2, and 3 meet functional requirements across all five user roles. | Unit tests (607 Excel cases across 51 modules backed by automated JUnit Jupiter and Vitest tests) and end-to-end browser workflow tests (240 Playwright cases across 10 user flows). | All planned in-scope cases are executed (or marked Blocked/N/A with a reason); core user flows meet expected results; every deviation is logged as a defect.
+0053 P 2.2 Test Levels
+0054 TABLE
+   000 | Type of Tests | Unit Test | Integration Test | System Test | Acceptance Test
+   001 | Functional Testing | ✓ | ✓ | ✓ | ✓
+   002 | Input Validation Testing | ✓ | ✓ | ✓ | ✓
+   003 | API Testing |  | ✓ | ✓ | 
+   004 | UI & Responsive Layout Testing |  |  | ✓ | ✓
+   005 | Performance Testing |  |  | ✓ | 
+   006 | Security Testing | ✓ | ✓ | ✓ | 
+   007 | Reliability Testing | ✓ | ✓ | ✓ | 
+0055 P 2.3 Supporting Tools
+0056 TABLE
+   000 | Purpose | Tool | Vendor / In-house | Version
+   001 | Backend Unit Tests (Report 5.1) | JUnit Jupiter & Mockito via Maven Surefire (209 test files / 935 automated tests, including 17 Sprint 3 files / 194 tests) | Open Source | JUnit 6.0.3 / Mockito 5.23.0
+   002 | Backend Controller Unit Tests (Report 5.1) | Standalone MockMvc (4 controller test files using mocked services  no database needed) & Spring Security Test | Open Source | Spring Boot 4.1.1
+   003 | Frontend Unit Tests (Report 5.1) | Vitest & React Testing Library (103 test files / 816 automated tests, including 13 Sprint 3 files / 56 tests) | Open Source | 5.0.0 / 16.3.3
+   004 | API Integration Tests (Report 5.2) | Postman CLI (470 main API cases across 27 modules + 43 extra SecurityTest checks) | Postman Inc. | CLI 1.97.2
+   005 | Separate Test Database (Reports 5.2–5.5) | Docker Desktop running PostgreSQL 18 with pgvector (test database lumig46) | Docker / Open Source | PostgreSQL 18
+   006 | Browser E2E & UI Checks (Reports 5.3, 5.4) | Playwright v1.63.0 – Chromium browser (240 browser workflow tests + 10 page-load timers + 15 responsive layout checks) | Microsoft / Open Source | Playwright 1.63.0
+   007 | Load, Security & Reliability Runner (Report 5.4) | Python multi-user script (145 API load, security, and reliability test cases in Report 5.4, testing 20 to 100 concurrent users) | Team Script | Python 3.11.9
+   008 | Test Reports & Delivery Files (Reports 5.0–5.5) | Microsoft Excel (.xlsx), Microsoft Word (.docx), and PDF exports | Microsoft | Current
+   009 | Backend Unit Tests (Report 5.1) | JUnit Jupiter & Mockito via Maven Surefire (209 test files / 935 automated tests, including 17 Sprint 3 files / 194 tests) | Open Source | JUnit 6.0.3 / Mockito 5.23.0
+   010 | Backend Controller Unit Tests (Report 5.1) | Standalone MockMvc (4 controller test files using mocked services — no database needed) & Spring Security Test | Open Source | Spring Boot 4.1.1
+0057 P 3. Test Plan
+0058 P 3.1 Test Environment
+0059 TABLE
+   000 | Purpose | Tool | Provider | Version
+   001 | Local Test Computer | Windows 11 PC running Backend (port 8080, clean WARN logs), Frontend (port 9000), and Docker PostgreSQL (port 5436) | Local PC | Windows 11 / Docker
+   002 | Browser & Viewports | Playwright v1.63.0 – Chromium browser on desktop (1366x800), tablet (768x1024), and mobile (375x667) viewports | Microsoft / Open Source | Playwright 1.63.0
+   003 | Frontend App | React 19.3.0, Redux Toolkit 2.12.0, React Router 8.3.1, Bootstrap 5.3.8, Axios 1.20.0, Vite 8.3.0 (FE commit a1dab9a) | Open Source | React 19.3 / Vite 8.3
+   004 | Backend App | Java 21 LTS, Spring Boot 4.1.1, Spring Security 7.1.1 (JWT, 2FA, single-device login check), Spring AI 2.0.2 (BE commit 2e2faf4) | Open Source | Java 21 / Boot 4.1.1
+   005 | Test Database | PostgreSQL 18 with pgvector in Docker container lumi-postgresql-1 (DB lumig46), with all 18 Sprint 3 Liquibase updates applied | Open Source | PostgreSQL 18
+   006 | Unit Test Tools (5.1) | Maven Surefire 3.5.6 (209 BE files / 935 automated tests; Sprint 3: 187/194) and Vitest 5.0.0 (103 FE files / 816 automated tests; Sprint 3: 55/56) | Open Source | Surefire 3.5.6 / Vitest 5.0
+   007 | API & Browser Tools (5.2, 5.3, 5.5) | Postman CLI 1.97.2 for 470 API cases and Playwright v1.63.0 (Chromium) for 240 browser workflows and 106 acceptance/exploratory items | Postman / Microsoft | 1.97.2 / 1.63.0
+   008 | Performance & Security Tools (5.4) | Playwright v1.63.0 (10 page-load timers + 15 UI checks) and Python 3.11.9 script (145 API load, security, and reliability checks; Sprint 3 tested up to 50 users) | Open Source / Script | 1.63.0 / Python 3.11
+   009 | Payment & Email Services | SePay VietQR & webhooks (dev test mode); Spring Mail / Gmail SMTP (disabled locally, pending staging check) | SePay / Spring Mail | Local Dev Config
+   010 | Storage & AI Services | Cloudflare R2 (disabled locally); Google Gemini via Spring AI (lumi.ai.exam.enabled=true; chat flag & live key pending staging) | Cloudflare / Google | Local Dev Config
+0060 P 3.2 Test Milestones
+0061 TABLE
+   000 | Milestone Task | Start Date | End Date
+   001 | Test plan preparation | Week 5 | Week 5
+   002 | Iteration 1 unit testing and report | Week 6 | Week 7
+   003 | Iteration 1 integration test cases and report | Week 7 | Week 7
+   004 | Iteration 2 unit testing and report | Week 8 | Week 9
+   005 | Iteration 2 integration test cases and report | Week 9 | Week 9
+   006 | Iteration 3 unit testing and report | Week 10 | Week 11
+   007 | Iteration 3 integration test cases and report | Week 11 | Week 11
+   008 | System test case preparation | Week 11 | Week 11
+   009 | System test execution and report | Week 12 | Week 12
+   010 | Acceptance test support | Week 13 | Week 13
+0062 P 3.3 Test Start and Completion Criteria
+0063 P We follow four simple rules to decide when to start, pause, finish, and hand over each test round:
+0064 TABLE
+   000 | Rule | What Must Be True
+   001 | Start Testing (Entry Rules) | 1.Backend and Frontend code build cleanly and start up on ports :8080 and :9000 for Integration, System, and Acceptance testing (Unit Tests run standalone without servers or PostgreSQL). 2. Separate test database lumig46 is running with all tables and sample data ready. 3. All test cases and expected results are reviewed before running. 4. Test settings (such as AI exam mode, test SePay key, and scope exclusions) are agreed and locked.
+   002 | Finish Testing (Exit Rules) | 1. All planned test cases across Reports 5.1–5.5 are executed, or clearly marked as Blocked, Pending, or N/A with a reason. 2. No unresolved Critical defects remain. All remaining defects, blocked tests, and known limitations are documented and assessed before test handover (test exit marks report handover, not public production approval).3. All test evidence (test logs, 710 sanitized screenshots, speed logs) is saved with all secrets hidden. 4. All numbers across Reports 5.0–5.5 match with zero Excel formula errors.
+   003 | Pause & Restart Testing | Pause testing right away if the server fails to start, the database breaks, or a blocking crash stops test execution. Restart only after the crash is fixed and a quick basic check passes.
+   004 | Handover Checklist | Deliver the 16-file package Reports 5.0–5.5 in Word/Excel/PDF, Test Evidence Summary
+0066 P II. Implementation & Schedule
+0067 P 1. Test Data
+0068 P Below are the test accounts, sample database records, and five Excel test reports used to test all 21 Sprint 1–3 feature groups. Integration, System, and Acceptance tests use our separate test database lumig46 (Docker container lumi-postgresql-1 on port 5436), while Unit Tests run by themselves without needing a database:
+0069 P Rule 1 (Unit Tests Need No Database; Live Tests Use a Separate Test DB): All 209 backend JUnit Jupiter/Mockito unit test files (including 4 standalone controller tests using mocked services) and all 103 frontend Vitest files run on their own without connecting to PostgreSQL. Only Integration, System, and Acceptance tests (Reports 5.2–5.5) connect to our separate Docker database lumig46 so real user data is never touched, using fresh IDs/timestamps so tests can be run again cleanly.
+0070 P Rule 2 (Clean Setup and Protection of Sensitive Information): Liquibase performs a clean initialization of all tables prior to the commencement of the testing process. Sensitive information such as login tokens, passwords, personal identification/banking data, and SePay keys has been replaced with the placeholders <REDACTED_JWT>, <REDACTED_PASSWORD>, and <REDACTED_HMAC> across all 470 Postman screenshots and the security-redacted report files. The local test passwords listed in Table 1.1 below utilize these placeholders (the actual local test passwords are kept secure on the tester's machine and are not disclosed in this report).
+0071 P 1.1 Minium Test Account
+0072 TABLE
+   000 | Username | Role | Password | Account Status | Purpose
+   001 | admin | Admin | {{LOCAL_ADMIN_PASS}} | ACTIVE | Main Admin account (DB id=1) for teacher approvals, Tax/Bank verification, subject lists, Knowledge Graph, Premium plans/orders, refunds, and Audit Logs.
+   002 | teacher_mai | Teacher | {{LOCAL_TEACHER_PASS}} | ACTIVE | Main Teacher account (DB id=10) owning classes (#1, #9534), courses (#1001, #4755), monitored exams, AI Exam Wizard, Tax profile, and Wallet.
+   003 | user | Teacher | {{LOCAL_TEACHER2_PASS}} | ACTIVE | Second Teacher account (DB id=2) used to check that one teacher cannot open or edit another teacher's classes, drafts, or tax records.
+   004 | student_nam | Student | {{LOCAL_STUDENT_PASS}} | ACTIVE | Main Student account (DB id=11) linked to parent_hung; used for taking courses, self-study exams, lesson practice, /roadmap, parent practice tests, Wishlist, and support tickets.
+   005 | it_stu_559631 | Student | {{LOCAL_CHILD_PASS}} | ACTIVE | Under-16 child account (DB id=17751, CONFIRMED link id=17851 with parent_hung) in class #9534; used for guardian monitoring consent and 3-warning anti-cheating tests.
+   006 | parent_hung | Parent | {{LOCAL_PARENT_PASS}} | ACTIVE | Main Parent account (DB id=12) linked to student_nam & it_stu_559631; used for guardian consent, /parent & /roadmap screens, custom practice tests, course/Premium checkout, and refunds.
+   007 | reviewer_lan | Reviewer | {{LOCAL_REVIEWER_PASS}} | ACTIVE | Content Reviewer account (DB id=13) used to review courses on /admin/course-reviews and confirm Reviewers are blocked from viewing private teacher tax IDs.
+   008 | student_other | Student | {{LOCAL_OTHER_PASS}} | ACTIVE | Unlinked Student account (DB id=998) used to confirm a student cannot access another student's exams, parent portal, roadmap, or support tickets.
+   009 | teacher_0dd400 | Teacher | {{LOCAL_PENDING_PASS}} | INACTIVE | Waiting-for-approval Teacher account (DB id=9052) confirming unapproved teachers cannot publish courses before Admin approves them.
+0073 P 1.2 Minimum Domain Data
+0074 TABLE
+   000 | Entity | Count | Required State | Purpose
+   001 | Course, Exam & Practice | 5+ | Course id=1001 ACTIVE (300,000 VND, tax split preview); id=4755 FREE ACTIVE (Lesson 4854, Self-Study Exam, Lesson Practice & Video Checkpoint); draft courses for review & edit-lock checks | Tests Course Builder, 5% VAT and 2% PIT calculated separately (HALF_UP), blocking unverified paid courses, self-study exams, lesson practice, and keeping answers hidden.
+   002 | Private Class & Exam Monitoring | 4+ | Classes id=1 & id=9534 (join code Z6YURTMN, file 5555) with monitored exams, 3-warning locked attempts, reviewed alerts, and teacher notes | Tests private classes, guardian consent, heartbeat and connection monitoring, 1st/2nd/3rd cheating warnings, Live Exam Monitoring screen, and force-submit.
+   003 | Parent Link & Practice Tests | 3+ | CONFIRMED link id=17851 (parent_hung -> it_stu_559631, version 2026-12-08-v1) & link id=1 (student_nam); parent practice tests scored 100% | Tests guardian verification, monitoring consent and withdrawal, multi-child /parent screen, /roadmap child switch, parent practice tests, and blocking outside families.
+   004 | Knowledge Graph & Roadmap | 2+ | Subjects id=1050 (Math) & id=1100 (History) with Knowledge Graph nodes (27060..27062, 23063..23065) and saved AI study analysis | Tests circular-link blocking, skill score rollups (Chapter -> Semester -> Grade), topic detail drawer, AI weak-skill tips, and hiding <think> tags.
+   005 | AI Exam Generator Setup | 1+ | Backend started with lumi.ai.exam.enabled=true and spring.ai.model.chat=openai (Gemini OpenAI-compatible API endpoint); daily limit 10/day, max 30 questions on Class 1 | Tests loading textbook/uploaded files, checking question difficulty settings, editing questions, and blocking non-teachers.
+   006 | Tax Verification & Premium Orders | 3+ | Teacher tax records (teacher_mai APPROVED, user PENDING); Admin-created PARENT_FAMILY plan (199,000 VND) & PENDING VietQR order | Tests masked ID/bank numbers, 12-digit ID checks, blocking browser caching (no-store), blocking Reviewers, and safe Premium checkout.
+   007 | Order, Refund, Wallet & Logs | 5+ | Paid/Expired/Pending course orders, Refund id=1, Teacher Wallet id=1, open Ticket id=14752, Feedback items, and Audit Log records in DB | Tests SePay webhooks, 7-day / under-20% refunds that revoke course access within 3 seconds, teacher payouts, support tickets, Admin Dashboard, and log export.
+0075 P 2. Test Cases
+0076 P Test cases for LUMI are organized into five Excel workbooks, covering Unit, Integration, System, and Acceptance testing across Sprints 1, 2, and 3.
+0077 P Unit Test Report (Report-5.1_Unit Test.xlsx):Contains 607 documented test cases across 51 modules, covering individual backend and frontend components, business logic, input validation, and error handling.
+0078 P Integration Test Report (Report-5.2_Integration Test.xlsx): Contains 470 test cases across 27 modules, covering API interactions, database operations, authentication, authorization, and integration between backend components. An additional 43 security checks are tracked separately.
+0079 P System Test – Functional Requirements (Report-5.3_System Test_FRs.xlsx): Contains 240 test cases across 10 workflows, covering end-to-end functional requirements and user interactions.
+0080 P System Test – Non-Functional Requirements (Report-5.4_System Test_NFRs.xlsx): Contains 170 test cases, including 77 security, 60 performance, 15 usability and responsive layout, and 18 reliability test cases.
+0081 P Acceptance Test Report (Report-5.5_Acceptance Test Scripts.xlsx): Contains 68 acceptance test scripts and 38 exploratory testing sessions, covering business workflows across the five user roles.
+0082 P A total of 1,555 documented test cases and acceptance scripts, together with 38 exploratory testing sessions, are recorded across the five workbooks, resulting in 1,593 test items.
+0083 P The 607 documented unit test cases are supported by 1,751 automated backend and frontend tests. Automated test counts and supplementary security checks are tracked separately from the main test item total.
+0084 P Detailed test results, execution status, and defect statistics are presented in Section II.3 – Test Reports.
+0085 P 2.1 Feature Coverage Table
+0086 P The following table summarizes the test coverage of LUMI across Reports 5.1–5.5. Each feature group is mapped to the corresponding test modules, workflows, and test case references.
+0087 TABLE
+   000 | Group ID | Feature Group | Unit Test (5.1) | Integration Test (5.2) | System Test FRs | System Test NFRs (5.4) | Acceptance Test (5.5)
+   001 | S1-F1 | Authentication and Session Management | Auth, Password, Session | Sh 01, 03 | WF05 | Security | UAT_28–31
+   002 | S1-F2 | User Profile and Parent–Child Linking | Profile, ParentLink | Sh 02 | WF05 |  | UAT_32–34
+   003 | S1-F3 | Home Page, Course Search, Wishlist and Feedback | HomeWishlist | Sh 04 | WF02, WF06 |  | UAT_08–10, 41–42
+   004 | S1-F4 | Course Builder and Concurrent Editing | Builder, Media, Quiz | Sh 05–06 | WF03 |  | UAT_15–17, 21
+   005 | S1-F5 | User Management, Teacher Approval and Catalog | AdminAcct, Cat | Sh 08 | WF05 | Security | UAT_48–50
+   006 | S2-F1 | Private Classes, Learning Materials, Homework and Exams | Class, Exam | Sh 09–10, 20–21 | WF01 |  | UAT_01–07, 43–45
+   007 | S2-F2 | Course Review and Approval | Review | Sh 07 | WF03 | Security | UAT_18–20
+   008 | S2-F3 | Course Checkout and SePay Payment | Order, SePay | Sh 11–12 | WF02 |  | UAT_11–13
+   009 | S2-F4 | Course Learning, Self-Study Exams and Lesson Practice | Progress, CourseExam | Sh 13, 27 | WF02, WF10 |  | UAT_14, 46, 67–68
+   010 | S2-F5/F7 | Document Summarization and AI Tutor | AiRag, Summary | Sh 14 | WF04 | Security, Performance | UAT_22–23, 47
+   011 | S2-F6 | Notification Management | Notification | Sh 15 | WF04 | Security | UAT_27
+   012 | S2-F8/F12 | Premium Plans and Admin Dashboard | Premium, Dash | Sh 16, 26 | WF06, WF09 | UAT_51–52, 66 | 
+   013 | S2-F9/F10 | Support Tickets and Audit Logs | Ticket, Audit | Sh 17, 18 | WF06 | Reliability | UAT_35, 40
+   014 | S2-F13 | Teacher Wallet, Payouts and Refunds | Wallet, Refund | Sh 18 | WF06 |  | UAT_36–40
+   015 | S2-F14 | Knowledge Graph and Circular Dependency Prevention | KG | Sh 19 | WF04 | Performance, Reliability | UAT_24–26
+   016 | S3-F1 | Anti-Cheating and Live Exam Monitoring | AntiCheat | Sh 22 | WF07 | Security, Reliability | UAT_53–55
+   017 | S3-F2 | Parent Portal and Custom Practice Tests | ParentPortal | Sh 23 | WF08 | Security, Performance | UAT_56–58
+   018 | S3-F3 | Teacher Tax and Bank Verification | TaxCompliance | Sh 26 | WF09 | Security, Reliability | UAT_62–65
+   019 | S3-F4 | AI Learning Roadmap | Roadmap | Sh 24 | WF08 | Performance, Usability | UAT_59–60
+   020 | S3-F5 | AI Exam Generation and Approval | AiExamGen | Sh 25 | WF10 | Security, Performance | UAT_61
+0089 P 3. Test Reports
+0090 P Testing activities were conducted from October to December 2026 across Unit, Integration, System, and Acceptance test levels.
+0091 P Three test rounds were recorded, covering initial testing, retesting after defect fixes, and additional test cases for Sprint 3.
+0092 P The final test results comprise 1,593 recorded test items, including 1,522 Passed (95.54%), 67 Failed/Blocked, and 4 Pending/N/A. Detailed test results and supporting evidence are documented in Reports 5.1–5.5. The 43 supplementary security checks in Report 5.2 are excluded from the overall statistics.
+0093 P 3.1 Summary Table
+0094 TABLE
+   000 | Round | Metrics | UT | IT | ST | AT | Total | Note
+   001 | Round 1 (Sprint 1–2) | Total | 472 | 350 | 260 | 82 | 1,164 | Initial testing is conducted, covering Sprints 1–2.
+   002 |  | Passed | 464 | 325 | 243 | 77 | 1,109 | 95.27% passed.
+   003 |  | Failed* | 5 | 25 | 16 | 5 | 51 | Issues related to product defects and environmental limitations.
+   004 |  | Pending / N/A | 3 | 0 | 1 | 0 | 4 | 1 pending unit lockout check, 2 out-of-scope Google login checks (N/A), 1 pending live AI test.
+   005 | Round 2 (Retest) | Total | 502 | 350 | 180 | 0 | 1,032 | Retesting following defect fixes.
+   006 |  | Passed | 494 | 325 | 168 | 0 | 987 | 95.64% passed.
+   007 |  | Failed* | 5 | 25 | 12 | 0 | 42 | Unresolved issues from Sprints 1–2.
+   008 |  | Pending / N/A | 3 | 0 | 0 | 0 | 3 | 1 pending unit lockout check and 2 out-of-scope Google login checks (N/A).
+   009 | Round 3 (Latest Code) | Total | 607 | 470 | 240 | 0 | 1,317 | Reviewed and re-tested Sprint 1–2 plus added Sprint 3 across Reports 5.1 to 5.3.
+   010 |  | Passed | 594 | 445 | 226 | 0 | 1,265 | 96.05% passed.
+   011 |  | Failed* | 10 | 25 | 14 | 0 | 49 | 10 Unit, 25 API (includes 1 SMTP-blocked), and 14 browser tests failed.
+   012 |  | Pending / N/A | 3 | 0 | 0 | 0 | 3 | 1 pending unit lockout check and 2 out-of-scope Google login checks (N/A).
+   013 | Final Total (All 5 Reports) | Total | 607 | 470 | 410 | 106 | 1,593 | Summary of results from Reports 5.1–5.5.
+   014 |  | Passed | 594 | 445 | 385 | 98 | 1,522 | 95.54% pass rate (System: 226 functional + 159 NFR; UAT: 64 scripts + 34 exploratory sessions without recorded defects. ).
+   015 |  | Failed* | 10 | 25 | 24 | 8 | 67 | Includes environment-blocked cases; traced to 24 open items (19 product, 2 test code, 3 environment).
+   016 |  | Pending / N/A | 3 | 0 | 1 | 0 | 4 | 1 pending lockout UT (confirmed FAIL in API/Security), 2 Google login N/A, 1 pending live AI speed test.
+0095 P 3.2 Test Levels’ Defects
+0096 TABLE
+   000 | Metric | Review | UT | IT | ST | AT | Total | Note
+   001 | Total Issues Recorded | 0 | 59 | 14 | 5 | 0 | 78 | Each unique issue is counted once, at the first test level where it was found in Reports 5.1–5.5.
+   002 | Open Critical Defects | 0 | 0 | 0 | 0 | 0 | 0 | No recorded open Critical defects.
+   003 | Open Major Defects | 0 | 5 | 9 | 2 | 0 | 16 | 10 login/role permission defects (password check, missing login lock, wrong role access), 2 AI draft exam defects, and 4 UI and administration defects (Wishlist, Feedback, API docs, Learning Document screen).
+   004 | Open Minor Defects | 0 | 0 | 2 | 1 | 0 | 3 | Two unresolved API error-response defects  and 1 missing fallback thumbnail image when local R2 is off.
+   005 | Open Test Implementation Defects | 0 | 2 | 0 | 0 | 0 | 2 | 2 issues inside automated test files (outdated test fixture & missing Router wrapper), Not classified as product defects.
+   006 | Open Environment Issues | 0 | 0 | 1 | 2 | 0 | 3 | Three environment/configuration issues affecting test execution (live Gmail SMTP and live Gemini AI key are turned off locally).
+   007 | Resolved Issues | 0 | 52 | 2 | 0 | 0 | 54 | 52 resolved defects recorded in the Unit Test Report in Report 5.1 + 2 API fixes (DEF-SEC-AI-04 confirmed; DEF-MERGE-KG-01 fixed locally, pending commit).
+0097 P 3.3 Work Product’s Defects
+0098 TABLE
+   000 | Product | Review | UT | IT | ST | AT | Total | Note
+   001 | Software Application | 0 | 57 | 13 | 3 | 0 | 73 | 53 resolved; 1 locally verified fix pending baseline confirmation; 19 open product defects..
+   002 | Automated Test Code | 0 | 2 | 0 | 0 | 0 | 2 | 2 open test implementation defects.
+   003 | Test Environment / Config | 0 | 0 | 1 | 2 | 0 | 3 | 3 open environment issues requiring further verification.
+   004 | Reports 1–5 (Documents) | 0 | 0 | 0 | 0 | 0 | 0 | Document revisions are tracked in each report's Change Log (not in a formal defect log).
+   005 | Total Project Items | 0 | 59 | 14 | 5 | 0 | 78 | 53 resolved; 1 pending baseline confirmation; 24 open issues.

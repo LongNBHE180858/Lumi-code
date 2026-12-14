@@ -100,7 +100,7 @@ public class DemoKnowledgeSaveService {
             .embedding(vector)
             .pageNumber(null)
             .chunkIndex(0)
-            .indexVersion(1);
+            .indexVersion(PdfChunkRepository.INDEX_VERSION);
 
         chunkRepository.saveAndFlush(chunk);
 

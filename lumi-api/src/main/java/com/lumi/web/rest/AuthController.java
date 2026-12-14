@@ -9,15 +9,19 @@ import com.lumi.service.dto.auth.*;
 import com.lumi.service.dto.auth.otp.OtpResponseDTO;
 import com.lumi.service.dto.auth.otp.SendOtpRequestDTO;
 import com.lumi.service.dto.auth.otp.VerifyOtpRequestDTO;
+import com.lumi.service.dto.auth.password.ForgotPasswordFinishRequestDTO;
+import com.lumi.service.dto.auth.password.ForgotPasswordInitRequestDTO;
 import com.lumi.service.dto.auth.session.UserSessionDTO;
 import com.lumi.service.dto.auth.twofa.TwoFaInitRequestDTO;
 import com.lumi.service.dto.auth.twofa.TwoFaResponseDTO;
 import com.lumi.service.dto.auth.twofa.TwoFactorConfirmRequestDTO;
+import com.lumi.web.rest.vm.Login2faVM;
 import com.lumi.web.rest.vm.LoginVM;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,7 +47,7 @@ public class AuthController {
     }
 
     @PostMapping("/otp/send")
-    @Operation(summary = "Gửi hoặc gửi lại mã OTP qua email (có đếm 60s)")
+    @Operation(summary = "Gửi hoặc gửi lại mã OTP qua email")
     public ResponseEntity<APIResponse<OtpResponseDTO>> sendOtp(
         @Valid @RequestBody SendOtpRequestDTO request,
         HttpServletRequest httpRequest
@@ -70,7 +74,6 @@ public class AuthController {
         if (request.getPurpose() != OtpPurpose.REGISTER && request.getPurpose() != OtpPurpose.EMAIL_VERIFICATION) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Mục đích OTP không được phép ở API này.");
         }
-        LOG.debug("REST request to verify OTP for email: {} and purpose: {}", request.getEmail(), request.getPurpose());
         OtpResponseDTO response = otpService.verifyOtp(request);
         return ResponseEntity.ok(
             APIResponse.<OtpResponseDTO>builder()
@@ -85,7 +88,7 @@ public class AuthController {
     @PostMapping("/forgot-password/init")
     @Operation(summary = "Quên mật khẩu bước 1: Gửi mã OTP xác nhận về email")
     public ResponseEntity<APIResponse<OtpResponseDTO>> forgotPasswordInit(
-        @Valid @RequestBody com.lumi.service.dto.auth.password.ForgotPasswordInitRequestDTO request,
+        @Valid @RequestBody ForgotPasswordInitRequestDTO request,
         HttpServletRequest httpRequest
     ) {
         LOG.debug("REST request to init forgot password for email: {}", request.getEmail());
@@ -103,9 +106,7 @@ public class AuthController {
 
     @PostMapping("/forgot-password/finish")
     @Operation(summary = "Quên mật khẩu bước 2: Xác thực mã OTP và đặt mật khẩu mới")
-    public ResponseEntity<APIResponse<Void>> forgotPasswordFinish(
-        @Valid @RequestBody com.lumi.service.dto.auth.password.ForgotPasswordFinishRequestDTO request
-    ) {
+    public ResponseEntity<APIResponse<Void>> forgotPasswordFinish(@Valid @RequestBody ForgotPasswordFinishRequestDTO request) {
         LOG.debug("REST request to finish forgot password for email: {}", request.getEmail());
         authService.forgotPasswordFinish(request);
         return ResponseEntity.ok(
@@ -301,10 +302,7 @@ public class AuthController {
 
     @PostMapping("/login/2fa")
     @Operation(summary = "Xác thực 2FA để hoàn tất đăng nhập")
-    public ResponseEntity<APIResponse<AuthResponseDTO>> login2fa(
-        @Valid @RequestBody com.lumi.web.rest.vm.Login2faVM login2faVM,
-        HttpServletRequest request
-    ) {
+    public ResponseEntity<APIResponse<AuthResponseDTO>> login2fa(@Valid @RequestBody Login2faVM login2faVM, HttpServletRequest request) {
         LOG.debug("REST request to complete 2FA login");
         String clientDeviceInfo = extractDeviceInfo(request);
         String clientIp = extractClientIp(request);
@@ -332,7 +330,7 @@ public class AuthController {
         return ResponseEntity.noContent().build();
     }
 
-    public record LoginChallengeRequest(@jakarta.validation.constraints.NotBlank String challengeId) {}
+    public record LoginChallengeRequest(@NotBlank String challengeId) {}
 
     @PostMapping("/refresh")
     @Operation(summary = "Refresh access token")

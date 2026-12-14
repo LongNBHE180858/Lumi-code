@@ -4,10 +4,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
- * A DTO representing a node in the Knowledge Graph for a Subject.
+ * A DTO representing a node in the Knowledge Graph for a Subject (optionally scoped by Grade and Semester).
  */
 public class KnowledgeGraphNodeDTO implements Serializable {
 
@@ -25,6 +27,23 @@ public class KnowledgeGraphNodeDTO implements Serializable {
 
     private Long subjectId;
 
+    private Long gradeId;
+
+    private String gradeName;
+
+    private Integer gradeLevel;
+
+    private Integer semester;
+
+    @Size(max = 100)
+    private String code;
+
+    private String description;
+
+    private Integer orderIndex;
+
+    private List<Long> parentNodeIds = new ArrayList<>();
+
     public KnowledgeGraphNodeDTO() {}
 
     public KnowledgeGraphNodeDTO(Long id, String title, String type, Long subjectId) {
@@ -32,6 +51,32 @@ public class KnowledgeGraphNodeDTO implements Serializable {
         this.title = title;
         this.type = type;
         this.subjectId = subjectId;
+    }
+
+    public KnowledgeGraphNodeDTO(
+        Long id,
+        String title,
+        String type,
+        Long subjectId,
+        Long gradeId,
+        String gradeName,
+        Integer gradeLevel,
+        Integer semester,
+        String code,
+        String description,
+        Integer orderIndex
+    ) {
+        this.id = id;
+        this.title = title;
+        this.type = type;
+        this.subjectId = subjectId;
+        this.gradeId = gradeId;
+        this.gradeName = gradeName;
+        this.gradeLevel = gradeLevel;
+        this.semester = semester;
+        this.code = code;
+        this.description = description;
+        this.orderIndex = orderIndex;
     }
 
     public Long getId() {
@@ -66,6 +111,70 @@ public class KnowledgeGraphNodeDTO implements Serializable {
         this.subjectId = subjectId;
     }
 
+    public Long getGradeId() {
+        return gradeId;
+    }
+
+    public void setGradeId(Long gradeId) {
+        this.gradeId = gradeId;
+    }
+
+    public String getGradeName() {
+        return gradeName;
+    }
+
+    public void setGradeName(String gradeName) {
+        this.gradeName = gradeName;
+    }
+
+    public Integer getGradeLevel() {
+        return gradeLevel;
+    }
+
+    public void setGradeLevel(Integer gradeLevel) {
+        this.gradeLevel = gradeLevel;
+    }
+
+    public Integer getSemester() {
+        return semester;
+    }
+
+    public void setSemester(Integer semester) {
+        this.semester = semester;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Integer getOrderIndex() {
+        return orderIndex;
+    }
+
+    public void setOrderIndex(Integer orderIndex) {
+        this.orderIndex = orderIndex;
+    }
+
+    public List<Long> getParentNodeIds() {
+        return parentNodeIds;
+    }
+
+    public void setParentNodeIds(List<Long> parentNodeIds) {
+        this.parentNodeIds = parentNodeIds != null ? parentNodeIds : new ArrayList<>();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -81,11 +190,23 @@ public class KnowledgeGraphNodeDTO implements Serializable {
 
     @Override
     public String toString() {
-        return "KnowledgeGraphNodeDTO{" +
-            "id=" + id +
-            ", title='" + title + '\'' +
-            ", type='" + type + '\'' +
-            ", subjectId=" + subjectId +
-            '}';
+        return (
+            "KnowledgeGraphNodeDTO{" +
+            "id=" +
+            id +
+            ", title='" +
+            title +
+            '\'' +
+            ", type='" +
+            type +
+            '\'' +
+            ", subjectId=" +
+            subjectId +
+            ", gradeId=" +
+            gradeId +
+            ", semester=" +
+            semester +
+            '}'
+        );
     }
 }

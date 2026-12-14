@@ -31,6 +31,8 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <start-class>com.lumi.LumiApp</start-class>
         <argLine>-Xmx1G</argLine>
+        <generated-sources.directory>${project.build.directory}/generated-sources/javac</generated-sources.directory>
+        <generated-test-sources.directory>${project.build.directory}/generated-test-sources/test-javac</generated-test-sources.directory>
         <m2e.apt.activation>none</m2e.apt.activation>
         <run.addResources>false</run.addResources>
         <spring-boot.version>${project.parent.version}</spring-boot.version>
@@ -460,7 +462,7 @@
                     <configuration>
                         <configLocation>checkstyle.xml</configLocation>
                         <includes>pom.xml,README.md</includes>
-                        <excludes>.git/**/*,target/**/*,node_modules/**/*</excludes>
+                        <excludes>.git/**/*,target/**/*,target-ide/**/*,node_modules/**/*</excludes>
                         <sourceDirectories>./</sourceDirectories>
                     </configuration>
                     <executions>
@@ -482,6 +484,12 @@
                         <source>${java.version}</source>
                         <target>${java.version}</target>
                         <parameters>true</parameters>
+                        <generatedSourcesDirectory>${generated-sources.directory}</generatedSourcesDirectory>
+                        <generatedTestSourcesDirectory>${generated-test-sources.directory}</generatedTestSourcesDirectory>
+                        <compilerArgs>
+                            <arg>-Amapstruct.suppressGeneratorTimestamp=true</arg>
+                            <arg>-Amapstruct.suppressGeneratorVersionInfoComment=true</arg>
+                        </compilerArgs>
                         <annotationProcessorPaths>
                             <path>
                                 <groupId>org.projectlombok</groupId>
@@ -921,7 +929,12 @@
                     <name>m2e.version</name>
                 </property>
             </activation>
+            <properties>
+                <generated-sources.directory>${project.basedir}/target-ide/generated-sources/annotations</generated-sources.directory>
+                <generated-test-sources.directory>${project.basedir}/target-ide/generated-test-sources/test-annotations</generated-test-sources.directory>
+            </properties>
             <build>
+                <directory>${project.basedir}/target-ide</directory>
                 <pluginManagement>
                     <plugins>
                         <!--

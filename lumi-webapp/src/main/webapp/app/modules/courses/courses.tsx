@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import curriculumBook from '/content/images/courses/curriculum-book.svg';
 import filterIcon from '/content/images/courses/filter.svg';
@@ -58,11 +58,34 @@ const CourseCard = ({ course }: { course: CourseItem }) => {
 const Courses = () => {
   const isAuthenticated = useAppSelector(state => state.authentication.isAuthenticated);
   const sessionHasBeenFetched = useAppSelector(state => state.authentication.sessionHasBeenFetched);
-  const [filters, setFilters] = useState<CourseBrowseRequest>(defaultCourseFilters);
-  const [keyword, setKeyword] = useState('');
+  const [searchParams] = useSearchParams();
+
+  const initialQuery = (searchParams.get('q') ?? '').trim();
+  const initialSubjectId = Number(searchParams.get('subjectId'));
+  const initialGradeIds = (searchParams.get('gradeIds') ?? '')
+    .split(',')
+    .map(v => Number(v.trim()))
+    .filter(v => Number.isInteger(v) && v > 0);
+  const pendingGradeLevel = Number(searchParams.get('gradeLevel'));
+
+  const [filters, setFilters] = useState<CourseBrowseRequest>(() => ({
+    ...defaultCourseFilters,
+    keyword: initialQuery,
+    subjectId: Number.isInteger(initialSubjectId) && initialSubjectId > 0 ? initialSubjectId : null,
+    gradeIds: initialGradeIds,
+  }));
+  const [keyword, setKeyword] = useState(initialQuery);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const courses = useCourseBrowse(filters);
   const options = useCourseFilterOptions();
+
+  useEffect(() => {
+    if (!Number.isInteger(pendingGradeLevel) || pendingGradeLevel <= 0 || initialGradeIds.length > 0) return;
+    const matchedGrade = options.data?.grades.find(g => g.level === pendingGradeLevel);
+    if (matchedGrade) {
+      setFilters(prev => (prev.gradeIds.length > 0 ? prev : { ...prev, gradeIds: [matchedGrade.id], page: 0 }));
+    }
+  }, [options.data, pendingGradeLevel, initialGradeIds.length]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {

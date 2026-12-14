@@ -29,14 +29,19 @@ describe('KnowledgeGraphAdmin Component', () => {
     configureStore({
       reducer: {
         knowledgeGraph: knowledgeGraphReducer,
+        authentication: (state = { account: { authorities: ['ROLE_ADMIN'] } }) => state,
       },
       preloadedState: {
+        authentication: { account: { authorities: ['ROLE_ADMIN'] } },
         knowledgeGraph: {
           subjects: mockSubjects,
+          grades: [],
           selectedSubjectId: 1,
+          selectedGradeId: null,
           graph: mockGraphMath,
           loading: false,
           saving: false,
+          syncing: false,
           saveSuccess: false,
           errorMessage: null,
           cyclePath: null,
@@ -60,6 +65,9 @@ describe('KnowledgeGraphAdmin Component', () => {
     vi.spyOn(axios, 'get').mockImplementation((url: string) => {
       if (url.includes('/api/admin/knowledge-graph/subjects')) {
         return Promise.resolve({ data: mockSubjects });
+      }
+      if (url.includes('/api/admin/knowledge-graph/grades')) {
+        return Promise.resolve({ data: [] });
       }
       if (url.includes('/api/admin/knowledge-graph/1')) {
         return Promise.resolve({ data: mockGraphMath });
@@ -167,6 +175,9 @@ describe('KnowledgeGraphAdmin Component', () => {
       if (url.includes('/api/admin/knowledge-graph/subjects')) {
         return Promise.resolve({ data: mockSubjects });
       }
+      if (url.includes('/api/admin/knowledge-graph/grades')) {
+        return Promise.resolve({ data: [] });
+      }
       if (url.includes('/api/admin/knowledge-graph/1')) {
         return Promise.resolve({ data: mockGraphMath });
       }
@@ -198,7 +209,7 @@ describe('KnowledgeGraphAdmin Component', () => {
 
     renderComponent(emptyStore);
 
-    expect(screen.getByText(/Chưa có nút kiến thức nào cho môn học này/i)).toBeTruthy();
+    expect(screen.getByText(/Chưa có nút kiến thức nào/i)).toBeTruthy();
   });
 
   it('prevents adding self-referencing prerequisite edge in the form', () => {

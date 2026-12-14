@@ -6,6 +6,7 @@ import com.lumi.service.dto.CourseCheckoutDTO;
 import com.lumi.service.dto.CourseDTO;
 import com.lumi.service.dto.CourseOverviewResponse;
 import com.lumi.service.dto.CourseReviewsResponse;
+import com.lumi.service.storage.CourseObjectStorage.Access;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -64,6 +65,8 @@ public interface CourseService {
     CourseBrowseResponse browse(CourseBrowseRequest request, Pageable pageable);
 
     CourseOverviewResponse overview(Long id);
+
+    Access introVideoPlayback(Long id);
 
     CourseCheckoutDTO getCheckout(Long courseId, Long studentId);
 

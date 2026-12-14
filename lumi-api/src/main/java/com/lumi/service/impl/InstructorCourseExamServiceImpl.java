@@ -8,6 +8,7 @@ import com.lumi.security.AuthoritiesConstants;
 import com.lumi.security.SecurityUtils;
 import com.lumi.service.dto.InstructorExamDTOs.*;
 import com.lumi.service.mapper.ExamMapper;
+import com.lumi.service.util.CourseExamPolicy;
 import com.lumi.service.util.InstructorCourseHelper;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -32,6 +33,14 @@ public class InstructorCourseExamServiceImpl {
     private final UserRepository users;
     private final UserProfileRepository profiles;
     private final ExamMapper examMapper;
+    private final QuestionKnowledgeLinkRepository questionKnowledgeLinks;
+    private final KnowledgeNodeRepository knowledgeNodes;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private KnowledgeEdgeRepository knowledgeEdges;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private KnowledgeGraphServiceImpl knowledgeGraphService;
 
     public InstructorCourseExamServiceImpl(
         CourseRepository courses,
@@ -43,7 +52,9 @@ public class InstructorCourseExamServiceImpl {
         QuestionOptionRepository questionOptions,
         UserRepository users,
         UserProfileRepository profiles,
-        ExamMapper examMapper
+        ExamMapper examMapper,
+        QuestionKnowledgeLinkRepository questionKnowledgeLinks,
+        KnowledgeNodeRepository knowledgeNodes
     ) {
         this.courses = courses;
         this.chapters = chapters;
@@ -55,6 +66,8 @@ public class InstructorCourseExamServiceImpl {
         this.users = users;
         this.profiles = profiles;
         this.examMapper = examMapper;
+        this.questionKnowledgeLinks = questionKnowledgeLinks;
+        this.knowledgeNodes = knowledgeNodes;
     }
 
     private User currentInstructor() {
@@ -263,6 +276,7 @@ public class InstructorCourseExamServiceImpl {
         if (input.maxAttempts() != null) {
             exam.setMaxAttempts(input.maxAttempts());
         }
+        CourseExamPolicy.apply(exam);
         if (input.shuffleQuestions() != null) {
             exam.setShuffleQuestions(input.shuffleQuestions());
         }
@@ -309,6 +323,7 @@ public class InstructorCourseExamServiceImpl {
         questions.saveAndFlush(question);
 
         InstructorCourseHelper.saveOptions(question, input.options(), questionOptions);
+        saveKnowledgeLinks(question, input.knowledgeNodeId(), input.knowledgeNodeIds());
 
         ExamQuestion eq = new ExamQuestion();
         eq.setExam(exam);
@@ -342,6 +357,7 @@ public class InstructorCourseExamServiceImpl {
         // Update options: delete old, insert new
         questionOptions.deleteByQuestionId(question.getId());
         InstructorCourseHelper.saveOptions(question, input.options(), questionOptions);
+        saveKnowledgeLinks(question, input.knowledgeNodeId(), input.knowledgeNodeIds());
 
         // Update similar questions if provided
         if (input.similarQuestions() != null) {
@@ -392,7 +408,7 @@ public class InstructorCourseExamServiceImpl {
 
         for (int i = 0; i < inputs.size(); i++) {
             QuestionInput input = inputs.get(i);
-            if (input.content() == null || input.content().isBlank()) continue;
+            if (input.content() == null || input.content().isBlank()) continue; // ràng buộc phải có câu hỏi chính trước
             InstructorCourseHelper.validateOptions(input.options());
 
             Question question = new Question();
@@ -410,6 +426,7 @@ public class InstructorCourseExamServiceImpl {
             questions.saveAndFlush(question);
 
             InstructorCourseHelper.saveOptions(question, input.options(), questionOptions);
+            saveKnowledgeLinks(question, input.knowledgeNodeId(), input.knowledgeNodeIds());
 
             ExamQuestion eq = new ExamQuestion();
             eq.setExam(exam);
@@ -426,6 +443,7 @@ public class InstructorCourseExamServiceImpl {
         return examMapper.toDetailDto(exam);
     }
 
+    // tạo câu hỏi tương tự
     private void saveSimilarQuestions(Question parent, List<QuestionInput> similarInputs, User author) {
         for (QuestionInput simInput : similarInputs) {
             if (simInput.content() == null || simInput.content().isBlank()) continue;
@@ -447,6 +465,83 @@ public class InstructorCourseExamServiceImpl {
             questions.saveAndFlush(sim);
 
             InstructorCourseHelper.saveOptions(sim, simInput.options(), questionOptions);
+            saveKnowledgeLinks(sim, simInput.knowledgeNodeId(), simInput.knowledgeNodeIds());
         }
+    }
+
+    private void saveKnowledgeLinks(Question question, Long singleId, List<Long> multiIds) {
+        if (multiIds == null && singleId == null) return;
+
+        java.util.LinkedHashSet<Long> targetIds = new java.util.LinkedHashSet<>();
+        if (multiIds != null) {
+            for (Long id : multiIds) {
+                if (id != null && id > 0) targetIds.add(id);
+            }
+        } else if (singleId != null && singleId > 0) {
+            targetIds.add(singleId);
+        }
+
+        questionKnowledgeLinks.deleteByQuestionId(question.getId());
+        questionKnowledgeLinks.flush();
+
+        if (targetIds.isEmpty()) return;
+
+        java.util.Map<Long, KnowledgeNode> nodeMap = knowledgeNodes
+            .findAllById(targetIds)
+            .stream()
+            .collect(java.util.stream.Collectors.toMap(KnowledgeNode::getId, kn -> kn));
+        for (Long targetId : targetIds) {
+            KnowledgeNode kn = nodeMap.get(targetId);
+            if (kn == null) continue;
+            QuestionKnowledgeLink link = new QuestionKnowledgeLink();
+            link.setQuestion(question);
+            link.setKnowledgeNode(kn);
+            link.setWeight(BigDecimal.ONE);
+            questionKnowledgeLinks.save(link);
+        }
+    }
+
+    public List<com.lumi.service.dto.KnowledgeGraphNodeDTO> getCourseKnowledgeNodes(Long courseId) {
+        Course course = ownedCourse(courseId);
+        if (course.getSubject() == null) return List.of();
+        if (knowledgeGraphService != null) {
+            knowledgeGraphService.ensureSgkNodesForCourse(course);
+        }
+        Long subjectId = course.getSubject().getId();
+        List<KnowledgeNode> nodes =
+            course.getGrade() != null
+                ? knowledgeNodes.findAllForCourseContext(subjectId, course.getGrade().getId())
+                : knowledgeNodes.findAllWithSubjectBySubjectId(subjectId);
+
+        java.util.Map<Long, java.util.List<Long>> parentIdsByChild = new java.util.HashMap<>();
+        if (knowledgeEdges != null) {
+            for (KnowledgeEdge e : knowledgeEdges.findAllBySubjectId(subjectId)) {
+                if ("CONTAINS".equalsIgnoreCase(e.getRelationType()) && e.getFromNode() != null && e.getToNode() != null) {
+                    parentIdsByChild.computeIfAbsent(e.getToNode().getId(), k -> new java.util.ArrayList<>()).add(e.getFromNode().getId());
+                }
+            }
+        }
+
+        return nodes
+            .stream()
+            .map(kn -> {
+                Grade g = kn.getGrade();
+                var dto = new com.lumi.service.dto.KnowledgeGraphNodeDTO(
+                    kn.getId(),
+                    kn.getTitle(),
+                    kn.getType(),
+                    subjectId,
+                    g != null ? g.getId() : null,
+                    g != null ? g.getName() : null,
+                    g != null ? g.getLevel() : null,
+                    kn.getSemester(),
+                    kn.getCode(),
+                    kn.getDescription(),
+                    kn.getOrderIndex()
+                );
+                dto.setParentNodeIds(parentIdsByChild.getOrDefault(kn.getId(), List.of()));
+                return dto;
+            })
+            .toList();
     }
 }

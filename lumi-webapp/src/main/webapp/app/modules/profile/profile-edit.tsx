@@ -6,11 +6,12 @@ import { Link, useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
-import avatar from '/content/images/profile-avatar.svg';
-import { useAppSelector } from 'app/config/store';
+import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { Authority } from 'app/shared/jhipster/constants';
+import { updateAccountAvatar } from 'app/shared/reducers/authentication';
 import SettingsLayout from 'app/modules/account/settings-layout/settings-layout';
 import { updateMyProfile } from './profile.api';
+import ProfileAvatarEditor from './profile-avatar-editor';
 import type { AccountProfile, ProfileUpdate } from './profile.model';
 import { useProfile } from './use-profile';
 
@@ -29,6 +30,7 @@ interface ProfileFormValues {
 
 const ProfileEditForm = ({ profile, isStudent, roleLabel }: { profile: AccountProfile; isStudent: boolean; roleLabel: string }) => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const requestRef = useRef<AbortController | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -61,7 +63,6 @@ const ProfileEditForm = ({ profile, isStudent, roleLabel }: { profile: AccountPr
     setSaveError(null);
     clearErrors('phoneNumber');
 
-    // PUT ghi đè các trường hồ sơ: luôn gửi đủ dữ liệu và giữ URL ảnh hiện tại.
     const payload: ProfileUpdate = {
       firstName: values.firstName.trim(),
       lastName: values.lastName.trim(),
@@ -70,7 +71,6 @@ const ProfileEditForm = ({ profile, isStudent, roleLabel }: { profile: AccountPr
       schoolName: isStudent ? values.schoolName.trim() || null : profile.schoolName,
       gradeLevel: isStudent ? (values.gradeLevel === '' ? null : Number(values.gradeLevel)) : profile.gradeLevel,
       bio: values.bio.trim() || null,
-      imageUrl: profile.imageUrl,
     };
 
     try {
@@ -153,21 +153,14 @@ const ProfileEditForm = ({ profile, isStudent, roleLabel }: { profile: AccountPr
   return (
     <Form className="profile-panel profile-edit-panel" onSubmit={handleSubmit(submit)} noValidate aria-busy={saving}>
       <div className="profile-edit-identity">
-        <img
-          className="profile-avatar-image"
-          src={profile.imageUrl?.trim() || avatar}
-          alt="Ảnh đại diện"
-          width={80}
-          height={80}
-          onError={event => {
-            if (event.currentTarget.getAttribute('src') !== avatar) event.currentTarget.setAttribute('src', avatar);
-          }}
+        <ProfileAvatarEditor
+          imageUrl={profile.imageUrl}
+          onSaved={imageUrl => dispatch(updateAccountAvatar({ accountId: profile.id, imageUrl }))}
         />
         <div>
           <h2>{fullName}</h2>
           <p>{roleLabel}</p>
         </div>
-        {/* Bật lại chức năng đổi ảnh sau khi nhóm tích hợp dịch vụ lưu ảnh cloud. */}
       </div>
       <h2 className="profile-edit-section-title">Thông tin tài khoản</h2>
       {saveError && (

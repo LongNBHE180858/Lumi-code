@@ -142,7 +142,6 @@
     <include file="config/liquibase/changelog/20261022120000_instructor_review_metadata.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261026110000_seed_knowledge_graph_subjects.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261103000000_enable_vector_extensions.xml" relativeToChangelogFile="false"/>
-
     <include file="config/liquibase/changelog/20261107020000_add_course_chapter_to_exams.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261110000000_otp_hardening.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261110010000_login_challenge_columns.xml" relativeToChangelogFile="false"/>
@@ -151,7 +150,6 @@
     <include file="config/liquibase/changelog/20261104000000_ai_vector_json_types.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261109010000_add_order_buyer.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261110010000_sepay_webhook_events.xml" relativeToChangelogFile="false"/>
-
     <include file="config/liquibase/changelog/20261116000000_add_course_material_summary.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261116010000_extend_notifications.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261117000000_add_course_is_system_course.xml" relativeToChangelogFile="false"/>
@@ -167,6 +165,31 @@
     <include file="config/liquibase/changelog/20261118030000_default_material_purpose_theory.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261118000000_add_course_semester.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261118040000_normalize_parent_role.xml" relativeToChangelogFile="false"/>
-
     <include file="config/liquibase/changelog/20261104230000_classroom_materials_and_enrollment.xml" relativeToChangelogFile="false"/>
+    
+    <include file="config/liquibase/changelog/20261125000000_upgrade_knowledge_graph_and_curriculum_links.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261126000000_multi_knowledge_links_curriculum.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261130000000_upgrade_student_knowledge_progress_mastery.xml" relativeToChangelogFile="false"/>
+    
+    <include file="config/liquibase/changelog/20261122000000_class_material_dual_media.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261129000000_class_summary_and_exam_feedback.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261130030000_class_member_remark.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261207000000_student_roadmap_analyses.xml" relativeToChangelogFile="false"/>
+    <!-- The former class activity changeset is retained for history only. New databases use the existing class tables. -->
+    <include file="config/liquibase/changelog/20261130050000_store_activity_on_existing_class_tables.xml" relativeToChangelogFile="false"/>
+    
+    <include file="config/liquibase/changelog/20261208010000_add_exam_access_code.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261208020000_add_monitoring_consent.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261208040000_class_scoped_knowledge_nodes.xml" relativeToChangelogFile="false"/>
+
+    
+    <include file="config/liquibase/changelog/20261122010000_exam_answer_unique.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261122020000_self_study_course_exams.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261126000000_pdf_chunk_printed_page.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261201000000_teacher_tax_bank_verification.xml" relativeToChangelogFile="false"/>
+    
+    <include file="config/liquibase/changelog/20261209000000_add_order_receipt_sent_at.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261209010000_course_review_unique.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211000000_settings.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211010000_order_tax_remittance.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>

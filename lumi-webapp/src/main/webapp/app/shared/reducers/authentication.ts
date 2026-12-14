@@ -1,8 +1,6 @@
 import { Storage } from 'react-jhipster';
-
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { AxiosResponse } from 'axios';
-
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { AxiosResponse, isAxiosError } from 'axios';
 import { AppThunk } from 'app/config/store';
 import { AUTHENTICATION_TOKEN_KEY } from 'app/shared/jhipster/constants';
 import { setLocale } from 'app/shared/reducers/locale';
@@ -11,6 +9,7 @@ import {
   REFRESH_TOKEN_KEY,
   saveTokens,
   clearTokens,
+  getAccessToken,
   getRefreshToken,
   apiLogout,
   apiLogin,
@@ -22,6 +21,7 @@ import {
   apiGetSessions,
   apiRevokeSession,
   apiRevokeOtherSessions,
+  type LoginSessionOptions,
 } from 'app/shared/api/auth.api';
 import { serializeAxiosError } from './reducer.utils';
 
@@ -46,7 +46,7 @@ export type AuthenticationState = Readonly<typeof initialState>;
 
 // Actions
 
-export const getSession = (): AppThunk => async (dispatch, getState) => {
+export const getSession = (): AppThunk<Promise<void>> => async (dispatch, getState) => {
   await dispatch(getAccount());
 
   const { account } = getState().authentication;
@@ -56,19 +56,48 @@ export const getSession = (): AppThunk => async (dispatch, getState) => {
   }
 };
 
-export const getAccount = createAsyncThunk('authentication/get_account', async () => apiGetAccount(), {
-  serializeError: serializeAxiosError, // hỗ trợ chuyển thành json
-});
+export const getAccount = createAsyncThunk(
+  'authentication/get_account',
+  async () => {
+    const accessToken = getAccessToken();
+    try {
+      return await apiGetAccount();
+    } catch (error) {
+      if (!isAxiosError(error) || error.response?.status !== 401) throw error;
+
+      const restoreSession = async () => {
+        // Another tab may have already rotated the tokens while this request was in flight.
+        if (getAccessToken() !== accessToken && getAccessToken()) return apiGetAccount();
+
+        const refreshToken = getRefreshToken();
+        if (!refreshToken) throw error;
+
+        const response = await apiRefreshToken(refreshToken);
+        const data = response.data?.data;
+        // A logout or a new login in another tab takes precedence over this refresh.
+        if (getRefreshToken() === refreshToken && getAccessToken() === accessToken && data?.access_token) {
+          saveTokens(data.access_token, data.refresh_token ?? refreshToken);
+        }
+        return apiGetAccount();
+      };
+
+      // The server invalidates a refresh token as soon as it is used.
+      return navigator.locks ? navigator.locks.request('lumi-auth-refresh', restoreSession) : restoreSession();
+    }
+  },
+  { serializeError: serializeAxiosError },
+);
 
 interface IAuthParams {
   username: string;
   password: string;
   rememberMe?: boolean;
+  options?: LoginSessionOptions;
 }
 
 export const authenticate = createAsyncThunk(
   'authentication/login',
-  async (auth: IAuthParams) => apiLogin(auth.username, auth.password, auth.rememberMe),
+  async (auth: IAuthParams) => apiLogin(auth.username, auth.password, auth.rememberMe, auth.options),
   {
     serializeError: serializeAxiosError,
   },
@@ -76,7 +105,7 @@ export const authenticate = createAsyncThunk(
 
 export const authenticateStudent = createAsyncThunk(
   'authentication/login_student',
-  async (auth: IAuthParams) => apiLoginStudent(auth.username, auth.password, auth.rememberMe),
+  async (auth: IAuthParams) => apiLoginStudent(auth.username, auth.password, auth.rememberMe, auth.options),
   {
     serializeError: serializeAxiosError,
   },
@@ -84,7 +113,7 @@ export const authenticateStudent = createAsyncThunk(
 
 export const authenticateTeacher = createAsyncThunk(
   'authentication/login_teacher',
-  async (auth: IAuthParams) => apiLoginTeacher(auth.username, auth.password, auth.rememberMe),
+  async (auth: IAuthParams) => apiLoginTeacher(auth.username, auth.password, auth.rememberMe, auth.options),
   {
     serializeError: serializeAxiosError,
   },
@@ -92,16 +121,22 @@ export const authenticateTeacher = createAsyncThunk(
 
 export const authenticate2fa = createAsyncThunk(
   'authentication/login_2fa',
-  async ({ challengeId, otpCode }: { challengeId: string; otpCode: string }) => apiLogin2fa(challengeId, otpCode),
+  async ({ challengeId, otpCode, options }: { challengeId: string; otpCode: string; options?: LoginSessionOptions }) =>
+    apiLogin2fa(challengeId, otpCode, options),
   {
     serializeError: serializeAxiosError,
   },
 );
 
-export const login2fa: (challengeId: string, otpCode: string, rememberMe?: boolean) => AppThunk<Promise<any>> =
-  (challengeId, otpCode, rememberMe = false) =>
+export const login2fa: (
+  challengeId: string,
+  otpCode: string,
+  rememberMe?: boolean,
+  options?: LoginSessionOptions,
+) => AppThunk<Promise<any>> =
+  (challengeId, otpCode, rememberMe = false, options = {}) =>
   async dispatch => {
-    const response = (await dispatch(authenticate2fa({ challengeId, otpCode })).unwrap()) as AxiosResponse;
+    const response = (await dispatch(authenticate2fa({ challengeId, otpCode, options })).unwrap()) as AxiosResponse;
     const data = response?.data?.data;
     if (!data?.access_token) throw new Error('Không nhận được access token sau khi xác thực 2FA.');
     saveTokens(data.access_token, data.refresh_token ?? '', rememberMe);
@@ -110,43 +145,50 @@ export const login2fa: (challengeId: string, otpCode: string, rememberMe?: boole
     return data;
   };
 
-export const login: (username: string, password: string, rememberMe?: boolean) => AppThunk =
-  (username, password, rememberMe = false) =>
+export const login: (username: string, password: string, rememberMe?: boolean, options?: LoginSessionOptions) => AppThunk<Promise<any>> =
+  (username, password, rememberMe = false, options = {}) =>
   async dispatch => {
-    clearTokens();
-    const result = await dispatch(authenticate({ username, password, rememberMe }));
-    const response = result.payload as AxiosResponse;
+    const response = (await dispatch(authenticate({ username, password, rememberMe, options })).unwrap()) as AxiosResponse;
     const data = response?.data?.data;
     if (data?.access_token) {
       saveTokens(data.access_token, data.refresh_token ?? '', rememberMe);
       dispatch(getSession());
     }
+    return data;
   };
 
-export const loginStudent: (username: string, password: string, rememberMe?: boolean) => AppThunk =
-  (username, password, rememberMe = false) =>
+export const loginStudent: (
+  username: string,
+  password: string,
+  rememberMe?: boolean,
+  options?: LoginSessionOptions,
+) => AppThunk<Promise<any>> =
+  (username, password, rememberMe = false, options = {}) =>
   async dispatch => {
-    clearTokens();
-    const result = await dispatch(authenticateStudent({ username, password, rememberMe }));
-    const response = result.payload as AxiosResponse;
+    const response = (await dispatch(authenticateStudent({ username, password, rememberMe, options })).unwrap()) as AxiosResponse;
     const data = response?.data?.data;
     if (data?.access_token) {
       saveTokens(data.access_token, data.refresh_token ?? '', rememberMe);
       dispatch(getSession());
     }
+    return data;
   };
 
-export const loginTeacher: (username: string, password: string, rememberMe?: boolean) => AppThunk =
-  (username, password, rememberMe = false) =>
+export const loginTeacher: (
+  username: string,
+  password: string,
+  rememberMe?: boolean,
+  options?: LoginSessionOptions,
+) => AppThunk<Promise<any>> =
+  (username, password, rememberMe = false, options = {}) =>
   async dispatch => {
-    clearTokens();
-    const result = await dispatch(authenticateTeacher({ username, password, rememberMe }));
-    const response = result.payload as AxiosResponse;
+    const response = (await dispatch(authenticateTeacher({ username, password, rememberMe, options })).unwrap()) as AxiosResponse;
     const data = response?.data?.data;
     if (data?.access_token) {
       saveTokens(data.access_token, data.refresh_token ?? '', rememberMe);
       dispatch(getSession());
     }
+    return data;
   };
 
 export const refreshSession = (): AppThunk => async dispatch => {
@@ -218,6 +260,7 @@ export const logoutWithApi = (): AppThunk => async dispatch => {
 };
 
 export const clearAuthentication = messageKey => dispatch => {
+  clearTokens();
   clearAuthToken();
   dispatch(authError(messageKey));
   dispatch(clearAuth());
@@ -227,6 +270,11 @@ export const AuthenticationSlice = createSlice({
   name: 'authentication',
   initialState,
   reducers: {
+    updateAccountAvatar(state, action: PayloadAction<{ accountId: number; imageUrl: string }>) {
+      if (state.isAuthenticated && state.account.id === action.payload.accountId) {
+        state.account.imageUrl = action.payload.imageUrl;
+      }
+    },
     logoutSession() {
       return {
         ...initialState,
@@ -260,7 +308,7 @@ export const AuthenticationSlice = createSlice({
         ...initialState,
         errorMessage: action.error.message!,
         showModalLogin: true,
-        loginError: true,
+        loginError: !(isAxiosError(action.error) && action.error.response?.status === 409),
       }))
       .addCase(authenticate.fulfilled, (state, action) => {
         const data = action.payload?.data?.data;
@@ -311,13 +359,13 @@ export const AuthenticationSlice = createSlice({
         ...initialState,
         errorMessage: action.error.message!,
         showModalLogin: true,
-        loginError: true,
+        loginError: !(isAxiosError(action.error) && action.error.response?.status === 409),
       }))
       .addCase(authenticateTeacher.rejected, (state, action) => ({
         ...initialState,
         errorMessage: action.error.message!,
         showModalLogin: true,
-        loginError: true,
+        loginError: !(isAxiosError(action.error) && action.error.response?.status === 409),
       }))
       .addCase(authenticate2fa.rejected, (state, action) => ({
         ...state,
@@ -374,7 +422,7 @@ export const AuthenticationSlice = createSlice({
   },
 });
 
-export const { logoutSession, authError, clearAuth, resetTwoFactor } = AuthenticationSlice.actions;
+export const { logoutSession, authError, clearAuth, resetTwoFactor, updateAccountAvatar } = AuthenticationSlice.actions;
 
 // Reducer
 export default AuthenticationSlice.reducer;

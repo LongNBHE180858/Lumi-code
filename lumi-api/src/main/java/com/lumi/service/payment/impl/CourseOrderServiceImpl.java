@@ -5,27 +5,36 @@ import com.lumi.domain.CourseOrder;
 import com.lumi.domain.User;
 import com.lumi.domain.enumeration.AccessDurationUnit;
 import com.lumi.domain.enumeration.OrderStatus;
+import com.lumi.repository.CourseEnrollmentRepository;
 import com.lumi.repository.CourseOrderRepository;
 import com.lumi.repository.CourseRepository;
-import com.lumi.repository.CourseEnrollmentRepository;
-import com.lumi.service.payment.ParentPurchaseAccessService;
-import com.lumi.service.payment.CourseOrderService;
+import com.lumi.service.CourseCommissionService;
 import com.lumi.service.CourseService;
-import com.lumi.service.payment.SePayQrService;
 import com.lumi.service.dto.CourseCheckoutDTO;
+import com.lumi.service.dto.CourseOrderDetailDTO;
+import com.lumi.service.dto.CourseOrderHistoryDTO;
+import com.lumi.service.dto.CourseOrderPaymentInfoDTO;
 import com.lumi.service.dto.CreateCourseOrderRequestDTO;
 import com.lumi.service.dto.CreateCourseOrderResponseDTO;
-import com.lumi.service.dto.CourseOrderDetailDTO;
-import com.lumi.service.dto.CourseOrderPaymentInfoDTO;
 import com.lumi.service.dto.PaymentInfoDTO;
+import com.lumi.service.finance.FinanceService;
+import com.lumi.service.payment.CourseOrderService;
+import com.lumi.service.payment.ParentPurchaseAccessService;
+import com.lumi.service.payment.SePayQrService;
+import com.lumi.service.payment.SePayQrService;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -39,6 +48,8 @@ import tools.jackson.databind.ObjectMapper;
 public class CourseOrderServiceImpl implements CourseOrderService {
 
     private static final String ORDER_TYPE = "COURSE";
+    private static final int HISTORY_PAGE_SIZE = 20;
+    private static final List<OrderStatus> HISTORY_STATUSES = List.of(OrderStatus.PAID, OrderStatus.REFUNDED);
 
     CourseOrderRepository orderRepository;
     CourseRepository courseRepository;
@@ -47,6 +58,8 @@ public class CourseOrderServiceImpl implements CourseOrderService {
     ObjectMapper objectMapper;
     SePayQrService sePayQrService;
     CourseEnrollmentRepository enrollmentRepository;
+    FinanceService financeService;
+    CourseCommissionService courseCommissionService;
 
     @Override
     @Transactional
@@ -77,9 +90,17 @@ public class CourseOrderServiceImpl implements CourseOrderService {
 
         // Xem được đơn không đồng nghĩa với còn quyền tiếp tục thanh toán cho con.
         purchaseAccessService.validateForCheckout(order.getStudent().getId());
-        if (enrollmentRepository.existsByStudentIdAndCourseId(order.getStudent().getId(), order.getCourse().getId())
-            || !orderRepository.findByStudentIdAndCourseIdAndOrderTypeAndStatus(
-                order.getStudent().getId(), order.getCourse().getId(), ORDER_TYPE, OrderStatus.PAID).isEmpty()) {
+        if (
+            enrollmentRepository.existsByStudentIdAndCourseId(order.getStudent().getId(), order.getCourse().getId()) ||
+            !orderRepository
+                .findByStudentIdAndCourseIdAndOrderTypeAndStatus(
+                    order.getStudent().getId(),
+                    order.getCourse().getId(),
+                    ORDER_TYPE,
+                    OrderStatus.PAID
+                )
+                .isEmpty()
+        ) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Học sinh đã có quyền học hoặc đơn đã thanh toán cho khóa học này.");
         }
         PaymentInfoDTO paymentInfo = sePayQrService.buildPaymentInfo(order.getId(), order.getFinalPrice());
@@ -87,11 +108,61 @@ public class CourseOrderServiceImpl implements CourseOrderService {
         return toPaymentInfoResponse(order, paymentInfo, now);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    @PreAuthorize("hasRole('PARENT')")
+    public CourseOrderHistoryDTO getMyOrders(int page) {
+        if (page < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trang không hợp lệ.");
+        }
+        User parent = purchaseAccessService.getCurrentActiveParent();
+
+        // GB-32: cố định 20 đơn/trang, đơn thanh toán gần nhất lên đầu; client không tự chọn size/sort.
+        // Chỉ lấy đơn đã có tiền đi qua; lọc ngay trong truy vấn để phân trang và tổng số đơn đúng.
+        var pageable = PageRequest.of(page, HISTORY_PAGE_SIZE, Sort.by(Sort.Order.desc("paidAt"), Sort.Order.desc("id")));
+        Page<CourseOrder> orders = orderRepository.findByBuyerIdAndOrderTypeAndStatusIn(
+            parent.getId(),
+            ORDER_TYPE,
+            HISTORY_STATUSES,
+            pageable
+        );
+        Set<Long> refundableIds = financeService.findRefundableOrderIds(orders.getContent());
+
+        return CourseOrderHistoryDTO.builder()
+            .content(
+                orders
+                    .getContent()
+                    .stream()
+                    .map(order -> toHistoryItem(order, refundableIds.contains(order.getId())))
+                    .toList()
+            )
+            .page(orders.getNumber())
+            .size(orders.getSize())
+            .totalElements(orders.getTotalElements())
+            .totalPages(orders.getTotalPages())
+            .build();
+    }
+
+    private CourseOrderHistoryDTO.OrderItem toHistoryItem(CourseOrder order, boolean refundable) {
+        return CourseOrderHistoryDTO.OrderItem.builder()
+            .orderId(order.getId())
+            .orderCode("LUMI" + order.getId())
+            .courseId(order.getCourse().getId())
+            .courseTitle(order.getCourse().getTitle())
+            .studentName(UserNames.fullName(order.getStudent()))
+            .finalPrice(order.getFinalPrice())
+            .status(order.getStatus())
+            .paidAt(order.getPaidAt())
+            .refundable(refundable)
+            .build();
+    }
+
     private CourseOrder getOwnedOrder(Long orderId, Long buyerId) {
         if (orderId == null || orderId <= 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mã đơn hàng không hợp lệ.");
         }
-        return orderRepository.findByIdAndBuyerIdAndOrderType(orderId, buyerId, ORDER_TYPE)
+        return orderRepository
+            .findByIdAndBuyerIdAndOrderType(orderId, buyerId, ORDER_TYPE)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy đơn hàng."));
     }
 
@@ -145,8 +216,14 @@ public class CourseOrderServiceImpl implements CourseOrderService {
     @Transactional
     @PreAuthorize("hasRole('PARENT')")
     public CreateCourseOrderResponseDTO createOrder(CreateCourseOrderRequestDTO req, UUID idempotencyKey) {
-        if (req == null || req.getCourseId() == null || req.getCourseId() <= 0
-            || req.getStudentId() == null || req.getStudentId() <= 0 || idempotencyKey == null) {
+        if (
+            req == null ||
+            req.getCourseId() == null ||
+            req.getCourseId() <= 0 ||
+            req.getStudentId() == null ||
+            req.getStudentId() <= 0 ||
+            idempotencyKey == null
+        ) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Thông tin tạo đơn không hợp lệ.");
         }
 
@@ -158,16 +235,19 @@ public class CourseOrderServiceImpl implements CourseOrderService {
         Instant now = Instant.now();
         CourseOrder existing = orderRepository.findByIdempotencyKey(key).orElse(null);
         if (existing != null) {
-            if (existing.getBuyer() == null || !existing.getBuyer().getId().equals(buyer.getId())
-                || !existing.getStudent().getId().equals(student.getId())
-                || existing.getCourse() == null
-                || !existing.getCourse().getId().equals(req.getCourseId())
-                || !ORDER_TYPE.equals(existing.getOrderType())
-                || existing.getFinalPrice() == null || existing.getFinalPrice().signum() <= 0) {
+            if (
+                existing.getBuyer() == null ||
+                !existing.getBuyer().getId().equals(buyer.getId()) ||
+                !existing.getStudent().getId().equals(student.getId()) ||
+                existing.getCourse() == null ||
+                !existing.getCourse().getId().equals(req.getCourseId()) ||
+                !ORDER_TYPE.equals(existing.getOrderType()) ||
+                existing.getFinalPrice() == null ||
+                existing.getFinalPrice().signum() <= 0
+            ) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Mã chống trùng không phù hợp với yêu cầu này.");
             }
-            if (existing.getStatus() == OrderStatus.PENDING && existing.getExpiresAt() != null
-                && !existing.getExpiresAt().isAfter(now)) {
+            if (existing.getStatus() == OrderStatus.PENDING && existing.getExpiresAt() != null && !existing.getExpiresAt().isAfter(now)) {
                 existing.setStatus(OrderStatus.EXPIRED);
                 existing.setUpdatedAt(now);
                 orderRepository.save(existing);
@@ -176,7 +256,8 @@ public class CourseOrderServiceImpl implements CourseOrderService {
         }
 
         // Reuse the existing course write lock to freeze price and duration until commit.
-        Course course = courseRepository.findForBuilderUpdate(req.getCourseId())
+        Course course = courseRepository
+            .findForBuilderUpdate(req.getCourseId())
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy khóa học."));
         CourseCheckoutDTO checkout = courseService.getCheckout(course.getId(), student.getId());
         if (!checkout.isCanPurchase()) {
@@ -187,7 +268,10 @@ public class CourseOrderServiceImpl implements CourseOrderService {
         }
 
         var paidOrders = orderRepository.findByStudentIdAndCourseIdAndOrderTypeAndStatus(
-            student.getId(), course.getId(), ORDER_TYPE, OrderStatus.PAID
+            student.getId(),
+            course.getId(),
+            ORDER_TYPE,
+            OrderStatus.PAID
         );
         if (!paidOrders.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Khóa học đã có đơn thanh toán thành công.");
@@ -195,7 +279,10 @@ public class CourseOrderServiceImpl implements CourseOrderService {
 
         now = Instant.now();
         var pendingOrders = orderRepository.findByStudentIdAndCourseIdAndOrderTypeAndStatus(
-            student.getId(), course.getId(), ORDER_TYPE, OrderStatus.PENDING
+            student.getId(),
+            course.getId(),
+            ORDER_TYPE,
+            OrderStatus.PENDING
         );
         for (CourseOrder pending : pendingOrders) {
             if (pending.getExpiresAt() == null || pending.getExpiresAt().isAfter(now)) {
@@ -212,9 +299,24 @@ public class CourseOrderServiceImpl implements CourseOrderService {
 
     private CourseOrder buildOrder(User buyer, User student, Course course, CourseCheckoutDTO checkout, String key, Instant now) {
         BigDecimal price = checkout.getOriginalPrice();
-        // Reviewed marketplace default (DBR-16); no referral/coupon in this endpoint.
-        BigDecimal instructorAmount = price.multiply(new BigDecimal("0.80"));
-        BigDecimal platformAmount = price.subtract(instructorAmount);
+        BigDecimal lumiPercent = courseCommissionService.getLumiPercent();
+        var taxRates = courseCommissionService.getTaxRates();
+        BigDecimal instructorPercent = courseCommissionService.getInstructorPercent(lumiPercent);
+        BigDecimal instructorVatRate = taxRates.instructorVatPercent().movePointLeft(2);
+        BigDecimal instructorPitRate = taxRates.instructorPitPercent().movePointLeft(2);
+        BigDecimal serviceFeeVatRate = taxRates.lumiVatPercent().movePointLeft(2);
+        BigDecimal platformAmount = price.multiply(lumiPercent).divide(new BigDecimal("100"), 0, java.math.RoundingMode.HALF_UP);
+        BigDecimal platformRevenue = platformAmount.divide(BigDecimal.ONE.add(serviceFeeVatRate), 0, java.math.RoundingMode.HALF_UP);
+        BigDecimal platformVatAmount = platformAmount.subtract(platformRevenue);
+        BigDecimal instructorBeforeTaxAmount = price.subtract(platformAmount);
+        BigDecimal vatAmount = price.multiply(instructorVatRate).setScale(0, java.math.RoundingMode.HALF_UP);
+        BigDecimal pitAmount = price.multiply(instructorPitRate).setScale(0, java.math.RoundingMode.HALF_UP);
+        BigDecimal withheldTaxAmount = vatAmount.add(pitAmount);
+        BigDecimal instructorAmount = instructorBeforeTaxAmount.subtract(withheldTaxAmount);
+        if (instructorAmount.signum() < 0) throw new ResponseStatusException(
+            HttpStatus.CONFLICT,
+            "Phần giảng viên không đủ để khấu trừ thuế"
+        );
 
         CourseOrder order = new CourseOrder();
         order.setBuyer(buyer);
@@ -226,8 +328,10 @@ public class CourseOrderServiceImpl implements CourseOrderService {
         order.setOriginalPrice(price);
         order.setDiscountAmount(BigDecimal.ZERO);
         order.setFinalPrice(checkout.getFinalPrice());
-        order.setRevenueSplitRate("80/20");
-        order.setInstructorSharePercent(new BigDecimal("80"));
+        order.setRevenueSplitRate(
+            instructorPercent.stripTrailingZeros().toPlainString() + "/" + lumiPercent.stripTrailingZeros().toPlainString()
+        );
+        order.setInstructorSharePercent(instructorPercent);
         order.setInstructorAmount(instructorAmount);
         order.setPlatformAmount(platformAmount);
         order.setAccessDurationValue(checkout.getAccessDurationValue());
@@ -235,33 +339,40 @@ public class CourseOrderServiceImpl implements CourseOrderService {
         order.setCreatedAt(now);
         order.setUpdatedAt(now);
         order.setExpiresAt(now.plus(15, ChronoUnit.MINUTES));
-        order.setPricingSnapshot(objectMapper.writeValueAsString(Map.ofEntries(
-            Map.entry("schemaVersion", 1),
-            Map.entry("source", "LUMI_MARKETPLACE"),
-            Map.entry("instructorId", course.getAuthor().getId()),
-            Map.entry("originalPrice", price),
-            Map.entry("discountAmount", BigDecimal.ZERO),
-            Map.entry("courseSubtotal", price),
-            Map.entry("taxAmount", checkout.getTaxAmount()),
-            Map.entry("serviceFee", BigDecimal.ZERO),
-            Map.entry("finalPrice", checkout.getFinalPrice()),
-            Map.entry("instructorSharePercent", new BigDecimal("80")),
-            Map.entry("platformSharePercent", new BigDecimal("20")),
-            Map.entry("instructorAmount", instructorAmount),
-            Map.entry("platformAmount", platformAmount)
-        )));
+        order.setPricingSnapshot(
+            objectMapper.writeValueAsString(
+                Map.ofEntries(
+                    Map.entry("schemaVersion", 3),
+                    Map.entry("source", "LUMI_MARKETPLACE"),
+                    Map.entry("instructorId", course.getAuthor().getId()),
+                    Map.entry("originalPrice", price),
+                    Map.entry("discountAmount", BigDecimal.ZERO),
+                    Map.entry("courseSubtotal", price),
+                    Map.entry("taxAmount", checkout.getTaxAmount()),
+                    Map.entry("vatAmount", vatAmount),
+                    Map.entry("pitAmount", pitAmount),
+                    Map.entry("instructorVatRate", instructorVatRate),
+                    Map.entry("instructorPitRate", instructorPitRate),
+                    Map.entry("withheldTaxAmount", withheldTaxAmount),
+                    Map.entry("instructorBeforeTaxAmount", instructorBeforeTaxAmount),
+                    Map.entry("serviceFee", platformAmount),
+                    Map.entry("serviceFeeIncludesVat", true),
+                    Map.entry("serviceFeeVatRate", serviceFeeVatRate),
+                    Map.entry("serviceFeeRevenue", platformRevenue),
+                    Map.entry("serviceFeeVatAmount", platformVatAmount),
+                    Map.entry("finalPrice", checkout.getFinalPrice()),
+                    Map.entry("instructorSharePercent", instructorPercent),
+                    Map.entry("platformSharePercent", lumiPercent),
+                    Map.entry("instructorAmount", instructorAmount),
+                    Map.entry("platformAmount", platformAmount)
+                )
+            )
+        );
         return order;
     }
 
     private CreateCourseOrderResponseDTO toResponse(CourseOrder order, Instant now) {
-        if (order.getPricingSnapshot() == null) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Đơn hàng chưa có thông tin chốt giá hợp lệ.");
-        }
-        var snapshot = objectMapper.readTree(order.getPricingSnapshot());
-        var tax = snapshot.get("taxAmount");
-        if (tax == null || !tax.isNumber()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Đơn hàng chưa có thông tin thuế hợp lệ.");
-        }
+        BigDecimal taxAmount = OrderPricingSnapshots.taxAmount(objectMapper, order);
         return CreateCourseOrderResponseDTO.builder()
             .orderId(order.getId())
             .courseId(order.getCourse().getId())
@@ -269,7 +380,7 @@ public class CourseOrderServiceImpl implements CourseOrderService {
             .studentId(order.getStudent().getId())
             .status(order.getStatus())
             .originalPrice(order.getOriginalPrice())
-            .taxAmount(tax.decimalValue())
+            .taxAmount(taxAmount)
             .finalPrice(order.getFinalPrice())
             .accessDurationValue(order.getAccessDurationValue())
             .accessDurationUnit(AccessDurationUnit.valueOf(order.getAccessDurationUnit()))

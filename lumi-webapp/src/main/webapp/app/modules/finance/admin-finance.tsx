@@ -125,7 +125,7 @@ const AdminFinance = () => {
       {item.status === 'PENDING' && (
         <>
           <button type="button" disabled={busy} onClick={() => openDialog({ kind, item, step: 'approve' } as FinanceAction)}>
-            <Check size={15} aria-hidden="true" /> Duyệt
+            <Check size={15} aria-hidden="true" /> {kind === 'payout' ? 'Xem chi tiết' : 'Duyệt'}
           </button>
           <button
             type="button"
@@ -139,7 +139,7 @@ const AdminFinance = () => {
       )}
       {item.status === 'APPROVED' && (
         <button type="button" disabled={busy} onClick={() => openDialog({ kind, item, step: 'complete' } as FinanceAction)}>
-          <Send size={15} aria-hidden="true" /> Xác nhận đã chuyển
+          <Send size={15} aria-hidden="true" /> {kind === 'payout' ? 'Xem chi tiết' : 'Xác nhận đã chuyển'}
         </button>
       )}
       {(item.status === 'COMPLETED' || item.status === 'REJECTED') && <span className="admin-finance-no-action">Đã xử lý</span>}

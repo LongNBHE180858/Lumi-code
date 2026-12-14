@@ -24,32 +24,45 @@ export const ReviewChecklist = ({
   review,
   edit,
   disabled,
+  courseId,
 }: {
   review: IReviewState;
   edit: (tab: ReviewEditTab) => void;
   disabled: boolean;
-}) => (
-  <Card className="review-card p-4">
-    <h5 className="fw-bold mb-3">Danh sách kiểm tra</h5>
-    <div className="text-muted small mb-3">Các mục bắt buộc được kiểm tra từ bản nháp đã lưu. Mục khuyến nghị không chặn gửi duyệt.</div>
-    {review.checks.map(item => (
-      <div key={item.code} className="review-check">
-        <FontAwesomeIcon icon={getCheckIcon(item.complete, item.required)} className={getCheckColorClass(item.complete, item.required)} />
-        <div className="flex-grow-1">
-          <div className="fw-semibold">{item.label}</div>
-          <div className="small text-muted">
-            {item.complete ? 'Đã hoàn tất' : 'Cần bổ sung'} • {item.required ? 'Bắt buộc' : 'Khuyến nghị'}
+  courseId?: number;
+}) => {
+  const settingsHref = courseId
+    ? `/account/settings?returnCourseId=${courseId}#tax-bank-verification`
+    : '/account/settings#tax-bank-verification';
+
+  return (
+    <Card className="review-card p-4">
+      <h5 className="fw-bold mb-3">Danh sách kiểm tra</h5>
+      <div className="text-muted small mb-3">Các mục bắt buộc được kiểm tra từ bản nháp đã lưu. Mục khuyến nghị không chặn gửi duyệt.</div>
+      {review.checks.map(item => (
+        <div key={item.code} className="review-check">
+          <FontAwesomeIcon icon={getCheckIcon(item.complete, item.required)} className={getCheckColorClass(item.complete, item.required)} />
+          <div className="flex-grow-1">
+            <div className="fw-semibold">{item.label}</div>
+            <div className="small text-muted">
+              {item.complete ? 'Đã hoàn tất' : 'Cần bổ sung'} • {item.required ? 'Bắt buộc' : 'Khuyến nghị'}
+            </div>
           </div>
+          {!item.complete &&
+            (item.tab === 'account-settings' || item.code === 'tax-verification' ? (
+              <a href={settingsHref} className={`btn btn-sm btn-outline-primary${disabled ? ' disabled' : ''}`} aria-disabled={disabled}>
+                Cập nhật tại Cài đặt tài khoản
+              </a>
+            ) : (
+              <Button size="sm" variant="outline-primary" disabled={disabled} onClick={() => edit(item.tab as ReviewEditTab)}>
+                Bổ sung: {item.label}
+              </Button>
+            ))}
         </div>
-        {!item.complete && (
-          <Button size="sm" variant="outline-primary" disabled={disabled} onClick={() => edit(item.tab)}>
-            Bổ sung: {item.label}
-          </Button>
-        )}
-      </div>
-    ))}
-  </Card>
-);
+      ))}
+    </Card>
+  );
+};
 
 export const ReviewCourseSummary = ({ data, preview }: { data: IBuilderAggregate; preview: () => void }) => {
   const course = data.course;

@@ -9,6 +9,7 @@ import com.lumi.repository.*;
 import com.lumi.security.AuthoritiesConstants;
 import com.lumi.service.dto.SePayWebhookRequestDTO;
 import com.lumi.service.finance.FinanceService;
+import com.lumi.service.payment.CoursePaymentCompletedEvent;
 import com.lumi.service.payment.SePayWebhookProcessor;
 import java.math.BigDecimal;
 import java.time.*;
@@ -19,6 +20,7 @@ import java.util.regex.Pattern;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -38,6 +40,7 @@ public class SePayWebhookProcessorImpl implements SePayWebhookProcessor {
     CourseEnrollmentRepository enrollmentRepository;
     FinanceService financeService;
     SePayProperties properties;
+    ApplicationEventPublisher eventPublisher;
 
     @Override
     @Transactional
@@ -101,6 +104,8 @@ public class SePayWebhookProcessorImpl implements SePayWebhookProcessor {
         event.setPayment(payment);
         event.setProcessingStatus(SePayWebhookStatus.PROCESSED);
         event.setProcessingReason(null);
+        // Listener chỉ chạy sau commit, nên rollback sẽ không gửi biên nhận sai.
+        eventPublisher.publishEvent(new CoursePaymentCompletedEvent(order.getId()));
     }
 
     private void lockAccounts(Long buyerId, Long studentId) {

@@ -1,25 +1,25 @@
+// import { ClassAnnouncements } from 'app/shared/components/class-announcements';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 import {
-  approveClassMember,
   classroomError,
-  createClassTask,
+  deleteClassMaterial,
   getInstructorClassMembers,
   getInstructorClassroom,
-  rejectClassMember,
   reorderClassMaterials,
-  removeClassMember,
+  updateClassMaterial,
   uploadClassMaterial,
   type Classroom,
+  type ClassroomMaterial,
   type ClassroomMemberPage,
 } from 'app/shared/util/classroom-api';
 import 'app/modules/student/classroom.scss';
 import ClassExams from './components/class-exams';
 import ClassProgress from './components/class-progress';
-import ClassAssignmentReview from './components/class-assignment-review';
+import ClassStudentsTab from './components/class-students-tab';
+import { InstructorAssignmentList } from './instructor-assignments';
 import QuestionBankView from './components/question-bank';
-import InstructorPagination from './components/instructor-pagination';
-import ClassroomMediaPreview from 'app/shared/components/classroom-media-preview';
+import ClassroomLessonWorkspace from 'app/shared/components/classroom-lesson-workspace';
 import { getInstructorExams, type ExamSummary } from 'app/shared/util/class-exam-api';
 
 type Tab = 'overview' | 'students' | 'lessons' | 'assignments' | 'exams' | 'banks' | 'progress';
@@ -31,19 +31,36 @@ export const InstructorClassroom: React.FC = () => {
   const [room, setRoom] = useState<Classroom | null>(null);
   const [members, setMembers] = useState<ClassroomMemberPage | null>(null);
   const [memberPage, setMemberPage] = useState(0);
-  const [tab, setTab] = useState<Tab>('overview');
+  const [params, setParams] = useSearchParams();
+  const requestedTab = params.get('tab');
+  const tab: Tab =
+    requestedTab === 'students' ||
+    requestedTab === 'lessons' ||
+    requestedTab === 'assignments' ||
+    requestedTab === 'exams' ||
+    requestedTab === 'banks' ||
+    requestedTab === 'progress'
+      ? requestedTab
+      : 'overview';
+  const setTab = (next: Tab) => setParams(next === 'overview' ? {} : { tab: next });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [pendingRemoval, setPendingRemoval] = useState<{ id: number; pending: boolean } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [title, setTitle] = useState('');
-  const [instructions, setInstructions] = useState('');
-  const [dueAt, setDueAt] = useState('');
-  const [assignmentFile, setAssignmentFile] = useState<File | null>(null);
   const [lessonTitle, setLessonTitle] = useState('');
-  const [lessonFile, setLessonFile] = useState<File | null>(null);
-  const [selectedAssignmentId, setSelectedAssignmentId] = useState<number | null>(null);
+  const [lessonDescription, setLessonDescription] = useState('');
+  const [lessonPdfFile, setLessonPdfFile] = useState<File | null>(null);
+  const [lessonVideoFile, setLessonVideoFile] = useState<File | null>(null);
+  const [lessonFileInputKey, setLessonFileInputKey] = useState(0);
+  const [showCreateLessonModal, setShowCreateLessonModal] = useState(false);
+  const [editingLesson, setEditingLesson] = useState<ClassroomMaterial | null>(null);
+  const [editLessonTitle, setEditLessonTitle] = useState('');
+  const [editLessonDescription, setEditLessonDescription] = useState('');
+  const [editLessonPdfFile, setEditLessonPdfFile] = useState<File | null>(null);
+  const [editLessonVideoFile, setEditLessonVideoFile] = useState<File | null>(null);
+  const [removeEditPdf, setRemoveEditPdf] = useState(false);
+  const [removeEditVideo, setRemoveEditVideo] = useState(false);
   const [practiceMaterialId, setPracticeMaterialId] = useState<number | null>(null);
+  const [personalExamStudentId, setPersonalExamStudentId] = useState<number | null>(null);
   const [lessonPractices, setLessonPractices] = useState<ExamSummary[]>([]);
   const [practiceError, setPracticeError] = useState<string | null>(null);
 
@@ -99,81 +116,89 @@ export const InstructorClassroom: React.FC = () => {
     };
   }, [classId, tab]);
 
-  const approve = async (memberId: number) => {
-    setSaving(true);
-    try {
-      await approveClassMember(classId, memberId);
-      await load(memberPage);
-    } catch (cause) {
-      setError(classroomError(cause));
-    } finally {
-      setSaving(false);
+  const validateLessonMedia = (pdfFile: File | null, videoFile: File | null) => {
+    if (pdfFile && (!/\.pdf$/i.test(pdfFile.name) || !pdfFile.size || pdfFile.size > 25 * 1024 * 1024)) {
+      return 'Tệp tài liệu phải là PDF tối đa 25 MB.';
     }
-  };
-
-  const remove = async (memberId: number, pending: boolean) => {
-    setSaving(true);
-    try {
-      if (pending) await rejectClassMember(classId, memberId);
-      else await removeClassMember(classId, memberId);
-      setPendingRemoval(null);
-      await load(memberPage);
-    } catch (cause) {
-      setError(classroomError(cause));
-    } finally {
-      setSaving(false);
+    if (videoFile && (!/\.mp4$/i.test(videoFile.name) || !videoFile.size || videoFile.size > 500 * 1024 * 1024)) {
+      return 'Tệp video phải là MP4 tối đa 500 MB.';
     }
-  };
-
-  const assign = async (event: React.FormEvent) => {
-    event.preventDefault();
-    const form = event.currentTarget as HTMLFormElement;
-    if (!title.trim()) return;
-    if (assignmentFile) {
-      const limit = /\.pdf$/i.test(assignmentFile.name) ? 25 : /\.mp4$/i.test(assignmentFile.name) ? 500 : 0;
-      if (!limit || !assignmentFile.size || assignmentFile.size > limit * 1024 * 1024) {
-        setError('Tệp bài tập cần là PDF tối đa 25 MB hoặc MP4 tối đa 500 MB.');
-        return;
-      }
-    }
-    setSaving(true);
-    try {
-      await createClassTask(
-        classId,
-        {
-          title: title.trim(),
-          instructions: instructions.trim(),
-          dueAt: dueAt ? new Date(dueAt).toISOString() : null,
-        },
-        assignmentFile,
-      );
-      setTitle('');
-      setInstructions('');
-      setDueAt('');
-      setAssignmentFile(null);
-      form.reset();
-      await load(memberPage);
-      setTab('assignments');
-    } catch (cause) {
-      setError(classroomError(cause));
-    } finally {
-      setSaving(false);
-    }
+    return null;
   };
 
   const uploadLesson = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!lessonTitle.trim() || !lessonFile) return;
-    const limit = /\.pdf$/i.test(lessonFile.name) ? 25 : /\.mp4$/i.test(lessonFile.name) ? 500 : 0;
-    if (!limit || !lessonFile.size || lessonFile.size > limit * 1024 * 1024) {
-      setError('Bài học cần là PDF tối đa 25 MB hoặc MP4 tối đa 500 MB.');
+    if (!lessonTitle.trim() || (!lessonPdfFile && !lessonVideoFile)) return;
+    const validationError = validateLessonMedia(lessonPdfFile, lessonVideoFile);
+    if (validationError) {
+      setError(validationError);
       return;
     }
     setSaving(true);
     try {
-      await uploadClassMaterial(classId, lessonTitle.trim(), lessonFile);
+      await uploadClassMaterial(classId, lessonTitle.trim(), {
+        description: lessonDescription.trim() || undefined,
+        pdfFile: lessonPdfFile,
+        videoFile: lessonVideoFile,
+      });
       setLessonTitle('');
-      setLessonFile(null);
+      setLessonDescription('');
+      setLessonPdfFile(null);
+      setLessonVideoFile(null);
+      setLessonFileInputKey(v => v + 1);
+      setShowCreateLessonModal(false);
+      await load(memberPage);
+    } catch (cause) {
+      setError(classroomError(cause));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const startEditLesson = (lesson: ClassroomMaterial) => {
+    setShowCreateLessonModal(false);
+    setEditingLesson(lesson);
+    setEditLessonTitle(lesson.title);
+    setEditLessonDescription(lesson.description ?? '');
+    setEditLessonPdfFile(null);
+    setEditLessonVideoFile(null);
+    setRemoveEditPdf(false);
+    setRemoveEditVideo(false);
+  };
+
+  const saveEditLesson = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!editingLesson || !editLessonTitle.trim()) return;
+    const validationError = validateLessonMedia(editLessonPdfFile, editLessonVideoFile);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setSaving(true);
+    try {
+      await updateClassMaterial(classId, editingLesson.id, {
+        title: editLessonTitle.trim(),
+        description: editLessonDescription.trim(),
+        pdfFile: editLessonPdfFile,
+        videoFile: editLessonVideoFile,
+        removePdf: removeEditPdf,
+        removeVideo: removeEditVideo,
+      });
+      setEditingLesson(null);
+      await load(memberPage);
+    } catch (cause) {
+      setError(classroomError(cause));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const removeLesson = async (lesson: ClassroomMaterial) => {
+    if (!window.confirm(`Bạn có chắc chắn muốn xóa bài học "${lesson.title}" không?`)) return;
+    setSaving(true);
+    try {
+      await deleteClassMaterial(classId, lesson.id);
+      if (editingLesson?.id === lesson.id) setEditingLesson(null);
       await load(memberPage);
     } catch (cause) {
       setError(classroomError(cause));
@@ -250,7 +275,13 @@ export const InstructorClassroom: React.FC = () => {
             <button type="button" className={tab === 'progress' ? 'active' : ''} onClick={() => setTab('progress')}>
               Tiến độ
             </button>
+            {/*
+            <button type="button" className={tab === 'announcements' ? 'active' : ''} onClick={() => setTab('announcements')}>
+              Thông báo
+            </button>
+            */}
           </nav>
+          {/* {tab === 'announcements' && <ClassAnnouncements classId={classId} instructor />} */}
           {tab === 'overview' && (
             <>
               <div className="classroom-metric-grid">
@@ -332,262 +363,285 @@ export const InstructorClassroom: React.FC = () => {
             </>
           )}
           {tab === 'students' && (
-            <section className="classroom-panel">
-              <h2>Học sinh trong lớp</h2>
-              <p className="classroom-member-summary">
-                {members?.activeCount ?? 0} đang học · {members?.pendingCount ?? 0} chờ duyệt
-              </p>
-              {members?.totalElements === 0 && <p>Chưa có học sinh tham gia.</p>}
-              {members?.items.map(member => (
-                <div className="classroom-row" key={member.id}>
-                  <div>
-                    <strong>{member.name}</strong>
-                    <small>{member.email}</small>
-                  </div>
-                  <div className="classroom-member-actions">
-                    <span>{member.status === 'ACTIVE' ? 'Đã tham gia' : 'Chờ duyệt'}</span>
-                    {member.status === 'PENDING' && (
-                      <>
-                        <button type="button" disabled={saving} onClick={() => void approve(member.id)}>
-                          Duyệt
-                        </button>
-                        {pendingRemoval?.id === member.id && pendingRemoval.pending ? (
-                          <>
-                            <button
-                              type="button"
-                              className="classroom-danger-action"
-                              disabled={saving}
-                              onClick={() => void remove(member.id, true)}
-                            >
-                              Xác nhận từ chối
-                            </button>
-                            <button
-                              type="button"
-                              className="classroom-secondary-action"
-                              disabled={saving}
-                              onClick={() => setPendingRemoval(null)}
-                            >
-                              Hủy
-                            </button>
-                          </>
-                        ) : (
-                          <button
-                            type="button"
-                            className="classroom-secondary-action"
-                            disabled={saving}
-                            onClick={() => setPendingRemoval({ id: member.id, pending: true })}
-                          >
-                            Từ chối
-                          </button>
-                        )}
-                      </>
-                    )}
-                    {member.status === 'ACTIVE' &&
-                      (pendingRemoval?.id === member.id && !pendingRemoval.pending ? (
-                        <>
-                          <button
-                            type="button"
-                            className="classroom-danger-action"
-                            disabled={saving}
-                            onClick={() => void remove(member.id, false)}
-                          >
-                            Xác nhận đưa ra
-                          </button>
-                          <button
-                            type="button"
-                            className="classroom-secondary-action"
-                            disabled={saving}
-                            onClick={() => setPendingRemoval(null)}
-                          >
-                            Hủy
-                          </button>
-                        </>
-                      ) : (
-                        <button
-                          type="button"
-                          className="classroom-danger-action"
-                          disabled={saving}
-                          onClick={() => setPendingRemoval({ id: member.id, pending: false })}
-                        >
-                          Đưa ra khỏi lớp
-                        </button>
-                      ))}
-                  </div>
-                </div>
-              ))}
-              {members && members.totalPages > 1 && (
-                <InstructorPagination
-                  page={memberPage}
-                  totalPages={members.totalPages}
-                  totalItems={members.totalElements}
-                  itemLabel="học sinh"
-                  label="Phân trang học sinh"
-                  disabled={loading || saving}
-                  onPageChange={next => void load(next)}
-                />
-              )}
-            </section>
+            <ClassStudentsTab
+              classId={classId}
+              joinCode={room.joinCode}
+              onChanged={() => void load(memberPage)}
+              onAssignPersonalExam={studentId => {
+                setPracticeMaterialId(null);
+                setPersonalExamStudentId(studentId);
+                setTab('exams');
+              }}
+            />
           )}
           {tab === 'lessons' && (
             <section className="classroom-panel">
-              <h2>Danh sách bài</h2>
-              {practiceError && (
-                <p className="classroom-error" role="alert">
-                  {practiceError}
-                </p>
-              )}
-              <form className="classroom-task-form" onSubmit={event => void uploadLesson(event)}>
-                <label>
-                  Tên bài học
-                  <input value={lessonTitle} maxLength={255} required onChange={event => setLessonTitle(event.target.value)} />
-                </label>
-                <label>
-                  Video MP4 hoặc tài liệu PDF
-                  <input
-                    type="file"
-                    accept="video/mp4,application/pdf,.mp4,.pdf"
-                    required
-                    onChange={event => setLessonFile(event.target.files?.[0] ?? null)}
-                  />
-                </label>
-                <button type="submit" disabled={saving || !lessonFile}>
-                  {saving ? 'Đang tải lên...' : 'Tải bài học lên'}
-                </button>
-              </form>
-              {room.lessons.length === 0 && <p>Chưa có tài liệu bài học trong lớp.</p>}
-              {room.lessons.map((lesson, index) => (
-                <div className="classroom-row" key={lesson.id}>
-                  <div>
-                    <strong>
-                      {index + 1}. {lesson.title}
-                    </strong>
-                    <small>{lesson.fileType}</small>
-                  </div>
-                  <div className="classroom-member-actions">
-                    <button type="button" disabled={saving || index === 0} onClick={() => void moveLesson(index, -1)}>
-                      ↑
-                    </button>
-                    <button type="button" disabled={saving || index + 1 === room.lessons.length} onClick={() => void moveLesson(index, 1)}>
-                      ↓
-                    </button>
-                  </div>
-                  <ClassroomMediaPreview
-                    classId={classId}
-                    itemId={lesson.id}
-                    kind="lesson"
-                    fileType={lesson.fileType}
-                    title={lesson.title}
-                  />
-                  <div className="classroom-lesson-practice">
-                    <div className="classroom-lesson-practice-heading">
-                      <strong>Bài tập sau bài học</strong>
+              <div className="classroom-section-heading">
+                <div>
+                  <h2>Giao & quản lý bài học</h2>
+                  <p>Đăng bài giảng PDF/Slide hoặc Video MP4 cho lớp và gắn bài tập luyện tập đi cùng.</p>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  <span className="classroom-count-badge">{room.lessons.length} bài học</span>
+                  <button
+                    type="button"
+                    className="btn-pill-primary"
+                    onClick={() => {
+                      setEditingLesson(null);
+                      setError(null);
+                      setShowCreateLessonModal(true);
+                    }}
+                  >
+                    + Đăng bài học mới
+                  </button>
+                </div>
+              </div>
+              {(showCreateLessonModal || editingLesson) && (
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={editingLesson ? `Chỉnh sửa bài học: ${editingLesson.title}` : 'Đăng bài học mới'}
+                  style={{
+                    position: 'fixed',
+                    inset: 0,
+                    background: 'rgba(15, 23, 42, 0.45)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '1rem',
+                    zIndex: 1050,
+                  }}
+                  onClick={event => {
+                    if (event.target === event.currentTarget && !saving) {
+                      setShowCreateLessonModal(false);
+                      setEditingLesson(null);
+                    }
+                  }}
+                >
+                  <div
+                    style={{
+                      background: '#fff',
+                      borderRadius: '14px',
+                      width: '680px',
+                      maxWidth: '96vw',
+                      maxHeight: '90vh',
+                      overflowY: 'auto',
+                      boxShadow: '0 20px 50px rgba(15, 23, 42, 0.22)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        padding: '16px 20px',
+                        borderBottom: '1px solid #e2e8f0',
+                      }}
+                    >
+                      <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#102b59' }}>
+                        {editingLesson ? `Chỉnh sửa bài học: ${editingLesson.title}` : 'Đăng bài học mới cho lớp'}
+                      </h3>
                       <button
                         type="button"
-                        className="classroom-secondary-action"
+                        aria-label="Đóng hộp thoại bài học"
+                        disabled={saving}
                         onClick={() => {
-                          setPracticeMaterialId(lesson.id);
-                          setTab('exams');
+                          setShowCreateLessonModal(false);
+                          setEditingLesson(null);
+                        }}
+                        style={{
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: '50%',
+                          border: '1px solid #cbd5e1',
+                          background: '#fff',
+                          color: '#475569',
+                          fontSize: '18px',
+                          lineHeight: 1,
+                          cursor: 'pointer',
                         }}
                       >
-                        + Tạo bài luyện
+                        ×
                       </button>
                     </div>
-                    {lessonPractices
-                      .filter(exam => exam.materialId === lesson.id)
-                      .map(exam => (
-                        <div className="classroom-lesson-practice-item" key={exam.id}>
-                          <span>
-                            {exam.title} · {exam.questionCount} câu
-                          </span>
-                          <small>{exam.status === 'ACTIVE' ? 'Đang mở' : 'Đã lưu trữ'}</small>
+                    {editingLesson ? (
+                      <form
+                        className="classroom-lesson-publish-card"
+                        style={{ margin: 0, border: 0, borderRadius: 0, boxShadow: 'none' }}
+                        onSubmit={event => void saveEditLesson(event)}
+                      >
+                        <div className="classroom-lesson-publish-fields">
+                          <label className="classroom-lesson-field-full">
+                            Tên bài học
+                            <input
+                              value={editLessonTitle}
+                              maxLength={255}
+                              required
+                              onChange={event => setEditLessonTitle(event.target.value)}
+                            />
+                          </label>
+                          <label className="classroom-lesson-field-full">
+                            Nội dung / mô tả bài học
+                            <textarea
+                              rows={3}
+                              maxLength={2000}
+                              value={editLessonDescription}
+                              onChange={event => setEditLessonDescription(event.target.value)}
+                            />
+                          </label>
+                          <label>
+                            Thay / thêm PDF (tùy chọn)
+                            <input
+                              type="file"
+                              accept="application/pdf,.pdf"
+                              onChange={event => setEditLessonPdfFile(event.target.files?.[0] ?? null)}
+                            />
+                          </label>
+                          <label>
+                            Thay / thêm Video MP4 (tùy chọn)
+                            <input
+                              type="file"
+                              accept="video/mp4,.mp4"
+                              onChange={event => setEditLessonVideoFile(event.target.files?.[0] ?? null)}
+                            />
+                          </label>
                         </div>
-                      ))}
-                    {!practiceError && !lessonPractices.some(exam => exam.materialId === lesson.id) && (
-                      <small>Chưa có bài tập cho bài học này.</small>
+                        {editingLesson.fileType === 'BOTH' && (
+                          <div className="classroom-lesson-remove-row">
+                            <label>
+                              <input type="checkbox" checked={removeEditPdf} onChange={e => setRemoveEditPdf(e.target.checked)} />
+                              Gỡ tệp PDF hiện tại
+                            </label>
+                            <label>
+                              <input type="checkbox" checked={removeEditVideo} onChange={e => setRemoveEditVideo(e.target.checked)} />
+                              Gỡ tệp Video hiện tại
+                            </label>
+                          </div>
+                        )}
+                        <div className="classroom-lesson-publish-footer">
+                          <button
+                            type="button"
+                            className="classroom-outline-button"
+                            disabled={saving}
+                            onClick={() => setEditingLesson(null)}
+                          >
+                            Hủy
+                          </button>
+                          <button type="submit" className="btn-pill-primary" disabled={saving || !editLessonTitle.trim()}>
+                            {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
+                          </button>
+                        </div>
+                      </form>
+                    ) : (
+                      <form
+                        className="classroom-lesson-publish-card"
+                        style={{ margin: 0, border: 0, borderRadius: 0, boxShadow: 'none' }}
+                        onSubmit={event => void uploadLesson(event)}
+                      >
+                        <div className="classroom-lesson-publish-fields">
+                          <label className="classroom-lesson-field-full">
+                            Tên bài học
+                            <input
+                              value={lessonTitle}
+                              maxLength={255}
+                              required
+                              placeholder="VD: Bài 1 - Phương trình bậc nhất một ẩn"
+                              onChange={event => setLessonTitle(event.target.value)}
+                            />
+                          </label>
+                          <label className="classroom-lesson-field-full">
+                            Nội dung / mô tả bài học (tùy chọn)
+                            <textarea
+                              rows={3}
+                              maxLength={2000}
+                              placeholder="Tóm tắt mục tiêu bài học, ghi chú cho học sinh..."
+                              value={lessonDescription}
+                              onChange={event => setLessonDescription(event.target.value)}
+                            />
+                          </label>
+                          <label>
+                            Tài liệu / Slide PDF (tối đa 25 MB)
+                            <input
+                              key={`lesson-pdf-${lessonFileInputKey}`}
+                              type="file"
+                              accept="application/pdf,.pdf"
+                              onChange={event => setLessonPdfFile(event.target.files?.[0] ?? null)}
+                            />
+                          </label>
+                          <label>
+                            Video bài giảng MP4 (tối đa 500 MB)
+                            <input
+                              key={`lesson-video-${lessonFileInputKey}`}
+                              type="file"
+                              accept="video/mp4,.mp4"
+                              onChange={event => setLessonVideoFile(event.target.files?.[0] ?? null)}
+                            />
+                          </label>
+                        </div>
+                        <div className="classroom-lesson-publish-footer">
+                          <span className="classroom-soft-note">
+                            {lessonPdfFile || lessonVideoFile
+                              ? [
+                                  lessonPdfFile ? `PDF: ${lessonPdfFile.name}` : null,
+                                  lessonVideoFile ? `Video: ${lessonVideoFile.name}` : null,
+                                ]
+                                  .filter(Boolean)
+                                  .join(' · ')
+                              : 'Có thể tải lên chỉ PDF, chỉ Video MP4 hoặc cả hai cùng lúc.'}
+                          </span>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                            <button
+                              type="button"
+                              className="classroom-outline-button"
+                              disabled={saving}
+                              onClick={() => setShowCreateLessonModal(false)}
+                            >
+                              Hủy
+                            </button>
+                            <button
+                              type="submit"
+                              className="btn-pill-primary"
+                              disabled={saving || (!lessonPdfFile && !lessonVideoFile) || !lessonTitle.trim()}
+                            >
+                              {saving ? 'Đang tải lên...' : 'Giao bài học cho lớp'}
+                            </button>
+                          </div>
+                        </div>
+                      </form>
                     )}
                   </div>
                 </div>
-              ))}
+              )}
+              <ClassroomLessonWorkspace
+                classId={classId}
+                lessons={room.lessons}
+                lessonPractices={lessonPractices}
+                practiceError={practiceError}
+                mode="instructor"
+                savingOrder={saving}
+                onMoveLesson={(index, offset) => void moveLesson(index, offset)}
+                onEditLesson={startEditLesson}
+                onDeleteLesson={lesson => void removeLesson(lesson)}
+                onCreatePractice={materialId => {
+                  setPersonalExamStudentId(null);
+                  setPracticeMaterialId(materialId);
+                  setTab('exams');
+                }}
+              />
             </section>
           )}
           {tab === 'assignments' && (
-            <section className="classroom-panel">
-              <div className="classroom-section-heading">
-                <div>
-                  <h2>Giao bài tập cho lớp</h2>
-                  <p>Tạo nhiệm vụ mới và theo dõi bài đã giao.</p>
-                </div>
-              </div>
-              <form className="classroom-task-form" onSubmit={event => void assign(event)}>
-                <label>
-                  Tên bài tập
-                  <input value={title} maxLength={255} required onChange={event => setTitle(event.target.value)} />
-                </label>
-                <label>
-                  Hướng dẫn
-                  <textarea value={instructions} maxLength={5000} onChange={event => setInstructions(event.target.value)} />
-                </label>
-                <label>
-                  Hạn nộp
-                  <input type="datetime-local" value={dueAt} onChange={event => setDueAt(event.target.value)} />
-                </label>
-                <label>
-                  Tệp bài tập (PDF hoặc MP4, tùy chọn)
-                  <input
-                    type="file"
-                    accept=".pdf,.mp4,application/pdf,video/mp4"
-                    onChange={event => setAssignmentFile(event.target.files?.[0] ?? null)}
-                  />
-                </label>
-                <button type="submit" disabled={saving}>
-                  {saving ? 'Đang giao...' : 'Giao cho cả lớp'}
-                </button>
-              </form>
-              <h2>Bài đã giao</h2>
-              {room.assignments.length === 0 && <p>Chưa có bài tập nào.</p>}
-              {room.assignments.map(task => (
-                <div className="classroom-row" key={task.id}>
-                  <div>
-                    <strong>{task.title}</strong>
-                    <small>{task.instructions}</small>
-                    {task.fileName && <small>Đính kèm: {task.fileName}</small>}
-                  </div>
-                  <div className="classroom-member-actions">
-                    <span>{task.dueAt ? `Hạn: ${new Date(task.dueAt).toLocaleString('vi-VN')}` : 'Không có hạn'}</span>
-                    <button type="button" className="classroom-secondary-action" onClick={() => setSelectedAssignmentId(task.id)}>
-                      Xem bài nộp
-                    </button>
-                  </div>
-                </div>
-              ))}
-              {room.assignments
-                .filter(task => task.id === selectedAssignmentId)
-                .map(task => (
-                  <div className="classroom-task-workspace" key={task.id}>
-                    <div className="classroom-section-heading">
-                      <div>
-                        <h3>Bài nộp: {task.title}</h3>
-                        <p>{task.instructions || 'Không có hướng dẫn thêm.'}</p>
-                        {task.fileType && (
-                          <ClassroomMediaPreview
-                            classId={classId}
-                            itemId={task.id}
-                            kind="assignment"
-                            fileType={task.fileType}
-                            title={task.title}
-                          />
-                        )}
-                      </div>
-                      <button type="button" className="classroom-outline-button" onClick={() => setSelectedAssignmentId(null)}>
-                        Đóng
-                      </button>
-                    </div>
-                    <ClassAssignmentReview classId={classId} assignmentId={task.id} />
-                  </div>
-                ))}
-            </section>
+            <InstructorAssignmentList classId={classId} tasks={room.assignments} onRefresh={() => load(memberPage)} />
           )}
-          {tab === 'exams' && <ClassExams classId={classId} lessons={room.lessons} initialPracticeMaterialId={practiceMaterialId} />}
+          {tab === 'exams' && (
+            <ClassExams
+              classId={classId}
+              lessons={room.lessons}
+              initialPracticeMaterialId={practiceMaterialId}
+              initialAssignedStudentId={personalExamStudentId}
+            />
+          )}
           {tab === 'banks' && <QuestionBankView classId={classId} />}
           {tab === 'progress' && <ClassProgress classId={classId} />}
         </>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20261122020000-1" author="lumi">
+        <!-- Chỉ đổi cấu hình đề course; giữ câu hỏi, điểm, ngưỡng đạt và snapshot của mọi lượt. -->
+        <!-- Không rollback tự động vì cấu hình cũ có thể khác nhau ở từng đề. -->
+        <sql>
+            UPDATE exams
+            SET max_attempts = NULL,
+                result_release_mode = 'ON_SUBMIT',
+                answer_release_mode = 'ON_SUBMIT',
+                version = version + 1
+            WHERE course_id IS NOT NULL AND study_class_id IS NULL AND class_material_id IS NULL
+              AND assessment_type IN ('EXAM', 'LESSON_QUIZ', 'CHAPTER_QUIZ')
+              AND (max_attempts IS NOT NULL OR result_release_mode IS DISTINCT FROM 'ON_SUBMIT'
+                   OR answer_release_mode IS DISTINCT FROM 'ON_SUBMIT');
+        </sql>
+    </changeSet>
+</databaseChangeLog>

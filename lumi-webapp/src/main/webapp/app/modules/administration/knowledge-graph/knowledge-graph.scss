@@ -217,8 +217,21 @@ $admin-green: #10b981;
     border: 1px solid $admin-border;
     padding: 16px 20px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 12px;
+
+    .selector-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .grade-row {
+      border-top: 1px dashed $admin-border;
+      padding-top: 12px;
+    }
 
     .selector-label {
       font-weight: 600;
@@ -228,7 +241,8 @@ $admin-green: #10b981;
 
     .subject-pill-group {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
 
       .subject-pill {
         display: flex;
@@ -242,6 +256,11 @@ $admin-green: #10b981;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.2s ease;
+
+        &.grade-pill {
+          padding: 5px 12px;
+          font-size: 12px;
+        }
 
         &:hover {
           border-color: $admin-blue;
@@ -325,6 +344,12 @@ $admin-green: #10b981;
           marker-end: url(#arrowhead);
           transition: all 0.2s ease;
 
+          &.edge-contains {
+            stroke: $admin-blue;
+            stroke-dasharray: 5 4;
+            marker-end: url(#arrowhead-contains);
+          }
+
           &.edge-cycle {
             stroke: $admin-red;
             stroke-width: 3.5;
@@ -365,6 +390,13 @@ $admin-green: #10b981;
           box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3) !important;
         }
 
+        .node-badges-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px;
+          margin-bottom: 6px;
+        }
+
         .node-type-badge {
           font-size: 10px;
           font-weight: 700;
@@ -374,7 +406,24 @@ $admin-green: #10b981;
           padding: 2px 6px;
           border-radius: 4px;
           display: inline-block;
-          margin-bottom: 6px;
+        }
+
+        .node-grade-badge {
+          font-size: 10px;
+          font-weight: 600;
+          background: #e0f2fe;
+          color: #0369a1;
+          padding: 2px 6px;
+          border-radius: 4px;
+        }
+
+        .node-sem-badge {
+          font-size: 10px;
+          font-weight: 600;
+          background: #fef3c7;
+          color: #b45309;
+          padding: 2px 6px;
+          border-radius: 4px;
         }
 
         .node-title {
@@ -441,6 +490,12 @@ $admin-green: #10b981;
         margin: 0 0 12px 0;
         display: flex;
         align-items: center;
+        gap: 8px;
+      }
+
+      .form-row-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
 
@@ -537,8 +592,26 @@ $admin-green: #10b981;
           .edge-nodes {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 6px;
             font-weight: 600;
+
+            .edge-rel-tag {
+              font-size: 9px;
+              font-weight: 700;
+              padding: 2px 5px;
+              border-radius: 4px;
+
+              &.is-contains {
+                background: #e0f2fe;
+                color: #0369a1;
+              }
+
+              &.is-pre {
+                background: #f1f5f9;
+                color: #475569;
+              }
+            }
           }
 
           .delete-edge-btn {

@@ -1,0 +1,234 @@
+{
+  "sourcePdfPages": 112,
+  "sourcePageMarkers": 112,
+  "unitFiles": 21,
+  "lessonFiles": 21,
+  "chunkCount": 201,
+  "contentTypes": {
+    "introduction": 21,
+    "concept": 160,
+    "exercise": 20
+  },
+  "correctionEntries": 274,
+  "correctionOccurrences": 275,
+  "correctionsByKind": {
+    "format": 243,
+    "spelling": 31
+  },
+  "imageReferenceCount": 194,
+  "uniqueImages": 194,
+  "minChunkCharacters": 356,
+  "maxChunkCharacters": 3140,
+  "oversizedChunks": [],
+  "validation": "PASS",
+  "pdfChecksumChecked": true,
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [],
+  "excludedContent": "Trang PDF 6–7 (hướng dẫn sử dụng sách), toàn bộ phần Địa lí (không OCR), số trang in và mốc phân trang Marker.",
+  "units": [
+    {
+      "file": "bai-01.chunks.json",
+      "title": "NƯỚC NGA VÀ LIÊN XÔ TỪ NĂM 1918 ĐẾN NĂM 1945",
+      "lessonNumber": 1,
+      "chapterNumber": 1,
+      "chunkCount": 6,
+      "firstChunkIndex": 0,
+      "lastChunkIndex": 5
+    },
+    {
+      "file": "bai-02.chunks.json",
+      "title": "CHÂU ÂU VÀ NƯỚC MỸ TỪ NĂM 1918 ĐẾN NĂM 1945",
+      "lessonNumber": 2,
+      "chapterNumber": 1,
+      "chunkCount": 9,
+      "firstChunkIndex": 6,
+      "lastChunkIndex": 14
+    },
+    {
+      "file": "bai-03.chunks.json",
+      "title": "CHÂU Á TỪ NĂM 1918 ĐẾN NĂM 1945",
+      "lessonNumber": 3,
+      "chapterNumber": 1,
+      "chunkCount": 8,
+      "firstChunkIndex": 15,
+      "lastChunkIndex": 22
+    },
+    {
+      "file": "bai-04.chunks.json",
+      "title": "CHIẾN TRANH THẾ GIỚI THỨ HAI (1939 – 1945)",
+      "lessonNumber": 4,
+      "chapterNumber": 1,
+      "chunkCount": 8,
+      "firstChunkIndex": 23,
+      "lastChunkIndex": 30
+    },
+    {
+      "file": "bai-05.chunks.json",
+      "title": "PHONG TRÀO DÂN TỘC DÂN CHỦ TRONG NHỮNG NĂM 1918 – 1930",
+      "lessonNumber": 5,
+      "chapterNumber": 2,
+      "chunkCount": 10,
+      "firstChunkIndex": 31,
+      "lastChunkIndex": 40
+    },
+    {
+      "file": "bai-06.chunks.json",
+      "title": "HOẠT ĐỘNG CỦA NGUYỄN ÁI QUỐC VÀ SỰ THÀNH LẬP ĐẢNG CỘNG SẢN VIỆT NAM",
+      "lessonNumber": 6,
+      "chapterNumber": 2,
+      "chunkCount": 7,
+      "firstChunkIndex": 41,
+      "lastChunkIndex": 47
+    },
+    {
+      "file": "bai-07.chunks.json",
+      "title": "PHONG TRÀO CÁCH MẠNG VIỆT NAM THỜI KÌ 1930 – 1939",
+      "lessonNumber": 7,
+      "chapterNumber": 2,
+      "chunkCount": 8,
+      "firstChunkIndex": 48,
+      "lastChunkIndex": 55
+    },
+    {
+      "file": "bai-08.chunks.json",
+      "title": "CÁCH MẠNG THÁNG TÁM NĂM 1945",
+      "lessonNumber": 8,
+      "chapterNumber": 2,
+      "chunkCount": 14,
+      "firstChunkIndex": 56,
+      "lastChunkIndex": 69
+    },
+    {
+      "file": "bai-09.chunks.json",
+      "title": "CHIẾN TRANH LẠNH (1947 – 1989)",
+      "lessonNumber": 9,
+      "chapterNumber": 3,
+      "chunkCount": 5,
+      "firstChunkIndex": 70,
+      "lastChunkIndex": 74
+    },
+    {
+      "file": "bai-10.chunks.json",
+      "title": "LIÊN XÔ VÀ ĐÔNG ÂU TỪ NĂM 1945 ĐẾN NĂM 1991",
+      "lessonNumber": 10,
+      "chapterNumber": 3,
+      "chunkCount": 8,
+      "firstChunkIndex": 75,
+      "lastChunkIndex": 82
+    },
+    {
+      "file": "bai-11.chunks.json",
+      "title": "NƯỚC MỸ VÀ TÂY ÂU TỪ NĂM 1945 ĐẾN NĂM 1991",
+      "lessonNumber": 11,
+      "chapterNumber": 3,
+      "chunkCount": 5,
+      "firstChunkIndex": 83,
+      "lastChunkIndex": 87
+    },
+    {
+      "file": "bai-12.chunks.json",
+      "title": "KHU VỰC MỸ LA-TINH VÀ CHÂU Á TỪ NĂM 1945 ĐẾN NĂM 1991",
+      "lessonNumber": 12,
+      "chapterNumber": 3,
+      "chunkCount": 15,
+      "firstChunkIndex": 88,
+      "lastChunkIndex": 102
+    },
+    {
+      "file": "bai-13.chunks.json",
+      "title": "VIỆT NAM TRONG NĂM ĐẦU SAU CÁCH MẠNG THÁNG TÁM NĂM 1945",
+      "lessonNumber": 13,
+      "chapterNumber": 4,
+      "chunkCount": 11,
+      "firstChunkIndex": 103,
+      "lastChunkIndex": 113
+    },
+    {
+      "file": "bai-14.chunks.json",
+      "title": "VIỆT NAM KHÁNG CHIẾN CHỐNG THỰC DÂN PHÁP XÂM LƯỢC GIAI ĐOẠN 1946 – 1950",
+      "lessonNumber": 14,
+      "chapterNumber": 4,
+      "chunkCount": 11,
+      "firstChunkIndex": 114,
+      "lastChunkIndex": 124
+    },
+    {
+      "file": "bai-15.chunks.json",
+      "title": "VIỆT NAM KHÁNG CHIẾN CHỐNG THỰC DÂN PHÁP XÂM LƯỢC GIAI ĐOẠN 1951 – 1954",
+      "lessonNumber": 15,
+      "chapterNumber": 4,
+      "chunkCount": 12,
+      "firstChunkIndex": 125,
+      "lastChunkIndex": 136
+    },
+    {
+      "file": "bai-16.chunks.json",
+      "title": "VIỆT NAM KHÁNG CHIẾN CHỐNG MỸ, CỨU NƯỚC, THỐNG NHẤT ĐẤT NƯỚC GIAI ĐOẠN 1954 – 1965",
+      "lessonNumber": 16,
+      "chapterNumber": 4,
+      "chunkCount": 12,
+      "firstChunkIndex": 137,
+      "lastChunkIndex": 148
+    },
+    {
+      "file": "bai-17.chunks.json",
+      "title": "VIỆT NAM KHÁNG CHIẾN CHỐNG MỸ, CỨU NƯỚC, THỐNG NHẤT ĐẤT NƯỚC GIAI ĐOẠN 1965 – 1975",
+      "lessonNumber": 17,
+      "chapterNumber": 4,
+      "chunkCount": 13,
+      "firstChunkIndex": 149,
+      "lastChunkIndex": 161
+    },
+    {
+      "file": "bai-18.chunks.json",
+      "title": "TRẬT TỰ THẾ GIỚI MỚI TỪ NĂM 1991 ĐẾN NAY. LIÊN BANG NGA VÀ NƯỚC MỸ TỪ NĂM 1991 ĐẾN NAY",
+      "lessonNumber": 18,
+      "chapterNumber": 5,
+      "chunkCount": 7,
+      "firstChunkIndex": 162,
+      "lastChunkIndex": 168
+    },
+    {
+      "file": "bai-19.chunks.json",
+      "title": "CHÂU Á TỪ NĂM 1991 ĐẾN NAY",
+      "lessonNumber": 19,
+      "chapterNumber": 5,
+      "chunkCount": 7,
+      "firstChunkIndex": 169,
+      "lastChunkIndex": 175
+    },
+    {
+      "file": "bai-20.chunks.json",
+      "title": "VIỆT NAM TỪ NĂM 1976 ĐẾN NAY",
+      "lessonNumber": 20,
+      "chapterNumber": 6,
+      "chunkCount": 16,
+      "firstChunkIndex": 176,
+      "lastChunkIndex": 191
+    },
+    {
+      "file": "bai-21.chunks.json",
+      "title": "CÁCH MẠNG KHOA HỌC – KĨ THUẬT VÀ XU THẾ TOÀN CẦU HOÁ",
+      "lessonNumber": 21,
+      "chapterNumber": 7,
+      "chunkCount": 9,
+      "firstChunkIndex": 192,
+      "lastChunkIndex": 200
+    }
+  ],
+  "checks": [
+    "Raw OCR checksum (LF)",
+    "PDF checksum",
+    "112 ordered page markers",
+    "21 lesson files",
+    "All teaching-content lines covered",
+    "Required chunk fields",
+    "Global consecutive chunkIndex",
+    "Audit replay reproduces corrected source",
+    "Source ranges reconstruct chunkText exactly",
+    "Image files exist",
+    "Balanced LaTeX delimiters and environments",
+    "embeddingText has book/lesson context and no image links or HTML",
+    "Book-specific regressions"
+  ]
+}

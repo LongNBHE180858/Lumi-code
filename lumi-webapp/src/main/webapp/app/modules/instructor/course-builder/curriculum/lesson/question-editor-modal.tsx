@@ -1,14 +1,30 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Modal, Button, Form, Row, Col, Badge, Card, Collapse } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faTrash, faCheckCircle, faImage, faChevronDown, faChevronUp, faLightbulb } from '@fortawesome/free-solid-svg-icons';
+import {
+  faPlus,
+  faTrash,
+  faCheckCircle,
+  faImage,
+  faChevronDown,
+  faChevronUp,
+  faLightbulb,
+  faMagnifyingGlass,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
 import { toast } from 'react-toastify';
-import { ICreateQuestionInput, IQuestionDetailDTO } from '../../course-builder.reducer';
+import { useAppDispatch, useAppSelector } from 'app/config/store';
+import type { IKnowledgeLinkRef } from 'app/shared/model/chapter.model';
+import { ICreateQuestionInput, IQuestionDetailDTO, getCourseKnowledgeNodes } from '../../course-builder.reducer';
 
 export interface QuestionEditorModalProps {
   show: boolean;
   title?: string;
   question?: IQuestionDetailDTO | null;
+  courseId?: number;
+  lessonKnowledgeNodeId?: number | null;
+  lessonKnowledgeNodeTitle?: string | null;
+  lessonKnowledgeNodes?: IKnowledgeLinkRef[];
   hideDifficulty?: boolean;
   hideScore?: boolean;
   hideExplanation?: boolean;
@@ -53,18 +69,64 @@ export const QuestionEditorModal = ({
   show,
   title,
   question,
+  courseId,
+  lessonKnowledgeNodeId,
+  lessonKnowledgeNodeTitle,
+  lessonKnowledgeNodes = [],
   hideDifficulty = false,
   hideScore = false,
   hideExplanation = false,
   onClose,
   onSave,
 }: QuestionEditorModalProps) => {
+  const dispatch = useAppDispatch();
+  const storeCourseId = useAppSelector(state => state.courseBuilder.data?.course.id);
+  const activeCourseId = courseId ?? storeCourseId;
+  const knowledgeNodes = useAppSelector(state => state.courseBuilder.knowledgeNodes) || [];
+  const [showAllTags, setShowAllTags] = useState(false);
+  const [tagSearchTerm, setTagSearchTerm] = useState('');
+
   // Main question states
   const [content, setContent] = useState('');
   const [image, setImage] = useState<{ dataUrl: string; name: string } | null>(null);
   const [difficulty, setDifficulty] = useState('MEDIUM');
   const [explanation, setExplanation] = useState('');
   const [score, setScore] = useState(1);
+  const [knowledgeNodeIds, setKnowledgeNodeIds] = useState<number[]>([]);
+
+  const effectiveLessonNodeIds = useMemo(() => {
+    const ids = lessonKnowledgeNodes.map(n => n.id);
+    if (ids.length === 0 && lessonKnowledgeNodeId != null && lessonKnowledgeNodeId > 0) {
+      return [lessonKnowledgeNodeId];
+    }
+    return ids;
+  }, [lessonKnowledgeNodes, lessonKnowledgeNodeId]);
+
+  const effectiveLessonTitleSummary = useMemo(() => {
+    if (lessonKnowledgeNodes.length > 0) {
+      return lessonKnowledgeNodes.map(n => n.title).join(', ');
+    }
+    return lessonKnowledgeNodeTitle || '';
+  }, [lessonKnowledgeNodes, lessonKnowledgeNodeTitle]);
+
+  const contextNodes = useMemo(() => {
+    if (effectiveLessonNodeIds.length === 0) return knowledgeNodes;
+    const lessonIdSet = new Set(effectiveLessonNodeIds);
+    const matched = knowledgeNodes.filter(n => lessonIdSet.has(n.id) || (n.parentNodeIds ?? []).some(pid => lessonIdSet.has(pid)));
+    return matched.length > 0 ? matched : knowledgeNodes;
+  }, [knowledgeNodes, effectiveLessonNodeIds]);
+
+  const displayedKnowledgeNodes = useMemo(() => {
+    const base = showAllTags || effectiveLessonNodeIds.length === 0 ? knowledgeNodes : contextNodes;
+    const missingSelected = knowledgeNodeIds
+      .filter(id => !base.some(n => n.id === id))
+      .map(id => knowledgeNodes.find(n => n.id === id))
+      .filter((n): n is NonNullable<typeof n> => Boolean(n));
+    const combined = missingSelected.length > 0 ? [...missingSelected, ...base] : base;
+    const q = tagSearchTerm.trim().toLowerCase();
+    if (!q) return combined;
+    return combined.filter(n => n.title.toLowerCase().includes(q) || (n.type && n.type.toLowerCase().includes(q)));
+  }, [showAllTags, effectiveLessonNodeIds, knowledgeNodes, contextNodes, knowledgeNodeIds, tagSearchTerm]);
   const [options, setOptions] = useState<{ content: string; isCorrect: boolean }[]>([
     { content: '', isCorrect: true },
     { content: '', isCorrect: false },
@@ -79,12 +141,21 @@ export const QuestionEditorModal = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const simFileInputRefs = useRef<{ [key: number]: HTMLInputElement | null }>({});
 
+  useEffect(() => {
+    if (show && activeCourseId && (!knowledgeNodes || knowledgeNodes.length === 0)) {
+      dispatch(getCourseKnowledgeNodes(activeCourseId));
+    }
+  }, [show, activeCourseId, dispatch, knowledgeNodes.length]);
+
   const resetForm = () => {
     setContent('');
     setImage(null);
     setDifficulty('MEDIUM');
     setExplanation('');
     setScore(1);
+    setKnowledgeNodeIds(effectiveLessonNodeIds.slice(0, 3));
+    setShowAllTags(false);
+    setTagSearchTerm('');
     setOptions([
       { content: '', isCorrect: true },
       { content: '', isCorrect: false },
@@ -105,6 +176,16 @@ export const QuestionEditorModal = ({
       setDifficulty(diffVal);
       setExplanation(question.explanation || '');
       setScore(question.score || 1);
+      const qKnIds =
+        question.knowledgeNodeIds && question.knowledgeNodeIds.length > 0
+          ? question.knowledgeNodeIds
+          : question.knowledgeNodes && question.knowledgeNodes.length > 0
+            ? question.knowledgeNodes.map(n => n.id)
+            : question.knowledgeNodeId
+              ? [question.knowledgeNodeId]
+              : [];
+      setKnowledgeNodeIds(qKnIds);
+      setTagSearchTerm('');
       setOptions(
         question.options?.length
           ? question.options.map(o => ({ content: o.content, isCorrect: o.isCorrect }))
@@ -146,7 +227,7 @@ export const QuestionEditorModal = ({
     } else {
       resetForm();
     }
-  }, [question, show]);
+  }, [question, show, lessonKnowledgeNodeId]);
 
   // Main question options handling
   const handleOptionContentChange = (index: number, val: string) => {
@@ -327,6 +408,8 @@ export const QuestionEditorModal = ({
       explanation: hideExplanation ? '' : explanation.trim(),
       score: hideScore ? 1 : score,
       orderIndex: 0,
+      knowledgeNodeId: knowledgeNodeIds[0] || undefined,
+      knowledgeNodeIds,
       options: options.map((o, idx) => ({ content: o.content.trim(), isCorrect: o.isCorrect, orderIndex: idx })),
       similarQuestions: compiledSims,
     };
@@ -482,6 +565,131 @@ export const QuestionEditorModal = ({
             </Row>
           )}
 
+          {/* Đơn vị kiến thức chuẩn SGK (hỗ trợ chọn nhiều) */}
+          <Form.Group className="mb-3">
+            <div className="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
+              <Form.Label className="fw-semibold small mb-0">
+                Đơn vị kiến thức chuẩn SGK (có thể chọn nhiều)
+                {effectiveLessonTitleSummary && !showAllTags && (
+                  <span className="text-primary ms-2 fw-normal">(Đang lọc theo: {effectiveLessonTitleSummary})</span>
+                )}
+              </Form.Label>
+              <div className="d-flex align-items-center gap-2">
+                {effectiveLessonNodeIds.length > 0 && knowledgeNodes.length > contextNodes.length && (
+                  <Form.Check
+                    type="switch"
+                    id="toggle-all-kg-tags"
+                    className="small mb-0"
+                    label={`Xem tất cả tag (${knowledgeNodes.length})`}
+                    checked={showAllTags}
+                    onChange={e => setShowAllTags(e.target.checked)}
+                  />
+                )}
+                {knowledgeNodeIds.length > 0 ? (
+                  <Badge bg="info-subtle" className="text-info-emphasis border border-info-subtle px-2 py-1">
+                    ✓ Đã gắn {knowledgeNodeIds.length} kiến thức
+                  </Badge>
+                ) : (
+                  <Badge bg="light" className="text-muted border px-2 py-1">
+                    Chưa gắn tag
+                  </Badge>
+                )}
+              </div>
+            </div>
+
+            {knowledgeNodeIds.length > 0 && (
+              <div className="d-flex flex-wrap gap-1 mb-2">
+                {knowledgeNodeIds.map(knId => {
+                  const kn = knowledgeNodes.find(n => n.id === knId);
+                  return (
+                    <Badge
+                      key={knId}
+                      bg="primary-subtle"
+                      className="text-primary-emphasis border border-primary-subtle px-2 py-1 d-inline-flex align-items-center gap-1 fw-medium"
+                      style={{ fontSize: '12px' }}
+                    >
+                      <span>📌 {kn ? kn.title : `Kiến thức #${knId}`}</span>
+                      {!saving && (
+                        <button
+                          type="button"
+                          className="btn btn-link p-0 text-primary-emphasis lh-1 ms-1"
+                          style={{ fontSize: '12px' }}
+                          title="Gỡ tag này"
+                          onClick={() => setKnowledgeNodeIds(prev => prev.filter(id => id !== knId))}
+                        >
+                          <FontAwesomeIcon icon={faXmark} />
+                        </button>
+                      )}
+                    </Badge>
+                  );
+                })}
+                {knowledgeNodeIds.length > 3 && (
+                  <span className="text-warning-emphasis small align-self-center ms-1" style={{ fontSize: '11.5px' }}>
+                    (Khuyên dùng 1–3 kiến thức cốt lõi nhất để đo lường % chính xác)
+                  </span>
+                )}
+              </div>
+            )}
+
+            <div className="border rounded-3 p-2 bg-light-subtle">
+              <div className="input-group input-group-sm mb-2">
+                <span className="input-group-text bg-white border-end-0">
+                  <FontAwesomeIcon icon={faMagnifyingGlass} className="text-muted" />
+                </span>
+                <input
+                  type="search"
+                  className="form-control border-start-0"
+                  placeholder="Tìm kiếm đơn vị kiến thức SGK..."
+                  value={tagSearchTerm}
+                  disabled={saving}
+                  onChange={e => setTagSearchTerm(e.target.value)}
+                />
+                {knowledgeNodeIds.length > 0 && (
+                  <Button type="button" size="sm" variant="outline-secondary" disabled={saving} onClick={() => setKnowledgeNodeIds([])}>
+                    Bỏ chọn hết
+                  </Button>
+                )}
+              </div>
+              <div style={{ maxHeight: '165px', overflowY: 'auto' }} className="d-flex flex-column gap-1">
+                {displayedKnowledgeNodes.length === 0 ? (
+                  <div className="text-muted small text-center py-2">Không có tag kiến thức phù hợp.</div>
+                ) : (
+                  displayedKnowledgeNodes.map(node => {
+                    const checked = knowledgeNodeIds.includes(node.id);
+                    return (
+                      <label
+                        key={node.id}
+                        className={`d-flex align-items-center gap-2 px-2 py-1 rounded-2 mb-0 ${
+                          checked ? 'bg-primary-subtle text-primary-emphasis fw-semibold' : 'bg-white'
+                        }`}
+                        style={{ cursor: saving ? 'not-allowed' : 'pointer', fontSize: '12.5px' }}
+                      >
+                        <input
+                          type="checkbox"
+                          className="form-check-input mt-0 flex-shrink-0"
+                          checked={checked}
+                          disabled={saving}
+                          onChange={() =>
+                            setKnowledgeNodeIds(prev => (prev.includes(node.id) ? prev.filter(id => id !== node.id) : [...prev, node.id]))
+                          }
+                        />
+                        <span className="text-truncate">
+                          {node.type ? `[${node.type}] ` : ''}
+                          {node.title}
+                          {node.gradeName ? ` (${node.gradeName})` : ''}
+                        </span>
+                      </label>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+            <Form.Text className="text-muted small">
+              Liên kết câu hỏi với 1 hoặc nhiều đơn vị kiến thức SGK giúp hệ thống ghi nhận kết quả và báo chính xác tỷ lệ % kiến thức học
+              sinh còn thiếu.
+            </Form.Text>
+          </Form.Group>
+
           {/* Phương án trả lời câu hỏi chính */}
           <div className="mb-3">
             <Form.Label className="fw-semibold small mb-2">
@@ -633,7 +841,9 @@ export const QuestionEditorModal = ({
                           <span className="fw-semibold small text-muted">Ảnh minh họa (tùy chọn):</span>
                           <input
                             type="file"
-                            ref={el => (simFileInputRefs.current[qIdx] = el)}
+                            ref={el => {
+                              simFileInputRefs.current[qIdx] = el;
+                            }}
                             style={{ display: 'none' }}
                             accept="image/*"
                             onChange={e => {

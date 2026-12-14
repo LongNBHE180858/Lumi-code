@@ -2,6 +2,7 @@ package com.lumi.repository;
 
 import com.lumi.domain.PayoutRequest;
 import jakarta.persistence.LockModeType;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +18,24 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PayoutRequestRepository extends JpaRepository<PayoutRequest, Long>, JpaSpecificationExecutor<PayoutRequest> {
     List<PayoutRequest> findByWalletInstructorIdOrderByCreatedAtDesc(Long instructorId);
+
+    @Query(
+        "select coalesce(sum(p.amount), 0) from PayoutRequest p where p.wallet.instructor.id = :instructorId and p.status in ('PENDING', 'APPROVED')"
+    )
+    BigDecimal sumProcessingAmount(@Param("instructorId") Long instructorId);
+
+    @Query(
+        "select p from PayoutRequest p where p.wallet.instructor.id = :instructorId and p.id < :beforeId and (:status = '' or p.status = :status) order by p.id desc"
+    )
+    List<PayoutRequest> findInstructorPage(
+        @Param("instructorId") Long instructorId,
+        @Param("beforeId") Long beforeId,
+        @Param("status") String status,
+        Pageable pageable
+    );
+
     boolean existsByWalletIdAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(Long walletId, Instant from, Instant to);
+    boolean existsByTransferReferenceIgnoreCaseAndStatus(String transferReference, String status);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from PayoutRequest p where p.id = :id")

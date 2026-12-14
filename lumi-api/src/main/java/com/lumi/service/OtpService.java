@@ -278,7 +278,7 @@ public class OtpService {
                     "emailAlreadyUsed"
                 );
             }
-        } else if (purpose == OtpPurpose.LOGIN) {
+        } else if (purpose == OtpPurpose.LOGIN || purpose == OtpPurpose.TAX_BANK_UPDATE) {
             boolean exists = userRepository.findOneByEmailIgnoreCase(email).filter(com.lumi.domain.User::isActivated).isPresent();
             if (!exists) {
                 throw new BadRequestAlertException(
@@ -318,6 +318,7 @@ public class OtpService {
             case LOGIN -> "Bạn đang thực hiện đăng nhập vào tài khoản Lumi. Vui lòng nhập mã OTP để xác nhận danh tính:";
             case STATUS2FA -> "Bạn đang thực hiện chức năng bảo mật 2 lớp. Vui lòng nhập mã OTP:";
             case PARENT_LINK -> "Mã liên kết phụ huynh chỉ được tạo trong hồ sơ phụ huynh.";
+            case TAX_BANK_UPDATE -> "Bạn đang cập nhật thông tin CCCD/Mã số thuế và tài khoản ngân hàng trên LUMI. Vui lòng nhập mã OTP xác thực 2FA dưới đây:";
         };
     }
 }

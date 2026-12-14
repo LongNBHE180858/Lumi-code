@@ -1,0 +1,28 @@
+{
+  "book": "SGK Lịch sử và Địa lí 9 - Phần Lịch sử",
+  "pdfPages": [
+    6,
+    117
+  ],
+  "printedPageRule": "printedPage = pdfPage - 2",
+  "sources": [
+    {
+      "pdfPages": [
+        6,
+        92
+      ],
+      "run": "full_book_20261126_213813",
+      "pdf": "SGK Lịch sử và Địa lí 9-mau.pdf",
+      "sha256": "dc4a8abdf1c921fdd66cd0a8b88a71740f041984bf7864988b4215c31977c739"
+    },
+    {
+      "pdfPages": [
+        93,
+        117
+      ],
+      "run": "bosung_full_book_20261127_065124",
+      "pdf": "SGK Lịch sử và Địa lí 9-mau.pdf",
+      "sha256": "dc4a8abdf1c921fdd66cd0a8b88a71740f041984bf7864988b4215c31977c739"
+    }
+  ]
+}

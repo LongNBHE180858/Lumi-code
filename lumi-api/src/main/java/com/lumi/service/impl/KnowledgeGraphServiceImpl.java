@@ -1,16 +1,26 @@
 package com.lumi.service.impl;
 
+import com.lumi.domain.Course;
+import com.lumi.domain.Grade;
 import com.lumi.domain.KnowledgeEdge;
 import com.lumi.domain.KnowledgeNode;
 import com.lumi.domain.Subject;
+import com.lumi.repository.ChapterRepository;
+import com.lumi.repository.GradeRepository;
 import com.lumi.repository.KnowledgeEdgeRepository;
 import com.lumi.repository.KnowledgeNodeRepository;
+import com.lumi.repository.LessonRepository;
+import com.lumi.repository.QuestionKnowledgeLinkRepository;
+import com.lumi.repository.StudentKnowledgeProgressRepository;
 import com.lumi.repository.SubjectRepository;
 import com.lumi.service.KnowledgeGraphService;
+import com.lumi.service.SgkCurriculumCatalog;
+import com.lumi.service.dto.GradeDTO;
 import com.lumi.service.dto.KnowledgeGraphDTO;
 import com.lumi.service.dto.KnowledgeGraphEdgeDTO;
 import com.lumi.service.dto.KnowledgeGraphNodeDTO;
 import com.lumi.service.dto.SubjectDTO;
+import com.lumi.service.mapper.GradeMapper;
 import com.lumi.service.mapper.SubjectMapper;
 import com.lumi.web.rest.errors.BadRequestAlertException;
 import com.lumi.web.rest.errors.GraphCycleException;
@@ -18,11 +28,13 @@ import java.util.*;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Service Implementation for managing Knowledge Graphs.
+ * Service Implementation for managing Knowledge Graphs across Subjects and Grades,
+ * supporting both hierarchical (CONTAINS) and dependency (PREREQUISITE) relationships.
  */
 @Service
 @Transactional
@@ -31,18 +43,31 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
     private static final Logger LOG = LoggerFactory.getLogger(KnowledgeGraphServiceImpl.class);
     private static final String ENTITY_NAME = "knowledgeGraph";
 
-    public static final Set<String> SUPPORTED_SUBJECT_NAMES = Set.of(
-        "mathematics",
-        "toán",
-        "toán học",
-        "history",
-        "lịch sử"
-    );
-
     private final SubjectRepository subjectRepository;
     private final KnowledgeNodeRepository knowledgeNodeRepository;
     private final KnowledgeEdgeRepository knowledgeEdgeRepository;
     private final SubjectMapper subjectMapper;
+
+    @Autowired(required = false)
+    private GradeRepository gradeRepository;
+
+    @Autowired(required = false)
+    private GradeMapper gradeMapper;
+
+    @Autowired(required = false)
+    private SgkCurriculumCatalog sgkCurriculumCatalog;
+
+    @Autowired(required = false)
+    private QuestionKnowledgeLinkRepository questionKnowledgeLinkRepository;
+
+    @Autowired(required = false)
+    private StudentKnowledgeProgressRepository studentKnowledgeProgressRepository;
+
+    @Autowired(required = false)
+    private ChapterRepository chapterRepository;
+
+    @Autowired(required = false)
+    private LessonRepository lessonRepository;
 
     public KnowledgeGraphServiceImpl(
         SubjectRepository subjectRepository,
@@ -61,58 +86,82 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
     public List<SubjectDTO> getAvailableSubjects() {
         LOG.debug("Fetching available subjects for Knowledge Graph");
         List<Subject> allSubjects = subjectRepository.findAll();
-        List<Subject> supported = allSubjects.stream()
-            .filter(s -> s.getName() != null && isSupportedSubjectName(s.getName()))
-            .sorted(Comparator.comparing(Subject::getName))
+        List<Subject> sorted = allSubjects
+            .stream()
+            .filter(s -> s.getName() != null && !s.getName().isBlank())
+            .sorted(Comparator.comparing(Subject::getId))
             .collect(Collectors.toList());
+        return subjectMapper.toDto(sorted);
+    }
 
-        // Ensure both Mathematics and History exist if not found
-        boolean hasMath = supported.stream().anyMatch(s -> isMathSubject(s.getName()));
-        boolean hasHistory = supported.stream().anyMatch(s -> isHistorySubject(s.getName()));
-
-        if (!hasMath || !hasHistory) {
-            String missing = !hasMath && !hasHistory ? "Mathematics and History" : (!hasMath ? "Mathematics" : "History");
-            throw new BadRequestAlertException(
-                "Required knowledge graph subject(s) missing from database: " + missing + ". Please ensure seed migrations have been applied.",
-                ENTITY_NAME,
-                "requiredSubjectMissing"
-            );
-        }
-
-        return subjectMapper.toDto(supported);
+    @Override
+    @Transactional(readOnly = true)
+    public List<GradeDTO> getAvailableGrades() {
+        if (gradeRepository == null || gradeMapper == null) return List.of();
+        return gradeMapper.toDto(gradeRepository.findAllByOrderByLevelAsc());
     }
 
     @Override
     @Transactional(readOnly = true)
     public KnowledgeGraphDTO loadGraph(Long subjectId) {
-        LOG.debug("Loading knowledge graph for subjectId: {}", subjectId);
+        return loadGraph(subjectId, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public KnowledgeGraphDTO loadGraph(Long subjectId, Long gradeId) {
+        LOG.debug("Loading knowledge graph for subjectId: {}, gradeId: {}", subjectId, gradeId);
         if (subjectId == null) {
             throw new BadRequestAlertException("Subject ID cannot be null", ENTITY_NAME, "subjectIdRequired");
         }
 
-        Subject subject = subjectRepository.findById(subjectId)
+        Subject subject = subjectRepository
+            .findById(subjectId)
             .orElseThrow(() -> new BadRequestAlertException("Subject not found with ID: " + subjectId, ENTITY_NAME, "subjectNotFound"));
 
-        validateSubjectSupported(subject);
+        List<KnowledgeNode> nodes =
+            gradeId != null
+                ? knowledgeNodeRepository.findAllWithSubjectAndGradeBySubjectIdAndGradeId(subjectId, gradeId)
+                : knowledgeNodeRepository.findAllWithSubjectBySubjectId(subjectId);
 
-        List<KnowledgeNode> nodes = knowledgeNodeRepository.findAllWithSubjectBySubjectId(subjectId);
-        List<KnowledgeEdge> edges = knowledgeEdgeRepository.findAllBySubjectId(subjectId);
+        Set<Long> loadedNodeIds = nodes.stream().map(KnowledgeNode::getId).collect(Collectors.toSet());
+        List<KnowledgeEdge> allSubjectEdges = knowledgeEdgeRepository.findAllBySubjectId(subjectId);
+
+        // Build parent lookup from CONTAINS edges
+        Map<Long, List<Long>> parentIdsByChild = new HashMap<>();
+        List<KnowledgeGraphEdgeDTO> edgeDTOs = new ArrayList<>();
+        for (KnowledgeEdge e : allSubjectEdges) {
+            if (e.getFromNode() == null || e.getToNode() == null) continue;
+            Long fromId = e.getFromNode().getId();
+            Long toId = e.getToNode().getId();
+            if (!loadedNodeIds.contains(fromId) || !loadedNodeIds.contains(toId)) continue;
+
+            String rawRel = e.getRelationType();
+            if (
+                rawRel != null &&
+                !rawRel.isBlank() &&
+                !rawRel.equalsIgnoreCase(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE) &&
+                !rawRel.equalsIgnoreCase(KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS)
+            ) {
+                continue;
+            }
+            String rel = normalizeRelationType(rawRel);
+            if (KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS.equals(rel)) {
+                parentIdsByChild.computeIfAbsent(toId, k -> new ArrayList<>()).add(fromId);
+            }
+            edgeDTOs.add(new KnowledgeGraphEdgeDTO(e.getId(), fromId, toId, rel));
+        }
 
         KnowledgeGraphDTO graphDTO = new KnowledgeGraphDTO(subject.getId(), subject.getName(), subject.getDescription());
+        graphDTO.setGradeId(gradeId);
 
-        List<KnowledgeGraphNodeDTO> nodeDTOs = nodes.stream()
-            .map(n -> new KnowledgeGraphNodeDTO(n.getId(), n.getTitle(), n.getType(), subjectId))
-            .collect(Collectors.toList());
-
-        // Only return PREREQUISITE relationships
-        List<KnowledgeGraphEdgeDTO> edgeDTOs = edges.stream()
-            .filter(e -> e.getRelationType() == null || e.getRelationType().equalsIgnoreCase(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE))
-            .map(e -> new KnowledgeGraphEdgeDTO(
-                e.getId(),
-                e.getFromNode().getId(),
-                e.getToNode().getId(),
-                KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE
-            ))
+        List<KnowledgeGraphNodeDTO> nodeDTOs = nodes
+            .stream()
+            .map(n -> {
+                KnowledgeGraphNodeDTO dto = toNodeDto(n, subjectId);
+                dto.setParentNodeIds(parentIdsByChild.getOrDefault(n.getId(), List.of()));
+                return dto;
+            })
             .collect(Collectors.toList());
 
         graphDTO.setNodes(nodeDTOs);
@@ -134,10 +183,9 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
             throw new BadRequestAlertException("Subject ID in payload does not match URL path", ENTITY_NAME, "subjectIdMismatch");
         }
 
-        Subject subject = subjectRepository.findById(subjectId)
+        subjectRepository
+            .findById(subjectId)
             .orElseThrow(() -> new BadRequestAlertException("Subject not found with ID: " + subjectId, ENTITY_NAME, "subjectNotFound"));
-
-        validateSubjectSupported(subject);
 
         List<KnowledgeGraphNodeDTO> nodes = candidateGraph.getNodes() != null ? candidateGraph.getNodes() : Collections.emptyList();
         List<KnowledgeGraphEdgeDTO> edges = candidateGraph.getEdges() != null ? candidateGraph.getEdges() : Collections.emptyList();
@@ -166,12 +214,16 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
         }
 
         // 3. Validate edges and endpoints
-        Map<Long, KnowledgeGraphNodeDTO> nodeMap = nodes.stream()
+        Map<Long, KnowledgeGraphNodeDTO> nodeMap = nodes
+            .stream()
             .filter(n -> n.getId() != null)
             .collect(Collectors.toMap(KnowledgeGraphNodeDTO::getId, n -> n, (a, b) -> a));
 
         Set<Long> seenEdgeIds = new HashSet<>();
         Set<String> seenEdges = new HashSet<>();
+        List<KnowledgeGraphEdgeDTO> prerequisiteEdges = new ArrayList<>();
+        List<KnowledgeGraphEdgeDTO> containsEdges = new ArrayList<>();
+
         for (KnowledgeGraphEdgeDTO edge : edges) {
             if (edge.getId() != null && edge.getId() > 0) {
                 if (!seenEdgeIds.add(edge.getId())) {
@@ -179,66 +231,116 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
                 }
             }
             if (edge.getFromNodeId() == null || edge.getToNodeId() == null) {
-                throw new BadRequestAlertException("Edge endpoints (fromNodeId and toNodeId) cannot be null", ENTITY_NAME, "edgeEndpointsNull");
+                throw new BadRequestAlertException(
+                    "Edge endpoints (fromNodeId and toNodeId) cannot be null",
+                    ENTITY_NAME,
+                    "edgeEndpointsNull"
+                );
             }
 
             if (!nodeMap.containsKey(edge.getFromNodeId())) {
-                throw new BadRequestAlertException("Edge references unknown fromNode ID: " + edge.getFromNodeId(), ENTITY_NAME, "unknownNodeEndpoint");
+                throw new BadRequestAlertException(
+                    "Edge references unknown fromNode ID: " + edge.getFromNodeId(),
+                    ENTITY_NAME,
+                    "unknownNodeEndpoint"
+                );
             }
 
             if (!nodeMap.containsKey(edge.getToNodeId())) {
-                throw new BadRequestAlertException("Edge references unknown toNode ID: " + edge.getToNodeId(), ENTITY_NAME, "unknownNodeEndpoint");
+                throw new BadRequestAlertException(
+                    "Edge references unknown toNode ID: " + edge.getToNodeId(),
+                    ENTITY_NAME,
+                    "unknownNodeEndpoint"
+                );
             }
 
             // Self-referencing check
             if (edge.getFromNodeId().equals(edge.getToNodeId())) {
-                throw new BadRequestAlertException("Self-referencing prerequisite edge detected on node: " + edge.getFromNodeId(), ENTITY_NAME, "selfReferencingEdge");
+                throw new BadRequestAlertException(
+                    "Self-referencing prerequisite edge detected on node: " + edge.getFromNodeId(),
+                    ENTITY_NAME,
+                    "selfReferencingEdge"
+                );
             }
 
-            // Duplicate relationship check
-            String edgeKey = edge.getFromNodeId() + "->" + edge.getToNodeId();
+            String rawRel = edge.getRelationType();
+            String normalizedRel;
+            if (rawRel == null || rawRel.trim().isEmpty() || rawRel.equalsIgnoreCase(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE)) {
+                normalizedRel = KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE;
+            } else if (rawRel.equalsIgnoreCase(KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS)) {
+                normalizedRel = KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS;
+            } else {
+                throw new BadRequestAlertException(
+                    "Unsupported relationship type: " + rawRel + ". Allowed types: PREREQUISITE, CONTAINS.",
+                    ENTITY_NAME,
+                    "unsupportedRelationType"
+                );
+            }
+
+            String edgeKey = edge.getFromNodeId() + "->" + edge.getToNodeId() + ":" + normalizedRel;
             if (!seenEdges.add(edgeKey)) {
-                throw new BadRequestAlertException("Duplicate prerequisite relationship between node " + edge.getFromNodeId() + " and " + edge.getToNodeId(), ENTITY_NAME, "duplicateEdge");
+                throw new BadRequestAlertException(
+                    "Duplicate " +
+                        normalizedRel.toLowerCase() +
+                        " relationship between node " +
+                        edge.getFromNodeId() +
+                        " and " +
+                        edge.getToNodeId(),
+                    ENTITY_NAME,
+                    "duplicateEdge"
+                );
             }
 
-            // Validate relationship type
-            String relType = edge.getRelationType();
-            if (relType != null && !relType.trim().isEmpty() && !relType.equalsIgnoreCase(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE)) {
-                throw new BadRequestAlertException("Unsupported relationship type: " + relType + ". Only PREREQUISITE is allowed.", ENTITY_NAME, "unsupportedRelationType");
+            if (KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS.equals(normalizedRel)) {
+                containsEdges.add(edge);
+            } else {
+                prerequisiteEdges.add(edge);
             }
         }
 
-        // 4. Cycle Detection in directed prerequisite graph: fromNode -> toNode
-        detectCycles(nodes, edges);
+        // 4. Cycle Detection on both CONTAINS hierarchy and PREREQUISITE DAG
+        detectCycles(nodes, prerequisiteEdges, "Circular prerequisite dependency detected: ");
+        detectCycles(nodes, containsEdges, "Circular hierarchy dependency detected: ");
     }
 
     @Override
     @Transactional
     public KnowledgeGraphDTO saveGraph(Long subjectId, KnowledgeGraphDTO candidateGraph) {
-        LOG.debug("Saving complete knowledge graph for subjectId: {}", subjectId);
+        LOG.debug(
+            "Saving knowledge graph for subjectId: {}, gradeScope: {}",
+            subjectId,
+            candidateGraph != null ? candidateGraph.getGradeId() : null
+        );
 
-        // Step 1: Pessimistic locking on Subject to serialize concurrent saves for the same subject
-        Subject subject = subjectRepository.findByIdForUpdate(subjectId)
+        Subject subject = subjectRepository
+            .findByIdForUpdate(subjectId)
             .orElseThrow(() -> new BadRequestAlertException("Subject not found with ID: " + subjectId, ENTITY_NAME, "subjectNotFound"));
 
-        validateSubjectSupported(subject);
-
-        // Step 2: Validate complete candidate graph before any modification
         validateGraph(subjectId, candidateGraph);
 
-        // Step 3: Verify subject isolation: all candidate existing nodes and edges must belong to this subject
-        List<KnowledgeNode> existingNodes = knowledgeNodeRepository.findAllWithSubjectBySubjectId(subjectId);
-        Set<Long> existingNodeIds = existingNodes.stream().map(KnowledgeNode::getId).collect(Collectors.toSet());
+        Long gradeScopeId = candidateGraph.getGradeId();
+        List<KnowledgeNode> allSubjectNodes = knowledgeNodeRepository.findAllWithSubjectBySubjectId(subjectId);
+        List<KnowledgeNode> existingNodesInScope =
+            gradeScopeId != null
+                ? allSubjectNodes
+                      .stream()
+                      .filter(n -> n.getGrade() != null && gradeScopeId.equals(n.getGrade().getId()))
+                      .toList()
+                : allSubjectNodes;
+        Set<Long> allSubjectNodeIds = allSubjectNodes.stream().map(KnowledgeNode::getId).collect(Collectors.toSet());
+        Set<Long> scopeNodeIds = existingNodesInScope.stream().map(KnowledgeNode::getId).collect(Collectors.toSet());
 
-        List<KnowledgeEdge> existingEdges = knowledgeEdgeRepository.findAllReferencingSubjectId(subjectId);
-        Set<Long> existingEdgeIds = existingEdges.stream().map(KnowledgeEdge::getId).collect(Collectors.toSet());
+        List<KnowledgeEdge> allSubjectEdges = knowledgeEdgeRepository.findAllReferencingSubjectId(subjectId);
+        Set<Long> allSubjectEdgeIds = allSubjectEdges.stream().map(KnowledgeEdge::getId).collect(Collectors.toSet());
 
-        List<KnowledgeGraphNodeDTO> candidateNodes = candidateGraph.getNodes() != null ? candidateGraph.getNodes() : Collections.emptyList();
-        List<KnowledgeGraphEdgeDTO> candidateEdges = candidateGraph.getEdges() != null ? candidateGraph.getEdges() : Collections.emptyList();
+        List<KnowledgeGraphNodeDTO> candidateNodes =
+            candidateGraph.getNodes() != null ? candidateGraph.getNodes() : Collections.emptyList();
+        List<KnowledgeGraphEdgeDTO> candidateEdges =
+            candidateGraph.getEdges() != null ? candidateGraph.getEdges() : Collections.emptyList();
 
         for (KnowledgeGraphNodeDTO nodeDto : candidateNodes) {
             if (nodeDto.getId() != null && nodeDto.getId() > 0) {
-                if (!existingNodeIds.contains(nodeDto.getId())) {
+                if (!allSubjectNodeIds.contains(nodeDto.getId())) {
                     throw new BadRequestAlertException(
                         "Node with ID " + nodeDto.getId() + " does not belong to subject " + subjectId,
                         ENTITY_NAME,
@@ -250,7 +352,7 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
 
         for (KnowledgeGraphEdgeDTO edgeDto : candidateEdges) {
             if (edgeDto.getId() != null && edgeDto.getId() > 0) {
-                if (!existingEdgeIds.contains(edgeDto.getId())) {
+                if (!allSubjectEdgeIds.contains(edgeDto.getId())) {
                     if (knowledgeEdgeRepository.existsById(edgeDto.getId())) {
                         throw new BadRequestAlertException(
                             "Edge with ID " + edgeDto.getId() + " does not belong to subject " + subjectId,
@@ -258,77 +360,104 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
                             "crossSubjectEdge"
                         );
                     } else {
-                        throw new BadRequestAlertException(
-                            "Edge not found with ID: " + edgeDto.getId(),
-                            ENTITY_NAME,
-                            "edgeNotFound"
-                        );
+                        throw new BadRequestAlertException("Edge not found with ID: " + edgeDto.getId(), ENTITY_NAME, "edgeNotFound");
                     }
                 }
             }
         }
 
-        // Step 4: Reconcile deletions
-        Set<Long> candidateExistingNodeIds = candidateNodes.stream()
+        Set<Long> candidateExistingNodeIds = candidateNodes
+            .stream()
             .map(KnowledgeGraphNodeDTO::getId)
             .filter(Objects::nonNull)
             .filter(id -> id > 0)
             .collect(Collectors.toSet());
 
-        List<KnowledgeNode> nodesToDelete = existingNodes.stream()
+        List<KnowledgeNode> nodesToDelete = existingNodesInScope
+            .stream()
             .filter(n -> !candidateExistingNodeIds.contains(n.getId()))
             .collect(Collectors.toList());
         Set<Long> nodeIdsToDelete = nodesToDelete.stream().map(KnowledgeNode::getId).collect(Collectors.toSet());
 
-        Set<Long> candidateExistingEdgeIds = candidateEdges.stream()
+        if (!nodeIdsToDelete.isEmpty()) {
+            boolean usedInLinks =
+                questionKnowledgeLinkRepository != null && questionKnowledgeLinkRepository.existsByKnowledgeNodeIdIn(nodeIdsToDelete);
+            boolean usedInProgress =
+                studentKnowledgeProgressRepository != null && studentKnowledgeProgressRepository.existsByKnowledgeNodeIdIn(nodeIdsToDelete);
+            boolean usedInChapters = chapterRepository != null && chapterRepository.existsAnyLinkByKnowledgeNodeIdIn(nodeIdsToDelete);
+            boolean usedInLessons = lessonRepository != null && lessonRepository.existsAnyLinkByKnowledgeNodeIdIn(nodeIdsToDelete);
+            if (usedInLinks || usedInProgress || usedInChapters || usedInLessons) {
+                throw new BadRequestAlertException(
+                    "Không thể xóa đơn vị kiến thức đang được gắn với câu hỏi, bài học hoặc lịch sử học tập của học sinh.",
+                    ENTITY_NAME,
+                    "nodeInUse"
+                );
+            }
+        }
+
+        Set<Long> candidateExistingEdgeIds = candidateEdges
+            .stream()
             .map(KnowledgeGraphEdgeDTO::getId)
             .filter(Objects::nonNull)
             .filter(id -> id > 0)
             .collect(Collectors.toSet());
 
-        // Delete edges that are omitted or reference nodes to be deleted
-        List<KnowledgeEdge> edgesToDelete = existingEdges.stream()
-            .filter(e -> !candidateExistingEdgeIds.contains(e.getId())
-                || nodeIdsToDelete.contains(e.getFromNode().getId())
-                || nodeIdsToDelete.contains(e.getToNode().getId()))
+        // Only reconcile deletions for edges whose both endpoints are in the current scope
+        List<KnowledgeEdge> edgesToDelete = allSubjectEdges
+            .stream()
+            .filter(e -> {
+                boolean touchesDeletedNode =
+                    nodeIdsToDelete.contains(e.getFromNode().getId()) || nodeIdsToDelete.contains(e.getToNode().getId());
+                if (touchesDeletedNode) return true;
+                boolean bothInScope = scopeNodeIds.contains(e.getFromNode().getId()) && scopeNodeIds.contains(e.getToNode().getId());
+                return bothInScope && !candidateExistingEdgeIds.contains(e.getId());
+            })
             .collect(Collectors.toList());
 
         if (!edgesToDelete.isEmpty()) {
-            LOG.debug("Deleting {} obsolete edges for subjectId: {}", edgesToDelete.size(), subjectId);
             knowledgeEdgeRepository.deleteAll(edgesToDelete);
             knowledgeEdgeRepository.flush();
         }
 
         if (!nodesToDelete.isEmpty()) {
-            LOG.debug("Deleting {} obsolete nodes for subjectId: {}", nodesToDelete.size(), subjectId);
             knowledgeNodeRepository.deleteAll(nodesToDelete);
             knowledgeNodeRepository.flush();
         }
 
-        // Step 5: Save/Update nodes
         Map<Long, KnowledgeNode> clientToEntityMap = new HashMap<>();
-        Map<Long, KnowledgeNode> existingNodeMap = existingNodes.stream()
-            .collect(Collectors.toMap(KnowledgeNode::getId, n -> n));
+        Map<Long, KnowledgeNode> existingNodeMap = allSubjectNodes.stream().collect(Collectors.toMap(KnowledgeNode::getId, n -> n));
+        Map<Long, Grade> gradeCache = new HashMap<>();
 
         for (KnowledgeGraphNodeDTO nodeDto : candidateNodes) {
             KnowledgeNode node;
             if (nodeDto.getId() != null && nodeDto.getId() > 0) {
                 node = existingNodeMap.get(nodeDto.getId());
-                node.setTitle(nodeDto.getTitle().trim());
-                node.setType(nodeDto.getType() != null ? nodeDto.getType().trim() : null);
             } else {
                 node = new KnowledgeNode();
-                node.setTitle(nodeDto.getTitle().trim());
-                node.setType(nodeDto.getType() != null ? nodeDto.getType().trim() : null);
                 node.setSubject(subject);
             }
+            node.setTitle(nodeDto.getTitle().trim());
+            node.setType(nodeDto.getType() != null ? nodeDto.getType().trim() : "CONCEPT");
+            node.setCode(nodeDto.getCode() != null && !nodeDto.getCode().isBlank() ? nodeDto.getCode().trim() : node.getCode());
+            node.setDescription(nodeDto.getDescription() != null ? nodeDto.getDescription() : node.getDescription());
+            node.setSemester(nodeDto.getSemester() != null ? nodeDto.getSemester() : node.getSemester());
+            node.setOrderIndex(nodeDto.getOrderIndex() != null ? nodeDto.getOrderIndex() : node.getOrderIndex());
+
+            Long targetGradeId = nodeDto.getGradeId() != null ? nodeDto.getGradeId() : gradeScopeId;
+            if (targetGradeId != null && gradeRepository != null) {
+                Grade g = gradeCache.computeIfAbsent(targetGradeId, gid -> gradeRepository.findById(gid).orElse(null));
+                node.setGrade(g);
+            } else if (nodeDto.getGradeId() == null && gradeScopeId == null && nodeDto.getId() != null && nodeDto.getId() < 0) {
+                node.setGrade(null);
+            }
+
             KnowledgeNode savedNode = knowledgeNodeRepository.save(node);
             clientToEntityMap.put(nodeDto.getId(), savedNode);
         }
         knowledgeNodeRepository.flush();
 
-        // Step 6: Save/Update edges
-        Map<Long, KnowledgeEdge> existingEdgeMap = existingEdges.stream()
+        Map<Long, KnowledgeEdge> existingEdgeMap = allSubjectEdges
+            .stream()
             .filter(e -> !edgesToDelete.contains(e))
             .collect(Collectors.toMap(KnowledgeEdge::getId, e -> e, (a, b) -> a));
 
@@ -336,10 +465,10 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
         for (KnowledgeGraphEdgeDTO edgeDto : candidateEdges) {
             KnowledgeNode fromNode = clientToEntityMap.get(edgeDto.getFromNodeId());
             KnowledgeNode toNode = clientToEntityMap.get(edgeDto.getToNodeId());
-
             if (fromNode == null || toNode == null) {
                 throw new BadRequestAlertException("Resolved edge endpoints cannot be null", ENTITY_NAME, "edgeEndpointsNull");
             }
+            String normalizedRel = normalizeRelationType(edgeDto.getRelationType());
 
             KnowledgeEdge edge;
             if (edgeDto.getId() != null && edgeDto.getId() > 0) {
@@ -353,56 +482,185 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
                 }
                 edge.setFromNode(fromNode);
                 edge.setToNode(toNode);
-                edge.setRelationType(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE);
+                edge.setRelationType(normalizedRel);
             } else {
                 edge = new KnowledgeEdge();
                 edge.setFromNode(fromNode);
                 edge.setToNode(toNode);
-                edge.setRelationType(KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE);
+                edge.setRelationType(normalizedRel);
             }
             savedEdges.add(knowledgeEdgeRepository.save(edge));
         }
         knowledgeEdgeRepository.flush();
 
-        // Step 7: Construct saved response DTO with stable persistent IDs
+        // Construct saved response DTO with stable persistent IDs
+        Map<Long, List<Long>> parentIdsByChild = new HashMap<>();
+        for (KnowledgeEdge e : savedEdges) {
+            if (KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS.equals(normalizeRelationType(e.getRelationType()))) {
+                parentIdsByChild.computeIfAbsent(e.getToNode().getId(), k -> new ArrayList<>()).add(e.getFromNode().getId());
+            }
+        }
+
         KnowledgeGraphDTO savedGraph = new KnowledgeGraphDTO(subject.getId(), subject.getName(), subject.getDescription());
-        List<KnowledgeGraphNodeDTO> savedNodeDTOs = candidateNodes.stream()
+        savedGraph.setGradeId(gradeScopeId);
+        List<KnowledgeGraphNodeDTO> savedNodeDTOs = candidateNodes
+            .stream()
             .map(dto -> {
                 KnowledgeNode persisted = clientToEntityMap.get(dto.getId());
-                return new KnowledgeGraphNodeDTO(
-                    persisted.getId(),
-                    persisted.getTitle(),
-                    persisted.getType(),
-                    subject.getId()
-                );
+                KnowledgeGraphNodeDTO out = toNodeDto(persisted, subject.getId());
+                out.setParentNodeIds(parentIdsByChild.getOrDefault(persisted.getId(), List.of()));
+                return out;
             })
             .collect(Collectors.toList());
 
-        List<KnowledgeGraphEdgeDTO> savedEdgeDTOs = savedEdges.stream()
-            .map(e -> new KnowledgeGraphEdgeDTO(
-                e.getId(),
-                e.getFromNode().getId(),
-                e.getToNode().getId(),
-                e.getRelationType()
-            ))
+        List<KnowledgeGraphEdgeDTO> savedEdgeDTOs = savedEdges
+            .stream()
+            .map(e -> new KnowledgeGraphEdgeDTO(e.getId(), e.getFromNode().getId(), e.getToNode().getId(), e.getRelationType()))
             .collect(Collectors.toList());
 
         savedGraph.setNodes(savedNodeDTOs);
         savedGraph.setEdges(savedEdgeDTOs);
-
-        LOG.info("Successfully persisted knowledge graph for subjectId: {}. Nodes: {}, Edges: {}",
-            subjectId, savedNodeDTOs.size(), savedEdgeDTOs.size());
-
         return savedGraph;
     }
 
+    @Override
+    @Transactional
+    public KnowledgeGraphDTO syncSgkToGraph(Long subjectId, Long gradeId) {
+        if (subjectId == null) {
+            throw new BadRequestAlertException("Subject ID cannot be null", ENTITY_NAME, "subjectIdRequired");
+        }
+        Subject subject = subjectRepository
+            .findById(subjectId)
+            .orElseThrow(() -> new BadRequestAlertException("Subject not found with ID: " + subjectId, ENTITY_NAME, "subjectNotFound"));
+
+        if (sgkCurriculumCatalog != null && gradeRepository != null) {
+            List<Grade> targetGrades =
+                gradeId != null
+                    ? gradeRepository.findById(gradeId).map(List::of).orElse(List.of())
+                    : gradeRepository.findAllByOrderByLevelAsc();
+            for (Grade grade : targetGrades) {
+                syncSgkForSubjectAndGrade(subject, grade);
+            }
+        }
+        return loadGraph(subjectId, gradeId);
+    }
+
     /**
-     * O(V + E) DFS Cycle Detection algorithm with visiting/visited states and cycle path reconstruction.
+     * Ensures standard SGK TOPIC and LESSON nodes (and CONTAINS edges) exist for a given course's Subject & Grade.
      */
-    private void detectCycles(List<KnowledgeGraphNodeDTO> nodes, List<KnowledgeGraphEdgeDTO> edges) {
-        Map<Long, String> nodeTitleMap = nodes.stream()
+    @Transactional
+    public void ensureSgkNodesForCourse(Course course) {
+        if (course == null || course.getSubject() == null || course.getGrade() == null) return;
+        if (sgkCurriculumCatalog == null) return;
+        List<KnowledgeNode> existing = knowledgeNodeRepository.findAllWithSubjectAndGradeBySubjectIdAndGradeId(
+            course.getSubject().getId(),
+            course.getGrade().getId()
+        );
+        boolean hasSgkNodes = existing
+            .stream()
+            .anyMatch(n -> "TOPIC".equalsIgnoreCase(n.getType()) || "LESSON".equalsIgnoreCase(n.getType()));
+        if (!hasSgkNodes) {
+            syncSgkForSubjectAndGrade(course.getSubject(), course.getGrade());
+        }
+    }
+
+    @Transactional
+    public void syncSgkForSubjectAndGrade(Subject subject, Grade grade) {
+        if (subject == null || grade == null || grade.getLevel() == null || sgkCurriculumCatalog == null) return;
+        List<SgkCurriculumCatalog.SgkSemesterChapter> chapters = sgkCurriculumCatalog.getCurriculumWithSemesters(subject, grade.getLevel());
+        if (chapters.isEmpty()) return;
+
+        String subjectKey = sgkCurriculumCatalog.resolveSubjectKey(subject).toUpperCase();
+        int orderCounter = 1;
+
+        for (int chIdx = 0; chIdx < chapters.size(); chIdx++) {
+            var ch = chapters.get(chIdx);
+            String topicCode = "SGK_" + subjectKey + "_G" + grade.getLevel() + "_C" + (chIdx + 1);
+            KnowledgeNode topicNode = upsertSgkNode(topicCode, ch.title(), "TOPIC", subject, grade, ch.semester(), orderCounter++);
+
+            for (int lsIdx = 0; lsIdx < ch.lessonTitles().size(); lsIdx++) {
+                String lsTitle = ch.lessonTitles().get(lsIdx);
+                String lessonCode = "SGK_" + subjectKey + "_G" + grade.getLevel() + "_C" + (chIdx + 1) + "_L" + (lsIdx + 1);
+                KnowledgeNode lessonNode = upsertSgkNode(lessonCode, lsTitle, "LESSON", subject, grade, ch.semester(), orderCounter++);
+
+                if (
+                    !knowledgeEdgeRepository.existsByFromNodeIdAndToNodeIdAndRelationType(
+                        topicNode.getId(),
+                        lessonNode.getId(),
+                        KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS
+                    )
+                ) {
+                    knowledgeEdgeRepository.save(
+                        new KnowledgeEdge()
+                            .fromNode(topicNode)
+                            .toNode(lessonNode)
+                            .relationType(KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS)
+                    );
+                }
+            }
+        }
+        knowledgeNodeRepository.flush();
+        knowledgeEdgeRepository.flush();
+    }
+
+    private KnowledgeNode upsertSgkNode(
+        String code,
+        String title,
+        String type,
+        Subject subject,
+        Grade grade,
+        Integer semester,
+        int orderIndex
+    ) {
+        KnowledgeNode node = knowledgeNodeRepository
+            .findFirstByCode(code)
+            .orElseGet(() ->
+                knowledgeNodeRepository
+                    .findFirstBySubjectIdAndGradeIdAndTitleIgnoreCase(subject.getId(), grade.getId(), title)
+                    .orElseGet(KnowledgeNode::new)
+            );
+        node.setCode(code);
+        node.setTitle(title);
+        node.setType(type);
+        node.setSubject(subject);
+        node.setGrade(grade);
+        node.setSemester(semester);
+        node.setOrderIndex(orderIndex);
+        return knowledgeNodeRepository.save(node);
+    }
+
+    private KnowledgeGraphNodeDTO toNodeDto(KnowledgeNode n, Long subjectId) {
+        Grade g = n.getGrade();
+        return new KnowledgeGraphNodeDTO(
+            n.getId(),
+            n.getTitle(),
+            n.getType(),
+            subjectId,
+            g != null ? g.getId() : null,
+            g != null ? g.getName() : null,
+            g != null ? g.getLevel() : null,
+            n.getSemester(),
+            n.getCode(),
+            n.getDescription(),
+            n.getOrderIndex()
+        );
+    }
+
+    private String normalizeRelationType(String rel) {
+        if (rel != null && rel.equalsIgnoreCase(KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS)) {
+            return KnowledgeGraphEdgeDTO.RELATION_TYPE_CONTAINS;
+        }
+        return KnowledgeGraphEdgeDTO.RELATION_TYPE_PREREQUISITE;
+    }
+
+    private void detectCycles(List<KnowledgeGraphNodeDTO> nodes, List<KnowledgeGraphEdgeDTO> edges, String messagePrefix) {
+        if (edges.isEmpty()) return;
+        Map<Long, String> nodeTitleMap = nodes
+            .stream()
             .filter(n -> n.getId() != null)
-            .collect(Collectors.toMap(KnowledgeGraphNodeDTO::getId, n -> n.getTitle() != null ? n.getTitle() : "Node #" + n.getId(), (a, b) -> a));
+            .collect(
+                Collectors.toMap(KnowledgeGraphNodeDTO::getId, n -> n.getTitle() != null ? n.getTitle() : "Node #" + n.getId(), (a, b) -> a)
+            );
 
         Map<Long, List<Long>> adj = new LinkedHashMap<>();
         for (KnowledgeGraphNodeDTO node : nodes) {
@@ -425,33 +683,23 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
             if (startId != null && state.getOrDefault(startId, 0) == 0) {
                 List<Long> cycle = dfsCycle(startId, adj, state, parent);
                 if (cycle != null && !cycle.isEmpty()) {
-                    String cyclePath = cycle.stream()
+                    String cyclePath = cycle
+                        .stream()
                         .map(id -> nodeTitleMap.getOrDefault(id, "Node #" + id))
                         .collect(Collectors.joining(" -> "));
 
-                    LOG.warn("Cycle detected in prerequisite graph: {}", cyclePath);
-                    throw new GraphCycleException(
-                        "Circular prerequisite dependency detected: " + cyclePath,
-                        cyclePath,
-                        cycle
-                    );
+                    LOG.warn("Cycle detected in knowledge graph: {}", cyclePath);
+                    throw new GraphCycleException(messagePrefix + cyclePath, cyclePath, cycle);
                 }
             }
         }
     }
 
-    private List<Long> dfsCycle(
-        Long u,
-        Map<Long, List<Long>> adj,
-        Map<Long, Integer> state,
-        Map<Long, Long> parent
-    ) {
+    private List<Long> dfsCycle(Long u, Map<Long, List<Long>> adj, Map<Long, Integer> state, Map<Long, Long> parent) {
         state.put(u, 1); // VISITING
-
         for (Long v : adj.getOrDefault(u, Collections.emptyList())) {
             Integer vState = state.getOrDefault(v, 0);
             if (vState == 1) {
-                // Back-edge detected: cycle from v to u, plus u -> v
                 List<Long> cycle = new ArrayList<>();
                 cycle.add(v);
                 Long curr = u;
@@ -465,41 +713,10 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
             } else if (vState == 0) {
                 parent.put(v, u);
                 List<Long> cycle = dfsCycle(v, adj, state, parent);
-                if (cycle != null) {
-                    return cycle;
-                }
+                if (cycle != null) return cycle;
             }
         }
-
         state.put(u, 2); // VISITED
         return null;
-    }
-
-    private void validateSubjectSupported(Subject subject) {
-        if (subject.getName() == null || !isSupportedSubjectName(subject.getName())) {
-            throw new BadRequestAlertException(
-                "Subject '" + subject.getName() + "' is not supported for Knowledge Graph management. Only Mathematics and History are supported.",
-                ENTITY_NAME,
-                "unsupportedSubject"
-            );
-        }
-    }
-
-    private boolean isSupportedSubjectName(String name) {
-        if (name == null) return false;
-        String lower = name.trim().toLowerCase();
-        return SUPPORTED_SUBJECT_NAMES.contains(lower) || lower.contains("toán") || lower.contains("lịch sử") || lower.contains("math") || lower.contains("history");
-    }
-
-    private boolean isMathSubject(String name) {
-        if (name == null) return false;
-        String lower = name.trim().toLowerCase();
-        return lower.contains("toán") || lower.contains("math");
-    }
-
-    private boolean isHistorySubject(String name) {
-        if (name == null) return false;
-        String lower = name.trim().toLowerCase();
-        return lower.contains("lịch sử") || lower.contains("history");
     }
 }

@@ -64,6 +64,37 @@ public class ParentStudentLink implements Serializable {
     @Column(name = "guardian_verification_note", columnDefinition = "text")
     private String guardianVerificationNote;
 
+    @Column(name = "monitoring_consented_at")
+    private Instant monitoringConsentedAt;
+
+    @Column(name = "monitoring_consent_revoked_at")
+    private Instant monitoringConsentRevokedAt;
+
+    @Column(name = "monitoring_consent_version", length = 30)
+    private String monitoringConsentVersion;
+
+    public Instant getMonitoringConsentedAt() {
+        return monitoringConsentedAt;
+    }
+
+    public Instant getMonitoringConsentRevokedAt() {
+        return monitoringConsentRevokedAt;
+    }
+
+    public String getMonitoringConsentVersion() {
+        return monitoringConsentVersion;
+    }
+
+    public void grantMonitoringConsent(Instant now, String version) {
+        monitoringConsentedAt = now;
+        monitoringConsentRevokedAt = null;
+        monitoringConsentVersion = version;
+    }
+
+    public void revokeMonitoringConsent(Instant now) {
+        monitoringConsentRevokedAt = now;
+    }
+
     @ManyToOne(optional = false)
     @NotNull
     private User parent;

@@ -4,10 +4,21 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
-import { createConversation, getHistory, sendQuestion } from 'app/modules/ai-chat/ai-chat.api';
+import {
+  MAX_QUESTION_CHARACTERS,
+  citationPage,
+  createConversation,
+  getHistory,
+  getLatestLessonConversation,
+  sendQuestion,
+} from 'app/modules/ai-chat/ai-chat.api';
 import type { ChatMessage } from 'app/modules/ai-chat/ai-chat.api';
 import { learningError } from '../course-learning.api';
-export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: number; title: string; lessonNumber: number }) {
+export default function LessonAi({ lessonId, title }: { lessonId: number; title: string }) {
+  return <LessonAiConversation key={lessonId} lessonId={lessonId} title={title} />;
+}
+
+function LessonAiConversation({ lessonId, title }: { lessonId: number; title: string }) {
   const conversationRef = useRef<number | null>(null);
   const mountedRef = useRef(true);
   const lockedRef = useRef(false);
@@ -18,6 +29,43 @@ export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: 
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uncertain, setUncertain] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadVersion, setLoadVersion] = useState(0);
+  const blocked = loading || loadFailed;
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    conversationRef.current = null;
+    setMessages([]);
+    setDraft('');
+    setError(null);
+    setUncertain(false);
+    setLoading(true);
+    setLoadFailed(false);
+    const restore = async () => {
+      try {
+        const conversation = await getLatestLessonConversation(lessonId, controller.signal);
+        if (!active) return;
+        const history = conversation ? await getHistory(conversation.conversationId, controller.signal) : [];
+        if (!active) return;
+        conversationRef.current = conversation?.conversationId ?? null;
+        setMessages(history);
+      } catch (cause) {
+        if (active) {
+          setError(learningError(cause));
+          setLoadFailed(true);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    void restore();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [lessonId, loadVersion]);
   const tooLong = draft.trim().split(/\s+/u).filter(Boolean).length > 3000;
   useEffect(() => {
     mountedRef.current = true;
@@ -36,7 +84,7 @@ export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: 
   }, [draft]);
 
   const send = async () => {
-    if (lockedRef.current || !draft.trim() || tooLong || uncertain) return;
+    if (lockedRef.current || blocked || !draft.trim() || tooLong || uncertain) return;
     lockedRef.current = true;
     setPending(true);
     setError(null);
@@ -96,11 +144,11 @@ export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: 
   return (
     <div className="lesson-ai">
       <div className="lesson-ai-context">
-        <p>Ngữ cảnh: Bài {lessonNumber}</p>
         <strong>{title}</strong>
       </div>
-      <div ref={feedRef} className="lesson-ai-feed" aria-label="Hội thoại AI theo bài" aria-busy={pending} tabIndex={0}>
-        {!messages.length && !pending && <p>Bạn muốn tìm hiểu thêm phần nào trong bài này?</p>}
+      <div ref={feedRef} className="lesson-ai-feed" aria-label="Hội thoại AI theo bài" aria-busy={pending || loading} tabIndex={0}>
+        {loading && <p role="status">Đang tải hội thoại…</p>}
+        {!messages.length && !pending && !blocked && <p>Bạn muốn tìm hiểu thêm phần nào trong bài này?</p>}
         {messages.map(message => (
           <article key={message.id} className={message.senderRole === 'USER' ? 'lesson-ai-question' : 'lesson-ai-answer'}>
             <strong>{message.senderRole === 'USER' ? 'Bạn' : 'LUMI AI'}</strong>
@@ -122,7 +170,7 @@ export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: 
                 {message.citations.map(source => (
                   <p key={`${source.sourceNumber}:${source.chunkId}`}>
                     [{source.sourceNumber}] {source.documentTitle}
-                    {source.pageNumber != null && ` · Trang ${source.pageNumber}`}
+                    {citationPage(source)}
                   </p>
                 ))}
               </div>
@@ -134,6 +182,11 @@ export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: 
       {error && (
         <div className="lesson-ai-error" role="alert">
           <p>{error}</p>
+          {loadFailed && (
+            <button type="button" className="learning-button" onClick={() => setLoadVersion(value => value + 1)}>
+              Thử lại
+            </button>
+          )}
           {uncertain && (
             <button
               type="button"
@@ -160,7 +213,8 @@ export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: 
           aria-label="Câu hỏi về bài học"
           placeholder="Nhập câu hỏi về bài này…"
           value={draft}
-          disabled={pending}
+          maxLength={MAX_QUESTION_CHARACTERS}
+          disabled={pending || blocked}
           onChange={event => setDraft(event.target.value)}
           onKeyDown={event => {
             if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -169,7 +223,7 @@ export default function LessonAi({ lessonId, title, lessonNumber }: { lessonId: 
             }
           }}
         />
-        <button type="submit" aria-label="Gửi câu hỏi" disabled={pending || !draft.trim() || tooLong || uncertain}>
+        <button type="submit" aria-label="Gửi câu hỏi" disabled={pending || blocked || !draft.trim() || tooLong || uncertain}>
           ↑
         </button>
       </form>

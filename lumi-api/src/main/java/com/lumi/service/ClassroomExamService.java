@@ -32,6 +32,8 @@ public class ClassroomExamService {
     private final ExamAnswerRepository answers;
     private final QuestionBankRepository questionBanks;
     private final QuestionKnowledgeLinkRepository questionKnowledgeLinks;
+    private final ExamAccessCodeService accessCodeService;
+    private final MonitoringConsentService monitoringConsent;
 
     public ClassroomExamService(
         StudyClassRepository classes,
@@ -45,7 +47,9 @@ public class ClassroomExamService {
         ExamAttemptRepository attempts,
         ExamAnswerRepository answers,
         QuestionBankRepository questionBanks,
-        QuestionKnowledgeLinkRepository questionKnowledgeLinks
+        QuestionKnowledgeLinkRepository questionKnowledgeLinks,
+        ExamAccessCodeService accessCodeService,
+        MonitoringConsentService monitoringConsent
     ) {
         this.classes = classes;
         this.members = members;
@@ -59,6 +63,8 @@ public class ClassroomExamService {
         this.answers = answers;
         this.questionBanks = questionBanks;
         this.questionKnowledgeLinks = questionKnowledgeLinks;
+        this.accessCodeService = accessCodeService;
+        this.monitoringConsent = monitoringConsent;
     }
 
     private User currentUser() {
@@ -108,7 +114,27 @@ public class ClassroomExamService {
         return exam;
     }
 
+    public static boolean isParentAssignedExam(Exam exam) {
+        return (
+            exam != null &&
+            exam.getStudyClass() != null &&
+            exam.getStudyClass().getInstructor() != null &&
+            exam.getCreatedBy() != null &&
+            !Objects.equals(exam.getCreatedBy().getId(), exam.getStudyClass().getInstructor().getId())
+        );
+    }
+
+    private Exam instructorOwnedExam(Long classId, Long examId) {
+        Exam exam = classExam(classId, examId);
+        if (isParentAssignedExam(exam)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy bài kiểm tra");
+        }
+        return exam;
+    }
+
     private ClassExamDTO.Summary summary(Exam exam) {
+        boolean requiresCode = exam.getAccessCodeEncrypted() != null && !exam.getAccessCodeEncrypted().isBlank();
+        String plainCode = requiresCode ? accessCodeService.decrypt(exam.getAccessCodeEncrypted()) : null;
         return new ClassExamDTO.Summary(
             exam.getId(),
             exam.getClassMaterial() == null ? null : exam.getClassMaterial().getId(),
@@ -124,20 +150,27 @@ public class ClassroomExamService {
             exam.getAnswerReleaseMode(),
             exam.getOpensAt(),
             exam.getClosesAt(),
-            exam.getShuffleQuestions()
+            exam.getShuffleQuestions(),
+            requiresCode,
+            plainCode
         );
     }
 
     @Transactional(readOnly = true)
     public List<ClassExamDTO.Summary> instructorExams(Long classId) {
         ownedClass(classId, currentUser());
-        return exams.findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(classId).stream().map(this::summary).toList();
+        return exams
+            .findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(classId)
+            .stream()
+            .filter(exam -> !isParentAssignedExam(exam))
+            .map(this::summary)
+            .toList();
     }
 
     @Transactional(readOnly = true)
     public ClassExamDTO.Editor instructorExam(Long classId, Long examId) {
         ownedClass(classId, currentUser());
-        Exam exam = classExam(classId, examId);
+        Exam exam = instructorOwnedExam(classId, examId);
         List<ClassExamDTO.QuestionInput> items = examQuestions
             .findByExamIdOrderByOrderIndexAsc(examId)
             .stream()
@@ -165,7 +198,7 @@ public class ClassroomExamService {
     @Transactional(readOnly = true)
     public List<ClassExamDTO.StudentExamSummary> studentExams(Long classId) {
         User student = currentUser();
-        joinedClass(classId, student);
+        StudyClass classroom = joinedClass(classId, student);
         Instant now = Instant.now();
 
         return exams
@@ -177,10 +210,9 @@ public class ClassroomExamService {
                     exam.getAssignedStudent() == null || Objects.equals(exam.getAssignedStudent().getId(), student.getId());
                 if (!forStudent) return false;
 
-                // 2. Tài liệu đính kèm (nếu có) phải PUBLISHED; đề không gắn tài liệu vẫn hợp lệ
+                // 2. Tài liệu đính kèm (nếu có) phải PUBLISHED; đề không gắn tài liệu vẫn hợp
+                // lệ
                 boolean materialValid = exam.getClassMaterial() == null || "PUBLISHED".equals(exam.getClassMaterial().getStatus());
-                if (!materialValid) return false;
-
                 // 3. Kiểm tra xem học sinh đã từng có lượt làm nào chưa
                 boolean hasHistory = !attempts.findByExamIdAndStudentIdOrderByStartTimeDesc(exam.getId(), student.getId()).isEmpty();
 
@@ -188,7 +220,7 @@ public class ClassroomExamService {
                 boolean isActive = exam.getStatus() == RecordStatus.ACTIVE;
                 boolean notClosed = exam.getClosesAt() == null || exam.getClosesAt().isAfter(now);
 
-                return hasHistory || (isActive && notClosed);
+                return hasHistory || (isActive && notClosed && materialValid && classroom.getStatus() == RecordStatus.ACTIVE);
             })
             .map(exam -> {
                 List<ExamAttempt> userAttempts = attempts.findByExamIdAndStudentIdOrderByStartTimeDesc(exam.getId(), student.getId());
@@ -196,7 +228,9 @@ public class ClassroomExamService {
                     .stream()
                     .filter(
                         item ->
-                            "IN_PROGRESS".equals(item.getStatus()) && (item.getDeadlineAt() == null || item.getDeadlineAt().isAfter(now))
+                            "IN_PROGRESS".equals(item.getStatus()) &&
+                            !"LOCKED".equals(item.getMonitoringStatus()) &&
+                            (item.getDeadlineAt() == null || item.getDeadlineAt().isAfter(now))
                     )
                     .map(ExamAttempt::getId)
                     .findFirst()
@@ -211,7 +245,11 @@ public class ClassroomExamService {
                     status = "UPCOMING";
                 } else if (exam.getClosesAt() != null && !exam.getClosesAt().isAfter(now)) {
                     status = "CLOSED";
-                } else if (exam.getStatus() != RecordStatus.ACTIVE) {
+                } else if (
+                    exam.getStatus() != RecordStatus.ACTIVE ||
+                    classroom.getStatus() != RecordStatus.ACTIVE ||
+                    (exam.getClassMaterial() != null && !"PUBLISHED".equals(exam.getClassMaterial().getStatus()))
+                ) {
                     status = "CLOSED";
                 } else if (inProgressAttemptId == null && maxAttempts != null && usedAttempts >= maxAttempts) {
                     status = "COMPLETED";
@@ -233,7 +271,9 @@ public class ClassroomExamService {
                     exam.getOpensAt(),
                     exam.getClosesAt(),
                     status,
-                    inProgressAttemptId
+                    inProgressAttemptId,
+                    exam.getAccessCodeEncrypted() != null && !exam.getAccessCodeEncrypted().isBlank(),
+                    isParentAssignedExam(exam)
                 );
             })
             .toList();
@@ -291,22 +331,72 @@ public class ClassroomExamService {
         return summary(exam);
     }
 
+    private List<QuestionBank> resolveSelectedBanks(Long classId, User instructor, Long bankId, List<Long> bankIds, String assessmentType) {
+        LinkedHashSet<Long> resolvedIds = new LinkedHashSet<>();
+        if (bankIds != null) {
+            for (Long id : bankIds) {
+                if (id != null) {
+                    resolvedIds.add(id);
+                }
+            }
+        }
+        if (resolvedIds.isEmpty() && bankId != null) {
+            resolvedIds.add(bankId);
+        }
+        if (resolvedIds.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vui lòng chọn ít nhất một kho câu hỏi");
+        }
+
+        List<QuestionBank> selectedBanks = new ArrayList<>();
+        for (Long id : resolvedIds) {
+            QuestionBank bank = questionBanks
+                .findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy ngân hàng câu hỏi"));
+            if (!Objects.equals(bank.getInstructor().getId(), instructor.getId())) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không có quyền dùng ngân hàng này");
+            }
+            if (bank.getStudyClass() != null && !Objects.equals(bank.getStudyClass().getId(), classId)) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Kho câu hỏi không thuộc lớp này");
+            }
+            if (
+                assessmentType != null && "PRACTICE".equalsIgnoreCase(assessmentType) && !"PRACTICE".equalsIgnoreCase(bank.getUsageScope())
+            ) {
+                throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Bài luyện tập chỉ được lấy câu hỏi từ kho Luyện tập: " + bank.getName()
+                );
+            }
+            selectedBanks.add(bank);
+        }
+        return selectedBanks;
+    }
+
     public List<ClassExamDTO.PickedQuestion> generatePreview(Long classId, ClassExamDTO.GeneratePreviewRequest input) {
         User instructor = currentUser();
         ownedClass(classId, instructor);
-        QuestionBank bank = questionBanks
-            .findById(input.bankId())
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy ngân hàng câu hỏi"));
-        if (!Objects.equals(bank.getInstructor().getId(), instructor.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không có quyền dùng ngân hàng này");
-        }
+        List<QuestionBank> selectedBanks = resolveSelectedBanks(classId, instructor, input.bankId(), input.bankIds(), null);
 
-        List<Question> allQuestions = questions.findByBankIdAndIsDeletedFalseOrderByCreatedAtDesc(input.bankId());
-        List<QuestionKnowledgeLink> links = questionKnowledgeLinks.findByBankId(input.bankId());
+        List<Question> allQuestions = new ArrayList<>();
         Map<Long, String> questionTopicMap = new HashMap<>();
-        for (QuestionKnowledgeLink link : links) {
-            if (link.getKnowledgeNode() != null) {
-                questionTopicMap.put(link.getQuestion().getId(), link.getKnowledgeNode().getTitle());
+        Set<String> seenContentKeys = new HashSet<>();
+
+        for (QuestionBank bank : selectedBanks) {
+            List<Question> bankQuestions = questions.findByBankIdAndIsDeletedFalseOrderByCreatedAtDesc(bank.getId());
+            List<QuestionKnowledgeLink> links = questionKnowledgeLinks.findByBankId(bank.getId());
+            Map<Long, String> bankTopicMap = new HashMap<>();
+            for (QuestionKnowledgeLink link : links) {
+                if (link.getKnowledgeNode() != null && link.getKnowledgeNode().getTitle() != null) {
+                    bankTopicMap.put(link.getQuestion().getId(), link.getKnowledgeNode().getTitle());
+                }
+            }
+            String fallbackTopic = bank.getName() != null && !bank.getName().isBlank() ? bank.getName().trim() : "Chưa phân chủ đề";
+            for (Question q : bankQuestions) {
+                String dedupeKey = ParentPracticeAssignmentService.dedupeKeyFor(q);
+                if (!seenContentKeys.add(dedupeKey)) {
+                    continue;
+                }
+                allQuestions.add(q);
+                questionTopicMap.put(q.getId(), bankTopicMap.getOrDefault(q.getId(), fallbackTopic));
             }
         }
 
@@ -318,7 +408,7 @@ public class ClassroomExamService {
             List<Question> matching = new ArrayList<>();
             for (Question q : allQuestions) {
                 if (selectedIds.contains(q.getId())) continue;
-                String qTopic = questionTopicMap.getOrDefault(q.getId(), "Mặc định");
+                String qTopic = questionTopicMap.getOrDefault(q.getId(), "Chưa phân chủ đề");
                 if (
                     row.topic() != null &&
                     !row.topic().isBlank() &&
@@ -370,7 +460,7 @@ public class ClassroomExamService {
                         q.getId(),
                         q.getContent(),
                         q.getDifficulty(),
-                        questionTopicMap.getOrDefault(q.getId(), "Mặc định"),
+                        questionTopicMap.getOrDefault(q.getId(), "Chưa phân chủ đề"),
                         pts,
                         optionContents,
                         correctIdx,
@@ -386,11 +476,19 @@ public class ClassroomExamService {
     public ClassExamDTO.Summary createExamFromMatrix(Long classId, ClassExamDTO.CreateFromMatrixRequest input) {
         User instructor = currentUser();
         StudyClass studyClass = ownedClass(classId, instructor);
-        QuestionBank bank = questionBanks
-            .findById(input.bankId())
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy ngân hàng câu hỏi"));
-        if (!Objects.equals(bank.getInstructor().getId(), instructor.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không có quyền dùng ngân hàng này");
+        if (!Set.of("EXAM", "PRACTICE").contains(input.assessmentType())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Loại bài kiểm tra không hợp lệ");
+        }
+        List<QuestionBank> selectedBanks = resolveSelectedBanks(
+            classId,
+            instructor,
+            input.bankId(),
+            input.bankIds(),
+            input.assessmentType()
+        );
+        Set<Long> allowedBankIds = new HashSet<>();
+        for (QuestionBank bank : selectedBanks) {
+            allowedBankIds.add(bank.getId());
         }
 
         ClassMaterial material = null;
@@ -414,15 +512,16 @@ public class ClassroomExamService {
             assignedStudent = users.findById(input.assignedStudentId()).orElseThrow();
         }
 
-        if (input.questionIds().isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Danh sách câu hỏi không được rỗng");
+        if (input.questionIds().isEmpty() || new HashSet<>(input.questionIds()).size() != input.questionIds().size()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Danh sách câu hỏi phải có câu hỏi và không được trùng");
         }
 
         if (!input.openAt().isBefore(input.closesAt())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Giờ đóng đề phải sau giờ mở đề");
         }
-        if (!Set.of("EXAM", "PRACTICE").contains(input.assessmentType())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Loại bài kiểm tra không hợp lệ");
+        boolean enableAccessCode = Boolean.TRUE.equals(input.requiresAccessCode());
+        if (enableAccessCode && !"EXAM".equals(input.assessmentType())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Chỉ bài kiểm tra (EXAM) mới được bật mã vào bài");
         }
         if (
             !Set.of("IMMEDIATE", "AFTER_CLOSE").contains(input.resultReleaseMode()) ||
@@ -433,6 +532,22 @@ public class ClassroomExamService {
         if (input.maxAttempt() != null && (input.maxAttempt() < 1 || input.maxAttempt() > 10)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Số lượt làm phải từ 1 đến 10 hoặc không giới hạn");
         }
+
+        List<Question> pickedQuestions = input
+            .questionIds()
+            .stream()
+            .map(id ->
+                questions
+                    .findById(id)
+                    .filter(
+                        item ->
+                            !Boolean.TRUE.equals(item.getIsDeleted()) &&
+                            item.getBank() != null &&
+                            allowedBankIds.contains(item.getBank().getId())
+                    )
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Câu hỏi không thuộc ngân hàng đã chọn"))
+            )
+            .toList();
 
         Exam exam = exams.saveAndFlush(
             new Exam()
@@ -451,6 +566,7 @@ public class ClassroomExamService {
                 .isDeleted(false)
                 .resultReleaseMode(input.resultReleaseMode())
                 .answerReleaseMode(input.answerReleaseMode())
+                .accessCodeEncrypted(enableAccessCode ? accessCodeService.encrypt(accessCodeService.generateSixDigitCode()) : null)
                 .version(1L)
                 .createdAt(Instant.now())
                 .assessmentType(input.assessmentType())
@@ -463,13 +579,8 @@ public class ClassroomExamService {
                 ? input.pointsPerQuestion()
                 : BigDecimal.ONE;
 
-        for (int i = 0; i < input.questionIds().size(); i++) {
-            Long qId = input.questionIds().get(i);
-            Question q = questions
-                .findById(qId)
-                .filter(item -> !Boolean.TRUE.equals(item.getIsDeleted()))
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Câu hỏi id=" + qId + " không tồn tại"));
-            examQuestions.save(new ExamQuestion().exam(exam).question(q).orderIndex(i).score(pts));
+        for (int i = 0; i < pickedQuestions.size(); i++) {
+            examQuestions.save(new ExamQuestion().exam(exam).question(pickedQuestions.get(i)).orderIndex(i).score(pts));
         }
 
         return summary(exam);
@@ -543,7 +654,7 @@ public class ClassroomExamService {
     public ClassExamDTO.Summary updateExam(Long classId, Long examId, ClassExamDTO.UpdateExam input) {
         User instructor = currentUser();
         ownedClass(classId, instructor);
-        Exam exam = classExam(classId, examId);
+        Exam exam = instructorOwnedExam(classId, examId);
         if (!Set.of("ACTIVE", "ARCHIVED").contains(input.status())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trạng thái bài kiểm tra không hợp lệ");
         }
@@ -607,6 +718,20 @@ public class ClassroomExamService {
         exam.setShuffleQuestions(Boolean.TRUE.equals(input.shuffleQuestions()));
         exam.setOpensAt(input.openAt());
         exam.setClosesAt(input.closesAt());
+        if (input.requiresAccessCode() != null) {
+            if (Boolean.TRUE.equals(input.requiresAccessCode())) {
+                if (!"EXAM".equals(input.assessmentType())) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Chỉ bài kiểm tra (EXAM) mới được bật mã vào bài");
+                }
+                if (exam.getAccessCodeEncrypted() == null || exam.getAccessCodeEncrypted().isBlank()) {
+                    exam.setAccessCodeEncrypted(accessCodeService.encrypt(accessCodeService.generateSixDigitCode()));
+                }
+            } else {
+                exam.setAccessCodeEncrypted(null);
+            }
+        } else if (!"EXAM".equals(input.assessmentType())) {
+            exam.setAccessCodeEncrypted(null);
+        }
         exam.setVersion(exam.getVersion() + 1);
         return summary(exams.save(exam));
     }
@@ -614,7 +739,7 @@ public class ClassroomExamService {
     public ClassExamDTO.Summary updateStatus(Long classId, Long examId, ClassExamDTO.UpdateStatus input) {
         User instructor = currentUser();
         ownedClass(classId, instructor);
-        Exam exam = classExam(classId, examId);
+        Exam exam = instructorOwnedExam(classId, examId);
         if (!Set.of("ACTIVE", "ARCHIVED").contains(input.status())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trạng thái bài kiểm tra không hợp lệ");
         }
@@ -623,9 +748,102 @@ public class ClassroomExamService {
         return summary(exams.save(exam));
     }
 
-    public ClassExamDTO.AttemptView startAttempt(Long classId, Long examId) {
+    public ClassExamDTO.Summary updateAccessCode(Long classId, Long examId, ClassExamDTO.UpdateAccessCodeRequest input) {
+        User instructor = currentUser();
+        ownedClass(classId, instructor);
+        Exam exam = instructorOwnedExam(classId, examId);
+        if (input.requiresAccessCode()) {
+            if (!"EXAM".equals(exam.getAssessmentType())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Chỉ bài kiểm tra (EXAM) mới được bật mã vào bài");
+            }
+            if (
+                Boolean.TRUE.equals(input.regenerate()) || exam.getAccessCodeEncrypted() == null || exam.getAccessCodeEncrypted().isBlank()
+            ) {
+                exam.setAccessCodeEncrypted(accessCodeService.encrypt(accessCodeService.generateSixDigitCode()));
+            }
+        } else {
+            exam.setAccessCodeEncrypted(null);
+        }
+        exam.setVersion(exam.getVersion() + 1);
+        return summary(exams.save(exam));
+    }
+
+    @Transactional(readOnly = true)
+    public List<ClassExamDTO.TopicPracticeQuestion> studentTopicPracticeQuestions(Long classId, String topic) {
         User student = currentUser();
         joinedClass(classId, student);
+        String requestedTopic = topic == null ? "" : topic.trim();
+
+        List<QuestionBank> practiceBanks = questionBanks
+            .findByStudyClassId(classId)
+            .stream()
+            .filter(bank -> "PRACTICE".equalsIgnoreCase(bank.getUsageScope()))
+            .toList();
+
+        Set<String> seenKeys = new HashSet<>();
+        List<ClassExamDTO.TopicPracticeQuestion> result = new ArrayList<>();
+
+        for (QuestionBank bank : practiceBanks) {
+            List<Question> bankQuestions = questions.findByBankIdAndIsDeletedFalseOrderByCreatedAtDesc(bank.getId());
+            if (bankQuestions.isEmpty()) continue;
+
+            Map<Long, String> questionTopicMap = new HashMap<>();
+            for (QuestionKnowledgeLink link : questionKnowledgeLinks.findByBankId(bank.getId())) {
+                if (link.getKnowledgeNode() != null && link.getKnowledgeNode().getTitle() != null) {
+                    questionTopicMap.put(link.getQuestion().getId(), link.getKnowledgeNode().getTitle().trim());
+                }
+            }
+            String fallbackTopic = bank.getName() != null && !bank.getName().isBlank() ? bank.getName().trim() : "Chưa phân chủ đề";
+
+            for (Question q : bankQuestions) {
+                String resolvedTopic = questionTopicMap.getOrDefault(q.getId(), fallbackTopic);
+                if (!requestedTopic.isEmpty() && !resolvedTopic.equalsIgnoreCase(requestedTopic)) {
+                    continue;
+                }
+                if (!seenKeys.add(ParentPracticeAssignmentService.dedupeKeyFor(q))) {
+                    continue;
+                }
+                List<QuestionOption> opts = options.findByQuestionIdOrderByOrderIndexAsc(q.getId());
+                if (opts.size() < 2) continue;
+                List<String> optionTexts = new ArrayList<>(opts.size());
+                String correct = null;
+                for (QuestionOption opt : opts) {
+                    optionTexts.add(opt.getContent());
+                    if (Boolean.TRUE.equals(opt.getIsCorrect())) {
+                        correct = opt.getContent();
+                    }
+                }
+                if (correct == null) continue;
+                result.add(
+                    new ClassExamDTO.TopicPracticeQuestion(
+                        q.getId(),
+                        q.getContent(),
+                        optionTexts,
+                        correct,
+                        q.getExplanation(),
+                        resolvedTopic,
+                        q.getDifficulty(),
+                        bank.getName()
+                    )
+                );
+            }
+        }
+        return result;
+    }
+
+    public ClassExamDTO.AttemptView startAttempt(Long classId, Long examId) {
+        return startAttempt(classId, examId, null);
+    }
+
+    public ClassExamDTO.AttemptView startAttempt(Long classId, Long examId, String accessCode) {
+        User student = currentUser();
+        StudyClass classroom = joinedClass(classId, student);
+        if (classroom.getStatus() != RecordStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Lớp không còn mở lượt làm mới");
+        }
+
+        // Cùng khóa tài khoản với luồng thi course, tránh mở hai đề đồng thời.
+        users.findForPurchaseAccess(student.getId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
         // Khóa bi quan để chống tạo 2 lượt cùng lúc khi học sinh click nhanh
         Exam exam = exams
@@ -653,13 +871,17 @@ public class ClassroomExamService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bài kiểm tra chưa mở hoặc đã kết thúc");
         }
 
+        // Kiểm tra mã vào bài trước khi trả câu hỏi lượt đang làm hoặc tạo lượt mới
+        accessCodeService.verifyForStudent(student.getId(), examId, accessCode, exam.getAccessCodeEncrypted());
+        boolean monitoringAllowed = !"PRACTICE".equals(exam.getAssessmentType()) && monitoringConsent.mayMonitor(student.getId());
+
         List<ExamAttempt> previous = attempts.findByExamIdAndStudentIdOrderByStartTimeDesc(examId, student.getId());
 
         for (ExamAttempt previousAttempt : previous) {
             if (
                 "IN_PROGRESS".equals(previousAttempt.getStatus()) &&
-                previousAttempt.getDeadlineAt() != null &&
-                !now.isBefore(previousAttempt.getDeadlineAt())
+                ("LOCKED".equals(previousAttempt.getMonitoringStatus()) ||
+                    (previousAttempt.getDeadlineAt() != null && !now.isBefore(previousAttempt.getDeadlineAt())))
             ) {
                 ExamAttempt locked = attempts.findByIdForUpdate(previousAttempt.getId()).orElseThrow();
                 if ("IN_PROGRESS".equals(locked.getStatus())) {
@@ -668,10 +890,16 @@ public class ClassroomExamService {
             }
         }
 
-        // Kiểm tra xem có lượt nào đang làm dở (IN_PROGRESS) và còn trong thời hạn không
+        // Kiểm tra xem có lượt nào đang làm dở (IN_PROGRESS) và còn trong thời hạn
+        // không
         ExamAttempt attempt = previous
             .stream()
-            .filter(item -> "IN_PROGRESS".equals(item.getStatus()) && (item.getDeadlineAt() == null || item.getDeadlineAt().isAfter(now)))
+            .filter(
+                item ->
+                    "IN_PROGRESS".equals(item.getStatus()) &&
+                    !"LOCKED".equals(item.getMonitoringStatus()) &&
+                    (item.getDeadlineAt() == null || item.getDeadlineAt().isAfter(now))
+            )
             .findFirst()
             .orElse(null);
 
@@ -701,11 +929,12 @@ public class ClassroomExamService {
                     .deadlineAt(deadline)
                     .status("IN_PROGRESS")
                     .rowVersion(0L)
-                    .monitoringStatus("NONE")
+                    .monitoringStatus(monitoringAllowed ? "NONE" : ExamAttempt.MONITORING_DISABLED)
             );
         }
 
-        // Lấy danh sách câu hỏi (chỉ lấy nội dung, điểm và lựa chọn, không có đáp án đúng)
+        // Lấy danh sách câu hỏi (chỉ lấy nội dung, điểm và lựa chọn, không có đáp án
+        // đúng)
         List<ClassExamDTO.QuestionView> views = new ArrayList<>(
             examQuestions
                 .findByExamIdOrderByOrderIndexAsc(examId)
@@ -741,7 +970,16 @@ public class ClassroomExamService {
         int totalUsed = previous.contains(attempt) ? previous.size() : previous.size() + 1;
         Integer remaining = exam.getMaxAttempts() == null ? null : Math.max(0, exam.getMaxAttempts() - totalUsed);
 
-        return new ClassExamDTO.AttemptView(attempt.getId(), examId, attempt.getDeadlineAt(), views, savedAnswers, remaining);
+        return new ClassExamDTO.AttemptView(
+            attempt.getId(),
+            examId,
+            attempt.getDeadlineAt(),
+            views,
+            savedAnswers,
+            remaining,
+            "PRACTICE".equals(exam.getAssessmentType()) ? "PRACTICE" : "EXAM",
+            monitoringAllowed && !ExamAttempt.MONITORING_DISABLED.equals(attempt.getMonitoringStatus())
+        );
     }
 
     public ClassExamDTO.Result submit(Long classId, Long examId, Long attemptId, ClassExamDTO.SubmitExam input) {
@@ -761,7 +999,8 @@ public class ClassroomExamService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Lượt làm bài không còn ở trạng thái đang làm");
         }
         Instant now = Instant.now();
-        boolean expired = attempt.getDeadlineAt() == null || !now.isBefore(attempt.getDeadlineAt());
+        boolean expired =
+            "LOCKED".equals(attempt.getMonitoringStatus()) || (attempt.getDeadlineAt() != null && !now.isBefore(attempt.getDeadlineAt()));
         List<ClassExamDTO.AnswerInput> submittedAnswers = expired || input == null ? null : input.answers();
         completeAttempt(attempt, exam, submittedAnswers, expired, now);
         return studentResultView(attempt, exam);
@@ -769,6 +1008,13 @@ public class ClassroomExamService {
 
     private boolean isCompleted(ExamAttempt attempt) {
         return "SUBMITTED".equals(attempt.getStatus()) || "AUTO_SUBMITTED".equals(attempt.getStatus());
+    }
+
+    public void forceCompleteAttempt(ExamAttempt attempt) {
+        if (attempt == null || !"IN_PROGRESS".equals(attempt.getStatus())) {
+            return;
+        }
+        completeAttempt(attempt, attempt.getExam(), null, true, Instant.now());
     }
 
     private void completeAttempt(
@@ -873,16 +1119,16 @@ public class ClassroomExamService {
             .findByIdForUpdate(attemptId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lượt làm bài"));
 
-        if (attempt.getStatus().equals("SUBMITTED")) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn lưu được bản nháp vì phần thi đã hoàn thành");
-        }
         if (!Objects.equals(attempt.getExam().getId(), examId) || !Objects.equals(attempt.getStudent().getId(), student.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn lưu được bản nháp vì phần thi không phải của bạn");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lượt làm bài");
         }
-        if (attempt.getDeadlineAt().isBefore(now)) throw new ResponseStatusException(
-            HttpStatus.FORBIDDEN,
-            "Bạn lưu được bản nháp vì phần thi đã kết thúc"
-        );
+        if (
+            !"IN_PROGRESS".equals(attempt.getStatus()) ||
+            "LOCKED".equals(attempt.getMonitoringStatus()) ||
+            (attempt.getDeadlineAt() != null && !now.isBefore(attempt.getDeadlineAt()))
+        ) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Lượt làm bài đã kết thúc hoặc bị khóa");
+        }
 
         // lấy danh sách câu bộ câu hỏi
         List<ExamQuestion> examItems = examQuestions.findByExamIdOrderByOrderIndexAsc(examId);
@@ -1029,17 +1275,21 @@ public class ClassroomExamService {
         return results;
     }
 
+    static boolean isScoreReleased(ExamAttempt attempt, Exam exam, Instant now) {
+        Instant releaseAt = scoreReleaseTime(attempt, exam);
+        return attempt.getSubmittedAt() != null && attempt.getScore() != null && releaseAt != null && !now.isBefore(releaseAt);
+    }
+
+    private static Instant scoreReleaseTime(ExamAttempt attempt, Exam exam) {
+        if ("AFTER_CLOSE".equals(exam.getResultReleaseMode())) return exam.getClosesAt();
+        if (exam.getResultReleaseMode() == null || "IMMEDIATE".equals(exam.getResultReleaseMode())) return attempt.getSubmittedAt();
+        return null;
+    }
+
     private ClassExamDTO.Result studentResultView(ExamAttempt attempt, Exam exam) {
         Instant now = Instant.now();
-        Instant resultAvailableAt = switch (exam.getResultReleaseMode()) {
-            case "IMMEDIATE" -> attempt.getSubmittedAt();
-            case "AFTER_CLOSE" -> exam.getClosesAt();
-            default -> throw new ResponseStatusException(HttpStatus.CONFLICT, "Cấu hình công bố điểm không hợp lệ");
-        };
-        if (resultAvailableAt == null) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Bài thi chưa có thời điểm công bố điểm");
-        }
-        boolean scoreVisible = !now.isBefore(resultAvailableAt);
+        Instant resultAvailableAt = scoreReleaseTime(attempt, exam);
+        boolean scoreVisible = isScoreReleased(attempt, exam, now);
         Instant answersAvailableAt = switch (exam.getAnswerReleaseMode()) {
             case "AFTER_SUBMIT" -> attempt.getSubmittedAt();
             case "AFTER_CLOSE" -> exam.getClosesAt();
@@ -1056,16 +1306,34 @@ public class ClassroomExamService {
             attempt.getSubmittedAt(),
             resultAvailableAt,
             answersAvailableAt,
-            feedback
+            feedback,
+            scoreVisible ? attempt.getInstructorFeedback() : null
         );
     }
 
     private List<ClassExamDTO.Feedback> buildStudentFeedback(ExamAttempt attempt) {
-        return answers
-            .findByAttemptId(attempt.getId())
+        List<ExamAnswer> attemptAnswers = answers.findByAttemptId(attempt.getId());
+        List<Long> questionIds = attemptAnswers
+            .stream()
+            .map(a -> a.getQuestion().getId())
+            .distinct()
+            .toList();
+        Map<Long, String> topicByQuestion = new HashMap<>();
+        if (!questionIds.isEmpty()) {
+            List<QuestionKnowledgeLink> links = questionKnowledgeLinks.findByQuestionIdInWithNode(questionIds);
+            if (links != null) {
+                for (QuestionKnowledgeLink link : links) {
+                    if (link.getQuestion() != null && link.getKnowledgeNode() != null && link.getKnowledgeNode().getTitle() != null) {
+                        topicByQuestion.putIfAbsent(link.getQuestion().getId(), link.getKnowledgeNode().getTitle());
+                    }
+                }
+            }
+        }
+        return attemptAnswers
             .stream()
             .map(answer -> {
-                List<QuestionOption> choices = options.findByQuestionIdOrderByOrderIndexAsc(answer.getQuestion().getId());
+                Question q = answer.getQuestion();
+                List<QuestionOption> choices = options.findByQuestionIdOrderByOrderIndexAsc(q.getId());
                 String correct = choices
                     .stream()
                     .filter(option -> Boolean.TRUE.equals(option.getIsCorrect()))
@@ -1073,13 +1341,15 @@ public class ClassroomExamService {
                     .findFirst()
                     .orElse("");
                 return new ClassExamDTO.Feedback(
-                    answer.getQuestion().getId(),
-                    answer.getQuestion().getContent(),
+                    q.getId(),
+                    q.getContent(),
                     answer.getOption() == null ? null : answer.getOption().getContent(),
                     correct,
                     Boolean.TRUE.equals(answer.getIsCorrect()),
-                    answer.getQuestion().getExplanation(),
-                    choices.stream().map(QuestionOption::getContent).toList()
+                    q.getExplanation(),
+                    choices.stream().map(QuestionOption::getContent).toList(),
+                    topicByQuestion.get(q.getId()),
+                    q.getDifficulty()
                 );
             })
             .toList();
@@ -1088,7 +1358,11 @@ public class ClassroomExamService {
     @Transactional(readOnly = true)
     public ClassExamDTO.Progress progress(Long classId) {
         ownedClass(classId, currentUser());
-        List<Exam> classExams = exams.findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(classId);
+        List<Exam> classExams = exams
+            .findByStudyClassIdAndIsDeletedFalseOrderByCreatedAtDesc(classId)
+            .stream()
+            .filter(exam -> !isParentAssignedExam(exam))
+            .toList();
         List<ExamAttempt> submitted = attempts.findByExamStudyClassIdAndStatusIn(classId, List.of("SUBMITTED", "AUTO_SUBMITTED"));
         List<ClassExamDTO.StudentProgress> students = members
             .findByStudyClassIdOrderByRequestedAtAsc(classId)
@@ -1124,32 +1398,7 @@ public class ClassroomExamService {
                           .map(ExamAttempt::getScore)
                           .reduce(BigDecimal.ZERO, BigDecimal::add)
                           .divide(BigDecimal.valueOf(latest.size()), 2, RoundingMode.HALF_UP);
-                List<ClassExamDTO.Mistake> mistakes = latest
-                    .values()
-                    .stream()
-                    .flatMap(attempt ->
-                        answers
-                            .findByAttemptId(attempt.getId())
-                            .stream()
-                            .filter(answer -> !Boolean.TRUE.equals(answer.getIsCorrect()))
-                            .map(answer ->
-                                new ClassExamDTO.Mistake(
-                                    attempt.getExam().getId(),
-                                    attempt.getExam().getTitle(),
-                                    answer.getQuestion().getContent(),
-                                    answer.getOption() == null ? null : answer.getOption().getContent(),
-                                    options
-                                        .findByQuestionIdOrderByOrderIndexAsc(answer.getQuestion().getId())
-                                        .stream()
-                                        .filter(option -> Boolean.TRUE.equals(option.getIsCorrect()))
-                                        .map(QuestionOption::getContent)
-                                        .findFirst()
-                                        .orElse(""),
-                                    answer.getQuestion().getExplanation()
-                                )
-                            )
-                    )
-                    .toList();
+                List<ClassExamDTO.WeakTopic> weakTopics = summarizeWeakTopics(classId, latest.values());
                 String name = (
                     (student.getFirstName() == null ? "" : student.getFirstName()) +
                     " " +
@@ -1165,8 +1414,9 @@ public class ClassroomExamService {
                     latest.size(),
                     assigned,
                     average,
-                    mistakes.size(),
-                    mistakes
+                    weakTopics,
+                    member.getInstructorRemark(),
+                    member.getRemarkUpdatedAt()
                 );
             })
             .toList();
@@ -1182,5 +1432,56 @@ public class ClassroomExamService {
                   .reduce(BigDecimal.ZERO, BigDecimal::add)
                   .divide(BigDecimal.valueOf(completedStudents.size()), 2, RoundingMode.HALF_UP);
         return new ClassExamDTO.Progress(students, classAverage, classExams.size());
+    }
+
+    private List<ClassExamDTO.WeakTopic> summarizeWeakTopics(Long classId, Collection<ExamAttempt> latest) {
+        if (latest.isEmpty()) return List.of();
+        var gradedAnswers = answers
+            .findWithQuestionByAttemptIds(latest.stream().map(ExamAttempt::getId).toList())
+            .stream()
+            .filter(answer -> answer.getIsCorrect() != null)
+            .toList();
+        if (gradedAnswers.isEmpty()) return List.of();
+
+        var questionIds = gradedAnswers
+            .stream()
+            .map(answer -> answer.getQuestion().getId())
+            .distinct()
+            .toList();
+        Map<Long, KnowledgeNode> topicByQuestion = new HashMap<>();
+        for (var link : questionKnowledgeLinks.findByQuestionIdInWithNode(questionIds)) {
+            var node = link.getKnowledgeNode();
+            if (node == null || node.getTitle() == null || node.getTitle().isBlank()) continue;
+            if (node.getStudyClass() != null && !Objects.equals(node.getStudyClass().getId(), classId)) continue;
+            topicByQuestion.merge(link.getQuestion().getId(), node, (first, second) -> {
+                if ((first.getStudyClass() == null) != (second.getStudyClass() == null)) {
+                    return first.getStudyClass() == null ? second : first;
+                }
+                return first.getId() <= second.getId() ? first : second;
+            });
+        }
+        Map<String, ClassExamDTO.WeakTopic> totals = new HashMap<>();
+        for (var answer : gradedAnswers) {
+            var node = topicByQuestion.get(answer.getQuestion().getId());
+            if (node == null) continue;
+            String title = node.getTitle().strip();
+            totals.compute(title.toLowerCase(Locale.ROOT), (key, previous) ->
+                new ClassExamDTO.WeakTopic(
+                    previous == null ? title : previous.topic(),
+                    (previous == null ? 0 : previous.correctCount()) + (Boolean.TRUE.equals(answer.getIsCorrect()) ? 1 : 0),
+                    (previous == null ? 0 : previous.totalCount()) + 1
+                )
+            );
+        }
+        return totals
+            .values()
+            .stream()
+            .filter(topic -> 5L * topic.correctCount() < 3L * topic.totalCount())
+            .sorted(
+                Comparator.comparingDouble(
+                    (ClassExamDTO.WeakTopic topic) -> (double) topic.correctCount() / topic.totalCount()
+                ).thenComparing(ClassExamDTO.WeakTopic::topic)
+            )
+            .toList();
     }
 }

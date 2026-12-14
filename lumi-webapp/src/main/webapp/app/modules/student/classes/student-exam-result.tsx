@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { MathText } from 'app/shared/components/math-text';
 import { classroomError } from 'app/shared/util/classroom-api';
 import { getStudentExamResult, getStudentExams, type ExamResult } from 'app/shared/util/class-exam-api';
 import '../classroom.scss';
@@ -75,6 +76,12 @@ export const StudentExamResult: React.FC = () => {
             </div>
           )}
 
+          {result.instructorFeedback && (
+            <div className="exam-release-note" role="region" aria-label="Nhận xét của giáo viên">
+              <strong>Nhận xét của giáo viên:</strong> {result.instructorFeedback}
+            </div>
+          )}
+
           <section className="exam-answer-section" aria-labelledby="exam-answer-heading">
             <div className="exam-answer-heading">
               <div>
@@ -115,20 +122,26 @@ export const StudentExamResult: React.FC = () => {
                   <span>CÂU {String(index + 1).padStart(2, '0')}</span>
                   <span>{item.isCorrect ? '✓ Chính xác' : item.selected === null ? '○ Bỏ trống' : '× Chưa đúng'}</span>
                 </div>
-                <h3>{item.question}</h3>
+                <h3>
+                  <MathText>{item.question}</MathText>
+                </h3>
                 <div className="exam-answer-comparison">
                   <div>
                     <small>Bạn đã chọn</small>
-                    <strong>{item.selected ?? 'Chưa trả lời'}</strong>
+                    <strong>
+                      <MathText>{item.selected ?? 'Chưa trả lời'}</MathText>
+                    </strong>
                   </div>
                   <div>
                     <small>Đáp án đúng</small>
-                    <strong>{item.correct}</strong>
+                    <strong>
+                      <MathText>{item.correct}</MathText>
+                    </strong>
                   </div>
                 </div>
                 {item.explanation && (
                   <p className="exam-answer-explanation">
-                    <b>Giải thích:</b> {item.explanation}
+                    <b>Giải thích:</b> <MathText>{item.explanation}</MathText>
                   </p>
                 )}
               </article>

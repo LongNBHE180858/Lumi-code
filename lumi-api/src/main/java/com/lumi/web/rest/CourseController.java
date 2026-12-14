@@ -7,6 +7,7 @@ import com.lumi.service.dto.CourseBrowseResponse;
 import com.lumi.service.dto.CourseCheckoutDTO;
 import com.lumi.service.dto.CourseOverviewResponse;
 import com.lumi.service.dto.CourseReviewsResponse;
+import com.lumi.service.storage.CourseObjectStorage.Access;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
@@ -70,6 +71,12 @@ public class CourseController {
             .data(service.overview(id))
             .build();
 
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
+    }
+
+    @GetMapping("/{id}/intro-video/playback")
+    public ResponseEntity<APIResponse<Access>> introVideoPlayback(@PathVariable("id") Long id) {
+        var response = APIResponse.<Access>builder().code(1000).status(HttpStatus.OK.value()).data(service.introVideoPlayback(id)).build();
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
     }
 

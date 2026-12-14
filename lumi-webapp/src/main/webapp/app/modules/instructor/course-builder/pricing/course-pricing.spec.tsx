@@ -6,8 +6,12 @@ import axios from 'axios';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import reducer, { createDraft, getCourseBuilder, type IBuilderAggregate } from '../course-builder.reducer';
 import CoursePricing, { type PricingNavigation } from './course-pricing';
+import { courseCommissionApi } from 'app/shared/util/course-commission-api';
 
 vi.mock('axios', () => ({ default: { get: vi.fn(), put: vi.fn() } }));
+vi.mock('app/shared/util/course-commission-api', () => ({
+  courseCommissionApi: { get: vi.fn() },
+}));
 vi.mock('react-toastify', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 const data = (): IBuilderAggregate => ({
   course: {
@@ -38,7 +42,17 @@ const setup = (initial = data()) => {
   );
   return { store, onNext, onBack, navigationRef };
 };
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+  vi.clearAllMocks();
+  vi.mocked(courseCommissionApi.get).mockResolvedValue({
+    data: {
+      lumiPercent: 20,
+      instructorPercent: 80,
+      maxLumiPercent: 93,
+      taxRates: { instructorVatPercent: 5, instructorPitPercent: 2, lumiVatPercent: 8 },
+    },
+  } as never);
+});
 afterEach(cleanup);
 
 it('loads saved pricing and real summary, with legacy DAY fallback', () => {
@@ -213,4 +227,63 @@ it.each(['', '-1', '0', '1.5', '366'])('does not save invalid access duration %j
   fireEvent.change(screen.getByLabelText('Thời gian truy cập *'), { target: { value } });
   fireEvent.submit(document.getElementById('course-pricing-form')!);
   expect(axios.put).not.toHaveBeenCalled();
+});
+
+it('displays real-time revenue preview and opens revenue split modal with 5% VAT and 2% PIT withholding', async () => {
+  setup();
+  const priceInput = screen.getByLabelText(/Học phí trọn khóa/);
+  fireEvent.change(priceInput, { target: { value: '50000' } });
+
+  expect(await screen.findByText('Doanh thu dự kiến nhận vào ví:')).toBeTruthy();
+  expect(screen.getByText('36.500 ₫')).toBeTruthy();
+  expect(screen.getByText('(Phí LUMI 20% đã gồm VAT; LUMI giữ thuế giảng viên để nộp thay)')).toBeTruthy();
+
+  const detailsButton = screen.getByRole('button', { name: /Xem chi tiết phân chia/ });
+  fireEvent.click(detailsButton);
+
+  const modal = await screen.findByRole('dialog');
+  expect(within(modal).getByText('Chi tiết phân chia doanh thu')).toBeTruthy();
+  expect(within(modal).getByText(/50\.000 ₫/)).toBeTruthy();
+  expect(within(modal).getByText(/- 2\.500 ₫/)).toBeTruthy();
+  expect(within(modal).getByText(/- 1\.000 ₫/)).toBeTruthy();
+  expect(within(modal).getByText(/40\.000 ₫/)).toBeTruthy();
+  expect(within(modal).getByText(/- 10\.000 ₫/)).toBeTruthy();
+  expect(within(modal).getByText(/\+ 36\.500 ₫/)).toBeTruthy();
+
+  fireEvent.click(within(modal).getByRole('button', { name: 'Đã hiểu' }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+});
+
+it('uses a decimal commission configured by admin in the revenue preview', async () => {
+  vi.mocked(courseCommissionApi.get).mockResolvedValueOnce({
+    data: {
+      lumiPercent: 20.5,
+      instructorPercent: 79.5,
+      maxLumiPercent: 93,
+      taxRates: { instructorVatPercent: 5, instructorPitPercent: 2, lumiVatPercent: 8 },
+    },
+  } as never);
+  setup();
+  fireEvent.change(screen.getByLabelText(/Học phí trọn khóa/), { target: { value: '50000' } });
+  expect(await screen.findByText('36.250 ₫')).toBeTruthy();
+  expect(screen.getByText('(Phí LUMI 20.5% đã gồm VAT; LUMI giữ thuế giảng viên để nộp thay)')).toBeTruthy();
+});
+
+it('uses configured tax rates in the revenue preview', async () => {
+  vi.mocked(courseCommissionApi.get).mockResolvedValueOnce({
+    data: {
+      lumiPercent: 20,
+      instructorPercent: 80,
+      maxLumiPercent: 91,
+      taxRates: { instructorVatPercent: 6, instructorPitPercent: 3, lumiVatPercent: 10 },
+    },
+  } as never);
+  setup();
+  fireEvent.change(screen.getByLabelText(/Học phí trọn khóa/), { target: { value: '50000' } });
+  expect(await screen.findByText('35.500 ₫')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /Xem chi tiết phân chia/ }));
+  const modal = await screen.findByRole('dialog');
+  expect(within(modal).getByText('Thuế GTGT giảng viên LUMI giữ (6%):')).toBeTruthy();
+  expect(within(modal).getByText('Thuế TNCN giảng viên LUMI giữ (3%):')).toBeTruthy();
+  expect(within(modal).getByText('Trong phí LUMI: doanh thu / VAT (10%):')).toBeTruthy();
 });

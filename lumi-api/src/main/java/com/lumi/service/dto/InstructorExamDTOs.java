@@ -23,7 +23,9 @@ public final class InstructorExamDTOs {
         @DecimalMin("0.0") BigDecimal score,
         Integer orderIndex,
         @NotEmpty List<@Valid OptionInput> options,
-        List<QuestionInput> similarQuestions
+        List<QuestionInput> similarQuestions,
+        Long knowledgeNodeId,
+        List<Long> knowledgeNodeIds
     ) {
         public QuestionInput(
             Long id,
@@ -35,7 +37,36 @@ public final class InstructorExamDTOs {
             Integer orderIndex,
             List<OptionInput> options
         ) {
-            this(id, content, type, difficulty, explanation, score, orderIndex, options, null);
+            this(id, content, type, difficulty, explanation, score, orderIndex, options, null, null, null);
+        }
+
+        public QuestionInput(
+            Long id,
+            String content,
+            String type,
+            Object difficulty,
+            String explanation,
+            BigDecimal score,
+            Integer orderIndex,
+            List<OptionInput> options,
+            List<QuestionInput> similarQuestions
+        ) {
+            this(id, content, type, difficulty, explanation, score, orderIndex, options, similarQuestions, null, null);
+        }
+
+        public QuestionInput(
+            Long id,
+            String content,
+            String type,
+            Object difficulty,
+            String explanation,
+            BigDecimal score,
+            Integer orderIndex,
+            List<OptionInput> options,
+            List<QuestionInput> similarQuestions,
+            Long knowledgeNodeId
+        ) {
+            this(id, content, type, difficulty, explanation, score, orderIndex, options, similarQuestions, knowledgeNodeId, null);
         }
 
         public Integer getNumericDifficulty() {
@@ -67,7 +98,11 @@ public final class InstructorExamDTOs {
         BigDecimal score,
         Integer orderIndex,
         List<OptionDTO> options,
-        List<QuestionDetailDTO> similarQuestions
+        List<QuestionDetailDTO> similarQuestions,
+        Long knowledgeNodeId,
+        String knowledgeNodeTitle,
+        List<Long> knowledgeNodeIds,
+        List<KnowledgeLinkRef> knowledgeNodes
     ) {
         public QuestionDetailDTO(
             Long id,
@@ -79,7 +114,65 @@ public final class InstructorExamDTOs {
             Integer orderIndex,
             List<OptionDTO> options
         ) {
-            this(id, content, type, difficulty, explanation, score, orderIndex, options, List.of());
+            this(id, content, type, difficulty, explanation, score, orderIndex, options, List.of(), null, null, List.of(), List.of());
+        }
+
+        public QuestionDetailDTO(
+            Long id,
+            String content,
+            String type,
+            Integer difficulty,
+            String explanation,
+            BigDecimal score,
+            Integer orderIndex,
+            List<OptionDTO> options,
+            List<QuestionDetailDTO> similarQuestions
+        ) {
+            this(
+                id,
+                content,
+                type,
+                difficulty,
+                explanation,
+                score,
+                orderIndex,
+                options,
+                similarQuestions,
+                null,
+                null,
+                List.of(),
+                List.of()
+            );
+        }
+
+        public QuestionDetailDTO(
+            Long id,
+            String content,
+            String type,
+            Integer difficulty,
+            String explanation,
+            BigDecimal score,
+            Integer orderIndex,
+            List<OptionDTO> options,
+            List<QuestionDetailDTO> similarQuestions,
+            Long knowledgeNodeId,
+            String knowledgeNodeTitle
+        ) {
+            this(
+                id,
+                content,
+                type,
+                difficulty,
+                explanation,
+                score,
+                orderIndex,
+                options,
+                similarQuestions,
+                knowledgeNodeId,
+                knowledgeNodeTitle,
+                knowledgeNodeId != null ? List.of(knowledgeNodeId) : List.of(),
+                knowledgeNodeId != null ? List.of(new KnowledgeLinkRef(knowledgeNodeId, knowledgeNodeTitle)) : List.of()
+            );
         }
     }
 

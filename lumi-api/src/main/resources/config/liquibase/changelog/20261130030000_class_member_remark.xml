@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261130030000-1" author="lumi">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="class_members" columnName="instructor_remark"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="class_members">
+            <column name="instructor_remark" type="varchar(2000)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="20261130030000-2" author="lumi">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="class_members" columnName="remark_updated_at"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="class_members">
+            <column name="remark_updated_at" type="timestamp"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

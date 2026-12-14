@@ -44,6 +44,29 @@ $profile-border: rgba(220, 235, 246, 0.7);
   }
 }
 
+.profile-avatar-editor {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+
+  img {
+    object-fit: cover;
+    image-orientation: none;
+  }
+
+  .profile-field-error {
+    margin: 0;
+    color: var(--bs-danger-text-emphasis);
+  }
+}
+
+.profile-avatar-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .profile-edit-section-title {
   font-size: 18px;
   font-weight: 800;

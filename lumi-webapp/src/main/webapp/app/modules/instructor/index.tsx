@@ -6,6 +6,8 @@ import { CourseList } from './courses/course-list';
 import { CourseBuilder } from './course-builder/course-builder';
 import { ClassList } from './classes/class-list';
 import InstructorClassroom from './classes/instructor-classroom';
+import { InstructorAssignmentPage } from './classes/instructor-assignments';
+import InstructorExamMonitoringPage from './classes/instructor-exam-monitoring';
 import InstructorFinance from 'app/modules/finance/instructor-finance';
 
 const InstructorRoutes = () => (
@@ -16,6 +18,10 @@ const InstructorRoutes = () => (
       <Route path="courses" element={<CourseList />} />
       <Route path="classes" element={<ClassList />} />
       <Route path="classes/:id" element={<InstructorClassroom />} />
+      <Route path="classes/:id/assignments/new" element={<InstructorAssignmentPage mode="new" />} />
+      <Route path="classes/:id/assignments/:assignmentId/edit" element={<InstructorAssignmentPage mode="edit" />} />
+      <Route path="classes/:id/assignments/:assignmentId" element={<InstructorAssignmentPage mode="review" />} />
+      <Route path="classes/:id/exams/:examId/monitoring" element={<InstructorExamMonitoringPage />} />
       <Route path="wallet" element={<InstructorFinance />} />
 
       {/* Dùng chung builder để giữ form khi draft mới nhận được ID. */}

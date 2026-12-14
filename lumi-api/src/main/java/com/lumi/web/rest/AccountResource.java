@@ -4,9 +4,11 @@ import com.lumi.domain.User;
 import com.lumi.repository.UserRepository;
 import com.lumi.security.SecurityUtils;
 import com.lumi.service.MailService;
+import com.lumi.service.ProfileAvatarService;
 import com.lumi.service.UserService;
 import com.lumi.service.dto.AdminUserDTO;
 import com.lumi.service.dto.PasswordChangeDTO;
+import com.lumi.service.dto.auth.session.UserSessionDTO;
 import com.lumi.web.rest.errors.*;
 import com.lumi.web.rest.vm.KeyAndPasswordVM;
 import com.lumi.web.rest.vm.ManagedUserVM;
@@ -18,6 +20,7 @@ import java.util.*;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -51,6 +54,7 @@ public class AccountResource {
     private final PasswordEncoder passwordEncoder;
 
     private final com.lumi.service.IAuthService authService;
+    private final ProfileAvatarService avatars;
 
     //dáccascd
     public AccountResource(
@@ -58,13 +62,15 @@ public class AccountResource {
         UserService userService,
         MailService mailService,
         PasswordEncoder passwordEncoder,
-        com.lumi.service.IAuthService authService
+        com.lumi.service.IAuthService authService,
+        ProfileAvatarService avatars
     ) {
         this.userRepository = userRepository;
         this.userService = userService;
         this.mailService = mailService;
         this.passwordEncoder = passwordEncoder;
         this.authService = authService;
+        this.avatars = avatars;
     }
 
     /**
@@ -105,12 +111,12 @@ public class AccountResource {
      * @throws RuntimeException {@code 500 (Internal Server Error)} if the user couldn't be returned.
      */
     @GetMapping("/account")
-    public AdminUserDTO getAccount() {
+    public ResponseEntity<AdminUserDTO> getAccount() {
         LOG.debug("REST request to get account");
-        return userService
-            .getUserWithAuthorities()
-            .map(AdminUserDTO::new)
-            .orElseThrow(() -> new AccountResourceException("User could not be found"));
+        User user = userService.getUserWithAuthorities().orElseThrow(() -> new AccountResourceException("User could not be found"));
+        var account = new AdminUserDTO(user);
+        account.setImageUrl(avatars.displayUrl(user));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(account);
     }
 
     /**
@@ -134,13 +140,7 @@ public class AccountResource {
         if (user.isEmpty()) {
             throw new AccountResourceException("User could not be found");
         }
-        userService.updateUser(
-            userDTO.getFirstName(),
-            userDTO.getLastName(),
-            userDTO.getEmail(),
-            userDTO.getLangKey(),
-            userDTO.getImageUrl()
-        );
+        userService.updateUser(userDTO.getFirstName(), userDTO.getLastName(), userDTO.getEmail(), userDTO.getLangKey());
     }
 
     /**
@@ -199,7 +199,7 @@ public class AccountResource {
     }
 
     @GetMapping("/account/sessions")
-    public java.util.List<com.lumi.service.dto.auth.session.UserSessionDTO> getCurrentUserSessions() {
+    public java.util.List<UserSessionDTO> getCurrentUserSessions() {
         LOG.debug("REST request to get sessions of current user from /api/account/sessions");
         return authService.getCurrentUserSessions();
     }

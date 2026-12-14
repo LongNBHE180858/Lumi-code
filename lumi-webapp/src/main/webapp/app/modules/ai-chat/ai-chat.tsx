@@ -7,6 +7,7 @@ import remarkMath from 'remark-math';
 import remarkGfm from 'remark-gfm';
 import rehypeKatex from 'rehype-katex';
 import useAiChat from './use-ai-chat';
+import { MAX_QUESTION_CHARACTERS, citationPage } from './ai-chat.api';
 
 const suggestions = [
   ['Toán', 'Phương trình bậc nhất hai ẩn là gì?'],
@@ -143,7 +144,7 @@ export default function AiChat() {
                   {message.citations.map(source => (
                     <div key={`${source.sourceNumber}-${source.chunkId}`}>
                       [{source.sourceNumber}] {source.documentTitle}
-                      {source.pageNumber != null ? ` · Trang ${source.pageNumber}` : ''}
+                      {citationPage(source)}
                     </div>
                   ))}
                 </aside>
@@ -200,6 +201,7 @@ export default function AiChat() {
             rows={2}
             placeholder="Nhập câu hỏi của bạn…"
             value={draft}
+            maxLength={MAX_QUESTION_CHARACTERS}
             disabled={sending}
             aria-describedby="ai-chat-hint ai-chat-disclaimer"
             onChange={event => remember(event.target.value)}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20261130000000-1" author="lumi">
+        <validCheckSum>ANY</validCheckSum>
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="student_knowledge_progress" columnName="bayesian_mastery_score"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="student_knowledge_progress">
+            <column name="bayesian_mastery_score" type="decimal(21,2)" remarks="Điểm thành thạo làm mượt Bayes (50/35/15, m=5, C=0.5) phục vụ AI phân tích">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="20261130000000-2" author="lumi">
+        <sql>
+            ALTER TABLE student_knowledge_progress DROP COLUMN IF EXISTS easy_count;
+            ALTER TABLE student_knowledge_progress DROP COLUMN IF EXISTS medium_count;
+            ALTER TABLE student_knowledge_progress DROP COLUMN IF EXISTS hard_count;
+            ALTER TABLE student_knowledge_progress DROP COLUMN IF EXISTS easy_credit;
+            ALTER TABLE student_knowledge_progress DROP COLUMN IF EXISTS medium_credit;
+            ALTER TABLE student_knowledge_progress DROP COLUMN IF EXISTS hard_credit;
+        </sql>
+    </changeSet>
+</databaseChangeLog>

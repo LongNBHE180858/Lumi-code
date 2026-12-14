@@ -784,3 +784,264 @@ $purchase-background: #f3faff;
     }
   }
 }
+
+// Biên nhận kiểu tờ chứng từ, cùng bố cục với email paymentReceiptEmail.html.
+.lumi-payment-receipt {
+  .receipt-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto 16px;
+    .payment-secondary-button {
+      width: auto;
+      padding: 8px 18px;
+    }
+  }
+  .receipt-paper {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 44px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-top: 4px solid $purchase-primary;
+    box-shadow: 0 6px 20px rgba(16, 43, 89, 0.08);
+    color: #1f2937;
+    font-size: 14px;
+  }
+  .receipt-paper-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    strong {
+      display: block;
+      color: $purchase-text;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+    span {
+      color: #6b7280;
+      font-size: 12px;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 2px 8px;
+      text-align: right;
+    }
+    dt {
+      color: #6b7280;
+      font-weight: 400;
+    }
+  }
+  .receipt-title {
+    margin: 28px 0 24px;
+    text-align: center;
+    color: $purchase-text;
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  .receipt-parties {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 6px 12px;
+    dt {
+      color: #6b7280;
+      font-weight: 400;
+    }
+    dd {
+      font-weight: 600;
+    }
+  }
+  .receipt-items {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    th,
+    td {
+      padding: 10px 8px;
+      border: 1px solid #d1d5db;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f6f9;
+      font-weight: 600;
+    }
+    small {
+      display: block;
+      margin-top: 4px;
+      color: #6b7280;
+    }
+  }
+  .receipt-number {
+    width: 44px;
+    text-align: center;
+  }
+  .receipt-money {
+    width: 140px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .receipt-totals {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 4px 0;
+    margin-top: 12px;
+    text-align: right;
+    dt {
+      padding-right: 8px;
+      color: #6b7280;
+      font-weight: 400;
+    }
+    dd {
+      padding-right: 8px;
+    }
+    .receipt-grand {
+      padding-top: 8px;
+      border-top: 2px solid $purchase-text;
+      color: #1f2937;
+      font-size: 16px;
+      font-weight: 800;
+    }
+  }
+  .receipt-words {
+    margin-top: 16px;
+  }
+  .receipt-stamp {
+    width: fit-content;
+    margin: 24px 0 0 auto;
+    padding: 8px 16px;
+    border: 2px solid #1f9d55;
+    border-radius: 4px;
+    color: #1f9d55;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+    transform: rotate(-3deg);
+    small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+  }
+  .receipt-note {
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px dashed #d1d5db;
+    color: #6b7280;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lumi-payment-receipt .receipt-paper {
+    padding: 24px 18px;
+  }
+  .lumi-payment-receipt .receipt-paper-head {
+    flex-direction: column;
+    dl {
+      text-align: left;
+    }
+  }
+}
+
+.lumi-purchase-history {
+  // Bảng nằm thẳng trong panel, không thêm viền thứ hai.
+  .history-table-wrap {
+    overflow-x: auto;
+  }
+  .history-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid $purchase-border;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: $purchase-muted;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .history-amount {
+      text-align: right;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+  .history-status {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e8f1f8;
+    color: $purchase-secondary;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .history-status-paid {
+    background: #e9f8ed;
+    color: #27814b;
+  }
+  .history-status-refunded {
+    background: #e6f5ff;
+    color: #1681b8;
+  }
+  .history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    white-space: nowrap;
+  }
+  .history-empty {
+    display: grid;
+    gap: 8px;
+  }
+  .history-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    > div {
+      display: flex;
+      gap: 8px;
+    }
+    .payment-secondary-button {
+      width: auto;
+      padding: 8px 16px;
+      &:disabled {
+        cursor: not-allowed;
+        color: $purchase-muted;
+      }
+    }
+  }
+}
+
+// Chỉ in tờ biên nhận: ẩn thanh điều hướng, footer, thanh công cụ và nền trang.
+@media print {
+  body:has(.lumi-payment-receipt) {
+    #app-header,
+    .footer-container,
+    .receipt-toolbar,
+    .purchase-feedback {
+      display: none !important;
+    }
+    .lumi-payment-receipt {
+      min-height: 0;
+      background: #fff;
+    }
+    .receipt-paper {
+      max-width: none;
+      box-shadow: none;
+    }
+  }
+}

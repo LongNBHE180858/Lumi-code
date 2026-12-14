@@ -3,18 +3,20 @@
   "sourcePageMarkers": 123,
   "unitFiles": 39,
   "lessonFiles": 17,
-  "chunkCount": 376,
+  "chunkCount": 355,
   "contentTypes": {
     "introduction": 22,
-    "concept": 51,
+    "concept": 50,
     "example": 94,
     "practice": 5,
     "application": 17,
-    "exercise": 169,
+    "exercise": 114,
     "activity": 7,
     "supplement": 5,
+    "definition": 9,
     "discussion": 4,
-    "challenge": 2
+    "challenge": 2,
+    "glossary": 26
   },
   "correctionEntries": 468,
   "correctionOccurrences": 490,
@@ -30,19 +32,7 @@
   "maxChunkCharacters": 2774,
   "oversizedChunks": [],
   "validation": "PASS",
-  "checks": [
-    "PDF checksum",
-    "Raw OCR checksum",
-    "123 ordered page markers",
-    "17 lesson files",
-    "All teaching-content lines covered",
-    "Sample chunk fields preserved",
-    "Global consecutive chunkIndex",
-    "Source ranges reconstruct chunkText exactly",
-    "Image files exist",
-    "Balanced cases environments",
-    "Intentional-error discussions keep their follow-up question"
-  ],
+  "pdfChecksumChecked": true,
   "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
   "pdfComparisonPages": [
     4,
@@ -111,9 +101,9 @@
       "title": "Luyện tập chung — Chương I",
       "lessonNumber": null,
       "chapterNumber": 1,
-      "chunkCount": 8,
+      "chunkCount": 6,
       "firstChunkIndex": 38,
-      "lastChunkIndex": 45
+      "lastChunkIndex": 43
     },
     {
       "file": "bai-03.chunks.json",
@@ -121,17 +111,17 @@
       "lessonNumber": 3,
       "chapterNumber": 1,
       "chunkCount": 7,
-      "firstChunkIndex": 46,
-      "lastChunkIndex": 52
+      "firstChunkIndex": 44,
+      "lastChunkIndex": 50
     },
     {
       "file": "chuong-01-bai-tap.chunks.json",
       "title": "Bài tập cuối chương I",
       "lessonNumber": null,
       "chapterNumber": 1,
-      "chunkCount": 10,
-      "firstChunkIndex": 53,
-      "lastChunkIndex": 62
+      "chunkCount": 8,
+      "firstChunkIndex": 51,
+      "lastChunkIndex": 58
     },
     {
       "file": "chuong-02-mo-dau.chunks.json",
@@ -139,53 +129,53 @@
       "lessonNumber": null,
       "chapterNumber": 2,
       "chunkCount": 1,
-      "firstChunkIndex": 63,
-      "lastChunkIndex": 63
+      "firstChunkIndex": 59,
+      "lastChunkIndex": 59
     },
     {
       "file": "bai-04.chunks.json",
       "title": "Phương trình quy về phương trình bậc nhất một ẩn",
       "lessonNumber": 4,
       "chapterNumber": 2,
-      "chunkCount": 14,
-      "firstChunkIndex": 64,
-      "lastChunkIndex": 77
+      "chunkCount": 12,
+      "firstChunkIndex": 60,
+      "lastChunkIndex": 71
     },
     {
       "file": "bai-05.chunks.json",
       "title": "Bất đẳng thức và tính chất",
       "lessonNumber": 5,
       "chapterNumber": 2,
-      "chunkCount": 20,
-      "firstChunkIndex": 78,
-      "lastChunkIndex": 97
+      "chunkCount": 16,
+      "firstChunkIndex": 72,
+      "lastChunkIndex": 87
     },
     {
       "file": "chuong-02-luyen-tap-chung.chunks.json",
       "title": "Luyện tập chung — Chương II",
       "lessonNumber": null,
       "chapterNumber": 2,
-      "chunkCount": 7,
-      "firstChunkIndex": 98,
-      "lastChunkIndex": 104
+      "chunkCount": 5,
+      "firstChunkIndex": 88,
+      "lastChunkIndex": 92
     },
     {
       "file": "bai-06.chunks.json",
       "title": "Bất phương trình bậc nhất một ẩn",
       "lessonNumber": 6,
       "chapterNumber": 2,
-      "chunkCount": 16,
-      "firstChunkIndex": 105,
-      "lastChunkIndex": 120
+      "chunkCount": 15,
+      "firstChunkIndex": 93,
+      "lastChunkIndex": 107
     },
     {
       "file": "chuong-02-bai-tap.chunks.json",
       "title": "Bài tập cuối chương II",
       "lessonNumber": null,
       "chapterNumber": 2,
-      "chunkCount": 12,
-      "firstChunkIndex": 121,
-      "lastChunkIndex": 132
+      "chunkCount": 6,
+      "firstChunkIndex": 108,
+      "lastChunkIndex": 113
     },
     {
       "file": "chuong-02-doc-them.chunks.json",
@@ -193,8 +183,8 @@
       "lessonNumber": null,
       "chapterNumber": 2,
       "chunkCount": 1,
-      "firstChunkIndex": 133,
-      "lastChunkIndex": 133
+      "firstChunkIndex": 114,
+      "lastChunkIndex": 114
     },
     {
       "file": "chuong-03-mo-dau.chunks.json",
@@ -202,71 +192,71 @@
       "lessonNumber": null,
       "chapterNumber": 3,
       "chunkCount": 1,
-      "firstChunkIndex": 134,
-      "lastChunkIndex": 134
+      "firstChunkIndex": 115,
+      "lastChunkIndex": 115
     },
     {
       "file": "bai-07.chunks.json",
       "title": "Căn bậc hai và căn thức bậc hai",
       "lessonNumber": 7,
       "chapterNumber": 3,
-      "chunkCount": 17,
-      "firstChunkIndex": 135,
-      "lastChunkIndex": 151
+      "chunkCount": 15,
+      "firstChunkIndex": 116,
+      "lastChunkIndex": 130
     },
     {
       "file": "bai-08.chunks.json",
       "title": "Khai căn bậc hai với phép nhân và phép chia",
       "lessonNumber": 8,
       "chapterNumber": 3,
-      "chunkCount": 16,
-      "firstChunkIndex": 152,
-      "lastChunkIndex": 167
+      "chunkCount": 13,
+      "firstChunkIndex": 131,
+      "lastChunkIndex": 143
     },
     {
       "file": "chuong-03-luyen-tap-chung-01.chunks.json",
       "title": "Luyện tập chung — Bài 7 và Bài 8",
       "lessonNumber": null,
       "chapterNumber": 3,
-      "chunkCount": 8,
-      "firstChunkIndex": 168,
-      "lastChunkIndex": 175
+      "chunkCount": 6,
+      "firstChunkIndex": 144,
+      "lastChunkIndex": 149
     },
     {
       "file": "bai-09.chunks.json",
       "title": "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
       "lessonNumber": 9,
       "chapterNumber": 3,
-      "chunkCount": 20,
-      "firstChunkIndex": 176,
-      "lastChunkIndex": 195
+      "chunkCount": 18,
+      "firstChunkIndex": 150,
+      "lastChunkIndex": 167
     },
     {
       "file": "bai-10.chunks.json",
       "title": "Căn bậc ba và căn thức bậc ba",
       "lessonNumber": 10,
       "chapterNumber": 3,
-      "chunkCount": 14,
-      "firstChunkIndex": 196,
-      "lastChunkIndex": 209
+      "chunkCount": 11,
+      "firstChunkIndex": 168,
+      "lastChunkIndex": 178
     },
     {
       "file": "chuong-03-luyen-tap-chung-02.chunks.json",
       "title": "Luyện tập chung — Bài 9 và Bài 10",
       "lessonNumber": null,
       "chapterNumber": 3,
-      "chunkCount": 7,
-      "firstChunkIndex": 210,
-      "lastChunkIndex": 216
+      "chunkCount": 6,
+      "firstChunkIndex": 179,
+      "lastChunkIndex": 184
     },
     {
       "file": "chuong-03-bai-tap.chunks.json",
       "title": "Bài tập cuối chương III",
       "lessonNumber": null,
       "chapterNumber": 3,
-      "chunkCount": 8,
-      "firstChunkIndex": 217,
-      "lastChunkIndex": 224
+      "chunkCount": 3,
+      "firstChunkIndex": 185,
+      "lastChunkIndex": 187
     },
     {
       "file": "chuong-04-mo-dau.chunks.json",
@@ -274,17 +264,17 @@
       "lessonNumber": null,
       "chapterNumber": 4,
       "chunkCount": 1,
-      "firstChunkIndex": 225,
-      "lastChunkIndex": 225
+      "firstChunkIndex": 188,
+      "lastChunkIndex": 188
     },
     {
       "file": "bai-11.chunks.json",
       "title": "Tỉ số lượng giác của góc nhọn",
       "lessonNumber": 11,
       "chapterNumber": 4,
-      "chunkCount": 20,
-      "firstChunkIndex": 226,
-      "lastChunkIndex": 245
+      "chunkCount": 16,
+      "firstChunkIndex": 189,
+      "lastChunkIndex": 204
     },
     {
       "file": "bai-12.chunks.json",
@@ -292,26 +282,26 @@
       "lessonNumber": 12,
       "chapterNumber": 4,
       "chunkCount": 16,
-      "firstChunkIndex": 246,
-      "lastChunkIndex": 261
+      "firstChunkIndex": 205,
+      "lastChunkIndex": 220
     },
     {
       "file": "chuong-04-luyen-tap-chung.chunks.json",
       "title": "Luyện tập chung — Chương IV",
       "lessonNumber": null,
       "chapterNumber": 4,
-      "chunkCount": 9,
-      "firstChunkIndex": 262,
-      "lastChunkIndex": 270
+      "chunkCount": 8,
+      "firstChunkIndex": 221,
+      "lastChunkIndex": 228
     },
     {
       "file": "chuong-04-bai-tap.chunks.json",
       "title": "Bài tập cuối chương IV",
       "lessonNumber": null,
       "chapterNumber": 4,
-      "chunkCount": 10,
-      "firstChunkIndex": 271,
-      "lastChunkIndex": 280
+      "chunkCount": 7,
+      "firstChunkIndex": 229,
+      "lastChunkIndex": 235
     },
     {
       "file": "chuong-05-mo-dau.chunks.json",
@@ -319,35 +309,35 @@
       "lessonNumber": null,
       "chapterNumber": 5,
       "chunkCount": 1,
-      "firstChunkIndex": 281,
-      "lastChunkIndex": 281
+      "firstChunkIndex": 236,
+      "lastChunkIndex": 236
     },
     {
       "file": "bai-13.chunks.json",
       "title": "Mở đầu về đường tròn",
       "lessonNumber": 13,
       "chapterNumber": 5,
-      "chunkCount": 11,
-      "firstChunkIndex": 282,
-      "lastChunkIndex": 292
+      "chunkCount": 10,
+      "firstChunkIndex": 237,
+      "lastChunkIndex": 246
     },
     {
       "file": "bai-14.chunks.json",
       "title": "Cung và dây của một đường tròn",
       "lessonNumber": 14,
       "chapterNumber": 5,
-      "chunkCount": 10,
-      "firstChunkIndex": 293,
-      "lastChunkIndex": 302
+      "chunkCount": 11,
+      "firstChunkIndex": 247,
+      "lastChunkIndex": 257
     },
     {
       "file": "bai-15.chunks.json",
       "title": "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
       "lessonNumber": 15,
       "chapterNumber": 5,
-      "chunkCount": 16,
-      "firstChunkIndex": 303,
-      "lastChunkIndex": 318
+      "chunkCount": 14,
+      "firstChunkIndex": 258,
+      "lastChunkIndex": 271
     },
     {
       "file": "chuong-05-luyen-tap-chung-01.chunks.json",
@@ -355,17 +345,17 @@
       "lessonNumber": null,
       "chapterNumber": 5,
       "chunkCount": 8,
-      "firstChunkIndex": 319,
-      "lastChunkIndex": 326
+      "firstChunkIndex": 272,
+      "lastChunkIndex": 279
     },
     {
       "file": "bai-16.chunks.json",
       "title": "Vị trí tương đối của đường thẳng và đường tròn",
       "lessonNumber": 16,
       "chapterNumber": 5,
-      "chunkCount": 14,
-      "firstChunkIndex": 327,
-      "lastChunkIndex": 340
+      "chunkCount": 15,
+      "firstChunkIndex": 280,
+      "lastChunkIndex": 294
     },
     {
       "file": "bai-17.chunks.json",
@@ -373,8 +363,8 @@
       "lessonNumber": 17,
       "chapterNumber": 5,
       "chunkCount": 13,
-      "firstChunkIndex": 341,
-      "lastChunkIndex": 353
+      "firstChunkIndex": 295,
+      "lastChunkIndex": 307
     },
     {
       "file": "chuong-05-luyen-tap-chung-02.chunks.json",
@@ -382,8 +372,8 @@
       "lessonNumber": null,
       "chapterNumber": 5,
       "chunkCount": 7,
-      "firstChunkIndex": 354,
-      "lastChunkIndex": 360
+      "firstChunkIndex": 308,
+      "lastChunkIndex": 314
     },
     {
       "file": "chuong-05-bai-tap.chunks.json",
@@ -391,8 +381,8 @@
       "lessonNumber": null,
       "chapterNumber": 5,
       "chunkCount": 9,
-      "firstChunkIndex": 361,
-      "lastChunkIndex": 369
+      "firstChunkIndex": 315,
+      "lastChunkIndex": 323
     },
     {
       "file": "trai-nghiem-01.chunks.json",
@@ -400,8 +390,8 @@
       "lessonNumber": null,
       "chapterNumber": null,
       "chunkCount": 2,
-      "firstChunkIndex": 370,
-      "lastChunkIndex": 371
+      "firstChunkIndex": 324,
+      "lastChunkIndex": 325
     },
     {
       "file": "trai-nghiem-02.chunks.json",
@@ -409,17 +399,32 @@
       "lessonNumber": null,
       "chapterNumber": null,
       "chunkCount": 3,
-      "firstChunkIndex": 372,
-      "lastChunkIndex": 374
+      "firstChunkIndex": 326,
+      "lastChunkIndex": 328
     },
     {
       "file": "bang-giai-thich-thuat-ngu.chunks.json",
       "title": "Bảng giải thích thuật ngữ",
       "lessonNumber": null,
       "chapterNumber": null,
-      "chunkCount": 1,
-      "firstChunkIndex": 375,
-      "lastChunkIndex": 375
+      "chunkCount": 26,
+      "firstChunkIndex": 329,
+      "lastChunkIndex": 354
     }
+  ],
+  "checks": [
+    "Raw OCR checksum (LF)",
+    "PDF checksum",
+    "123 ordered page markers",
+    "17 lesson files",
+    "All teaching-content lines covered",
+    "Required chunk fields",
+    "Global consecutive chunkIndex",
+    "Audit replay reproduces corrected source",
+    "Source ranges reconstruct chunkText exactly",
+    "Image files exist",
+    "Balanced LaTeX delimiters and environments",
+    "embeddingText has book/lesson context and no image links or HTML",
+    "Book-specific regressions"
   ]
 }

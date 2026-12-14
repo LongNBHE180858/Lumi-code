@@ -91,6 +91,10 @@ public class Exam implements Serializable {
     @Column(name = "security_config", nullable = false, columnDefinition = "text")
     private String securityConfig;
 
+    @Size(max = 255)
+    @Column(name = "access_code_encrypted", length = 255)
+    private String accessCodeEncrypted;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "instructor", "subject", "grade" }, allowSetters = true)
     private StudyClass studyClass;
@@ -365,6 +369,19 @@ public class Exam implements Serializable {
 
     public void setSecurityConfig(String securityConfig) {
         this.securityConfig = securityConfig;
+    }
+
+    public String getAccessCodeEncrypted() {
+        return this.accessCodeEncrypted;
+    }
+
+    public Exam accessCodeEncrypted(String accessCodeEncrypted) {
+        this.setAccessCodeEncrypted(accessCodeEncrypted);
+        return this;
+    }
+
+    public void setAccessCodeEncrypted(String accessCodeEncrypted) {
+        this.accessCodeEncrypted = accessCodeEncrypted;
     }
 
     public StudyClass getStudyClass() {

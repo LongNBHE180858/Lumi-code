@@ -5,6 +5,7 @@ import com.lumi.repository.PdfChunkRepository;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,7 @@ import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
 import org.springframework.ai.embedding.EmbeddingResponse;
 import org.springframework.ai.google.genai.text.GoogleGenAiTextEmbeddingOptions;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -30,13 +32,28 @@ public class RagChatService {
     private final RagAnswerService answerService;
     private final QuestionContextService questionContexts;
 
+    static final int MAX_TOP_K = 10;
+
+    // Số đoạn sách đưa cho model mỗi lượt. Chunk sách Toán 9 ngắn (trung vị ~78 từ)
+    // và phần lớn là bài tập, nên 3 đoạn dễ bỏ sót phần lý thuyết.
+    @Value("${lumi.ai.chat.retrieval-top-k:6}")
+    private int topK;
+
+    @PostConstruct
+    void validateTopK() {
+        if (topK < 1 || topK > MAX_TOP_K) {
+            throw new IllegalStateException("lumi.ai.chat.retrieval-top-k phải nằm trong khoảng 1.." + MAX_TOP_K + ".");
+        }
+    }
+
     // Một nguồn trích dẫn trong kết quả trả về.
     public record Citation(
         int sourceNumber,
         Long documentId,
         Long chunkId,
         String documentTitle,
-        Integer pageNumber
+        Integer pageNumber,
+        Integer printedPageNumber
     ) {}
 
     public record ChatResult(
@@ -46,7 +63,7 @@ public class RagChatService {
     ) {}
 
     public ChatResult chat(String ownerLogin, String question) {
-        return chat(ownerLogin, question, new ChatContextService.Context(null, null, "", ""));
+        return chat(ownerLogin, question, ChatContextService.Context.empty());
     }
 
     public ChatResult chat(String ownerLogin, String question, ChatContextService.Context memory) {
@@ -87,9 +104,13 @@ public class RagChatService {
         float[] vector = response.getResults().get(0).getOutput();
         validateVector(vector);
 
-        // 2. Tìm top 3 trên kho nguồn AI dùng chung, không lọc người nạp.
+        // 2. Tìm top-k trong tài liệu cùng môn/lớp với khóa học người hỏi đang ghi danh;
+        // hội thoại gắn bài học chỉ tìm trong khóa chứa bài đó.
         var matches = chunkRepository.findNearestChunks(
-            Arrays.toString(vector)
+            Arrays.toString(vector),
+            ownerLogin,
+            memory.courseId(),
+            topK
         );
 
         if (matches.isEmpty()) {
@@ -104,13 +125,16 @@ public class RagChatService {
             var source = matches.get(i);
             int sourceNumber = i + 1;
 
+            // Tên tài liệu và số trang cho model trả lời được câu hỏi về vị trí trong sách.
             context.append("""
-        [NGUỒN %d]
+        [NGUỒN %d · %s · %s]
         %s
         [KẾT THÚC NGUỒN %d]
 
         """.formatted(
                 sourceNumber,
+                source.getDocumentTitle(),
+                pageLabel(source),
                 source.getChunkText(),
                 sourceNumber
             ));
@@ -126,8 +150,8 @@ public class RagChatService {
 
         // 4. Model đọc toàn bộ context và chọn các nguồn đã sử dụng.
         var generated = memory.lesson().isBlank() && memory.history().isBlank()
-            ? answerService.answer(question, context.toString())
-            : answerService.answer(question, context.toString(), memory, retrievalQuestion);
+            ? answerService.answer(question, context.toString(), matches.size())
+            : answerService.answer(question, context.toString(), memory, retrievalQuestion, matches.size());
 
         if (!generated.supported()) {
             return insufficientContext();
@@ -148,7 +172,8 @@ public class RagChatService {
                 source.getDocumentId(),
                 source.getChunkId(),
                 source.getDocumentTitle(),
-                source.getPageNumber()
+                source.getPageNumber(),
+                source.getPrintedPageNumber()
             ));
         }
 
@@ -157,6 +182,13 @@ public class RagChatService {
             generated.answer(),
             List.copyOf(citations)
         );
+    }
+
+    static String pageLabel(PdfChunkRepository.RetrievedChunk source) {
+        if (source.getPrintedPageNumber() != null) {
+            return "trang " + source.getPrintedPageNumber();
+        }
+        return source.getPageNumber() == null ? "không rõ trang" : "trang PDF " + source.getPageNumber();
     }
 
     private ChatResult insufficientContext() {

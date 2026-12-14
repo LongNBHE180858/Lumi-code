@@ -235,7 +235,7 @@ public class AuthService implements IAuthService {
     @Override
     public void revokeSession(Long sessionId) {
         String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() ->
-            new org.springframework.web.server.ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated")
+            new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated")
         );
 
         User user = userRepository
@@ -280,10 +280,7 @@ public class AuthService implements IAuthService {
             .findByIdAndUser(sessionId, user)
             .filter(session -> !Boolean.TRUE.equals(session.getIsRevoked()))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Phiên hiện tại không hợp lệ."));
-        java.util.List<com.lumi.domain.AuthSession> otherSessions = authSessionRepository.findAllByUserAndIdNotAndIsRevokedFalse(
-            user,
-            sessionId
-        );
+        List<AuthSession> otherSessions = authSessionRepository.findAllByUserAndIdNotAndIsRevokedFalse(user, sessionId);
 
         for (var session : otherSessions) {
             session.setIsRevoked(true);
@@ -314,6 +311,8 @@ public class AuthService implements IAuthService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Tài khoản không có quyền truy cập dành cho Học sinh / Học viên.");
         }
 
+        assertLoginSessionAllowed(user, loginVM.getBrowserId(), loginVM.isTerminateOtherSessions(), loginVM.isSwitchBrowserAccount());
+
         var twoFaOpt = checkAndInitiate2fa(user, ipAddress, loginVM.isRememberMe());
         if (twoFaOpt.isPresent()) {
             return twoFaOpt.orElseThrow();
@@ -325,7 +324,10 @@ public class AuthService implements IAuthService {
             loginVM.isRememberMe(),
             resolveDeviceInfo(loginVM, clientDeviceInfo),
             ipAddress,
-            clientDeviceInfo
+            clientDeviceInfo,
+            loginVM.getBrowserId(),
+            loginVM.isTerminateOtherSessions(),
+            loginVM.isSwitchBrowserAccount()
         );
     }
 
@@ -354,6 +356,8 @@ public class AuthService implements IAuthService {
             );
         }
 
+        assertLoginSessionAllowed(user, loginVM.getBrowserId(), loginVM.isTerminateOtherSessions(), loginVM.isSwitchBrowserAccount());
+
         var twoFaOpt = checkAndInitiate2fa(user, ipAddress, loginVM.isRememberMe());
         if (twoFaOpt.isPresent()) {
             return twoFaOpt.orElseThrow();
@@ -365,7 +369,10 @@ public class AuthService implements IAuthService {
             loginVM.isRememberMe(),
             resolveDeviceInfo(loginVM, clientDeviceInfo),
             ipAddress,
-            clientDeviceInfo
+            clientDeviceInfo,
+            loginVM.getBrowserId(),
+            loginVM.isTerminateOtherSessions(),
+            loginVM.isSwitchBrowserAccount()
         );
     }
 
@@ -381,6 +388,7 @@ public class AuthService implements IAuthService {
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
         User user = getUserFromAuthentication(authentication);
+        assertLoginSessionAllowed(user, loginVM.getBrowserId(), loginVM.isTerminateOtherSessions(), loginVM.isSwitchBrowserAccount());
         var twoFaOpt = checkAndInitiate2fa(user, ipAddress, loginVM.isRememberMe());
         if (twoFaOpt.isPresent()) {
             return twoFaOpt.orElseThrow();
@@ -392,7 +400,10 @@ public class AuthService implements IAuthService {
             loginVM.isRememberMe(),
             resolveDeviceInfo(loginVM, clientDeviceInfo),
             ipAddress,
-            clientDeviceInfo
+            clientDeviceInfo,
+            loginVM.getBrowserId(),
+            loginVM.isTerminateOtherSessions(),
+            loginVM.isSwitchBrowserAccount()
         );
     }
 
@@ -413,7 +424,10 @@ public class AuthService implements IAuthService {
             verified.rememberMe(),
             login2faVM.getDeviceInfo() != null && !login2faVM.getDeviceInfo().isBlank() ? login2faVM.getDeviceInfo() : clientDeviceInfo,
             ipAddress,
-            clientDeviceInfo
+            clientDeviceInfo,
+            login2faVM.getBrowserId(),
+            login2faVM.isTerminateOtherSessions(),
+            login2faVM.isSwitchBrowserAccount()
         );
     }
 
@@ -565,12 +579,7 @@ public class AuthService implements IAuthService {
         session.setIsRevoked(true);
         authSessionRepository.saveAndFlush(session);
 
-        String deviceInfo =
-            requestVM.getDeviceInfo() != null && !requestVM.getDeviceInfo().isBlank()
-                ? requestVM.getDeviceInfo()
-                : clientDeviceInfo != null
-                  ? clientDeviceInfo
-                  : session.getDeviceInfo();
+        String deviceInfo = session.getDeviceInfo();
 
         AuthSession nextSession = tokenProvider.createSession(user, deviceInfo);
         String newAccessToken = tokenProvider.createAccessToken(user, nextSession.getId());
@@ -711,9 +720,14 @@ public class AuthService implements IAuthService {
         boolean rememberMe,
         String deviceInfo,
         String ipAddress,
-        String userAgent
+        String userAgent,
+        String browserId,
+        boolean terminateOtherSessions,
+        boolean switchBrowserAccount
     ) {
-        AuthSession session = tokenProvider.createSession(user, deviceInfo);
+        assertLoginSessionAllowed(user, browserId, terminateOtherSessions, switchBrowserAccount);
+        revokeConflictingSessions(user, browserId, terminateOtherSessions, switchBrowserAccount);
+        AuthSession session = tokenProvider.createSession(user, browserDeviceInfo(browserId, deviceInfo));
         String accessToken = tokenProvider.createAccessToken(user, session.getId());
         String refreshToken = session.getRefreshToken();
         long expiresIn = tokenProvider.getTokenValidityInSeconds(false);
@@ -722,6 +736,71 @@ public class AuthService implements IAuthService {
         AuthResponseDTO response = new AuthResponseDTO(accessToken, refreshToken, expiresIn, userAuthDTO);
         eventPublisher.publishEvent(new LoginSucceededEvent(user.getId(), ipAddress, userAgent));
         return response;
+    }
+
+    private void assertLoginSessionAllowed(User user, String browserId, boolean terminateOtherSessions, boolean switchBrowserAccount) {
+        Instant now = Instant.now();
+        String prefix = browserPrefix(browserId);
+        if (prefix != null && !switchBrowserAccount) {
+            boolean anotherAccountIsActive = !authSessionRepository
+                .findActiveOtherAccountsInBrowser(prefix + "%", user.getId(), now)
+                .isEmpty();
+            if (anotherAccountIsActive) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "BROWSER_ACCOUNT_ACTIVE");
+            }
+        }
+        boolean isStudent = user
+            .getAuthorities()
+            .stream()
+            .anyMatch(a -> AuthoritiesConstants.STUDENT.equals(a.getName()));
+        if (isStudent && !terminateOtherSessions) {
+            boolean anotherDeviceIsActive = authSessionRepository
+                .findAllByUserAndIsRevokedFalse(user)
+                .stream()
+                .anyMatch(
+                    session ->
+                        session.getExpiresAt() != null &&
+                        session.getExpiresAt().isAfter(now) &&
+                        (prefix == null || session.getDeviceInfo() == null || !session.getDeviceInfo().startsWith(prefix))
+                );
+            if (anotherDeviceIsActive) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "OTHER_DEVICE_ACTIVE");
+            }
+        }
+    }
+
+    private void revokeConflictingSessions(User user, String browserId, boolean terminateOtherSessions, boolean switchBrowserAccount) {
+        Instant now = Instant.now();
+        String prefix = browserPrefix(browserId);
+        if (switchBrowserAccount && prefix != null) {
+            var browserSessions = authSessionRepository.findActiveOtherAccountsInBrowser(prefix + "%", user.getId(), now);
+            browserSessions.forEach(session -> session.setIsRevoked(true));
+            authSessionRepository.saveAll(browserSessions);
+        }
+        boolean isStudent = user
+            .getAuthorities()
+            .stream()
+            .anyMatch(a -> AuthoritiesConstants.STUDENT.equals(a.getName()));
+        if (isStudent && terminateOtherSessions) {
+            var otherSessions = authSessionRepository
+                .findAllByUserAndIsRevokedFalse(user)
+                .stream()
+                .filter(session -> prefix == null || session.getDeviceInfo() == null || !session.getDeviceInfo().startsWith(prefix))
+                .toList();
+            otherSessions.forEach(session -> session.setIsRevoked(true));
+            authSessionRepository.saveAll(otherSessions);
+        }
+    }
+
+    private static String browserPrefix(String browserId) {
+        return browserId == null || browserId.isBlank() ? null : "browser:" + browserId.toLowerCase(Locale.ROOT) + "|";
+    }
+
+    private static String browserDeviceInfo(String browserId, String deviceInfo) {
+        String prefix = browserPrefix(browserId);
+        if (prefix == null) return deviceInfo;
+        String description = deviceInfo == null ? "Unknown Device" : deviceInfo;
+        return prefix + description.substring(0, Math.min(description.length(), 255 - prefix.length()));
     }
 
     private UserAuthDTO buildUserAuthDTO(User user) {
@@ -938,6 +1017,7 @@ public class AuthService implements IAuthService {
             case LOGIN -> "Bạn đang thực hiện đăng nhập vào tài khoản Lumi. Vui lòng nhập mã OTP để xác nhận danh tính:";
             case STATUS2FA -> "Bạn đang thực hiện chức năng bảo mật 2 lớp. Vui lòng nhập mã OTP:";
             case PARENT_LINK -> "Mã liên kết phụ huynh chỉ được tạo trong hồ sơ phụ huynh.";
+            case TAX_BANK_UPDATE -> "Bạn đang cập nhật thông tin CCCD/Mã số thuế và tài khoản ngân hàng trên LUMI. Vui lòng nhập mã OTP xác thực 2FA dưới đây:";
         };
     }
 }

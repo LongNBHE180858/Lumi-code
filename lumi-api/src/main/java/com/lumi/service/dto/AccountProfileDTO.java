@@ -31,4 +31,6 @@ public class AccountProfileDTO {
     private String schoolName;
     private Integer gradeLevel;
     private String verificationStatus;
+    private String taxVerificationStatus;
+    private String taxRejectionReason;
 }

@@ -89,7 +89,7 @@ class ClassAssignmentServiceTest {
         user.setLogin("student");
         user.setActivated(true);
         user.setAuthorities(Set.of(new Authority().name(AuthoritiesConstants.STUDENT)));
-        studyClass = new StudyClass().id(3L).isDeleted(false);
+        studyClass = new StudyClass().id(3L).isDeleted(false).status(com.lumi.domain.enumeration.RecordStatus.ACTIVE);
         assignment = new Assignment().id(9L).studyClass(studyClass).status("PUBLISHED").isDeleted(false);
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("student", "unused"));
         when(users.findOneByLogin("student")).thenReturn(Optional.of(user));
@@ -141,6 +141,44 @@ class ClassAssignmentServiceTest {
         assertThat(result.status()).isEqualTo("SUBMITTED");
         assertThat(result.version()).isZero();
         verify(submissions).save(any());
+    }
+
+    @Test
+    void returnsAnAssignmentAndLetsTheStudentResubmitTheSameRecord() {
+        User teacher = new User();
+        teacher.setId(8L);
+        teacher.setLogin("teacher");
+        teacher.setActivated(true);
+        teacher.setAuthorities(Set.of(new Authority().name(AuthoritiesConstants.INSTRUCTOR)));
+        studyClass.setInstructor(teacher);
+        assigned();
+        when(users.findOneByLogin("teacher")).thenReturn(Optional.of(teacher));
+        AssignmentSubmission submission = new AssignmentSubmission()
+            .id(12L)
+            .assignment(assignment)
+            .student(user)
+            .content("Lời giải cũ")
+            .status("GRADED")
+            .score(BigDecimal.TEN)
+            .rowVersion(1L);
+        when(submissions.findById(12L)).thenReturn(Optional.of(submission));
+        when(submissions.findByAssignmentIdAndStudentIdOrderByIdDesc(9L, 7L)).thenReturn(List.of(submission));
+        when(submissions.save(submission)).thenReturn(submission);
+
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("teacher", "unused"));
+        var returned = service.returnForRevision(3L, 9L, 12L, new ClassAssignmentDTO.ReturnRequest(1L, "Sửa câu 2"));
+        assertThat(returned.status()).isEqualTo("RETURNED");
+        assertThat(returned.feedback()).isEqualTo("Sửa câu 2");
+        assertThat(returned.score()).isNull();
+        assertThat(returned.version()).isEqualTo(2L);
+
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("student", "unused"));
+        var resubmitted = service.submit(3L, 9L, new ClassAssignmentDTO.Submit("Lời giải mới"));
+        assertThat(resubmitted.id()).isEqualTo(12L);
+        assertThat(resubmitted.status()).isEqualTo("SUBMITTED");
+        assertThat(resubmitted.content()).isEqualTo("Lời giải mới");
+        assertThat(resubmitted.feedback()).isNull();
+        assertThat(resubmitted.version()).isEqualTo(3L);
     }
 
     @Test

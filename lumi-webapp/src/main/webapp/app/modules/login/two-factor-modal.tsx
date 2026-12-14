@@ -5,17 +5,27 @@ import { toast } from 'react-toastify';
 import { useAppDispatch } from 'app/config/store';
 import { apiResendLoginOtp } from 'app/shared/api/auth.api';
 import { login2fa } from 'app/shared/reducers/authentication';
+import type { LoginSessionOptions } from 'app/shared/api/auth.api';
 
 export interface ITwoFactorModalProps {
   isOpen: boolean;
   email: string;
   challengeId: string;
   rememberMe?: boolean;
+  sessionOptions?: LoginSessionOptions;
   onClose: () => void;
   onSuccess?: () => void;
 }
 
-export const TwoFactorModal: React.FC<ITwoFactorModalProps> = ({ isOpen, email, challengeId, rememberMe = false, onClose, onSuccess }) => {
+export const TwoFactorModal: React.FC<ITwoFactorModalProps> = ({
+  isOpen,
+  email,
+  challengeId,
+  rememberMe = false,
+  sessionOptions = {},
+  onClose,
+  onSuccess,
+}) => {
   const dispatch = useAppDispatch();
   const [otp, setOtp] = useState<string[]>(Array(6).fill(''));
   const [cooldown, setCooldown] = useState(60);
@@ -141,7 +151,7 @@ export const TwoFactorModal: React.FC<ITwoFactorModalProps> = ({ isOpen, email, 
     setErrorMsg(null);
 
     try {
-      await dispatch(login2fa(challengeId, otpCode, rememberMe));
+      await dispatch(login2fa(challengeId, otpCode, rememberMe, sessionOptions));
       toast.success('Xác thực 2FA thành công! Đang chuyển hướng...');
       if (onSuccess) onSuccess();
       onClose();

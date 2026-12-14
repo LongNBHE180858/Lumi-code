@@ -105,6 +105,7 @@ spring:
       api-key: ${LUMI_AI_API_KEY:${GEMINI_API_KEY:disabled}}
       chat:
         model: ${LUMI_AI_MODEL:gemini-flash-lite-latest}
+        temperature: ${LUMI_AI_TEMPERATURE:0.2}
     google:
       genai:
         embedding:
@@ -273,8 +274,31 @@ lumi:
   ai:
     chat:
       enabled: ${LUMI_AI_CHAT_ENABLED:false}
+      # Số đoạn sách đưa cho model mỗi câu hỏi (1..10).
+      retrieval-top-k: ${LUMI_AI_RETRIEVAL_TOP_K:6}
     summary:
       enabled: ${LUMI_AI_SUMMARY_ENABLED:true}
+      base-url: ${LUMI_AI_SUMMARY_BASE_URL:${spring.ai.openai.base-url:}}
+      api-key: ${LUMI_AI_SUMMARY_API_KEY:${spring.ai.openai.api-key:disabled}}
+      model: ${LUMI_AI_SUMMARY_MODEL:qwen3-8b-lumi}
+    roadmap:
+      enabled: ${LUMI_AI_ROADMAP_ENABLED:true}
+      base-url: ${LUMI_AI_ROADMAP_BASE_URL:${lumi.ai.summary.base-url:${spring.ai.openai.base-url:}}}
+      api-key: ${LUMI_AI_ROADMAP_API_KEY:${lumi.ai.summary.api-key:${LUMI_AI_API_KEY:${GEMINI_API_KEY:disabled}}}}
+      model: ${LUMI_AI_ROADMAP_MODEL:qwen3-8b-roadmap}
+      read-timeout-ms: ${LUMI_AI_ROADMAP_READ_TIMEOUT_MS:180000}
+    # AI tạo đề nháp cho lớp học; cần cùng cấu hình model chat ở trên.
+    exam:
+      enabled: ${LUMI_AI_EXAM_ENABLED:${LUMI_AI_CHAT_ENABLED:false}}
+      daily-limit: ${LUMI_AI_EXAM_DAILY_LIMIT:10}
+      max-questions: ${LUMI_AI_EXAM_MAX_QUESTIONS:30}
+      max-question-operations: ${LUMI_AI_EXAM_MAX_QUESTION_OPERATIONS:30}
+      max-source-chars: ${LUMI_AI_EXAM_MAX_SOURCE_CHARS:60000}
+      allowed-books:
+        - dev-data/rag/toan-9-tap-1/chunks/book.chunks.json
+        - dev-data/rag/toan-9-tap-2/chunks/book.chunks.json
+        - dev-data/rag/lich-su-8/chunks/book.chunks.json
+        - dev-data/rag/lich-su-9/chunks/book.chunks.json
 
 course-storage:
   enabled: ${COURSE_STORAGE_ENABLED:false}

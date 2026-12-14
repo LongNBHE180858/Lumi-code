@@ -141,6 +141,19 @@ $detail-soft: #e6f5ff;
       font-size: 12px;
       color: $detail-muted;
     }
+    .course-detail-teacher-link {
+      padding: 4px 0;
+      strong {
+        font-size: 16px;
+        color: $detail-navy;
+        text-decoration: underline;
+        text-decoration-color: $detail-primary;
+        text-underline-offset: 4px;
+      }
+      &:hover strong {
+        color: $detail-primary;
+      }
+    }
   }
   .course-detail-columns {
     display: grid;
@@ -158,6 +171,7 @@ $detail-soft: #e6f5ff;
     background: #fff;
   }
   .course-detail-cover {
+    position: relative;
     height: 414px;
     overflow: hidden;
     border-radius: 24px;
@@ -165,8 +179,28 @@ $detail-soft: #e6f5ff;
     > img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
+    > video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: $detail-navy;
+      object-fit: contain;
+    }
+  }
+  .course-detail-cover-action {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    background: rgba($detail-navy, 0.42);
+    text-align: center;
+    color: #fff;
   }
   .course-detail-cover-fallback {
     display: flex;
@@ -363,12 +397,17 @@ $detail-soft: #e6f5ff;
       gap: 20px;
       padding: 12px 16px 12px 28px;
     }
+    li + li {
+      border-top: 1px solid $detail-border;
+    }
     strong {
       font-size: 14px;
+      overflow-wrap: anywhere;
     }
-    li > span {
-      color: $detail-muted;
-      text-align: right;
+    .course-detail-lesson-meta {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: $detail-background;
       font-size: 12px;
       flex-shrink: 0;
     }
@@ -481,6 +520,10 @@ $detail-soft: #e6f5ff;
     margin-top: 20px;
     > div:last-child {
       min-width: 0;
+    }
+    > div > a {
+      font-size: 16px;
+      overflow-wrap: anywhere;
     }
     p {
       margin-top: 10px;
@@ -678,6 +721,111 @@ $detail-soft: #e6f5ff;
       color: $detail-navy;
     }
   }
+  // Ô đánh giá của chính học sinh, đặt trên danh sách nhận xét.
+  .course-detail-my-review {
+    margin: 16px 0 20px;
+    padding: 16px 18px;
+    border: 1px solid $detail-border;
+    border-radius: 12px;
+    background: $detail-soft;
+    h3 {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+  }
+  .course-detail-my-review-locked {
+    color: $detail-muted;
+    span {
+      display: block;
+      margin-top: 4px;
+      color: $detail-navy;
+    }
+  }
+  .course-detail-my-review-form {
+    display: grid;
+    gap: 12px;
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    legend {
+      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+  }
+  .course-detail-star-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    label {
+      cursor: pointer;
+      color: #c9d6e2;
+      font-size: 26px;
+      line-height: 1;
+      &.is-active {
+        color: #f5b301;
+      }
+      &:has(input:focus-visible) {
+        outline: 2px solid $detail-primary;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+    }
+    input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+  .course-detail-star-picker-label {
+    margin-left: 8px;
+    color: $detail-muted;
+    font-size: 12px;
+  }
+  .course-detail-my-review-content {
+    display: grid;
+    gap: 4px;
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid $detail-border;
+      border-radius: 8px;
+      background: #fff;
+      color: $detail-navy;
+      font: inherit;
+      resize: vertical;
+      &:focus {
+        outline: 2px solid $detail-primary;
+        outline-offset: 0;
+      }
+    }
+    small {
+      justify-self: end;
+      color: $detail-muted;
+    }
+  }
+  .course-detail-my-review-error {
+    color: #c0392b;
+  }
+  .course-detail-my-review-success {
+    margin-top: 8px;
+    color: #1f9d55;
+  }
+  .course-detail-my-review-submit {
+    justify-self: start;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: $detail-primary;
+    color: #fff;
+    font-weight: 800;
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
   .course-detail-empty-reviews {
     padding: 36px 12px;
     text-align: center;
@@ -819,4 +967,159 @@ $course-detail-error: #a94428;
   margin-top: 10px;
   color: $course-detail-error;
   font-size: 13px;
+}
+
+// Keep the LUMI theme and align the guidance with the course introduction.
+.lumi-course-detail {
+  .course-detail-tags .course-detail-source {
+    background: #e9f7ef;
+    color: #276749;
+  }
+  .course-detail-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .course-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: 24px;
+    margin-top: 24px;
+    > * {
+      min-width: 0;
+      grid-column: 1;
+    }
+    > .course-detail-purchase {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      .course-detail-button {
+        width: 100%;
+      }
+    }
+    > .course-detail-tabs {
+      margin-top: 0;
+    }
+    > .course-detail-guidance {
+      grid-column: 2;
+      grid-row: 3 / span 2;
+    }
+    .course-detail-cover {
+      width: 100%;
+      height: 360px;
+    }
+    .course-detail-introduction {
+      display: grid;
+      gap: 24px;
+      min-height: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      p {
+        margin: 0;
+        color: #52617d;
+      }
+      h2 + p {
+        margin-top: 16px;
+      }
+    }
+    .course-detail-outcomes h2 {
+      margin-bottom: 16px;
+    }
+    .course-detail-objectives {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      list-style: none;
+      &.is-single {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        min-width: 0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: $detail-background;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      svg {
+        flex-shrink: 0;
+        margin-top: 4px;
+        color: #197459;
+      }
+      span {
+        min-width: 0;
+      }
+    }
+    .course-detail-overview-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .course-detail-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+      &:only-child {
+        grid-column: 1 / -1;
+      }
+      + .course-detail-info-item {
+        padding-left: 24px;
+        border-left: 1px solid $detail-border;
+      }
+      > div {
+        min-width: 0;
+      }
+      h3 {
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+    }
+    .course-detail-info-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      color: #2372a3;
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .lumi-course-detail .course-detail-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    .course-detail-cover {
+      height: 300px;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .lumi-course-detail .course-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    > .course-detail-purchase {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    > .course-detail-guidance {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .course-detail-cover {
+      height: auto;
+    }
+    .course-detail-objectives,
+    .course-detail-overview-details {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .course-detail-info-item + .course-detail-info-item {
+      padding-left: 0;
+      padding-top: 18px;
+      border-left: 0;
+      border-top: 1px solid $detail-border;
+    }
+  }
 }

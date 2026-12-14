@@ -6,6 +6,8 @@ import jakarta.persistence.Lob;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -56,6 +58,12 @@ public class LessonDTO implements Serializable {
 
     @NotNull
     private ChapterDTO chapter;
+
+    private Long knowledgeNodeId;
+
+    private String knowledgeNodeTitle;
+
+    private List<KnowledgeLinkRef> knowledgeNodes = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -175,6 +183,30 @@ public class LessonDTO implements Serializable {
 
     public void setChapter(ChapterDTO chapter) {
         this.chapter = chapter;
+    }
+
+    public Long getKnowledgeNodeId() {
+        return knowledgeNodeId;
+    }
+
+    public void setKnowledgeNodeId(Long knowledgeNodeId) {
+        this.knowledgeNodeId = knowledgeNodeId;
+    }
+
+    public String getKnowledgeNodeTitle() {
+        return knowledgeNodeTitle;
+    }
+
+    public void setKnowledgeNodeTitle(String knowledgeNodeTitle) {
+        this.knowledgeNodeTitle = knowledgeNodeTitle;
+    }
+
+    public List<KnowledgeLinkRef> getKnowledgeNodes() {
+        return knowledgeNodes;
+    }
+
+    public void setKnowledgeNodes(List<KnowledgeLinkRef> knowledgeNodes) {
+        this.knowledgeNodes = knowledgeNodes != null ? knowledgeNodes : new ArrayList<>();
     }
 
     @Override

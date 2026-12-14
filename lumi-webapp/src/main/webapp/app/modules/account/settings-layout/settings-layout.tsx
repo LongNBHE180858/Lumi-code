@@ -4,8 +4,9 @@ import React from 'react';
 import { Link } from 'react-router';
 
 import { useAppSelector } from 'app/config/store';
+import { Authority } from 'app/shared/jhipster/constants';
 
-export type SettingsTabId = 'profile' | 'change-password' | 'manage-security';
+export type SettingsTabId = 'profile' | 'change-password' | 'manage-security' | 'parent-link';
 
 export interface ISettingsLayoutProps {
   activeTab: SettingsTabId;
@@ -26,6 +27,9 @@ export const SettingsLayout: React.FC<ISettingsLayoutProps> = ({ activeTab, page
     { id: 'profile', label: 'Hồ sơ cá nhân', to: '/account/settings' },
     { id: 'change-password', label: 'Đổi mật khẩu', to: '/account/password' },
     { id: 'manage-security', label: 'Bảo mật & phiên đăng nhập', to: '/account/security' },
+    ...(account?.authorities?.includes(Authority.STUDENT)
+      ? ([{ id: 'parent-link', label: 'Liên kết phụ huynh', to: '/account/parent-link' }] as const)
+      : []),
   ];
 
   return (

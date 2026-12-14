@@ -1,0 +1,42 @@
+Unit Test
+TC ID	Defect ID	Kết quả 12/12	Chi tiết thực thi trực tiếp
+UTC_CSA_013	DEF-GB03-CHANGE	Failed	Group1HardeningUnitTest.changePasswordContractUsesSameGb03CharacterGroups: 4/4 case thiếu hoa/thường/số/ký tự đặc biệt vẫn fail
+UTC_PSS_011	BUG-AUTH-03	Failed	AuthService.logout() (AuthService.java) vẫn chỉ revoke refresh session, không blacklist JWT access token
+UTC_PSS_013	DEF-GB03-REGISTER	Failed	RegistrationPasswordContractTest.requiresEveryCharacterGroup & Group1HardeningUnitTest (4/4) vẫn fail
+UTC_PSS_014	DEF-GB03-RESET	Failed	Group1HardeningUnitTest.resetRejectsMissingGb03CharacterGroup (4/4) vẫn fail
+UTC_PSS_015	DEF-GB03-LENGTH	Failed	RegistrationPasswordContractTest.rejectsPasswordOutsideSrsLength[2] (độ dài 33) vẫn fail (expected false but was true)
+UTC_ACP_013	DEF-S3-UT-01	Failed	ClassroomExamServiceTest.draftExamIsHiddenFromStudentsAndProgress:485 — expected: 0 but was: 1
+UTC_ACP_014	DEF-S3-UT-02	Failed	ClassroomExamServiceTest.draftExamCannotBypassApprovalThroughStatusOrUpdate:460 — NullPointerException: Exam.getVersion() is null
+UTC_AEG_018	DEF-S3-UT-04	Failed	Vitest class-exams-ai.spec.tsx — Error: useNavigate() may be used only in the context of a <Router> component
+UTC_CEP_015	DEF-S3-UT-03	Failed	StudentCourseExamServiceTest (3 test lịch sử thi) ném 409 CONFLICT "Bạn đã đạt bài kiểm tra này, không thể tạo lượt làm mới."
+UTC_CEP_016	DEF-S3-UT-03	Failed	StudentCourseExamServiceTest (2 test còn lại) ném cùng lỗi 409 CONFLICT
+
+
+Integration Test
+ITC_AU_08 (DEF-AUTH-GB03): POST /api/auth/student/register trả HTTP 201 Created (chấp nhận mật khẩu sai chính sách GB-03 và gửi luôn OTP, thay vì 400).
+ITC_AU_14 (DEF-AUTH-GB08): POST /api/auth/login sau 5 lần sai vẫn trả HTTP 401 (chưa khóa 423/429).
+ITC_DW_09 (DEF-ST-WL-01): POST /api/wishlists với học sinh mới tinh (id=30402) vẫn lỗi constraint trong WishlistResource.java và trả nhầm HTTP 400 ("A wishlist for this course already exists") thay vì 201.
+ITC_DW_11, ITC_DW_13, ITC_DW_18 (DEF-ADM-FB-01): cả 3 endpoint /api/feedbacks và /api/admin/feedbacks đều trả HTTP 500.
+ITC_RV_11..ITC_RV_18 (DEF-REV-004 – 8 TC): ROLE_INSTRUCTOR vẫn gọi lọt toàn bộ API duyệt khóa học (GET → 200, POST /3851/approve → 200 OK, POST /reject → 400, POST /hide → 404, DELETE → 204, GET /course-reviews → 200) thay vì 403.
+ITC_AD_10 (DEF-SEC-TV-01): ROLE_STUDENT gọi GET /api/teacher-verifications vẫn trả HTTP 200 thay vì 403.
+ITC_LP_09 (DEF-STU-018): GET /api/student/courses/4755/lessons/4854/media-access (thiếu type) vẫn trả HTTP 500 thay vì 400.
+ITC_AI_04, ITC_AI_05 (DEF-SEC-AI-02, DEF-AI-ERR-01): vẫn trả HTTP 500 thay vì 401 và 404.
+ITC_AI_10, ITC_AI_11, ITC_AI_21 (DEF-SEC-AI-01/CR-01/AI-03): ROLE_STUDENT vẫn đọc được /api/ai-conversations, /api/content-reports, /api/ai-messages (HTTP 200 thay vì 403).
+ITC_NT_09, ITC_NT_10, ITC_NT_11 (BUG-NOTIF-01): ROLE_STUDENT vẫn gọi được GET (200), POST (201), DELETE (204) trên /api/notifications thay vì 403.
+
+System Test FRs
+TC ID	Defect ID	Kết quả 12/12	Hành vi quan sát trực tiếp
+ST_WF02_06	DEF-ST-WL-01	Failed	/wishlist hiện nút lỗi "Thử lại"; GET /api/wishlists trả HTTP 405
+ST_WF03_01	DEF-R2-THUMB-01	Failed	/instructor/courses vẫn bắn 2 lỗi ngầm HTTP 503 trên /api/instructor/courses/4754 & 4755/thumbnail/access khi R2 cục bộ tắt
+ST_WF03_17	DEF-REV-004	Failed	UI chặn /admin/course-reviews nhưng API GET /api/course-review-requests vẫn trả HTTP 200 cho teacher_mai
+ST_WF03_19	DEF-STU-018	Failed	GET /api/student/courses/0/lessons/0/media-access (thiếu type) trả HTTP 500 thay vì 400
+ST_WF04_02	ENV-AI-FLAG-01	Failed	POST /api/ai/conversations trả HTTP 404 (AI feature flag chưa bật ở local)
+ST_WF04_05	ENV-AI-FLAG-02	Failed	POST /api/ai/chat trả HTTP 404 thay vì 400
+ST_WF04_08	DEF-FE-LD-01	Failed	/learning-document vẫn crash React ErrorBoundary đỏ ("An unexpected error has occurred." — xem ST_WF04_08.png)
+ST_WF04_22	DEF-SEC-AI-02	Failed	Guest gọi POST /api/ai/summarize lọt qua AuthN guard, trả HTTP 400 thay vì 401
+ST_WF04_23	DEF-SEC-AI-03	Failed	student_nam gọi GET /api/ai-messages vẫn trả HTTP 200 (trong khi /api/ai-generated-contents đã 403)
+ST_WF04_26	BUG-NOTIF-01	Failed	student_nam gọi GET /api/notifications vẫn trả HTTP 200
+ST_WF05_30	DEF-SEC-TV-01	Failed	student_nam gọi GET /api/teacher-verifications vẫn trả HTTP 200
+ST_WF06_07	DEF-ADM-FB-01	Failed	GET /api/admin/feedbacks trả HTTP 500
+ST_WF06_20	DEF-ADM-DOCS-01	Failed	/admin/docs trống vì GET /v3/api-docs trả HTTP 500
+ST_WF06_24	DEF-ADM-FB-01	Failed	POST /api/feedbacks trả HTTP 500 thay vì 201

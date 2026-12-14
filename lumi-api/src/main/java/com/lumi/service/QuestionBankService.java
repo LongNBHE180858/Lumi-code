@@ -7,6 +7,8 @@ import com.lumi.service.dto.studyClass.QuestionBankDTO;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.Instant;
 import java.util.*;
 import org.apache.poi.ss.usermodel.*;
@@ -80,7 +82,15 @@ public class QuestionBankService {
             Long bankClassId = bank.getStudyClass() != null ? bank.getStudyClass().getId() : null;
             String bankClassName = bank.getStudyClass() != null ? bank.getStudyClass().getName() : null;
             result.add(
-                new QuestionBankDTO.BankSummary(bank.getId(), bank.getName(), bankClassId, bankClassName, count, bank.getUpdatedAt())
+                new QuestionBankDTO.BankSummary(
+                    bank.getId(),
+                    bank.getName(),
+                    bankClassId,
+                    bankClassName,
+                    count,
+                    bank.getUpdatedAt(),
+                    normalizeScope(bank.getUsageScope())
+                )
             );
         }
         return result;
@@ -97,10 +107,12 @@ public class QuestionBankService {
                 throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không quản lý lớp học này");
             }
         }
+        String scope = normalizeScope(input.usageScope());
         Instant now = Instant.now();
         QuestionBank bank = new QuestionBank()
             .name(input.name().trim())
             .visibility("PRIVATE")
+            .usageScope(scope)
             .instructor(instructor)
             .studyClass(studyClass)
             .createdAt(now)
@@ -108,13 +120,82 @@ public class QuestionBankService {
         bank = questionBankRepository.save(bank);
         Long classId = studyClass != null ? studyClass.getId() : null;
         String className = studyClass != null ? studyClass.getName() : null;
-        return new QuestionBankDTO.BankSummary(bank.getId(), bank.getName(), classId, className, 0, now);
+        return new QuestionBankDTO.BankSummary(bank.getId(), bank.getName(), classId, className, 0, now, scope);
+    }
+
+    public QuestionBankDTO.BankSummary updateBank(Long bankId, QuestionBankDTO.UpdateBank input) {
+        User instructor = currentInstructor();
+        QuestionBank bank = getOwnedBank(bankId, instructor);
+        if (input.name() != null && !input.name().isBlank()) {
+            bank.setName(input.name().trim());
+        }
+        if (input.usageScope() != null && !input.usageScope().isBlank()) {
+            bank.setUsageScope(normalizeScope(input.usageScope()));
+        }
+        bank.setUpdatedAt(Instant.now());
+        bank = questionBankRepository.save(bank);
+        long count = questionRepository.countByBankIdAndIsDeletedFalse(bank.getId());
+        Long classId = bank.getStudyClass() != null ? bank.getStudyClass().getId() : null;
+        String className = bank.getStudyClass() != null ? bank.getStudyClass().getName() : null;
+        return new QuestionBankDTO.BankSummary(
+            bank.getId(),
+            bank.getName(),
+            classId,
+            className,
+            count,
+            bank.getUpdatedAt(),
+            normalizeScope(bank.getUsageScope())
+        );
+    }
+
+    private String normalizeScope(String rawScope) {
+        if (rawScope == null || rawScope.isBlank()) {
+            return "EXAM_ONLY";
+        }
+        String normalized = rawScope.trim().toUpperCase(Locale.ROOT);
+        if (!Set.of("PRACTICE", "EXAM_ONLY").contains(normalized)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phạm vi kho chỉ nhận PRACTICE hoặc EXAM_ONLY");
+        }
+        return normalized;
+    }
+
+    private String computeContentHash(String content) {
+        try {
+            String normalized = ParentPracticeAssignmentService.normalizeText(content);
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] digest = md.digest(normalized.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder(digest.length * 2);
+            for (byte b : digest) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    private KnowledgeNode resolveTopicNode(QuestionBank bank, String rawTopic) {
+        if (rawTopic == null || rawTopic.isBlank()) {
+            return null;
+        }
+        String cleanTitle = rawTopic.trim().replaceAll("\\s+", " ");
+        if (bank.getStudyClass() != null) {
+            Long classId = bank.getStudyClass().getId();
+            return knowledgeNodeRepository
+                .findByClassIdAndNormalizedTitle(classId, cleanTitle)
+                .orElseGet(() ->
+                    knowledgeNodeRepository.save(new KnowledgeNode().title(cleanTitle).type("CLASS_TOPIC").studyClass(bank.getStudyClass()))
+                );
+        }
+        return knowledgeNodeRepository
+            .findGlobalByNormalizedTitle(cleanTitle)
+            .orElseGet(() -> knowledgeNodeRepository.save(new KnowledgeNode().title(cleanTitle).type("TOPIC")));
     }
 
     @Transactional(readOnly = true)
     public List<QuestionBankDTO.QuestionItem> listQuestions(Long bankId, String topic, Integer difficulty) {
         User instructor = currentInstructor();
-        getOwnedBank(bankId, instructor);
+        QuestionBank bank = getOwnedBank(bankId, instructor);
 
         List<Question> questions = questionRepository.findByBankIdAndIsDeletedFalseOrderByCreatedAtDesc(bankId);
         List<QuestionKnowledgeLink> links = questionKnowledgeLinkRepository.findByBankId(bankId);
@@ -127,7 +208,7 @@ public class QuestionBankService {
 
         List<QuestionBankDTO.QuestionItem> result = new ArrayList<>();
         for (Question q : questions) {
-            String questionTopic = questionTopicMap.getOrDefault(q.getId(), "Mặc định");
+            String questionTopic = questionTopicMap.getOrDefault(q.getId(), bank.getName());
             if (difficulty != null && !Objects.equals(q.getDifficulty(), difficulty)) {
                 continue;
             }
@@ -219,6 +300,7 @@ public class QuestionBankService {
         Question question = new Question()
             .bank(bank)
             .content(input.content().trim())
+            .contentHash(computeContentHash(input.content()))
             .type("SINGLE_CHOICE")
             .difficulty(input.difficulty() != null ? input.difficulty() : 1)
             .explanation(input.explanation() != null ? input.explanation().trim() : "")
@@ -244,13 +326,12 @@ public class QuestionBankService {
             optionItems.add(new QuestionBankDTO.OptionItem(opt.getId(), opt.getContent(), isCorrect, i));
         }
 
-        String topicName = input.topic() != null && !input.topic().isBlank() ? input.topic().trim() : "Mặc định";
-        KnowledgeNode node = knowledgeNodeRepository.findFirstByTitleIgnoreCase(topicName).orElseGet(() -> {
-            KnowledgeNode newNode = new KnowledgeNode().title(topicName).type("TOPIC");
-            return knowledgeNodeRepository.save(newNode);
-        });
-        QuestionKnowledgeLink link = new QuestionKnowledgeLink().question(question).knowledgeNode(node).weight(BigDecimal.ONE);
-        questionKnowledgeLinkRepository.save(link);
+        KnowledgeNode node = resolveTopicNode(bank, input.topic());
+        String displayTopic = node != null ? node.getTitle() : bank.getName();
+        if (node != null) {
+            QuestionKnowledgeLink link = new QuestionKnowledgeLink().question(question).knowledgeNode(node).weight(BigDecimal.ONE);
+            questionKnowledgeLinkRepository.save(link);
+        }
 
         if (previous != null) {
             previous.setIsDeleted(true);
@@ -265,7 +346,7 @@ public class QuestionBankService {
             question.getId(),
             question.getContent(),
             question.getDifficulty(),
-            topicName,
+            displayTopic,
             question.getExplanation(),
             optionItems
         );
@@ -353,6 +434,10 @@ public class QuestionBankService {
     }
 
     public QuestionBankDTO.ImportResult importExcel(Long bankId, MultipartFile file) {
+        return importExcel(bankId, file, null);
+    }
+
+    public QuestionBankDTO.ImportResult importExcel(Long bankId, MultipartFile file, String defaultTopic) {
         User instructor = currentInstructor();
         QuestionBank bank = getOwnedBank(bankId, instructor);
 
@@ -450,9 +535,12 @@ public class QuestionBankService {
                     continue;
                 }
 
-                validRows.add(
-                    new ParsedRow(rowDisplay, content, options, correctIndex, difficulty, topic.isBlank() ? "Mặc định" : topic, explanation)
-                );
+                String resolvedTopic = !topic.isBlank()
+                    ? topic.trim()
+                    : defaultTopic != null && !defaultTopic.isBlank()
+                      ? defaultTopic.trim()
+                      : null;
+                validRows.add(new ParsedRow(rowDisplay, content, options, correctIndex, difficulty, resolvedTopic, explanation));
             }
         } catch (Exception ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Không đọc được file Excel: " + ex.getMessage());
@@ -468,6 +556,7 @@ public class QuestionBankService {
             Question question = new Question()
                 .bank(bank)
                 .content(item.content())
+                .contentHash(computeContentHash(item.content()))
                 .type("SINGLE_CHOICE")
                 .difficulty(item.difficulty())
                 .explanation(item.explanation())
@@ -490,13 +579,11 @@ public class QuestionBankService {
                 questionOptionRepository.save(opt);
             }
 
-            String topicName = item.topic();
-            KnowledgeNode node = knowledgeNodeRepository.findFirstByTitleIgnoreCase(topicName).orElseGet(() -> {
-                KnowledgeNode newNode = new KnowledgeNode().title(topicName).type("TOPIC");
-                return knowledgeNodeRepository.save(newNode);
-            });
-            QuestionKnowledgeLink link = new QuestionKnowledgeLink().question(question).knowledgeNode(node).weight(BigDecimal.ONE);
-            questionKnowledgeLinkRepository.save(link);
+            KnowledgeNode node = resolveTopicNode(bank, item.topic());
+            if (node != null) {
+                QuestionKnowledgeLink link = new QuestionKnowledgeLink().question(question).knowledgeNode(node).weight(BigDecimal.ONE);
+                questionKnowledgeLinkRepository.save(link);
+            }
         }
 
         bank.setUpdatedAt(now);
@@ -507,25 +594,40 @@ public class QuestionBankService {
 
     @Transactional(readOnly = true)
     public List<QuestionBankDTO.TopicSummary> getTopicsSummary(Long bankId) {
+        return getTopicsSummaryForBanks(List.of(bankId));
+    }
+
+    @Transactional(readOnly = true)
+    public List<QuestionBankDTO.TopicSummary> getTopicsSummaryForBanks(List<Long> bankIds) {
         User instructor = currentInstructor();
-        getOwnedBank(bankId, instructor);
-
-        List<Question> questions = questionRepository.findByBankIdAndIsDeletedFalseOrderByCreatedAtDesc(bankId);
-        List<QuestionKnowledgeLink> links = questionKnowledgeLinkRepository.findByBankId(bankId);
-        Map<Long, String> questionTopicMap = new HashMap<>();
-        for (QuestionKnowledgeLink link : links) {
-            if (link.getKnowledgeNode() != null) {
-                questionTopicMap.put(link.getQuestion().getId(), link.getKnowledgeNode().getTitle());
-            }
+        if (bankIds == null || bankIds.isEmpty()) {
+            return List.of();
         }
-
         Map<String, int[]> stats = new LinkedHashMap<>();
-        for (Question q : questions) {
-            String topic = questionTopicMap.getOrDefault(q.getId(), "Mặc định");
-            int diff = q.getDifficulty() != null && q.getDifficulty() >= 1 && q.getDifficulty() <= 5 ? q.getDifficulty() : 1;
-            stats.computeIfAbsent(topic, k -> new int[6]);
-            stats.get(topic)[0]++; // Tổng
-            stats.get(topic)[diff]++; // Theo độ khó
+        Set<String> seenHashes = new HashSet<>();
+
+        for (Long bankId : new LinkedHashSet<>(bankIds)) {
+            QuestionBank bank = getOwnedBank(bankId, instructor);
+            List<Question> questions = questionRepository.findByBankIdAndIsDeletedFalseOrderByCreatedAtDesc(bankId);
+            List<QuestionKnowledgeLink> links = questionKnowledgeLinkRepository.findByBankId(bankId);
+            Map<Long, String> questionTopicMap = new HashMap<>();
+            for (QuestionKnowledgeLink link : links) {
+                if (link.getKnowledgeNode() != null) {
+                    questionTopicMap.put(link.getQuestion().getId(), link.getKnowledgeNode().getTitle());
+                }
+            }
+
+            for (Question q : questions) {
+                String dedupe = ParentPracticeAssignmentService.dedupeKeyFor(q);
+                if (!seenHashes.add(dedupe)) {
+                    continue;
+                }
+                String topic = questionTopicMap.getOrDefault(q.getId(), bank.getName());
+                int diff = q.getDifficulty() != null && q.getDifficulty() >= 1 && q.getDifficulty() <= 5 ? q.getDifficulty() : 1;
+                stats.computeIfAbsent(topic, k -> new int[6]);
+                stats.get(topic)[0]++;
+                stats.get(topic)[diff]++;
+            }
         }
 
         List<QuestionBankDTO.TopicSummary> result = new ArrayList<>();
@@ -534,5 +636,60 @@ public class QuestionBankService {
             result.add(new QuestionBankDTO.TopicSummary(entry.getKey(), d[0], d[1], d[2], d[3], d[4], d[5]));
         }
         return result;
+    }
+
+    @Transactional(readOnly = true)
+    public List<QuestionBankDTO.ClassTopicItem> listClassTopics(Long classId) {
+        User instructor = currentInstructor();
+        StudyClass studyClass = studyClassRepository
+            .findById(classId)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lớp học"));
+        if (!Objects.equals(studyClass.getInstructor().getId(), instructor.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không quản lý lớp học này");
+        }
+        List<KnowledgeNode> nodes = knowledgeNodeRepository.findAllByStudyClassIdOrderByTitle(classId);
+        List<QuestionBankDTO.ClassTopicItem> items = new ArrayList<>();
+        for (KnowledgeNode node : nodes) {
+            long count = questionKnowledgeLinkRepository
+                .findByKnowledgeNodeId(node.getId())
+                .stream()
+                .filter(l -> l.getQuestion() != null && !Boolean.TRUE.equals(l.getQuestion().getIsDeleted()))
+                .count();
+            items.add(new QuestionBankDTO.ClassTopicItem(node.getId(), node.getTitle(), count));
+        }
+        return items;
+    }
+
+    public List<QuestionBankDTO.ClassTopicItem> renameOrMergeClassTopic(Long classId, QuestionBankDTO.ManageTopicRequest input) {
+        User instructor = currentInstructor();
+        StudyClass studyClass = studyClassRepository
+            .findById(classId)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy lớp học"));
+        if (!Objects.equals(studyClass.getInstructor().getId(), instructor.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn không quản lý lớp học này");
+        }
+        String sourceTitle = input.sourceTopic().trim().replaceAll("\\s+", " ");
+        String targetTitle = input.targetTopic().trim().replaceAll("\\s+", " ");
+        KnowledgeNode source = knowledgeNodeRepository
+            .findByClassIdAndNormalizedTitle(classId, sourceTitle)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy chủ đề nguồn trong lớp"));
+
+        Optional<KnowledgeNode> existingTarget = knowledgeNodeRepository.findByClassIdAndNormalizedTitle(classId, targetTitle);
+        if (existingTarget.isPresent() && !Objects.equals(existingTarget.get().getId(), source.getId())) {
+            // Gộp: chuyển toàn bộ link từ source sang target rồi xóa source
+            KnowledgeNode target = existingTarget.get();
+            List<QuestionKnowledgeLink> sourceLinks = questionKnowledgeLinkRepository.findByKnowledgeNodeId(source.getId());
+            for (QuestionKnowledgeLink link : sourceLinks) {
+                link.setKnowledgeNode(target);
+                questionKnowledgeLinkRepository.save(link);
+            }
+            questionKnowledgeLinkRepository.flush();
+            knowledgeNodeRepository.delete(source);
+        } else {
+            // Đổi tên
+            source.setTitle(targetTitle);
+            knowledgeNodeRepository.save(source);
+        }
+        return listClassTopics(classId);
     }
 }

@@ -1,6 +1,8 @@
 package com.lumi.web.rest;
 
 import com.lumi.service.UserProfileService;
+import com.lumi.service.ProfileAvatarService;
+import com.lumi.service.ProfileAvatarService.Avatar;
 import com.lumi.service.dto.*;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
@@ -9,9 +11,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("api/profile")
@@ -20,6 +25,13 @@ import org.springframework.web.bind.annotation.*;
 public class UserProfileController {
 
     UserProfileService service;
+    ProfileAvatarService avatars;
+
+    @PostMapping(value = "/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<APIResponse<Avatar>> updateAvatar(@RequestParam("file") MultipartFile file) {
+        var response = APIResponse.<Avatar>builder().code(1000).status(HttpStatus.OK.value()).data(avatars.updateOwnAvatar(file)).build();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
+    }
 
     @Operation(summary = "Get my profile ", description = "get my profile information")
     @GetMapping
@@ -30,7 +42,7 @@ public class UserProfileController {
             .message("Get user profile successfully")
             .data(service.getProfile())
             .build();
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
     }
 
     @Operation(summary = "Update My Profile", description = "Update My Profile")
@@ -42,7 +54,7 @@ public class UserProfileController {
             .message("Update Profile successfully")
             .data(service.updateProfile(req))
             .build();
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
     }
 
     @Operation(summary = "Get student profile statistics", description = "Get statistics in my profile if i'm student ")
@@ -80,7 +92,7 @@ public class UserProfileController {
             .message("Get instructor public profile by instructorId successfully")
             .data(service.getPublicInstructorProfile(id))
             .build();
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
     }
 
     @Operation(

@@ -15,6 +15,7 @@ import {
   MessageCircle,
   NotebookPen,
   Package,
+  ReceiptText,
   Settings,
   ScrollText,
   UsersRound,
@@ -42,6 +43,7 @@ const navigation: { title: string; items: NavItem[] }[] = [
     items: [
       { label: 'Premium', icon: Package, to: '/admin/premium-packages' },
       { label: 'Rút tiền & Hoàn tiền', icon: Wallet, to: '/admin/finance' },
+      { label: 'Thuế giảng viên', icon: ReceiptText, to: '/admin/tax-remittances' },
     ],
   },
   {
@@ -49,7 +51,7 @@ const navigation: { title: string; items: NavItem[] }[] = [
     items: [
       { label: 'Yêu cầu hỗ trợ', icon: MessageCircle, to: '/admin/support-tickets' },
       { label: 'Thông báo', icon: Bell },
-      { label: 'Cài đặt hệ thống', icon: Settings },
+      { label: 'Cài đặt hệ thống', icon: Settings, to: '/admin/settings' },
       { label: 'Nhật ký hoạt động', icon: ScrollText, to: '/admin/audit-logs' },
     ],
   },

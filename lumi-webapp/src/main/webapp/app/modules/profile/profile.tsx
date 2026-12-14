@@ -8,6 +8,7 @@ import { Authority } from 'app/shared/jhipster/constants';
 import SettingsLayout from 'app/modules/account/settings-layout/settings-layout';
 import { useLinkedStudents, useProfile, useProfileStatistics } from './use-profile';
 import { ParentLinkCodeCard } from './parent-link-code-card';
+import { InstructorTaxBankCard } from './instructor-tax-bank-card';
 
 import './profile.scss';
 
@@ -81,7 +82,16 @@ const Profile = () => {
             ]
           : []),
         ...(role === 'instructor'
-          ? [{ label: 'Trạng thái xác minh', value: verificationLabels[profile.verificationStatus ?? ''] || 'Chưa có thông tin xác minh' }]
+          ? [
+              {
+                label: 'Trạng thái giảng viên',
+                value: verificationLabels[profile.verificationStatus ?? ''] || 'Chưa có thông tin xác minh',
+              },
+              {
+                label: 'Hồ sơ thuế & ngân hàng',
+                value: verificationLabels[profile.taxVerificationStatus ?? ''] || 'Chưa cập nhật CCCD/MST & STK',
+              },
+            ]
           : []),
       ]
     : [];
@@ -221,6 +231,11 @@ const Profile = () => {
               </div>
             )}
           </section>
+        )}
+
+        {/* Tax & Bank Verification for Instructor */}
+        {role === 'instructor' && profile?.verificationStatus === 'APPROVED' && (
+          <InstructorTaxBankCard onStatusChanged={profileRequest.reload} />
         )}
 
         {/* Linked Students for Parent */}

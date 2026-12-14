@@ -1,13 +1,28 @@
-import React, { useState, useRef } from 'react';
-import { Modal, Button, Alert, Badge, Table, Spinner, Card } from 'react-bootstrap';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { Modal, Button, Alert, Badge, Table, Spinner, Card, Form } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFileExcel, faUpload, faDownload, faCheckCircle, faTriangleExclamation, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
+import {
+  faFileExcel,
+  faUpload,
+  faDownload,
+  faCheckCircle,
+  faTriangleExclamation,
+  faFolderOpen,
+  faTags,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
 import * as XLSX from 'xlsx';
 import { toast } from 'react-toastify';
-import { ICreateQuestionInput } from '../../course-builder.reducer';
+import { useAppDispatch, useAppSelector } from 'app/config/store';
+import type { IKnowledgeLinkRef } from 'app/shared/model/chapter.model';
+import { ICreateQuestionInput, getCourseKnowledgeNodes } from '../../course-builder.reducer';
 
 export interface ImportQuestionModalProps {
   show: boolean;
+  courseId?: number;
+  lessonKnowledgeNodeId?: number | null;
+  lessonKnowledgeNodeTitle?: string | null;
+  lessonKnowledgeNodes?: IKnowledgeLinkRef[];
   onClose: () => void;
   onImport: (questions: ICreateQuestionInput[]) => Promise<void>;
 }
@@ -27,15 +42,96 @@ interface IParsedRow {
   explanation: string;
 }
 
-export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionModalProps) => {
+export const ImportQuestionModal = ({
+  show,
+  courseId,
+  lessonKnowledgeNodeId,
+  lessonKnowledgeNodeTitle,
+  lessonKnowledgeNodes = [],
+  onClose,
+  onImport,
+}: ImportQuestionModalProps) => {
+  const dispatch = useAppDispatch();
+  const storeCourseId = useAppSelector(state => state.courseBuilder.data?.course.id);
+  const activeCourseId = courseId ?? storeCourseId;
+  const knowledgeNodes = useAppSelector(state => state.courseBuilder.knowledgeNodes) || [];
+
+  const [showAllTags, setShowAllTags] = useState(false);
+
+  const effectiveLessonNodeIds = useMemo(() => {
+    const ids = lessonKnowledgeNodes.map(n => n.id);
+    if (ids.length === 0 && lessonKnowledgeNodeId != null && lessonKnowledgeNodeId > 0) {
+      return [lessonKnowledgeNodeId];
+    }
+    return ids;
+  }, [lessonKnowledgeNodes, lessonKnowledgeNodeId]);
+
+  const effectiveLessonTitleSummary = useMemo(() => {
+    if (lessonKnowledgeNodes.length > 0) return lessonKnowledgeNodes.map(n => n.title).join(', ');
+    return lessonKnowledgeNodeTitle || '';
+  }, [lessonKnowledgeNodes, lessonKnowledgeNodeTitle]);
+
+  const contextNodes = useMemo(() => {
+    if (effectiveLessonNodeIds.length === 0) return knowledgeNodes;
+    const idSet = new Set(effectiveLessonNodeIds);
+    const matched = knowledgeNodes.filter(n => idSet.has(n.id) || (n.parentNodeIds ?? []).some(pid => idSet.has(pid)));
+    return matched.length > 0 ? matched : knowledgeNodes;
+  }, [knowledgeNodes, effectiveLessonNodeIds]);
+
+  const displayedKnowledgeNodes = useMemo(() => {
+    if (showAllTags || effectiveLessonNodeIds.length === 0) return knowledgeNodes;
+    return contextNodes;
+  }, [showAllTags, effectiveLessonNodeIds, knowledgeNodes, contextNodes]);
+
   const [file, setFile] = useState<File | null>(null);
   const [parsing, setParsing] = useState(false);
   const [importing, setImporting] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const [parsedQuestions, setParsedQuestions] = useState<ICreateQuestionInput[]>([]);
   const [stats, setStats] = useState<{ totalMain: number; totalSimilar: number } | null>(null);
+  const [bulkKnowledgeNodeId, setBulkKnowledgeNodeId] = useState<number | ''>('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (show && activeCourseId && (!knowledgeNodes || knowledgeNodes.length === 0)) {
+      dispatch(getCourseKnowledgeNodes(activeCourseId));
+    }
+  }, [show, activeCourseId, dispatch, knowledgeNodes.length]);
+
+  const handleApplyBulkKnowledgeNode = (nodeId: number | '') => {
+    setBulkKnowledgeNodeId(nodeId);
+    if (nodeId) {
+      const targetId = Number(nodeId);
+      setParsedQuestions(prev =>
+        prev.map(q => {
+          const existing = q.knowledgeNodeIds ?? (q.knowledgeNodeId ? [q.knowledgeNodeId] : []);
+          const merged = existing.includes(targetId) ? existing : [...existing, targetId];
+          return {
+            ...q,
+            knowledgeNodeId: merged[0],
+            knowledgeNodeIds: merged,
+          };
+        }),
+      );
+      toast.info(`Đã gán thêm tag kiến thức cho ${parsedQuestions.length} câu hỏi.`);
+    }
+  };
+
+  const handleToggleQuestionKnowledgeNode = (qIdx: number, nodeId: number) => {
+    setParsedQuestions(prev =>
+      prev.map((q, idx) => {
+        if (idx !== qIdx) return q;
+        const current = q.knowledgeNodeIds ?? (q.knowledgeNodeId ? [q.knowledgeNodeId] : []);
+        const next = current.includes(nodeId) ? current.filter(id => id !== nodeId) : [...current, nodeId];
+        return {
+          ...q,
+          knowledgeNodeId: next[0],
+          knowledgeNodeIds: next,
+        };
+      }),
+    );
+  };
 
   const handleDownloadTemplate = () => {
     const templateData = [
@@ -258,6 +354,24 @@ export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionM
         const mr = entry.row;
         const mainOpts = buildOptions(mr);
 
+        const matchedNodeIds: number[] = [];
+        if (mr.knowledgeTag && knowledgeNodes.length > 0) {
+          const parts = mr.knowledgeTag
+            .split(/[,;|]/)
+            .map(s => s.trim())
+            .filter(Boolean);
+          for (const part of parts) {
+            const tagLower = part.toLowerCase();
+            const matched = knowledgeNodes.find(
+              kn => String(kn.id) === part || kn.title.toLowerCase() === tagLower || kn.title.toLowerCase().includes(tagLower),
+            );
+            if (matched && !matchedNodeIds.includes(matched.id)) {
+              matchedNodeIds.push(matched.id);
+            }
+          }
+        }
+        const initialKnIds = matchedNodeIds.length > 0 ? matchedNodeIds : effectiveLessonNodeIds.slice(0, 3);
+
         const sims: ICreateQuestionInput[] = entry.similarRows.map((sr, sIdx) => ({
           content: sr.content,
           difficulty: mapDiff(sr.difficulty),
@@ -277,6 +391,8 @@ export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionM
           orderIndex: resultQuestions.length,
           options: mainOpts,
           similarQuestions: sims,
+          knowledgeNodeId: initialKnIds[0],
+          knowledgeNodeIds: initialKnIds,
         });
       });
 
@@ -312,6 +428,7 @@ export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionM
     setErrors([]);
     setParsedQuestions([]);
     setStats(null);
+    setBulkKnowledgeNodeId('');
   };
 
   return (
@@ -408,6 +525,51 @@ export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionM
               </div>
             </Alert>
 
+            {/* GÁN TAG KIẾN THỨC ĐỒNG LOẠT */}
+            <div className="d-flex flex-wrap align-items-center justify-content-between p-3 bg-light rounded-3 mb-3 border gap-2">
+              <div>
+                <div className="fw-semibold small text-dark d-flex align-items-center gap-2">
+                  <FontAwesomeIcon icon={faTags} className="text-primary" />
+                  Gán thêm tag kiến thức chuẩn SGK đồng loạt:
+                </div>
+                <div className="text-muted" style={{ fontSize: '0.8rem' }}>
+                  {effectiveLessonTitleSummary && !showAllTags
+                    ? `Đang lọc theo bài SGK: ${effectiveLessonTitleSummary}`
+                    : 'Chọn để gán thêm tag kiến thức chuẩn SGK cho tất cả câu hỏi vừa import'}
+                </div>
+                {effectiveLessonNodeIds.length > 0 && knowledgeNodes.length > contextNodes.length && (
+                  <Form.Check
+                    type="switch"
+                    id="import-toggle-all-kg-tags"
+                    className="small mt-1 mb-0"
+                    label={`Hiển thị tất cả tag (${knowledgeNodes.length})`}
+                    checked={showAllTags}
+                    onChange={e => setShowAllTags(e.target.checked)}
+                  />
+                )}
+              </div>
+              <div style={{ minWidth: '320px' }}>
+                <Form.Select
+                  size="sm"
+                  value={bulkKnowledgeNodeId}
+                  onChange={e => {
+                    const val = e.target.value ? Number(e.target.value) : '';
+                    handleApplyBulkKnowledgeNode(val);
+                    setBulkKnowledgeNodeId('');
+                  }}
+                  className="rounded-3"
+                >
+                  <option value="">-- + Gán thêm tag SGK cho toàn bộ câu --</option>
+                  {displayedKnowledgeNodes.map(kn => (
+                    <option key={kn.id} value={kn.id}>
+                      {kn.type ? `[${kn.type}] ` : ''}
+                      {kn.title}
+                    </option>
+                  ))}
+                </Form.Select>
+              </div>
+            </div>
+
             {/* BẢNG XEM TRƯỚC */}
             <div className="border rounded-3 overflow-hidden shadow-sm">
               <div className="p-2 px-3 bg-light border-bottom fw-bold small text-muted">
@@ -416,10 +578,11 @@ export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionM
               <Table hover responsive className="mb-0 small align-middle">
                 <thead className="table-light">
                   <tr>
-                    <th style={{ width: '50px' }}>STT</th>
+                    <th style={{ width: '45px' }}>STT</th>
                     <th>Nội dung câu hỏi</th>
-                    <th style={{ width: '100px' }}>Đáp án đúng</th>
-                    <th style={{ width: '140px' }}>Câu tương tự</th>
+                    <th style={{ width: '90px' }}>Đáp án đúng</th>
+                    <th style={{ width: '120px' }}>Câu tương tự</th>
+                    <th style={{ width: '220px' }}>Tag kiến thức chuẩn SGK</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -428,7 +591,7 @@ export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionM
                     return (
                       <tr key={idx}>
                         <td className="fw-bold text-muted">{idx + 1}</td>
-                        <td className="text-truncate" style={{ maxWidth: '320px' }} title={q.content}>
+                        <td className="text-truncate" style={{ maxWidth: '280px' }} title={q.content}>
                           {q.content}
                         </td>
                         <td>
@@ -444,6 +607,52 @@ export const ImportQuestionModal = ({ show, onClose, onImport }: ImportQuestionM
                           ) : (
                             <span className="text-muted">Không có</span>
                           )}
+                        </td>
+                        <td>
+                          <div className="d-flex flex-wrap gap-1 mb-1">
+                            {(q.knowledgeNodeIds ?? (q.knowledgeNodeId ? [q.knowledgeNodeId] : [])).map(knId => {
+                              const knObj = knowledgeNodes.find(n => n.id === knId);
+                              return (
+                                <Badge
+                                  key={knId}
+                                  bg="info-subtle"
+                                  className="text-info-emphasis border border-info-subtle fw-normal d-inline-flex align-items-center gap-1"
+                                  style={{ fontSize: '0.72rem' }}
+                                >
+                                  <span className="text-truncate" style={{ maxWidth: '150px' }}>
+                                    {knObj ? knObj.title : `#${knId}`}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    className="btn btn-link p-0 text-info-emphasis lh-1"
+                                    style={{ fontSize: '0.72rem' }}
+                                    onClick={() => handleToggleQuestionKnowledgeNode(idx, knId)}
+                                  >
+                                    <FontAwesomeIcon icon={faXmark} />
+                                  </button>
+                                </Badge>
+                              );
+                            })}
+                          </div>
+                          <Form.Select
+                            size="sm"
+                            value=""
+                            onChange={e => {
+                              if (e.target.value) handleToggleQuestionKnowledgeNode(idx, Number(e.target.value));
+                            }}
+                            className="rounded-2"
+                            style={{ fontSize: '0.78rem' }}
+                          >
+                            <option value="">+ Thêm tag SGK...</option>
+                            {displayedKnowledgeNodes
+                              .filter(kn => !(q.knowledgeNodeIds ?? (q.knowledgeNodeId ? [q.knowledgeNodeId] : [])).includes(kn.id))
+                              .map(kn => (
+                                <option key={kn.id} value={kn.id}>
+                                  {kn.type ? `[${kn.type}] ` : ''}
+                                  {kn.title}
+                                </option>
+                              ))}
+                          </Form.Select>
                         </td>
                       </tr>
                     );

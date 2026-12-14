@@ -8,6 +8,9 @@ import static org.mockito.Mockito.*;
 import com.lumi.IntegrationTest;
 import com.lumi.config.Constants;
 import com.lumi.domain.User;
+import com.lumi.service.dto.PaymentReceiptDTO;
+import java.math.BigDecimal;
+import java.time.Instant;
 import jakarta.mail.Multipart;
 import jakarta.mail.Session;
 import jakarta.mail.internet.MimeBodyPart;
@@ -187,6 +190,53 @@ class MailServiceIT {
         assertThat(message.getFrom()[0]).hasToString(jHipsterProperties.getMail().getFrom());
         assertThat(message.getContent().toString()).isNotEmpty();
         assertThat(message.getDataHandler().getContentType()).isEqualTo("text/html;charset=UTF-8");
+    }
+
+    @Test
+    void testSendPaymentReceiptMail() throws Exception {
+        boolean sent = mailService.sendPaymentReceiptMail("parent@example.com", paymentReceipt());
+
+        assertThat(sent).isTrue();
+        verify(javaMailSender).send(messageCaptor.capture());
+        MimeMessage message = messageCaptor.getValue();
+        assertThat(message.getSubject()).isEqualTo("Biên nhận thanh toán đơn LUMI42 - Lumi Education");
+        assertThat(message.getAllRecipients()[0]).hasToString("parent@example.com");
+        assertThat(message.getDataHandler().getContentType()).isEqualTo("text/html;charset=UTF-8");
+        assertThat(message.getContent().toString())
+            .contains(
+                "LUMI42",
+                "Toán 6",
+                "Nguyễn Văn An",
+                "FT123",
+                "/course-orders/42/receipt",
+                "08:00",
+                "01/12/2026",
+                "Một trăm mười nghìn đồng chẵn."
+            );
+    }
+
+    @Test
+    void testSendPaymentReceiptMailReportsFailure() {
+        doThrow(MailSendException.class).when(javaMailSender).send(any(MimeMessage.class));
+
+        assertThat(mailService.sendPaymentReceiptMail("parent@example.com", paymentReceipt())).isFalse();
+    }
+
+    private static PaymentReceiptDTO paymentReceipt() {
+        return PaymentReceiptDTO.builder()
+            .orderId(42L)
+            .orderCode("LUMI42")
+            .courseTitle("Toán 6")
+            .studentName("Nguyễn Văn An")
+            .parentName("Nguyễn Thị Lan")
+            .originalPrice(new BigDecimal("100000"))
+            .taxAmount(new BigDecimal("10000"))
+            .finalPrice(new BigDecimal("110000"))
+            .finalPriceInWords("Một trăm mười nghìn đồng chẵn.")
+            .paidAt(Instant.parse("2026-12-01T01:00:00Z"))
+            .paymentReference("FT123")
+            .accessExpiresAt(Instant.parse("2027-01-01T01:00:00Z"))
+            .build();
     }
 
     @Test

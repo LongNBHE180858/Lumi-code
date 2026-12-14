@@ -1,0 +1,216 @@
+{
+  "sourcePdfPages": 89,
+  "sourcePageMarkers": 89,
+  "unitFiles": 19,
+  "lessonFiles": 19,
+  "chunkCount": 143,
+  "contentTypes": {
+    "introduction": 19,
+    "concept": 106,
+    "exercise": 18
+  },
+  "correctionEntries": 208,
+  "correctionOccurrences": 221,
+  "correctionsByKind": {
+    "format": 155,
+    "spelling": 53
+  },
+  "imageReferenceCount": 156,
+  "uniqueImages": 156,
+  "minChunkCharacters": 91,
+  "maxChunkCharacters": 2186,
+  "oversizedChunks": [],
+  "validation": "PASS",
+  "pdfChecksumChecked": true,
+  "reviewStatus": "NEEDS_FULL_SOURCE_REVIEW",
+  "pdfComparisonPages": [],
+  "excludedContent": "Trang PDF 6–7 (hướng dẫn sử dụng sách), toàn bộ phần Địa lí (không OCR), số trang in và mốc phân trang Marker.",
+  "units": [
+    {
+      "file": "bai-01.chunks.json",
+      "title": "CÁCH MẠNG TƯ SẢN ANH VÀ CHIẾN TRANH GIÀNH ĐỘC LẬP CỦA 13 THUỘC ĐỊA ANH Ở BẮC MỸ",
+      "lessonNumber": 1,
+      "chapterNumber": 1,
+      "chunkCount": 7,
+      "firstChunkIndex": 0,
+      "lastChunkIndex": 6
+    },
+    {
+      "file": "bai-02.chunks.json",
+      "title": "CÁCH MẠNG TƯ SẢN PHÁP CUỐI THẾ KỈ XVIII",
+      "lessonNumber": 2,
+      "chapterNumber": 1,
+      "chunkCount": 5,
+      "firstChunkIndex": 7,
+      "lastChunkIndex": 11
+    },
+    {
+      "file": "bai-03.chunks.json",
+      "title": "CÁCH MẠNG CÔNG NGHIỆP (NỬA SAU THẾ KỈ XVIII – GIỮA THẾ KỈ XIX)",
+      "lessonNumber": 3,
+      "chapterNumber": 1,
+      "chunkCount": 7,
+      "firstChunkIndex": 12,
+      "lastChunkIndex": 18
+    },
+    {
+      "file": "bai-04.chunks.json",
+      "title": "ĐÔNG NAM Á TỪ NỬA SAU THẾ KỈ XVI ĐẾN GIỮA THẾ KỈ XIX",
+      "lessonNumber": 4,
+      "chapterNumber": 2,
+      "chunkCount": 5,
+      "firstChunkIndex": 19,
+      "lastChunkIndex": 23
+    },
+    {
+      "file": "bai-05.chunks.json",
+      "title": "CUỘC XUNG ĐỘT NAM – BẮC TRIỂU VÀ TRỊNH – NGUYỄN",
+      "lessonNumber": 5,
+      "chapterNumber": 3,
+      "chunkCount": 9,
+      "firstChunkIndex": 24,
+      "lastChunkIndex": 32
+    },
+    {
+      "file": "bai-06.chunks.json",
+      "title": "CÔNG CUỘC KHAI PHÁ VÙNG ĐẤT PHÍA NAM TỪ THẾ KỈ XVI ĐẾN THẾ KỈ XVIII",
+      "lessonNumber": 6,
+      "chapterNumber": 3,
+      "chunkCount": 5,
+      "firstChunkIndex": 33,
+      "lastChunkIndex": 37
+    },
+    {
+      "file": "bai-07.chunks.json",
+      "title": "KHỞI NGHĨA NÔNG DÂN Ở ĐÀNG NGOÀI THẾ KỈ XVIII",
+      "lessonNumber": 7,
+      "chapterNumber": 3,
+      "chunkCount": 6,
+      "firstChunkIndex": 38,
+      "lastChunkIndex": 43
+    },
+    {
+      "file": "bai-08.chunks.json",
+      "title": "PHONG TRÀO TÂY SƠN",
+      "lessonNumber": 8,
+      "chapterNumber": 3,
+      "chunkCount": 11,
+      "firstChunkIndex": 44,
+      "lastChunkIndex": 54
+    },
+    {
+      "file": "bai-09.chunks.json",
+      "title": "TÌNH HÌNH KINH TẾ, VĂN HOÁ, TÔN GIÁO TRONG CÁC THẾ KỈ XVI – XVIII",
+      "lessonNumber": 9,
+      "chapterNumber": 3,
+      "chunkCount": 8,
+      "firstChunkIndex": 55,
+      "lastChunkIndex": 62
+    },
+    {
+      "file": "bai-10.chunks.json",
+      "title": "SỰ HÌNH THÀNH CHỦ NGHĨA ĐẾ QUỐC Ở CÁC NƯỚC ÂU – MỸ (CUỐI THẾ KỈ XIX – ĐẦU THẾ KỈ XX)",
+      "lessonNumber": 10,
+      "chapterNumber": 4,
+      "chunkCount": 7,
+      "firstChunkIndex": 63,
+      "lastChunkIndex": 69
+    },
+    {
+      "file": "bai-11.chunks.json",
+      "title": "PHONG TRÀO CÔNG NHÂN TỪ CUỐI THẾ KỈ XVIII ĐẾN ĐẦU THẾ KỈ XX VÀ SỰ RA ĐỜI CỦA CHỦ NGHĨA XÃ HỘI KHOA HỌC",
+      "lessonNumber": 11,
+      "chapterNumber": 4,
+      "chunkCount": 8,
+      "firstChunkIndex": 70,
+      "lastChunkIndex": 77
+    },
+    {
+      "file": "bai-12.chunks.json",
+      "title": "CHIẾN TRANH THẾ GIỚI THỨ NHẤT (1914 – 1918) VÀ CÁCH MẠNG THÁNG MƯỜI NGA NĂM 1917",
+      "lessonNumber": 12,
+      "chapterNumber": 4,
+      "chunkCount": 6,
+      "firstChunkIndex": 78,
+      "lastChunkIndex": 83
+    },
+    {
+      "file": "bai-13.chunks.json",
+      "title": "SỰ PHÁT TRIỂN CỦA KHOA HỌC, KĨ THUẬT, VĂN HỌC, NGHỆ THUẬT TRONG CÁC THẾ KỈ XVIII – XIX",
+      "lessonNumber": 13,
+      "chapterNumber": 5,
+      "chunkCount": 6,
+      "firstChunkIndex": 84,
+      "lastChunkIndex": 89
+    },
+    {
+      "file": "bai-14.chunks.json",
+      "title": "TRUNG QUỐC VÀ NHẬT BẢN TỪ NỬA SAU THẾ KỈ XIX ĐẾN ĐẦU THẾ KỈ XX",
+      "lessonNumber": 14,
+      "chapterNumber": 6,
+      "chunkCount": 8,
+      "firstChunkIndex": 90,
+      "lastChunkIndex": 97
+    },
+    {
+      "file": "bai-15.chunks.json",
+      "title": "ẤN ĐỘ VÀ ĐÔNG NAM Á TỪ NỬA SAU THẾ KỈ XIX ĐẾN ĐẦU THẾ KỈ XX",
+      "lessonNumber": 15,
+      "chapterNumber": 6,
+      "chunkCount": 7,
+      "firstChunkIndex": 98,
+      "lastChunkIndex": 104
+    },
+    {
+      "file": "bai-16.chunks.json",
+      "title": "VIỆT NAM DƯỚI THỜI NGUYỄN (NỬA ĐẦU THẾ KỈ XIX)",
+      "lessonNumber": 16,
+      "chapterNumber": 7,
+      "chunkCount": 12,
+      "firstChunkIndex": 105,
+      "lastChunkIndex": 116
+    },
+    {
+      "file": "bai-17.chunks.json",
+      "title": "CUỘC KHÁNG CHIẾN CHỐNG THỰC DÂN PHÁP XÂM LƯỢC TỪ NĂM 1858 ĐẾN NĂM 1884",
+      "lessonNumber": 17,
+      "chapterNumber": 7,
+      "chunkCount": 11,
+      "firstChunkIndex": 117,
+      "lastChunkIndex": 127
+    },
+    {
+      "file": "bai-18.chunks.json",
+      "title": "PHONG TRÀO CHỐNG PHÁP TRONG NHỮNG NĂM 1885 – 1896",
+      "lessonNumber": 18,
+      "chapterNumber": 7,
+      "chunkCount": 7,
+      "firstChunkIndex": 128,
+      "lastChunkIndex": 134
+    },
+    {
+      "file": "bai-19.chunks.json",
+      "title": "PHONG TRÀO YÊU NƯỚC CHỐNG PHÁP Ở VIỆT NAM TỪ ĐẦU THẾ KỈ XX ĐẾN NĂM 1917",
+      "lessonNumber": 19,
+      "chapterNumber": 7,
+      "chunkCount": 8,
+      "firstChunkIndex": 135,
+      "lastChunkIndex": 142
+    }
+  ],
+  "checks": [
+    "Raw OCR checksum (LF)",
+    "PDF checksum",
+    "89 ordered page markers",
+    "19 lesson files",
+    "All teaching-content lines covered",
+    "Required chunk fields",
+    "Global consecutive chunkIndex",
+    "Audit replay reproduces corrected source",
+    "Source ranges reconstruct chunkText exactly",
+    "Image files exist",
+    "Balanced LaTeX delimiters and environments",
+    "embeddingText has book/lesson context and no image links or HTML",
+    "Book-specific regressions"
+  ]
+}

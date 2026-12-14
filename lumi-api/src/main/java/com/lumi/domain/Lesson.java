@@ -7,6 +7,8 @@ import jakarta.validation.constraints.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Lưu bài học, video và thứ tự bài trong chương.
@@ -79,6 +81,20 @@ public class Lesson implements Serializable {
     @NotNull
     @JsonIgnoreProperties(value = { "course" }, allowSetters = true)
     private Chapter chapter;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "subject", "grade" }, allowSetters = true)
+    private KnowledgeNode knowledgeNode;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "lesson_knowledge_links",
+        joinColumns = @JoinColumn(name = "lesson_id"),
+        inverseJoinColumns = @JoinColumn(name = "knowledge_node_id")
+    )
+    @OrderBy("orderIndex ASC, id ASC")
+    @JsonIgnoreProperties(value = { "subject", "grade" }, allowSetters = true)
+    private Set<KnowledgeNode> knowledgeNodes = new LinkedHashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -274,6 +290,32 @@ public class Lesson implements Serializable {
 
     public Lesson chapter(Chapter chapter) {
         this.setChapter(chapter);
+        return this;
+    }
+
+    public KnowledgeNode getKnowledgeNode() {
+        return this.knowledgeNode;
+    }
+
+    public void setKnowledgeNode(KnowledgeNode knowledgeNode) {
+        this.knowledgeNode = knowledgeNode;
+    }
+
+    public Lesson knowledgeNode(KnowledgeNode knowledgeNode) {
+        this.setKnowledgeNode(knowledgeNode);
+        return this;
+    }
+
+    public Set<KnowledgeNode> getKnowledgeNodes() {
+        return this.knowledgeNodes;
+    }
+
+    public void setKnowledgeNodes(Set<KnowledgeNode> knowledgeNodes) {
+        this.knowledgeNodes = knowledgeNodes != null ? knowledgeNodes : new LinkedHashSet<>();
+    }
+
+    public Lesson knowledgeNodes(Set<KnowledgeNode> knowledgeNodes) {
+        this.setKnowledgeNodes(knowledgeNodes);
         return this;
     }
 

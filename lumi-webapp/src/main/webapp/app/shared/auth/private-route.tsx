@@ -46,7 +46,7 @@ const PrivateRoute = ({ children, hasAnyAuthorities = [], ...rest }: IOwnProps) 
         search: pageLocation.search,
       }}
       replace
-      state={{ from: pageLocation }}
+      state={{ from: pageLocation, authRequiredMessage: 'Vui lòng đăng nhập để tiếp tục.' }}
     />
   );
 };

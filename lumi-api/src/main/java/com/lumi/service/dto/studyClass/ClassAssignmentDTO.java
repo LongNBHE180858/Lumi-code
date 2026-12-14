@@ -23,6 +23,8 @@ public final class ClassAssignmentDTO {
         @NotNull Long version
     ) {}
 
+    public record ReturnRequest(@NotNull Long version, @NotBlank @Size(max = 2000) String feedback) {}
+
     public record Submission(
         Long id,
         Long assignmentId,

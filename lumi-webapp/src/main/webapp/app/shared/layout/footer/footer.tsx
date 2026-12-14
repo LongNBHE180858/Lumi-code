@@ -31,9 +31,6 @@ const Footer = () => (
           <Link to="/privacy" className="footer-nav-link">
             Chính sách bảo mật
           </Link>
-          <Link to="/contact" className="footer-nav-link">
-            Liên hệ
-          </Link>
           <Link to="/feedback" className="footer-nav-link" data-cy="footerFeedback">
             <Translate contentKey="global.menu.feedback">Góp ý & Báo lỗi</Translate>
           </Link>

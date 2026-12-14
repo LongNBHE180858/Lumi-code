@@ -4,18 +4,40 @@ import { Storage } from 'react-jhipster';
 const AUTH_API = 'api/auth';
 export const REFRESH_TOKEN_KEY = 'lumi-refresh-token';
 export const ACCESS_TOKEN_KEY = 'jhi-authenticationToken'; // giữ cũ để axios interceptor vẫn hoạt động
+const BROWSER_ID_KEY = 'lumi-browser-id';
+
+export const getBrowserId = (): string => {
+  let browserId = Storage.local.get(BROWSER_ID_KEY) as string | undefined;
+  if (!browserId || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(browserId)) {
+    if (typeof crypto.randomUUID === 'function') {
+      browserId = crypto.randomUUID();
+    } else {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] % 16) + 64;
+      bytes[8] = (bytes[8] % 64) + 128;
+      const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+      browserId = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+    Storage.local.set(BROWSER_ID_KEY, browserId);
+  }
+  return browserId;
+};
+
+export interface LoginSessionOptions {
+  terminateOtherSessions?: boolean;
+  switchBrowserAccount?: boolean;
+}
 
 // --- Token helpers ---
-export const saveTokens = (accessToken: string, refreshToken: string, rememberMe: boolean) => {
-  clearTokens();
-  if (rememberMe) {
-    Storage.local.set(ACCESS_TOKEN_KEY, accessToken);
-    Storage.local.set(REFRESH_TOKEN_KEY, refreshToken);
-  } else {
-    Storage.session.set(ACCESS_TOKEN_KEY, accessToken);
-    Storage.session.set(REFRESH_TOKEN_KEY, refreshToken);
-  }
+export const saveTokens = (accessToken: string, refreshToken: string, rememberMe?: boolean) => {
+  void rememberMe;
+  Storage.session.remove(ACCESS_TOKEN_KEY);
+  Storage.session.remove(REFRESH_TOKEN_KEY);
+  Storage.local.set(REFRESH_TOKEN_KEY, refreshToken);
+  Storage.local.set(ACCESS_TOKEN_KEY, accessToken);
 };
+
+export const getAccessToken = () => Storage.local.get(ACCESS_TOKEN_KEY) || Storage.session.get(ACCESS_TOKEN_KEY);
 
 export const getRefreshToken = () => Storage.local.get(REFRESH_TOKEN_KEY) || Storage.session.get(REFRESH_TOKEN_KEY);
 
@@ -27,10 +49,11 @@ export const clearTokens = () => {
 };
 
 // --- API calls ---
-export const apiLogin = (username: string, password: string, rememberMe = false) =>
-  axios.post<any>(`${AUTH_API}/login`, { username, password, rememberMe });
+export const apiLogin = (username: string, password: string, rememberMe = false, options: LoginSessionOptions = {}) =>
+  axios.post<any>(`${AUTH_API}/login`, { username, password, rememberMe, browserId: getBrowserId(), ...options });
 
-export const apiLogin2fa = (challengeId: string, otpCode: string) => axios.post<any>(`${AUTH_API}/login/2fa`, { challengeId, otpCode });
+export const apiLogin2fa = (challengeId: string, otpCode: string, options: LoginSessionOptions = {}) =>
+  axios.post<any>(`${AUTH_API}/login/2fa`, { challengeId, otpCode, browserId: getBrowserId(), ...options });
 
 export const apiResendLoginOtp = (challengeId: string) => axios.post<void>(`${AUTH_API}/login/2fa/resend`, { challengeId });
 
@@ -60,10 +83,10 @@ export const apiRegisterInstructor = (data: any) => axios.post<any>(`${AUTH_API}
 export const apiRegisterParents = (data: any) => axios.post<any>(`${AUTH_API}/parents/register`, data);
 
 // --- Role-specific Login APIs ---
-export const apiLoginStudent = (username: string, password: string, rememberMe = false) =>
-  axios.post<any>(`${AUTH_API}/student/login`, { username, password, rememberMe });
-export const apiLoginTeacher = (username: string, password: string, rememberMe = false) =>
-  axios.post<any>(`${AUTH_API}/teacher/login`, { username, password, rememberMe });
+export const apiLoginStudent = (username: string, password: string, rememberMe = false, options: LoginSessionOptions = {}) =>
+  axios.post<any>(`${AUTH_API}/student/login`, { username, password, rememberMe, browserId: getBrowserId(), ...options });
+export const apiLoginTeacher = (username: string, password: string, rememberMe = false, options: LoginSessionOptions = {}) =>
+  axios.post<any>(`${AUTH_API}/teacher/login`, { username, password, rememberMe, browserId: getBrowserId(), ...options });
 
 // --- Token Refresh ---
 export const apiRefreshToken = (refreshToken: string, deviceInfo?: string) =>
